@@ -75,7 +75,7 @@ public class ItemFalconryGlove extends Item implements ILeftClick {
                     if(entity instanceof IFalconry && entity instanceof Animal animal){
                         IFalconry falcon = (IFalconry)entity;
                         animal.removeVehicle();
-                        animal.moveTo(playerIn.getX(), playerIn.getEyeY(), playerIn.getZ(), animal.getYRot(), animal.getXRot());
+                        animal.snapTo(playerIn.getX(), playerIn.getEyeY(), playerIn.getZ(), animal.getYRot(), animal.getXRot());
                         if(animal.level().isClientSide()){
                             AlexsMobs.sendMSGToServer(new MessageSyncEntityPos(animal.getId(), playerIn.getX(), playerIn.getEyeY(), playerIn.getZ()));
                         }else{

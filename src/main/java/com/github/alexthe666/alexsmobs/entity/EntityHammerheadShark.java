@@ -154,9 +154,9 @@ public class EntityHammerheadShark extends WaterAnimal {
                     shark.lookAt(prey, 30.0F, 30.0F);
                     shark.getNavigation().moveTo(prey, 1.5D);
                     if(dist < 2D){
-                        shark.doHurtTarget(prey);
+                        shark.doHurtTarget((net.minecraft.server.level.ServerLevel) shark.level(), prey);
                         if(shark.random.nextFloat() < 0.3F){
-                            shark.spawnAtLocation(new ItemStack(AMItemRegistry.SHARK_TOOTH.get()));
+                            shark.spawnAtLocation((net.minecraft.server.level.ServerLevel) shark.level(), new ItemStack(AMItemRegistry.SHARK_TOOTH.get()));
                         }
                         stop();
                     }

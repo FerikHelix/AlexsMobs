@@ -77,7 +77,7 @@ public class ItemGhostlyPickaxe extends PickaxeItem {
             }
         }
         if(!item.isEmpty()){
-            user.spawnAtLocation(item);
+            user.spawnAtLocation((net.minecraft.server.level.ServerLevel) user.level(), item);
         }
     }
 

@@ -115,7 +115,7 @@ public class EntityRoadrunner extends Animal {
 
     @Override
     public boolean isInvulnerableTo(DamageSource source) {
-        return source.is(DamageTypes.CACTUS) || source.getMsgId().equals("anvil") || super.isInvulnerableTo(source);
+        return source.is(DamageTypes.CACTUS) || source.getMsgId().equals("anvil") || super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source);
     }
 
     public static AttributeSupplier.Builder bakeAttributes() {
@@ -133,7 +133,7 @@ public class EntityRoadrunner extends Animal {
             this.wingRotDelta = 1.0F;
         }
         if (!this.level().isClientSide() && this.isAlive() && !this.isBaby() && --this.timeUntilNextFeather <= 0) {
-            this.spawnAtLocation(AMItemRegistry.ROADRUNNER_FEATHER.get());
+            this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemRegistry.ROADRUNNER_FEATHER.get());
             this.timeUntilNextFeather = this.random.nextInt(24000) + 24000;
         }
         this.wingRotDelta = (float) ((double) this.wingRotDelta * 0.9D);

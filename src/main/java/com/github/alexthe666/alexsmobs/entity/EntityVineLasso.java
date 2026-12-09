@@ -102,7 +102,7 @@ public class EntityVineLasso extends Entity {
         ItemStack item = new ItemStack(AMItemRegistry.VINE_LASSO.get());
         if(!this.isRemoved()){
             if (!(entity instanceof Player) || !((Player) entity).addItem(item)) {
-                this.spawnAtLocation(item);
+                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), item);
             }
         }
         this.remove(RemovalReason.DISCARDED);
@@ -213,7 +213,7 @@ public class EntityVineLasso extends Entity {
             this.setYRot( (float) (Mth.atan2(x, z) * (double) Mth.RAD_TO_DEG));
             this.xRotO = this.getXRot();
             this.yRotO = this.getYRot();
-            this.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot());
+            this.snapTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot());
         }
 
     }

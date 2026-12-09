@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.WallBlock;
@@ -32,7 +32,7 @@ import java.util.function.Supplier;
 
 public class AMBlockRegistry {
         public static final BlockBehaviour.Properties PURPUR_PLANKS_PROPERTIES = BlockBehaviour.Properties.of()
-                        .mapColor(MapColor.COLOR_PINK).strength(0.5F, 1.0F).sound(SoundType.WOOD);
+                        .mapColor(MapColor.COLOR_PINK).strength(0.5F, 1.0F).sound(BlockSoundSets.WOOD);
 
         public static final DeferredRegister<Block> DEF_REG = DeferredRegister.create(Registries.BLOCK,
                         AlexsMobs.MODID);
@@ -47,7 +47,7 @@ public class AMBlockRegistry {
         public static final DeferredHolder<Block, Block> STRADDLITE_BLOCK = registerBlockAndItem("straddlite_block",
                         () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
                                         .requiresCorrectToolForDrops()
-                                        .strength(1.0F, 1200.0F).sound(SoundType.ANCIENT_DEBRIS)),
+                                        .strength(1.0F, 1200.0F).sound(BlockSoundSets.ANCIENT_DEBRIS)),
                         new Item.Properties().fireResistant(), false);
         public static final DeferredHolder<Block, Block> PLATYPUS_EGG = registerBlockAndItem("platypus_egg",
                         () -> new BlockReptileEgg(AMEntityRegistry.PLATYPUS));
@@ -68,7 +68,7 @@ public class AMBlockRegistry {
         public static final DeferredHolder<Block, Block> BISON_FUR_BLOCK = registerBlockAndItem("bison_fur_block",
                         () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN)
                                         .strength(0.6F, 1.0F)
-                                        .sound(SoundType.WOOL)));
+                                        .sound(BlockSoundSets.WOOL)));
         public static final DeferredHolder<Block, Block> BISON_CARPET = registerBlockAndItem("bison_carpet",
                         () -> new BlockBisonCarpet());
         public static final DeferredHolder<Block, Block> SAND_CIRCLE = registerBlockAndItem("sand_circle",
@@ -108,7 +108,7 @@ public class AMBlockRegistry {
         
         // End Pirate blocks
         public static final DeferredHolder<Block, Block> END_PIRATE_DOOR = registerBlockAndItem("end_pirate_door", () -> new BlockEndPirateDoor());
-        public static final DeferredHolder<Block, Block> END_PIRATE_TRAPDOOR = registerBlockAndItem("end_pirate_trapdoor", () -> new TrapDoorBlock(BlockSetType.OAK, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PURPLE).lightLevel((state) -> 3).strength(3.0F).sound(SoundType.GLASS).noOcclusion()));
+        public static final DeferredHolder<Block, Block> END_PIRATE_TRAPDOOR = registerBlockAndItem("end_pirate_trapdoor", () -> new TrapDoorBlock(BlockSetType.OAK, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PURPLE).lightLevel((state) -> 3).strength(3.0F).sound(BlockSoundSets.GLASS).noOcclusion()));
         public static final DeferredHolder<Block, Block> END_PIRATE_ANCHOR = registerBlockAndItem("end_pirate_anchor", () -> new BlockEndPirateAnchor(), new Item.Properties(), true);
         public static final DeferredHolder<Block, Block> END_PIRATE_ANCHOR_WINCH = registerBlockAndItem("end_pirate_anchor_winch", () -> new BlockEndPirateAnchorWinch(), new Item.Properties(), true);
         public static final DeferredHolder<Block, Block> END_PIRATE_SHIP_WHEEL = registerBlockAndItem("end_pirate_ship_wheel", () -> new BlockEndPirateShipWheel(), new Item.Properties(), true);

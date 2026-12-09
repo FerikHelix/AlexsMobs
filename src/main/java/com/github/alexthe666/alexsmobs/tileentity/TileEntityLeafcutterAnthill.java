@@ -166,7 +166,7 @@ public class TileEntityLeafcutterAnthill extends BlockEntity {
                     double d0 = (double) blockpos.getX() + 0.5D;
                     double d1 = (double) blockpos.getY() + 1.0D;
                     double d2 = (double) blockpos.getZ() + 0.5D;
-                    entity.moveTo(d0, d1, d2, entity.getYRot(), entity.getXRot());
+                    entity.snapTo(d0, d1, d2, entity.getYRot(), entity.getXRot());
                     if (((EntityLeafcutterAnt) entity).isQueen()) {
                         entityLeafcutterAnt.setStayOutOfHiveCountdown(400);
                     }

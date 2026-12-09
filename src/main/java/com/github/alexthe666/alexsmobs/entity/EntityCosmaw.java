@@ -289,7 +289,7 @@ public class EntityCosmaw extends TamableAnimal implements ITargetsDroppedItems,
                     }
                 }
                 if (this.getMainHandItem().hasCraftingRemainingItem()) {
-                    this.spawnAtLocation(this.getMainHandItem().getCraftingRemainingItem());
+                    this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), this.getMainHandItem().getCraftingRemainingItem());
                 }
                 this.getMainHandItem().shrink(1);
             }
@@ -433,7 +433,7 @@ public class EntityCosmaw extends TamableAnimal implements ITargetsDroppedItems,
         ItemStack duplicate = e.getItem().copy();
         duplicate.setCount(1);
         if (!this.getItemInHand(InteractionHand.MAIN_HAND).isEmpty() && !this.level().isClientSide()) {
-            this.spawnAtLocation(this.getItemInHand(InteractionHand.MAIN_HAND), 0.0F);
+            this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), this.getItemInHand(InteractionHand.MAIN_HAND), 0.0F);
         }
         this.setItemInHand(InteractionHand.MAIN_HAND, duplicate);
         Entity itemThrower = e.getOwner();
@@ -596,7 +596,7 @@ public class EntityCosmaw extends TamableAnimal implements ITargetsDroppedItems,
 
         public void tick() {
             if (EntityCosmaw.this.distanceTo(EntityCosmaw.this.getTarget()) < 3D * (EntityCosmaw.this.isBaby() ? 0.5F : 1)) {
-                EntityCosmaw.this.doHurtTarget(EntityCosmaw.this.getTarget());
+                EntityCosmaw.this.doHurtTarget((net.minecraft.server.level.ServerLevel) this.level(), EntityCosmaw.this.getTarget());
             } else {
                 EntityCosmaw.this.getNavigation().moveTo(EntityCosmaw.this.getTarget(), 1);
             }

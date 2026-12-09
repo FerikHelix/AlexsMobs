@@ -302,7 +302,7 @@ public class EntitySugarGlider extends TamableAnimal implements IFollower {
                     List<ItemStack> lootList = getForageLoot(state);
                     if (lootList.size() > 0) {
                         for (ItemStack stack : lootList) {
-                            ItemEntity e = this.spawnAtLocation(stack.copy());
+                            ItemEntity e = this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), stack.copy());
                             if(e != null){
                                 e.hasImpulse = true;
                                 e.setDeltaMovement(e.getDeltaMovement().multiply(0.2, 0.2, 0.2));
@@ -416,7 +416,7 @@ public class EntitySugarGlider extends TamableAnimal implements IFollower {
 
     @Override
     public boolean isInvulnerableTo(DamageSource source) {
-        return source.is(DamageTypes.IN_WALL) || super.isInvulnerableTo(source);
+        return source.is(DamageTypes.IN_WALL) || super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source);
     }
 
     @Override

@@ -242,14 +242,14 @@ public class EntitySeagull extends Animal implements ITargetsDroppedItems {
     }
 
     public boolean hurt(DamageSource source, float amount) {
-        if (this.isInvulnerableTo(source)) {
+        if (this.isInvulnerableTo((net.minecraft.server.level.ServerLevel) this.level(), source)) {
             return false;
         } else {
             final boolean prev = super.hurt(source, amount);
             if (prev) {
                 this.setSitting(false);
                 if (!this.getMainHandItem().isEmpty()) {
-                    this.spawnAtLocation(this.getMainHandItem());
+                    this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), this.getMainHandItem());
                     this.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
                     stealCooldown = 1500 + random.nextInt(1500);
                 }
@@ -353,7 +353,7 @@ public class EntitySeagull extends Animal implements ITargetsDroppedItems {
                 this.gameEvent(GameEvent.EAT);
                 this.playSound(SoundEvents.GENERIC_EAT, this.getSoundVolume(), this.getVoicePitch());
                 if (this.getMainHandItem().hasCraftingRemainingItem()) {
-                    this.spawnAtLocation(this.getMainHandItem().getCraftingRemainingItem());
+                    this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), this.getMainHandItem().getCraftingRemainingItem());
                 }
                 eatItemEffect(this.getMainHandItem());
                 this.getMainHandItem().shrink(1);
@@ -435,7 +435,7 @@ public class EntitySeagull extends Animal implements ITargetsDroppedItems {
         ItemStack duplicate = e.getItem().copy();
         duplicate.setCount(1);
         if (!this.getItemInHand(InteractionHand.MAIN_HAND).isEmpty() && !this.level().isClientSide()) {
-            this.spawnAtLocation(this.getItemInHand(InteractionHand.MAIN_HAND), 0.0F);
+            this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), this.getItemInHand(InteractionHand.MAIN_HAND), 0.0F);
         }
         stealCooldown += 600 + random.nextInt(1200);
         Entity thrower = e.getOwner();
@@ -534,7 +534,7 @@ public class EntitySeagull extends Animal implements ITargetsDroppedItems {
         Item item = itemstack.getItem();
         InteractionResult type = super.mobInteract(player, hand);
         if (!this.getMainHandItem().isEmpty() && type != InteractionResult.SUCCESS) {
-            this.spawnAtLocation(this.getMainHandItem().copy());
+            this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), this.getMainHandItem().copy());
             this.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             stealCooldown = 1500 + random.nextInt(1500);
             return InteractionResult.SUCCESS;

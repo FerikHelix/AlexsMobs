@@ -83,7 +83,7 @@ public class EntityAnacondaPart extends LivingEntity implements IHurtableMultipa
 
     @Override
     public boolean isInvulnerableTo(DamageSource source) {
-        return source.is(DamageTypes.IN_WALL)  || super.isInvulnerableTo(source);
+        return source.is(DamageTypes.IN_WALL)  || super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source);
     }
 
     @Override
@@ -173,7 +173,7 @@ public class EntityAnacondaPart extends LivingEntity implements IHurtableMultipa
         this.setXRot(f2);
         this.setYRot(f);
         this.yHeadRot = f;
-        this.moveTo(avg.x, avg.y, avg.z, f, f2);
+        this.snapTo(avg.x, avg.y, avg.z, f, f2);
         headEntityId = headId;
         return avg;
     }

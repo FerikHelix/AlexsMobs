@@ -534,7 +534,7 @@ public class EntityDevilsHolePupfish extends WaterAnimal implements FlyingAnimal
                             List<ItemStack> lootList = getFoodLoot(pupfish);
                             if (!lootList.isEmpty()) {
                                 for (ItemStack stack : lootList) {
-                                    ItemEntity e = pupfish.spawnAtLocation(stack.copy());
+                                    ItemEntity e = pupfish.spawnAtLocation((net.minecraft.server.level.ServerLevel) pupfish.level(), stack.copy());
                                     e.hasImpulse = true;
                                     e.setDeltaMovement(e.getDeltaMovement().multiply(0.2, 0.2, 0.2));
                                 }

@@ -65,7 +65,7 @@ public class SealAIDiveForItems extends Goal {
             if (seal.distanceTo(thrower) < 2D) {
                 ItemStack stack = seal.getMainHandItem().copy();
                 seal.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-                ItemEntity item = seal.spawnAtLocation(stack);
+                ItemEntity item = seal.spawnAtLocation((net.minecraft.server.level.ServerLevel) seal.level(), stack);
                 if (item != null) {
                     double d0 = thrower.getX() - this.seal.getX();
                     double d1 = thrower.getEyeY() - this.seal.getEyeY();
@@ -95,7 +95,7 @@ public class SealAIDiveForItems extends Goal {
                 seal.getNavigation().stop();
                 digTime++;
                 if(digTime  % 5 == 0){
-                    SoundEvent sound = seal.level().getBlockState(digPos).getSoundType().getHitSound();
+                    SoundEvent sound = seal.level().getBlockState(digPos).getSounds(seal.level(), digPos, seal).hitSound().map(net.minecraft.core.Holder::value).orElse(null);
                     seal.playSound(sound, 1, 0.5F + seal.getRandom().nextFloat() * 0.5F);
                 }
                 if (digTime >= 100) {
@@ -105,7 +105,7 @@ public class SealAIDiveForItems extends Goal {
                         copy = copy.copy();
                         this.seal.setItemInHand(InteractionHand.MAIN_HAND, copy);
                         for (ItemStack stack : lootList) {
-                            this.seal.spawnAtLocation(stack.copy());
+                            this.seal.spawnAtLocation((net.minecraft.server.level.ServerLevel) seal.level(), stack.copy());
                         }
                         this.returnToPlayer = true;
                     }
@@ -130,7 +130,7 @@ public class SealAIDiveForItems extends Goal {
         returnToPlayer = false;
         seal.fishFeedings = 0;
         if(!seal.getMainHandItem().isEmpty()){
-            seal.spawnAtLocation(seal.getMainHandItem().copy());
+            seal.spawnAtLocation((net.minecraft.server.level.ServerLevel) seal.level(), seal.getMainHandItem().copy());
             seal.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         }
     }

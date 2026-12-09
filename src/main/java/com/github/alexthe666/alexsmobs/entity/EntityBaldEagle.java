@@ -335,7 +335,7 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
 
     @Override
     public boolean isInvulnerableTo(DamageSource source) {
-        return source.is(DamageTypes.IN_WALL) || super.isInvulnerableTo(source);
+        return source.is(DamageTypes.IN_WALL) || super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source);
     }
 
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
@@ -351,7 +351,7 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
             return InteractionResult.CONSUME;
         } else if (itemstack.is(AMTagRegistry.BALD_EAGLE_TAMEABLES)) {
             if (itemstack.hasCraftingRemainingItem() && !player.getAbilities().instabuild) {
-                this.spawnAtLocation(itemstack.getCraftingRemainingItem());
+                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), itemstack.getCraftingRemainingItem());
             }
             if (!player.isCreative()) {
                 itemstack.shrink(1);
@@ -383,7 +383,7 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
                         itemstack.shrink(1);
                     }
                 }
-                this.spawnAtLocation(AMItemRegistry.FALCONRY_HOOD.get());
+                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemRegistry.FALCONRY_HOOD.get());
                 this.setCap(false);
                 return InteractionResult.SUCCESS;
             } else if (!this.isBaby() && getRidingFalcons(player) <= 0 && (player.getItemInHand(InteractionHand.MAIN_HAND).getItem() == AMItemRegistry.FALCONRY_GLOVE.get() || player.getItemInHand(InteractionHand.OFF_HAND).getItem() == AMItemRegistry.FALCONRY_GLOVE.get())) {
@@ -839,7 +839,7 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
 
 
     public boolean hurt(DamageSource source, float amount) {
-        if (this.isInvulnerableTo(source)) {
+        if (this.isInvulnerableTo((net.minecraft.server.level.ServerLevel) this.level(), source)) {
             return false;
         } else {
             final Entity entity = source.getEntity();
@@ -1163,7 +1163,7 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
                             maxCircleTime = 60 + random.nextInt(60);
                         }
                     } else {
-                        eagle.doHurtTarget(target);
+                        eagle.doHurtTarget((net.minecraft.server.level.ServerLevel) eagle.level(), target);
                     }
                 } else if (eagle.distanceTo(target) > 12 || target.isInWater()) {
                     eagle.setFlying(true);

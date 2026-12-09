@@ -617,7 +617,7 @@ public class EntityEnderiophage extends Animal implements Enemy, FlyingAnimal {
     }
 
     public boolean hurt(DamageSource source, float amount) {
-        if (this.isInvulnerableTo(source)) {
+        if (this.isInvulnerableTo((net.minecraft.server.level.ServerLevel) this.level(), source)) {
             return false;
         } else {
             Entity entity = source.getEntity();

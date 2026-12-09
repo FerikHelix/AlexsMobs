@@ -60,7 +60,7 @@ public class EntityCentipedeBody extends Mob implements IHurtableMultipart {
 
     @Override
     public boolean isInvulnerableTo(DamageSource source) {
-        return  source.is(DamageTypes.IN_WALL)  || super.isInvulnerableTo(source);
+        return  source.is(DamageTypes.IN_WALL)  || super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source);
     }
 
     public boolean isNoGravity() {
@@ -239,7 +239,7 @@ public class EntityCentipedeBody extends Mob implements IHurtableMultipart {
         this.entityData.set(BODY_XROT, f2);
         this.setYRot(f);
         this.yHeadRot = f;
-        this.moveTo(avg.x, avg.y, avg.z, f, f2);
+        this.snapTo(avg.x, avg.y, avg.z, f, f2);
         return avg;
     }
 

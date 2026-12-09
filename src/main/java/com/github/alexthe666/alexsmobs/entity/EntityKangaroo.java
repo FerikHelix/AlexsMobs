@@ -208,7 +208,7 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
     protected void dropEquipment() {
         super.dropEquipment();
         for (int i = 0; i < kangarooInventory.getContainerSize(); i++) {
-            this.spawnAtLocation(kangarooInventory.getItem(i));
+            this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), kangarooInventory.getItem(i));
         }
         kangarooInventory.clearContent();
     }
@@ -540,17 +540,17 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
             if (distanceTo(attackTarget) < attackTarget.getBbWidth() + this.getBbWidth() + 1) {
                 if (this.getAnimation() == ANIMATION_KICK && this.getAnimationTick() == 8) {
                     attackTarget.knockback(1.3F, Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD));
-                    this.doHurtTarget(this.getTarget());
+                    this.doHurtTarget((net.minecraft.server.level.ServerLevel) this.level(), this.getTarget());
                 }
                 if ((this.getAnimation() == ANIMATION_PUNCH_L) && this.getAnimationTick() == 6) {
                     float rot = getYRot() + 90;
                     attackTarget.knockback(0.85F, Mth.sin(rot * Mth.DEG_TO_RAD), -Mth.cos(rot * Mth.DEG_TO_RAD));
-                    this.doHurtTarget(this.getTarget());
+                    this.doHurtTarget((net.minecraft.server.level.ServerLevel) this.level(), this.getTarget());
                 }
                 if ((this.getAnimation() == ANIMATION_PUNCH_R) && this.getAnimationTick() == 6) {
                     float rot = getYRot() - 90;
                     attackTarget.knockback(0.85F, Mth.sin(rot * Mth.DEG_TO_RAD), -Mth.cos(rot * Mth.DEG_TO_RAD));
-                    this.doHurtTarget(this.getTarget());
+                    this.doHurtTarget((net.minecraft.server.level.ServerLevel) this.level(), this.getTarget());
                 }
             }
             this.lookAt(attackTarget, 360, 360);
@@ -586,7 +586,7 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
     }
 
     public boolean doHurtTarget(Entity entityIn) {
-        boolean prev = super.doHurtTarget(entityIn);
+        boolean prev = super.doHurtTarget((net.minecraft.server.level.ServerLevel) super.level(), entityIn);
         if (prev) {
             if (!this.getMainHandItem().isEmpty()) {
                 damageItem(this.getMainHandItem());
@@ -618,7 +618,7 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
     }
 
     public boolean isInvulnerableTo(DamageSource source) {
-        return super.isInvulnerableTo(source) || source.is(DamageTypes.IN_WALL);
+        return super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source) || source.is(DamageTypes.IN_WALL);
     }
 
     public boolean isAlliedTo(Entity entityIn) {

@@ -127,7 +127,7 @@ public class EntityDropBear extends Monster implements IAnimatedEntity {
     }
 
     public boolean isInvulnerableTo(DamageSource source) {
-        return super.isInvulnerableTo(source) || source.is(DamageTypeTags.IS_FALL) || source.is(DamageTypes.IN_WALL);
+        return super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source) || source.is(DamageTypeTags.IS_FALL) || source.is(DamageTypes.IN_WALL);
     }
 
     protected void checkFallDamage(double y, boolean onGroundIn, BlockState state, BlockPos pos) {
@@ -456,7 +456,7 @@ public class EntityDropBear extends Monster implements IAnimatedEntity {
                     }
                 }
                 if (dist < 3D) {
-                    EntityDropBear.this.doHurtTarget(target);
+                    EntityDropBear.this.doHurtTarget((net.minecraft.server.level.ServerLevel) this.level(), target);
                 }
             }
         }

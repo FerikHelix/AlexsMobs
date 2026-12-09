@@ -130,7 +130,7 @@ public class EntityGorilla extends TamableAnimal implements IAnimatedEntity, ITa
     }
 
     public boolean hurt(DamageSource source, float amount) {
-        if (this.isInvulnerableTo(source)) {
+        if (this.isInvulnerableTo((net.minecraft.server.level.ServerLevel) this.level(), source)) {
             return false;
         } else {
             Entity entity = source.getEntity();
@@ -403,7 +403,7 @@ public class EntityGorilla extends TamableAnimal implements IAnimatedEntity, ITa
                         }
                     }
                     if (stack.hasCraftingRemainingItem()) {
-                        this.spawnAtLocation(stack.getCraftingRemainingItem());
+                        this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), stack.getCraftingRemainingItem());
                     }
                     stack.shrink(1);
                 }
@@ -521,7 +521,7 @@ public class EntityGorilla extends TamableAnimal implements IAnimatedEntity, ITa
         ItemStack duplicate = targetEntity.getItem().copy();
         duplicate.setCount(1);
         if (!this.getItemInHand(InteractionHand.MAIN_HAND).isEmpty() && !this.level().isClientSide()) {
-            this.spawnAtLocation(this.getItemInHand(InteractionHand.MAIN_HAND), 0.0F);
+            this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), this.getItemInHand(InteractionHand.MAIN_HAND), 0.0F);
         }
         this.setItemInHand(InteractionHand.MAIN_HAND, duplicate);
         Entity thrower = targetEntity.getOwner();

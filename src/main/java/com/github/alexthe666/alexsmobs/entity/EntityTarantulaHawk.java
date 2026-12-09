@@ -463,7 +463,7 @@ public class EntityTarantulaHawk extends TamableAnimal implements IFollower {
                     itemstack.shrink(1);
                     return InteractionResult.SUCCESS;
                 } else {
-                    this.spawnAtLocation(this.getMainHandItem().copy());
+                    this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), this.getMainHandItem().copy());
                     this.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
                     return InteractionResult.SUCCESS;
                 }
@@ -507,7 +507,7 @@ public class EntityTarantulaHawk extends TamableAnimal implements IFollower {
 
     @Override
     public boolean isInvulnerableTo(DamageSource source) {
-        return source.is(DamageTypes.CACTUS) || super.isInvulnerableTo(source);
+        return source.is(DamageTypes.CACTUS) || super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source);
     }
 
     @Override
@@ -782,7 +782,7 @@ public class EntityTarantulaHawk extends TamableAnimal implements IFollower {
                             hawk.entityData.set(ATTACK_TICK, 7);
                         }
                         if (hawk.attackProgress == 5F) {
-                            hawk.doHurtTarget(target);
+                            hawk.doHurtTarget((net.minecraft.server.level.ServerLevel) hawk.level(), target);
                             if(hawk.bredBuryFlag){
                                 if(target.getHealth() <= 1.0F){
                                     target.heal(5);

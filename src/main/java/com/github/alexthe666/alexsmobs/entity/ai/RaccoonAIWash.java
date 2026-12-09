@@ -82,7 +82,7 @@ public class RaccoonAIWash extends Goal {
                     }
                     this.raccoon.postWashItem(raccoon.getMainHandItem());
                     if(this.raccoon.getMainHandItem().hasCraftingRemainingItem()){
-                        this.raccoon.spawnAtLocation(this.raccoon.getMainHandItem().getCraftingRemainingItem());
+                        this.raccoon.spawnAtLocation((net.minecraft.server.level.ServerLevel) raccoon.level(), this.raccoon.getMainHandItem().getCraftingRemainingItem());
                     }
                     this.raccoon.getMainHandItem().shrink(1);
                     // Reset timer to 0 after consuming item to prevent immediate re-wash

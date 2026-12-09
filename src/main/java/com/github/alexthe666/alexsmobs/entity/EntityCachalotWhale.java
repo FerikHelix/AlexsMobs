@@ -689,10 +689,10 @@ public class EntityCachalotWhale extends Animal {
                                     this.setCharging(false);
                                     if (target.getVehicle() instanceof final Boat boat) {
                                         for (int i = 0; i < 3; ++i) {
-                                            this.spawnAtLocation(boat.getVariant().getPlanks());
+                                            this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), boat.getVariant().getPlanks());
                                         }
                                         for (int j = 0; j < 2; ++j) {
-                                            this.spawnAtLocation(Items.STICK);
+                                            this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), Items.STICK);
                                         }
                                         target.removeVehicle();
                                         boat.hurt(this.damageSources().mobAttack(this), 1000);

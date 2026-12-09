@@ -161,7 +161,7 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
     public void tick(){
         super.tick();
         if (!this.level().isClientSide() && this.isAlive() && !this.isBaby() && --this.timeUntilNextEgg <= 0) {
-            ItemEntity dropped = this.spawnAtLocation(AMItemRegistry.MUNGAL_SPORES.get());
+            ItemEntity dropped = this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemRegistry.MUNGAL_SPORES.get());
             dropped.setDefaultPickUpDelay();
             this.timeUntilNextEgg = this.random.nextInt(24000) + 24000;
 

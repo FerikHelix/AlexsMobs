@@ -26,7 +26,7 @@ import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -48,7 +48,7 @@ public class BlockLeafcutterAnthill extends BaseEntityBlock {
     }
 
     public BlockLeafcutterAnthill() {
-        super(BlockBehaviour.Properties.of().sound(SoundType.GRAVEL).strength(0.75F));
+        super(BlockBehaviour.Properties.of().sound(BlockSoundSets.GRAVEL).strength(0.75F));
     }
 
     @Override

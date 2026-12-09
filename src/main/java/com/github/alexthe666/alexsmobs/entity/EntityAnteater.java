@@ -105,7 +105,7 @@ public class EntityAnteater extends Animal implements NeutralMob, IAnimatedEntit
 
     @Override
     public boolean isInvulnerableTo(DamageSource source) {
-        return super.isInvulnerableTo(source) || source.getDirectEntity() != null && source.getDirectEntity() instanceof EntityLeafcutterAnt;
+        return super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source) || source.getDirectEntity() != null && source.getDirectEntity() instanceof EntityLeafcutterAnt;
     }
 
     protected SoundEvent getHurtSound(DamageSource damageSourceIn) {
@@ -311,7 +311,7 @@ public class EntityAnteater extends Animal implements NeutralMob, IAnimatedEntit
                 this.playSound(SoundEvents.GENERIC_EAT, this.getSoundVolume(), this.getVoicePitch());
                 this.gameEvent(GameEvent.EAT);
                 if (this.getMainHandItem().hasCraftingRemainingItem()) {
-                    this.spawnAtLocation(this.getMainHandItem().getCraftingRemainingItem());
+                    this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), this.getMainHandItem().getCraftingRemainingItem());
                 }
                 this.stopBeingAngry();
                 this.getMainHandItem().shrink(1);
@@ -399,7 +399,7 @@ public class EntityAnteater extends Animal implements NeutralMob, IAnimatedEntit
         final ItemStack duplicate = e.getItem().copy();
         duplicate.setCount(1);
         if (!this.getItemInHand(InteractionHand.MAIN_HAND).isEmpty() && !this.level().isClientSide()) {
-            this.spawnAtLocation(this.getItemInHand(InteractionHand.MAIN_HAND), 0.0F);
+            this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), this.getItemInHand(InteractionHand.MAIN_HAND), 0.0F);
         }
         this.setAnimation(ANIMATION_TOUNGE_IDLE);
         this.setItemInHand(InteractionHand.MAIN_HAND, duplicate);

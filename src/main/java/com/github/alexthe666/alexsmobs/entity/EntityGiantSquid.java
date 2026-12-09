@@ -557,7 +557,7 @@ public class EntityGiantSquid extends WaterAnimal {
     }
 
     public boolean isInvulnerableTo(DamageSource source) {
-        return source.is(DamageTypes.IN_WALL) || super.isInvulnerableTo(source);
+        return source.is(DamageTypes.IN_WALL) || super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source);
     }
 
     public void directPitch(double d0, double d1, double d2, double d3) {
@@ -622,7 +622,7 @@ public class EntityGiantSquid extends WaterAnimal {
             if (random.nextFloat() <= 0.3F) {
                 this.setCaptured(false);
                 if(random.nextFloat() < 0.2F){
-                    this.spawnAtLocation(AMItemRegistry.LOST_TENTACLE.get());
+                    this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemRegistry.LOST_TENTACLE.get());
                 }
                 return true;
             }

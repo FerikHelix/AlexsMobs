@@ -175,7 +175,7 @@ public class EntityRaccoon extends TamableAnimal implements IAnimatedEntity, IFo
         super.dropEquipment();
         if (this.getColor() != null) {
             if (!this.level().isClientSide()) {
-                this.spawnAtLocation(this.getCarpetItemBeingWorn());
+                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), this.getCarpetItemBeingWorn());
             }
             this.setColor(null);
         }
@@ -213,7 +213,7 @@ public class EntityRaccoon extends TamableAnimal implements IAnimatedEntity, IFo
             return InteractionResult.SUCCESS;
         } else if (this.isTame() && !this.getMainHandItem().isEmpty()) {
             if (!this.level().isClientSide()) {
-                this.spawnAtLocation(this.getMainHandItem().copy());
+                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), this.getMainHandItem().copy());
             }
             this.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             pickupItemCooldown = 60;
@@ -222,7 +222,7 @@ public class EntityRaccoon extends TamableAnimal implements IAnimatedEntity, IFo
             DyeColor color = EntityElephant.getCarpetColor(itemstack);
             if (color != this.getColor()) {
                 if (this.getColor() != null) {
-                    this.spawnAtLocation(this.getCarpetItemBeingWorn());
+                    this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), this.getCarpetItemBeingWorn());
                 }
                 this.gameEvent(GameEvent.ENTITY_INTERACT);
                 this.playSound(SoundEvents.LLAMA_SWAG.value(), 1.0F, (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 1.0F);
@@ -235,7 +235,7 @@ public class EntityRaccoon extends TamableAnimal implements IAnimatedEntity, IFo
             this.gameEvent(GameEvent.ENTITY_INTERACT);
             this.playSound(SoundEvents.SHEEP_SHEAR, 1.0F, (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 1.0F);
             if (this.getColor() != null) {
-                this.spawnAtLocation(this.getCarpetItemBeingWorn());
+                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), this.getCarpetItemBeingWorn());
             }
             this.setColor(null);
             return InteractionResult.SUCCESS;
@@ -246,7 +246,7 @@ public class EntityRaccoon extends TamableAnimal implements IAnimatedEntity, IFo
                 this.setItemInHand(InteractionHand.MAIN_HAND, copy);
                 this.onEatItem();
                 if (itemstack.hasCraftingRemainingItem()) {
-                    this.spawnAtLocation(itemstack.getCraftingRemainingItem());
+                    this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), itemstack.getCraftingRemainingItem());
                 }
                 if (!player.isCreative()) {
                     itemstack.shrink(1);
@@ -328,7 +328,7 @@ public class EntityRaccoon extends TamableAnimal implements IAnimatedEntity, IFo
     }
 
     public boolean hurt(DamageSource source, float amount) {
-        if (this.isInvulnerableTo(source)) {
+        if (this.isInvulnerableTo((net.minecraft.server.level.ServerLevel) this.level(), source)) {
             return false;
         } else {
             Entity entity = source.getEntity();
@@ -413,7 +413,7 @@ public class EntityRaccoon extends TamableAnimal implements IAnimatedEntity, IFo
             } else if (!isWashing() && canTargetItem(this.getMainHandItem())) {
                 onEatItem();
                 if (this.getMainHandItem().hasCraftingRemainingItem()) {
-                    this.spawnAtLocation(this.getMainHandItem().getCraftingRemainingItem());
+                    this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), this.getMainHandItem().getCraftingRemainingItem());
                 }
                 this.getMainHandItem().shrink(1);
             }
@@ -604,7 +604,7 @@ public class EntityRaccoon extends TamableAnimal implements IAnimatedEntity, IFo
         ItemStack duplicate = e.getItem().copy();
         duplicate.setCount(1);
         if (!this.getItemInHand(InteractionHand.MAIN_HAND).isEmpty() && !this.level().isClientSide()) {
-            this.spawnAtLocation(this.getItemInHand(InteractionHand.MAIN_HAND), 0.0F);
+            this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), this.getItemInHand(InteractionHand.MAIN_HAND), 0.0F);
         }
         Entity thrower = e.getOwner();
         if (e.getItem().is(AMTagRegistry.RACCOON_TEAMING_FOODS) && thrower != null && bondWithBlueJays(thrower.getUUID())) {

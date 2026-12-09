@@ -193,7 +193,7 @@ public class EntityEmu extends Animal implements IAnimatedEntity, IHerdPanic {
         }
         if (!this.level().isClientSide() && this.isAlive() && !this.isBaby() && --this.timeUntilNextEgg <= 0) {
             this.playSound(SoundEvents.CHICKEN_EGG, 1.0F, (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 1.0F);
-            this.spawnAtLocation(AMItemRegistry.EMU_EGG.get());
+            this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemRegistry.EMU_EGG.get());
             this.timeUntilNextEgg = this.random.nextInt(6000) + 6000;
         }
         AnimationHandler.INSTANCE.updateAnimations(this);

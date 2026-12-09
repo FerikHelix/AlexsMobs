@@ -32,7 +32,7 @@ public class SmartClimbPathNavigator extends GroundPathNavigation {
     public boolean moveTo(Entity p_26583_, double p_26584_) {
         Path path = this.createPath((Entity)p_26583_, 0);
         if (path != null) {
-            return this.moveTo(path, p_26584_);
+            return this.snapTo(path, p_26584_);
         } else {
             this.pathToPosition = p_26583_.blockPosition();
             this.speedModifier = p_26584_;

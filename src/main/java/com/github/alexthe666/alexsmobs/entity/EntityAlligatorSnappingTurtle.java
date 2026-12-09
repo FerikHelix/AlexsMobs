@@ -399,9 +399,9 @@ public class EntityAlligatorSnappingTurtle extends Animal implements ISemiAquati
         this.gameEvent(GameEvent.ENTITY_INTERACT);
         if (!this.level().isClientSide()) {
             if (random.nextFloat() < this.getMoss() * 0.05F) {
-                this.spawnAtLocation(AMItemRegistry.SPIKED_SCUTE.get());
+                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemRegistry.SPIKED_SCUTE.get());
             } else {
-                this.spawnAtLocation(Items.SEAGRASS);
+                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), Items.SEAGRASS);
             }
             this.setMoss(0);
         }

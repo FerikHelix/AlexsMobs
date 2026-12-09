@@ -207,7 +207,7 @@ public class EntityMoose extends Animal implements IAnimatedEntity {
         if (timeUntilAntlerDrop == 0) {
             if (this.isAntlered()) {
                 this.setAntlered(false);
-                this.spawnAtLocation(new ItemStack(AMItemRegistry.MOOSE_ANTLER.get()));
+                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), new ItemStack(AMItemRegistry.MOOSE_ANTLER.get()));
                 timeUntilAntlerDrop = 2 * DAY + this.random.nextInt(3) * DAY;
             } else {
                 this.setAntlered(true);
@@ -251,7 +251,7 @@ public class EntityMoose extends Animal implements IAnimatedEntity {
     }
 
     public boolean hurt(DamageSource source, float amount) {
-        if (this.isInvulnerableTo(source)) {
+        if (this.isInvulnerableTo((net.minecraft.server.level.ServerLevel) this.level(), source)) {
             return false;
         } else {
             Entity entity = source.getEntity();

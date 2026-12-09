@@ -260,7 +260,7 @@ public class EntityRainFrog extends Animal implements ITargetsDroppedItems,IDanc
 
     @Override
     public boolean isInvulnerableTo(DamageSource source) {
-        return source.is(DamageTypes.IN_WALL)  || super.isInvulnerableTo(source);
+        return source.is(DamageTypes.IN_WALL)  || super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source);
     }
 
     public boolean isSleeping() {

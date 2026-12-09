@@ -361,12 +361,12 @@ public class EntityLaviathan extends Animal implements ISemiAquatic, IHerdPanic 
         super.dropEquipment();
         if (this.hasBodyGear()) {
             if (!this.level().isClientSide()) {
-                this.spawnAtLocation(AMItemRegistry.STRADDLE_SADDLE.get());
+                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemRegistry.STRADDLE_SADDLE.get());
             }
         }
         if (this.hasHeadGear()) {
             if (!this.level().isClientSide()) {
-                this.spawnAtLocation(AMItemRegistry.STRADDLE_HELMET.get());
+                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemRegistry.STRADDLE_HELMET.get());
             }
         }
         this.setBodyGear(false);

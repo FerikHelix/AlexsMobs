@@ -27,7 +27,7 @@ public class CapuchinAIMelee extends MeleeAttackGoal {
         if (distToEnemySqr <= d0) {
             this.resetAttackCooldown();
             this.mob.swing(InteractionHand.MAIN_HAND);
-            this.mob.doHurtTarget(enemy);
+            this.mob.doHurtTarget((net.minecraft.server.level.ServerLevel) mob.level(), enemy);
         }
 
     }

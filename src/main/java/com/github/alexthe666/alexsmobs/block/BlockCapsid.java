@@ -34,7 +34,7 @@ public class BlockCapsid extends BaseEntityBlock {
 
     public static final EnumProperty<Direction> HORIZONTAL_FACING = HorizontalDirectionalBlock.FACING;
     public BlockCapsid() {
-        super(Properties.of().mapColor(MapColor.COLOR_PURPLE).noOcclusion().isValidSpawn(BlockCapsid::spawnOption).isRedstoneConductor(BlockCapsid::isntSolid).sound(SoundType.GLASS).lightLevel((state) -> 5).requiresCorrectToolForDrops().strength(1.5F));
+        super(Properties.of().mapColor(MapColor.COLOR_PURPLE).noOcclusion().isValidSpawn(BlockCapsid::spawnOption).isRedstoneConductor(BlockCapsid::isntSolid).sound(BlockSoundSets.GLASS).lightLevel((state) -> 5).requiresCorrectToolForDrops().strength(1.5F));
     }
 
     @Override

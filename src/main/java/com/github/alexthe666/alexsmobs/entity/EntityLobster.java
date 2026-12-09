@@ -184,7 +184,7 @@ public class EntityLobster extends WaterAnimal implements ISemiAquatic, Bucketab
 
     public boolean doHurtTarget(Entity entityIn) {
         this.entityData.set(ATTACK_TICK, 5);
-        return super.doHurtTarget(entityIn);
+        return super.doHurtTarget((net.minecraft.server.level.ServerLevel) super.level(), entityIn);
     }
 
     public void tick() {

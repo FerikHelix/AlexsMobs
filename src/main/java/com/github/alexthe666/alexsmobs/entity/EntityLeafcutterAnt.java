@@ -728,7 +728,7 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
                     if(moveToCooldown <= 0){
                         moveToCooldown = 50 + random.nextInt(30);
                         EntityLeafcutterAnt.this.navigation.resetMaxVisitedNodesMultiplier();
-                        EntityLeafcutterAnt.this.navigation.moveTo((double) hivePos.getX() + 0.5F, (double) hivePos.getY() + 1.6F, (double) hivePos.getZ() + 0.5F, 1.0D);
+                        EntityLeafcutterAnt.this.navigation.snapTo((double) hivePos.getX() + 0.5F, (double) hivePos.getY() + 1.6F, (double) hivePos.getZ() + 0.5F, 1.0D);
                     }
                 } else {
                     startMovingToFar(this.hivePos);
@@ -740,7 +740,7 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
             if(moveToCooldown <= 0){
                 moveToCooldown = 50 + random.nextInt(30);
                 EntityLeafcutterAnt.this.navigation.setMaxVisitedNodesMultiplier(10.0F);
-                EntityLeafcutterAnt.this.navigation.moveTo(pos.getX(), pos.getY(), pos.getZ(), 1.0D);
+                EntityLeafcutterAnt.this.navigation.snapTo(pos.getX(), pos.getY(), pos.getZ(), 1.0D);
             }
             return EntityLeafcutterAnt.this.navigation.getPath() != null && EntityLeafcutterAnt.this.navigation.getPath().canReach();
         }

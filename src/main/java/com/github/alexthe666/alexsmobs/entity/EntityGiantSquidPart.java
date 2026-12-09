@@ -87,7 +87,7 @@ public class EntityGiantSquidPart extends PartEntity<EntityGiantSquid> implement
         if(this.level().isClientSide() && this.getParent() != null && !this.getParent().isInvulnerableTo(source) && !collisionOnly){
             AlexsMobs.sendMSGToServer(new MessageHurtMultipart(this.getId(), this.getParent().getId(), amount, source.getMsgId()));
         }
-        return !collisionOnly && !this.isInvulnerableTo(source) && this.getParent().attackEntityPartFrom(this, source, amount);
+        return !collisionOnly && !this.isInvulnerableTo((net.minecraft.server.level.ServerLevel) this.level(), source) && this.getParent().attackEntityPartFrom(this, source, amount);
     }
 
     public boolean is(Entity entityIn) {

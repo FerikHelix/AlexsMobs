@@ -513,7 +513,7 @@ public class EntityFarseer extends Monster implements IAnimatedEntity {
     }
 
     public boolean isInvulnerableTo(DamageSource dmg) {
-        return super.isInvulnerableTo(dmg) || this.getAnimation() == ANIMATION_EMERGE;
+        return super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), dmg) || this.getAnimation() == ANIMATION_EMERGE;
     }
 
     private static class RandomFlyGoal extends Goal {

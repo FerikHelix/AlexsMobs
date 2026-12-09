@@ -422,7 +422,7 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
         this.setSheared(true);
         this.feedingsSinceLastShear = 0;
         for (int i = 0; i < 2 + random.nextInt(2); i++) {
-            this.spawnAtLocation(AMItemRegistry.BISON_FUR.get());
+            this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemRegistry.BISON_FUR.get());
         }
     }
 

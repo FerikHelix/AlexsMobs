@@ -29,7 +29,7 @@ public class BlockBananaSlugSlime extends HalfTransparentBlock {
     public static final int MAX_FLUID_SPREAD = 6;
 
     public BlockBananaSlugSlime() {
-        super(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).speedFactor(0.4F).jumpFactor(0.5F).friction(0.8F).sound(SoundType.SLIME_BLOCK).noOcclusion());
+        super(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).speedFactor(0.4F).jumpFactor(0.5F).friction(0.8F).sound(BlockSoundSets.SLIME_BLOCK).noOcclusion());
     }
 
     public VoxelShape getVisualShape(BlockState p_48735_, BlockGetter p_48736_, BlockPos p_48737_, CollisionContext p_48738_) {

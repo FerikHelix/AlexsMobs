@@ -309,7 +309,7 @@ public class EntityEndergrade extends Animal implements FlyingAnimal {
         super.dropEquipment();
         if (this.isSaddled()) {
             if (!this.level().isClientSide()) {
-                this.spawnAtLocation(Items.SADDLE);
+                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), Items.SADDLE);
             }
         }
     }

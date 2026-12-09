@@ -135,7 +135,7 @@ public class EntityCatfish extends WaterAnimal implements FlyingAnimal, Bucketab
         super.dropEquipment();
         if (this.catfishInventory != null) {
             for (int i = 0; i < catfishInventory.getContainerSize(); i++) {
-                this.spawnAtLocation(catfishInventory.getItem(i));
+                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), catfishInventory.getItem(i));
             }
             catfishInventory.clearContent();
         }

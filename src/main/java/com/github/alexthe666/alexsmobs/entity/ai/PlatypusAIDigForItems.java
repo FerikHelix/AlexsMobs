@@ -76,7 +76,7 @@ public class PlatypusAIDigForItems extends Goal {
             platypus.getNavigation().stop();
             digTime++;
             if (digTime % 5 == 0) {
-                SoundEvent sound = platypus.level().getBlockState(digPos).getSoundType().getHitSound();
+                SoundEvent sound = platypus.level().getBlockState(digPos).getSounds(platypus.level(), digPos, platypus).hitSound().map(net.minecraft.core.Holder::value).orElse(null);
                 platypus.gameEvent(GameEvent.BLOCK_ACTIVATE);
                 platypus.playSound(sound, 1, 0.5F + platypus.getRandom().nextFloat() * 0.5F);
             }
@@ -85,7 +85,7 @@ public class PlatypusAIDigForItems extends Goal {
                 List<ItemStack> lootList = getItemStacks(platypus);
                 if (lootList.size() > 0) {
                     for (ItemStack stack : lootList) {
-                        ItemEntity e = this.platypus.spawnAtLocation(stack.copy());
+                        ItemEntity e = this.platypus.spawnAtLocation((net.minecraft.server.level.ServerLevel) platypus.level(), stack.copy());
                         e.hasImpulse = true;
                         e.setDeltaMovement(e.getDeltaMovement().multiply(0.2, 0.2, 0.2));
                     }

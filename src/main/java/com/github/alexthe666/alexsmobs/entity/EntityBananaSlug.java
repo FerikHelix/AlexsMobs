@@ -125,7 +125,7 @@ public class EntityBananaSlug extends Animal {
 
     @Override
     public boolean isInvulnerableTo(DamageSource source) {
-        return source.is(DamageTypes.IN_WALL) || super.isInvulnerableTo(source);
+        return source.is(DamageTypes.IN_WALL) || super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source);
     }
 
     @Override
@@ -247,7 +247,7 @@ public class EntityBananaSlug extends Animal {
             }
         }
         if (!this.level().isClientSide() && this.isAlive() && !this.isBaby() && --this.timeUntilSlime <= 0) {
-            this.spawnAtLocation(AMItemRegistry.BANANA_SLUG_SLIME.get());
+            this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemRegistry.BANANA_SLUG_SLIME.get());
             this.timeUntilSlime = this.random.nextInt(12000) + 24000;
         }
     }

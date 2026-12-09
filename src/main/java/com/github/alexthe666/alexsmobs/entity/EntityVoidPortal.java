@@ -175,7 +175,7 @@ public class EntityVoidPortal extends Entity {
             Entity teleportedEntity = entity.getType().create(endpointWorld);
             if (teleportedEntity != null) {
                 teleportedEntity.restoreFrom(entity);
-                teleportedEntity.moveTo(endpoint.getX() + 0.5D, endpoint.getY() + 0.5D, endpoint.getZ() + 0.5D, entity.getYRot(), entity.getXRot());
+                teleportedEntity.snapTo(endpoint.getX() + 0.5D, endpoint.getY() + 0.5D, endpoint.getZ() + 0.5D, entity.getYRot(), entity.getXRot());
                 teleportedEntity.setYHeadRot(entity.getYHeadRot());
                 teleportedEntity.setPortalCooldown();
                 endpointWorld.addFreshEntity(teleportedEntity);

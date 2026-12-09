@@ -282,7 +282,7 @@ public class EntityPlatypus extends Animal implements ISemiAquatic, ITargetsDrop
     protected void dropEquipment() {
         super.dropEquipment();
         if (this.hasFedora()) {
-            this.spawnAtLocation(AMItemRegistry.FEDORA.get());
+            this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemRegistry.FEDORA.get());
         }
 
     }

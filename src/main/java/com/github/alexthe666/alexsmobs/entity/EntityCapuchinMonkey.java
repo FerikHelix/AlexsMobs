@@ -113,7 +113,7 @@ public class EntityCapuchinMonkey extends TamableAnimal implements IAnimatedEnti
     }
 
     public boolean hurt(DamageSource source, float amount) {
-        if (this.isInvulnerableTo(source)) {
+        if (this.isInvulnerableTo((net.minecraft.server.level.ServerLevel) this.level(), source)) {
             return false;
         } else {
             Entity entity = source.getEntity();
@@ -285,7 +285,7 @@ public class EntityCapuchinMonkey extends TamableAnimal implements IAnimatedEnti
     protected void dropEquipment() {
         super.dropEquipment();
         if (hasDart()) {
-            this.spawnAtLocation(AMItemRegistry.ANCIENT_DART.get());
+            this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemRegistry.ANCIENT_DART.get());
         }
     }
 
@@ -428,7 +428,7 @@ public class EntityCapuchinMonkey extends TamableAnimal implements IAnimatedEnti
 
     @Override
     public boolean isInvulnerableTo(DamageSource source) {
-        return source.is(DamageTypes.IN_WALL)  || super.isInvulnerableTo(source);
+        return source.is(DamageTypes.IN_WALL)  || super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source);
     }
 
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
@@ -517,7 +517,7 @@ public class EntityCapuchinMonkey extends TamableAnimal implements IAnimatedEnti
         this.playSound(SoundEvents.CAT_EAT, this.getSoundVolume(), this.getVoicePitch());
         if (e.getItem().is(AMTagRegistry.BANANAS)) {
             if (getRandom().nextInt(4) == 0) {
-                this.spawnAtLocation(new ItemStack(AMBlockRegistry.BANANA_PEEL.get()));
+                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), new ItemStack(AMBlockRegistry.BANANA_PEEL.get()));
             }
         }
 

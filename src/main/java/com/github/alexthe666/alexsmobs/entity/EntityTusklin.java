@@ -323,12 +323,12 @@ public class EntityTusklin extends Animal implements IAnimatedEntity {
         super.dropEquipment();
         if (this.isSaddled()) {
             if (!this.level().isClientSide()) {
-                this.spawnAtLocation(Items.SADDLE);
+                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), Items.SADDLE);
             }
         }
         if (!this.getShoeStack().isEmpty()) {
             if (!this.level().isClientSide()) {
-                this.spawnAtLocation(this.getShoeStack().copy());
+                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), this.getShoeStack().copy());
             }
         }
         this.setSaddled(false);

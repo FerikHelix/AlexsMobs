@@ -282,7 +282,7 @@ public class EntityMurmurHead extends Monster implements FlyingAnimal {
     }
 
     public boolean isInvulnerableTo(DamageSource damageSource) {
-        return super.isInvulnerableTo(damageSource) || damageSource.is(DamageTypes.IN_WALL);
+        return super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), damageSource) || damageSource.is(DamageTypes.IN_WALL);
     }
 
     private void moveHair() {

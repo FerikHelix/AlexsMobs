@@ -269,3 +269,8 @@ Applied after the first checkpoint commit:
 Compiler errors: **11,006** (down from 11,340). The remaining set is still
 dominated by the entity/model/renderer render-state rewrite and block
 `SoundType`/`ArmorItem`/fluid API changes listed above.
+
+## Update: third Alex's Mobs pass
+
+- Blocks now use BlockSoundSets resource keys instead of SoundType; block hit sounds come from BlockState#getSounds.- spawnAtLocation, isInvulnerableTo and doHurtTarget now pass ServerLevel; Entity#moveTo calls became snapTo.- Compiler errors: **10,638** (down from 11,006). The render-state rewrite remains the dominant block.
+

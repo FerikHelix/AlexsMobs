@@ -265,7 +265,7 @@ public class EntityFrilledShark extends WaterAnimal implements IAnimatedEntity, 
             if (this.getTarget().hurt(this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue())){
                 this.getTarget().addEffect(new MobEffectInstance(AMEffectRegistry.EXSANGUINATION, 60, 2));
                 if(random.nextInt(15) == 0 && this.getTarget() instanceof Squid){
-                    this.spawnAtLocation(AMItemRegistry.SERRATED_SHARK_TOOTH.get());
+                    this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemRegistry.SERRATED_SHARK_TOOTH.get());
                 }
             }
 
@@ -364,7 +364,7 @@ public class EntityFrilledShark extends WaterAnimal implements IAnimatedEntity, 
             double speed = 1.0F;
             if (EntityFrilledShark.this.distanceTo(target) < 10) {
                 if (EntityFrilledShark.this.distanceTo(target) < 1.9D) {
-                    EntityFrilledShark.this.doHurtTarget(target);
+                    EntityFrilledShark.this.doHurtTarget((net.minecraft.server.level.ServerLevel) this.level(), target);
                     speed = 0.8F;
                 } else {
                     speed = 0.6F;

@@ -274,7 +274,7 @@ public class EntityFly extends Animal implements FlyingAnimal {
         public void start() {
             Vec3 vector3d = this.getRandomLocation();
             if (vector3d != null) {
-                EntityFly.this.navigation.moveTo(EntityFly.this.navigation.createPath(AMBlockPos.fromVec3(vector3d), 1), 1.0D);
+                EntityFly.this.navigation.snapTo(EntityFly.this.navigation.createPath(AMBlockPos.fromVec3(vector3d), 1), 1.0D);
             }
 
         }

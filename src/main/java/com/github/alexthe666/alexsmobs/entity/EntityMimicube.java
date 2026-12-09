@@ -316,7 +316,7 @@ public class EntityMimicube extends Monster implements RangedAttackMob {
         }
         if (this.entityData.get(ATTACK_TICK) > 0) {
             if (this.entityData.get(ATTACK_TICK) == 2 && this.getTarget() != null && this.distanceTo(this.getTarget()) < 2.3D) {
-                super.doHurtTarget(this.getTarget());
+                super.doHurtTarget((net.minecraft.server.level.ServerLevel) super.level(), this.getTarget());
             }
             this.entityData.set(ATTACK_TICK, this.entityData.get(ATTACK_TICK) - 1);
             if (attackProgress < 3F) {

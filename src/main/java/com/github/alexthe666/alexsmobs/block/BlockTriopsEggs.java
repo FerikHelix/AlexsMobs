@@ -7,14 +7,14 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.FrogspawnBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 
 public class BlockTriopsEggs extends FrogspawnBlock {
     public BlockTriopsEggs() {
-        super(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).instabreak().noOcclusion().noCollission().sound(SoundType.FROGSPAWN).offsetType(OffsetType.XZ));
+        super(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).instabreak().noOcclusion().noCollission().sound(BlockSoundSets.FROGSPAWN).offsetType(OffsetType.XZ));
     }
 
     public void tick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
@@ -29,7 +29,7 @@ public class BlockTriopsEggs extends FrogspawnBlock {
                     double d0 = (double) blockPos.getX();
                     double d1 = (double) blockPos.getZ();
                     int k = randomSource.nextInt(1, 361);
-                    tadpole.moveTo(d0, (double) blockPos.getY() - 0.5D, d1, (float) k, 0.0F);
+                    tadpole.snapTo(d0, (double) blockPos.getY() - 0.5D, d1, (float) k, 0.0F);
                     tadpole.setPersistenceRequired();
                     tadpole.setBabyAge(-12000);
                     serverLevel.addFreshEntity(tadpole);

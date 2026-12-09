@@ -116,7 +116,7 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
     }
 
     public boolean hurt(DamageSource source, float amount) {
-        if (this.isInvulnerableTo(source)) {
+        if (this.isInvulnerableTo((net.minecraft.server.level.ServerLevel) this.level(), source)) {
             return false;
         } else {
             Entity entity = source.getEntity();
@@ -193,7 +193,7 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
 
     @Override
     public boolean isInvulnerableTo(DamageSource source) {
-        return source.getMsgId() != null && source.getMsgId().equals("sting") || source.is(DamageTypes.IN_WALL) ||super.isInvulnerableTo(source);
+        return source.getMsgId() != null && source.getMsgId().equals("sting") || source.is(DamageTypes.IN_WALL) ||super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source);
     }
 
     protected void registerGoals() {
@@ -439,7 +439,7 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
                        }
                     }
                     if(stack.hasCraftingRemainingItem()){
-                        this.spawnAtLocation(stack.getCraftingRemainingItem());
+                        this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), stack.getCraftingRemainingItem());
                     }
                     stack.shrink(1);
                 }
@@ -524,7 +524,7 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
             this.setOrderedToSit(false);
         }
         if (!this.level().isClientSide() && this.isAlive() && isTame() && !this.isBaby() && --this.timeUntilNextFur <= 0) {
-            this.spawnAtLocation(AMItemRegistry.BEAR_FUR.get());
+            this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemRegistry.BEAR_FUR.get());
             this.timeUntilNextFur = this.random.nextInt(24000) + 24000;
         }
         if(snowTimer > 0){
@@ -717,7 +717,7 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
         ItemStack duplicate = targetEntity.getItem().copy();
         duplicate.setCount(1);
         if (!this.getItemInHand(InteractionHand.MAIN_HAND).isEmpty() && !this.level().isClientSide()) {
-            this.spawnAtLocation(this.getItemInHand(InteractionHand.MAIN_HAND), 0.0F);
+            this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), this.getItemInHand(InteractionHand.MAIN_HAND), 0.0F);
         }
         this.setItemInHand(InteractionHand.MAIN_HAND, duplicate);
         Entity thrower = targetEntity.getOwner();

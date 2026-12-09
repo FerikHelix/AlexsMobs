@@ -153,7 +153,7 @@ public class EntityKomodoDragon extends TamableAnimal implements ITargetsDropped
     }
 
     public boolean hurt(DamageSource source, float amount) {
-        if (this.isInvulnerableTo(source)) {
+        if (this.isInvulnerableTo((net.minecraft.server.level.ServerLevel) this.level(), source)) {
             return false;
         } else {
             Entity entity = source.getEntity();
@@ -210,7 +210,7 @@ public class EntityKomodoDragon extends TamableAnimal implements ITargetsDropped
             slaughterCooldown--;
         }
         if (!this.level().isClientSide() && this.isAlive() && !this.isBaby() && --this.timeUntilSpit <= 0) {
-            this.spawnAtLocation(AMItemRegistry.KOMODO_SPIT.get());
+            this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemRegistry.KOMODO_SPIT.get());
             this.timeUntilSpit = this.random.nextInt(12000) + 24000;
         }
         if(riderAttackCooldown > 0){
@@ -294,7 +294,7 @@ public class EntityKomodoDragon extends TamableAnimal implements ITargetsDropped
     }
 
     public boolean doHurtTarget(Entity entityIn) {
-        if (super.doHurtTarget(entityIn)) {
+        if (super.doHurtTarget((net.minecraft.server.level.ServerLevel) super.level(), entityIn)) {
             if (entityIn instanceof LivingEntity) {
                 int i = 5;
                 if (this.level().getDifficulty() == Difficulty.NORMAL) {
@@ -374,7 +374,7 @@ public class EntityKomodoDragon extends TamableAnimal implements ITargetsDropped
                 return InteractionResult.SUCCESS;
             }else if(itemstack.is(net.minecraft.world.item.Items.SHEARS) && this.isSaddled()){
                 this.setSaddled(false);
-                this.spawnAtLocation(Items.SADDLE);
+                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), Items.SADDLE);
                 return InteractionResult.SUCCESS;
             }else{
                 if(!player.isShiftKeyDown() && !this.isBaby() && this.isSaddled()){
@@ -509,7 +509,7 @@ public class EntityKomodoDragon extends TamableAnimal implements ITargetsDropped
         super.dropEquipment();
         if (this.isSaddled()) {
             if (!this.level().isClientSide()) {
-                this.spawnAtLocation(Items.SADDLE);
+                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), Items.SADDLE);
             }
         }
         this.setSaddled(false);

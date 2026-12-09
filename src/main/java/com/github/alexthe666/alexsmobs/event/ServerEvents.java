@@ -240,7 +240,7 @@ public class ServerEvents {
             ServerLevel level = (ServerLevel) event.getEntity().level();
             event.setCanceled(true);
             EntityGiantSquid squid = AMEntityRegistry.GIANT_SQUID.get().create(level);
-            squid.moveTo(event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(),
+            squid.snapTo(event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(),
                     event.getEntity().getYRot(), event.getEntity().getXRot());
             squid.finalizeSpawn(level, level.getCurrentDifficultyAt(squid.blockPosition()), EntitySpawnReason.CONVERSION,
                     null);
@@ -372,7 +372,7 @@ public class ServerEvents {
                         player.awardStat(Stats.ITEM_USED.get(Items.GLASS_BOTTLE));
                         player.igniteForSeconds(6);
                         if (!player.addItem(new ItemStack(AMItemRegistry.LAVA_BOTTLE.get()))) {
-                            player.spawnAtLocation(new ItemStack(AMItemRegistry.LAVA_BOTTLE.get()));
+                            player.spawnAtLocation((net.minecraft.server.level.ServerLevel) player.level(), new ItemStack(AMItemRegistry.LAVA_BOTTLE.get()));
                         }
                         player.swing(event.getHand());
                         if (!player.isCreative()) {

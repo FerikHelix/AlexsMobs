@@ -77,7 +77,7 @@ public class EntityLaviathanPart extends PartEntity<EntityLaviathan> {
     }
 
     public boolean hurt(DamageSource source, float amount) {
-        return !this.isInvulnerableTo(source) && this.getParent().attackEntityPartFrom(this, source, amount);
+        return !this.isInvulnerableTo((net.minecraft.server.level.ServerLevel) this.level(), source) && this.getParent().attackEntityPartFrom(this, source, amount);
     }
 
     public boolean is(Entity entityIn) {
