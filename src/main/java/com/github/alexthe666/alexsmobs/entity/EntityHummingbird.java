@@ -142,7 +142,6 @@ public class EntityHummingbird extends Animal {
         };
         flyingpathnavigator.setCanOpenDoors(false);
         flyingpathnavigator.setCanFloat(false);
-        flyingpathnavigator.setCanPassDoors(true);
         return flyingpathnavigator;
     }
 

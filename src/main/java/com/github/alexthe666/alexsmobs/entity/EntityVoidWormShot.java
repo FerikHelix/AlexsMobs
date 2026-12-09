@@ -137,7 +137,7 @@ public class EntityVoidWormShot extends Entity {
             final boolean b = wormAttack(p_213868_1_.getEntity(), damageSources().mobProjectile(this, (LivingEntity) entity), (float) (AMConfig.voidWormDamageModifier * 4F));
             if(b && p_213868_1_.getEntity() instanceof Player){
                 Player player = ((Player)p_213868_1_.getEntity());
-                if(player.getUseItem().canPerformAction(ItemAbilities.SHIELD_BLOCK)){
+                if(player.getUseItem().isBlocking()){
                     // disableShield() takes no parameters in 1.21
                     player.disableShield();
                 }

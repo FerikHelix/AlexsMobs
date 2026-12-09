@@ -394,7 +394,7 @@ public class EntityRhinoceros extends Animal implements IAnimatedEntity {
     }
 
     public boolean isAlliedTo(Entity entityIn) {
-        if (entityIn instanceof TamableAnimal tamableAnimal && tamableAnimal.getOwnerUUID() != null && trusts(tamableAnimal.getOwnerUUID())) {
+        if (entityIn instanceof TamableAnimal tamableAnimal && tamableAnimal.getOwnerReference() != null && trusts(tamableAnimal.getOwnerReference())) {
             return true;
         }
         return super.isAlliedTo(entityIn) || trusts(entityIn.getUUID());

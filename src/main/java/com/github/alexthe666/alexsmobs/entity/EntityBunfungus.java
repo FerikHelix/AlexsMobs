@@ -305,7 +305,7 @@ public class EntityBunfungus extends PathfinderMob implements IAnimatedEntity {
                 this.level().addParticle(data, this.getX() + extraX, this.getY() + random.nextFloat() * 0.1F, this.getZ() + extraZ, 0, d0, 0);
             }
         } else {
-            if (this.level().isDay() && this.getTarget() == null && !this.isBegging() && !this.isInWater()) {
+            if (this.level().isBrightOutside() && this.getTarget() == null && !this.isBegging() && !this.isInWater()) {
                 if (tickCount % 10 == 0 && this.getRandom().nextInt(300) == 0) {
                     this.setSleeping(true);
                 }

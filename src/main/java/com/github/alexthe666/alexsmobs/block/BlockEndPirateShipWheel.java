@@ -50,7 +50,7 @@ public class BlockEndPirateShipWheel extends BaseEntityBlock implements AMSpecia
     private static final VoxelShape DOWN_AABB = Block.box(-2, 13, -2, 16, 16, 18);
 
     public BlockEndPirateShipWheel() {
-        super(Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).noOcclusion().sound(BlockSoundSets.ANCIENT_DEBRIS).strength(1F).lightLevel((i) -> 3).noCollission().requiresCorrectToolForDrops());
+        super(Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).noOcclusion().sound(BlockSoundSets.ANCIENT_DEBRIS).strength(1F).lightLevel((i) -> 3).noCollision().requiresCorrectToolForDrops());
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 

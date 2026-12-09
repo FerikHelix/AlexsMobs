@@ -248,7 +248,7 @@ public class ClientEvents {
                 } else {
                     Minecraft.getInstance().hitResult = null;
                 }
-                boolean loadChunks = playerEntity.level().getDayTime() % 10 == 0;
+                boolean loadChunks = playerEntity.level().getGameTime() % 10 == 0;
                 eagle.directFromPlayer(rotX, rotY, false, over);
                 AlexsMobs.sendMSGToServer(
                         new MessageUpdateEagleControls(eagle.getId(), rotX, rotY, loadChunks,

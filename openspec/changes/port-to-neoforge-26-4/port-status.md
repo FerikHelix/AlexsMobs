@@ -365,3 +365,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Item remainder, UUID tags, difficulty lookups, render shapes, camera rotation and block-entity builders moved to 26.4 APIs.- Villager trade events removed (26.4 trades are datapack-driven) - tracked as debt.- Compiler errors: **2,512** (from 2,790).
 
+
+## Update: twenty-second Alex's Mobs pass
+
+- Collision, day-time, owner, loot and path-navigation helpers moved to 26.4; dropped villager trade handlers.- Compiler errors: **2,462** (from 2,512).
+

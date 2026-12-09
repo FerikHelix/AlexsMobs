@@ -767,7 +767,7 @@ public class EntityCachalotWhale extends Animal {
     }
 
     private boolean isSleepTime() {
-        final long time = level().getDayTime();
+        final long time = level().getGameTime();
         return time > 18000 && time < 22812 && this.isInWater();
     }
 

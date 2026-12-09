@@ -193,7 +193,7 @@ public class EntityJerboa extends Animal {
         }
 
         if (!this.level().isClientSide()) {
-            if (this.level().isDay() && this.getLastHurtByMob() == null && !this.isBegging()) {
+            if (this.level().isBrightOutside() && this.getLastHurtByMob() == null && !this.isBegging()) {
                 if (tickCount % 10 == 0 && this.getRandom().nextInt(750) == 0) {
                     this.setSleeping(true);
                 }

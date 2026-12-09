@@ -203,7 +203,7 @@ public class EntityMimicube extends Monster implements RangedAttackMob {
     }
 
     public boolean isBlocking() {
-        return this.getMainHandItem().canPerformAction(ItemAbilities.SHIELD_BLOCK) || this.getOffhandItem().canPerformAction(ItemAbilities.SHIELD_BLOCK);
+        return this.getMainHandItem().isBlocking() || this.getOffhandItem().isBlocking();
     }
 
     public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float amount) {

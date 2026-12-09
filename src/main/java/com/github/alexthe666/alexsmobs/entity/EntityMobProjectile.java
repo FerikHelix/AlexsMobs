@@ -220,11 +220,11 @@ public abstract class EntityMobProjectile extends Entity {
     public boolean isSameTeam(Entity shooter, Entity entity) {
         if(shooter instanceof TamableAnimal tamableAnimal && tamableAnimal.isTame()){
             if(entity instanceof TamableAnimal alsoTameable && alsoTameable.isTame()){
-                if(alsoTameable.getOwnerUUID() != null && tamableAnimal.getOwnerUUID() != null && tamableAnimal.getOwnerUUID().equals(alsoTameable.getOwnerUUID())){
+                if(alsoTameable.getOwnerReference() != null && tamableAnimal.getOwnerReference() != null && tamableAnimal.getOwnerReference().equals(alsoTameable.getOwnerReference())){
                     return true;
                 }
             }
-            return tamableAnimal.getOwnerUUID() != null && tamableAnimal.getOwnerUUID().equals(entity.getUUID()) || shooter.isAlliedTo(entity);
+            return tamableAnimal.getOwnerReference() != null && tamableAnimal.getOwnerReference().equals(entity.getUUID()) || shooter.isAlliedTo(entity);
         }
         return shooter.isAlliedTo(entity);
     }

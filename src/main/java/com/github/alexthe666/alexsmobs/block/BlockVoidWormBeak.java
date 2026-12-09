@@ -41,7 +41,7 @@ public class BlockVoidWormBeak extends BaseEntityBlock {
     private static final VoxelShape AABB_VERTICAL = Block.box(0, 0, 4, 16, 16, 12);
 
     public BlockVoidWormBeak() {
-        super(Properties.of().mapColor(MapColor.COLOR_PURPLE).noOcclusion().sound(BlockSoundSets.ANCIENT_DEBRIS).strength(1F).noCollission().requiresCorrectToolForDrops());
+        super(Properties.of().mapColor(MapColor.COLOR_PURPLE).noOcclusion().sound(BlockSoundSets.ANCIENT_DEBRIS).strength(1F).noCollision().requiresCorrectToolForDrops());
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(POWERED, false));
     }
 
