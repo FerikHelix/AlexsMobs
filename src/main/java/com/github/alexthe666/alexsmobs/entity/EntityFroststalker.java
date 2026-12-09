@@ -15,7 +15,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.BiomeTags;
@@ -56,7 +56,7 @@ import java.util.stream.Stream;
 
 public class EntityFroststalker extends Animal implements IAnimatedEntity, ISemiAquatic {
 
-    public static final ResourceKey<LootTable> SPIKED_LOOT = ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath("alexsmobs", "entities/froststalker_spikes"));
+    public static final ResourceKey<LootTable> SPIKED_LOOT = ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath("alexsmobs", "entities/froststalker_spikes"));
     public static final Animation ANIMATION_BITE = Animation.create(13);
     public static final Animation ANIMATION_SPEAK = Animation.create(11);
     public static final Animation ANIMATION_SLASH_L = Animation.create(12);
@@ -107,11 +107,11 @@ public class EntityFroststalker extends Animal implements IAnimatedEntity, ISemi
         return AMSoundRegistry.FROSTSTALKER_HURT.get();
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.froststalkerSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
-    public static boolean canFroststalkerSpawn(EntityType<? extends Animal> animal, LevelAccessor worldIn, MobSpawnType reason, BlockPos pos, RandomSource random) {
+    public static boolean canFroststalkerSpawn(EntityType<? extends Animal> animal, LevelAccessor worldIn, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
         return worldIn.getRawBrightness(pos, 0) > 8 && (worldIn.getBlockState(pos.below()).is(AMTagRegistry.FROSTSTALKER_SPAWNS) || worldIn.getBlockState(pos.below()).isSolid());
     }
 
@@ -213,10 +213,10 @@ public class EntityFroststalker extends Animal implements IAnimatedEntity, ISemi
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setSpiked(compound.getBoolean("Spiked"));
-        this.setBipedal(compound.getBoolean("Bipedal"));
-        this.setSpikeShaking(compound.getBoolean("SpikeShaking"));
-        this.standingTime = compound.getInt("StandingTime");
+        this.setSpiked(compound.getBooleanOr("Spiked", false));
+        this.setBipedal(compound.getBooleanOr("Bipedal", false));
+        this.setSpikeShaking(compound.getBooleanOr("SpikeShaking", false));
+        this.standingTime = compound.getIntOr("StandingTime", 0);
     }
 
     public BlockPos getRestrictCenter() {
@@ -291,7 +291,7 @@ public class EntityFroststalker extends Animal implements IAnimatedEntity, ISemi
             }
         }
 
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             if (this.tickCount % 200 == 0) {
                 if (isInWaterRainOrBubble() && !this.hasSpikes()) {
                     this.setSpiked(true);
@@ -321,7 +321,7 @@ public class EntityFroststalker extends Animal implements IAnimatedEntity, ISemi
                     this.setTurnAngle(Math.min(this.getTurnAngle() + 10, 0));
                 }
             }
-            this.setTurnAngle(Mth.clamp(this.getTurnAngle(), -60, 60));
+            this.setTurnAngle(Math.clamp(this.getTurnAngle(), -60, 60));
             if (standingTime > 0) {
                 standingTime--;
             }
@@ -384,7 +384,7 @@ public class EntityFroststalker extends Animal implements IAnimatedEntity, ISemi
         if (fleeFireFlag > 0) {
             fleeFireFlag--;
         }
-        if(!this.level().isClientSide){
+        if(!this.level().isClientSide()){
             if(resetLeaderCooldown > 0){
                 resetLeaderCooldown--;
             }else{
@@ -643,9 +643,9 @@ public class EntityFroststalker extends Animal implements IAnimatedEntity, ISemi
     }
 
     @Nullable
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor p_27528_, DifficultyInstance p_27529_, MobSpawnType p_27530_, @Nullable SpawnGroupData p_27531_) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor p_27528_, DifficultyInstance p_27529_, EntitySpawnReason p_27530_, @Nullable SpawnGroupData p_27531_) {
         //do not call super here
-        this.getAttribute(Attributes.FOLLOW_RANGE).addPermanentModifier(new AttributeModifier(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("alexsmobs", "random_spawn_bonus"), this.random.nextGaussian() * 0.05D, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+        this.getAttribute(Attributes.FOLLOW_RANGE).addPermanentModifier(new AttributeModifier(net.minecraft.resources.Identifier.fromNamespaceAndPath("alexsmobs", "random_spawn_bonus"), this.random.nextGaussian() * 0.05D, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
         if (p_27531_ == null) {
             p_27531_ = new SchoolSpawnGroupData(this);
         } else {

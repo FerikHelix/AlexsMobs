@@ -5,10 +5,10 @@ import com.github.alexthe666.alexsmobs.entity.EntitySeaBear;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class RenderSeaBear extends MobRenderer<EntitySeaBear, ModelSeaBear> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.parse("alexsmobs:textures/entity/sea_bear.png");
+    private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/sea_bear.png");
 
     public RenderSeaBear(EntityRendererProvider.Context renderManagerIn) {
         super(renderManagerIn, new ModelSeaBear(), 1.2F);
@@ -17,7 +17,7 @@ public class RenderSeaBear extends MobRenderer<EntitySeaBear, ModelSeaBear> {
     protected void scale(EntitySeaBear entitylivingbaseIn, PoseStack matrixStackIn, float partialTickTime) {
     }
 
-    public ResourceLocation getTextureLocation(EntitySeaBear entity) {
+    public Identifier getTextureLocation(EntitySeaBear entity) {
         return TEXTURE;
     }
 }

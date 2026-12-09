@@ -7,12 +7,12 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import javax.annotation.Nullable;
 
 public class RenderEndergrade extends MobRenderer<EntityEndergrade, ModelEndergrade> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.parse("alexsmobs:textures/entity/endergrade.png");
+    private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/endergrade.png");
 
     public RenderEndergrade(EntityRendererProvider.Context renderManagerIn) {
         super(renderManagerIn, new ModelEndergrade(), 0.6F);
@@ -22,7 +22,7 @@ public class RenderEndergrade extends MobRenderer<EntityEndergrade, ModelEndergr
     @Nullable
     @Override
     protected RenderType getRenderType(EntityEndergrade p_230496_1_, boolean p_230496_2_, boolean p_230496_3_, boolean p_230496_4_) {
-        ResourceLocation resourcelocation = this.getTextureLocation(p_230496_1_);
+        Identifier resourcelocation = this.getTextureLocation(p_230496_1_);
         if (p_230496_3_) {
             return RenderType.itemEntityTranslucentCull(resourcelocation);
         } else if (p_230496_2_) {
@@ -37,7 +37,7 @@ public class RenderEndergrade extends MobRenderer<EntityEndergrade, ModelEndergr
     }
 
 
-    public ResourceLocation getTextureLocation(EntityEndergrade entity) {
+    public Identifier getTextureLocation(EntityEndergrade entity) {
         return TEXTURE;
     }
 }

@@ -32,11 +32,11 @@ public class LayerMantisShrimpItem extends RenderLayer<EntityMantisShrimp, Model
         matrixStackIn.translate(left ? 0.075F : -0.075F, 0.45F, -0.125F);
         if(!Minecraft.getInstance().getItemRenderer().getItemModelShaper().getItemModel(itemstack).isGui3d()){
             matrixStackIn.translate(0F, 0F, 0.05F);
-            matrixStackIn.mulPose(Axis.ZP.rotationDegrees(left ? -40F : 40F));
+            matrixStackIn.rotate(Axis.ZP.rotationDegrees(left ? -40F : 40F));
         }
-        matrixStackIn.mulPose(Axis.YP.rotationDegrees(-2.5F));
-        matrixStackIn.mulPose(Axis.XP.rotationDegrees(-180F));
-        matrixStackIn.mulPose(Axis.YP.rotationDegrees(180F));
+        matrixStackIn.rotate(Axis.YP.rotationDegrees(-2.5F));
+        matrixStackIn.rotate(Axis.XP.rotationDegrees(-180F));
+        matrixStackIn.rotate(Axis.YP.rotationDegrees(180F));
         matrixStackIn.scale(1.2F, 1.2F, 1.2F);
         ItemInHandRenderer renderer = Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer();
         renderer.renderItem(entitylivingbaseIn, itemstack, ItemDisplayContext.GROUND, false, matrixStackIn, bufferIn, packedLightIn);

@@ -10,7 +10,7 @@ import com.github.alexthe666.alexsmobs.misc.AMSoundRegistry;
 import com.github.alexthe666.alexsmobs.misc.AMTagRegistry;
 import com.github.alexthe666.alexsmobs.tileentity.TileEntityTerrapinEgg;
 import net.minecraft.ChatFormatting;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -106,12 +106,12 @@ public class EntityTerrapin extends Animal implements ISemiAquatic, Bucketable {
         return AMSoundRegistry.TERRAPIN_HURT.get();
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.terrapinSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
-    public static boolean canTerrapinSpawn(EntityType<EntityTerrapin> entityType, ServerLevelAccessor iServerWorld, MobSpawnType reason, BlockPos pos, RandomSource random) {
-        return reason == MobSpawnType.SPAWNER || iServerWorld.getBlockState(pos).getFluidState().is(Fluids.WATER);
+    public static boolean canTerrapinSpawn(EntityType<EntityTerrapin> entityType, ServerLevelAccessor iServerWorld, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
+        return reason == EntitySpawnReason.SPAWNER || iServerWorld.getBlockState(pos).getFluidState().is(Fluids.WATER);
     }
 
     protected void registerGoals() {
@@ -134,7 +134,7 @@ public class EntityTerrapin extends Animal implements ISemiAquatic, Bucketable {
         prevRetreatProgress = retreatProgress;
         prevSpinProgress = spinProgress;
 
-        final boolean inWaterOrBubble = this.isInWaterOrBubble();
+        final boolean inWaterOrBubble = this.isInWater();
         final boolean spinning = this.isSpinning();
         final boolean retreated = this.hasRetreated();
 
@@ -190,11 +190,11 @@ public class EntityTerrapin extends Animal implements ISemiAquatic, Bucketable {
                 changeSpinAngleCooldown--;
             }
         }
-        if (!this.level().isClientSide) {
-            if (this.isInWaterOrBubble() && this.isLandNavigator) {
+        if (!this.level().isClientSide()) {
+            if (this.isInWater() && this.isLandNavigator) {
                 switchNavigator(false);
             }
-            if (!this.isInWaterOrBubble() && !this.isLandNavigator) {
+            if (!this.isInWater() && !this.isLandNavigator) {
                 switchNavigator(true);
             }
             if (isInWater()) {
@@ -284,14 +284,14 @@ public class EntityTerrapin extends Animal implements ISemiAquatic, Bucketable {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setTurtleTypeOrdinal(compound.getInt("TurtleType"));
-        this.setShellType(compound.getInt("ShellType"));
-        this.setSkinType(compound.getInt("SkinType"));
-        this.setTurtleColor(compound.getInt("TurtleColor"));
-        this.setShellColor(compound.getInt("ShellColor"));
-        this.setSkinColor(compound.getInt("SkinColor"));
-        this.setHasEgg(compound.getBoolean("HasEgg"));
-        this.setFromBucket(compound.getBoolean("Bucketed"));
+        this.setTurtleTypeOrdinal(compound.getIntOr("TurtleType", 0));
+        this.setShellType(compound.getIntOr("ShellType", 0));
+        this.setSkinType(compound.getIntOr("SkinType", 0));
+        this.setTurtleColor(compound.getIntOr("TurtleColor", 0));
+        this.setShellColor(compound.getIntOr("ShellColor", 0));
+        this.setSkinColor(compound.getIntOr("SkinColor", 0));
+        this.setHasEgg(compound.getBooleanOr("HasEgg", false));
+        this.setFromBucket(compound.getBooleanOr("Bucketed", false));
     }
 
     protected void playStepSound(BlockPos pos, BlockState state) {
@@ -329,7 +329,7 @@ public class EntityTerrapin extends Animal implements ISemiAquatic, Bucketable {
     }
 
     private int getTurtleTypeOrdinal() {
-        return Mth.clamp(this.entityData.get(TURTLE_TYPE).intValue(), 0, TerrapinTypes.values().length - 1);
+        return Math.clamp(this.entityData.get(TURTLE_TYPE).intValue(), 0, TerrapinTypes.values().length - 1);
     }
 
     private void setTurtleTypeOrdinal(int i) {
@@ -417,7 +417,7 @@ public class EntityTerrapin extends Animal implements ISemiAquatic, Bucketable {
     }
 
     public void push(Entity entity) {
-        if (this.isInWaterOrBubble() || entity instanceof EntityTerrapin) {
+        if (this.isInWater() || entity instanceof EntityTerrapin) {
             super.push(entity);
         } else {
             entity.setDeltaMovement(entity.getDeltaMovement().add(this.getDeltaMovement()));
@@ -425,7 +425,7 @@ public class EntityTerrapin extends Animal implements ISemiAquatic, Bucketable {
     }
 
     public boolean canBeCollidedWith() {
-        return this.isInWaterOrBubble() ? super.canBeCollidedWith() : this.isAlive();
+        return this.isInWater() ? super.canBeCollidedWith() : this.isAlive();
     }
 
     private void spinFor(int time) {
@@ -445,7 +445,7 @@ public class EntityTerrapin extends Animal implements ISemiAquatic, Bucketable {
     private void handleSpin() {
         this.setRetreated(true);
         ++this.spinCounter;
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             if (this.spinCounter > maxRollTime) {
                 this.setSpinning(false);
                 this.hideInShellTimer = 10 + random.nextInt(30);
@@ -466,7 +466,7 @@ public class EntityTerrapin extends Animal implements ISemiAquatic, Bucketable {
 
 
     @Nullable
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, EntitySpawnReason reason, @Nullable SpawnGroupData spawnDataIn) {
         this.setAirSupply(this.getMaxAirSupply());
         this.setTurtleType(TerrapinTypes.getRandomType(random));
         this.setShellType(random.nextInt(7));
@@ -556,7 +556,7 @@ public class EntityTerrapin extends Animal implements ISemiAquatic, Bucketable {
     public void loadFromBucketTag(@Nonnull CompoundTag compound) {
         Bucketable.loadDefaultDataFromBucketTag(this, compound);
         if (compound.contains("TerrapinData")) {
-            this.readAdditionalSaveData(compound.getCompound("TerrapinData"));
+            this.readAdditionalSaveData(compound.getCompoundOrEmpty("TerrapinData"));
         }
     }
 
@@ -656,7 +656,7 @@ public class EntityTerrapin extends Animal implements ISemiAquatic, Bucketable {
             if (!this.turtle.isInWater() && this.isReachedTarget()) {
                 Level world = this.turtle.level();
                 turtle.gameEvent(GameEvent.BLOCK_PLACE);
-                world.playSound(null, blockpos, SoundEvents.TURTLE_LAY_EGG, SoundSource.BLOCKS, 0.3F, 0.9F + world.random.nextFloat() * 0.2F);
+                world.playSound(null, blockpos, SoundEvents.TURTLE_LAY_EGG, SoundSource.BLOCKS, 0.3F, 0.9F + world.getRandom().nextFloat() * 0.2F);
                 world.setBlock(this.blockPos.above(), AMBlockRegistry.TERRAPIN_EGG.get().defaultBlockState().setValue(BlockTerrapinEgg.EGGS, Integer.valueOf(this.turtle.random.nextInt(1) + 3)), 3);
                 if(world.getBlockEntity(this.blockPos.above()) instanceof TileEntityTerrapinEgg eggTe){
                     eggTe.parent1 = new TileEntityTerrapinEgg.ParentData(turtle.getTurtleType(), turtle.getShellType(), turtle.getSkinType(), turtle.getTurtleColor(), turtle.getShellColor(), turtle.getSkinColor());

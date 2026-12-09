@@ -7,7 +7,7 @@ import com.mojang.serialization.JsonOps;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -51,13 +51,13 @@ public class CapsidRecipe {
                 if (element.isJsonObject()) {
                     JsonObject obj = element.getAsJsonObject();
                     if (obj.has("tag")) {
-                        ResourceLocation tagLoc = ResourceLocation.parse(obj.get("tag").getAsString());
+                        Identifier tagLoc = Identifier.parse(obj.get("tag").getAsString());
                         TagKey<Item> tagKey = TagKey.create(Registries.ITEM, tagLoc);
                         result.tags.add(tagKey);
                         result.ingredients.add(Ingredient.EMPTY); // Placeholder
                         continue;
                     } else if (obj.has("item")) {
-                        ResourceLocation itemLoc = ResourceLocation.parse(obj.get("item").getAsString());
+                        Identifier itemLoc = Identifier.parse(obj.get("item").getAsString());
                         Item item = BuiltInRegistries.ITEM.get(itemLoc);
                         result.items.add(item);
                         result.ingredients.add(Ingredient.of(item));

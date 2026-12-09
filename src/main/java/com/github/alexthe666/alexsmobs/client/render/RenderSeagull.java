@@ -10,14 +10,14 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 public class RenderSeagull extends MobRenderer<EntitySeagull, ModelSeagull> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.parse("alexsmobs:textures/entity/seagull.png");
-    private static final ResourceLocation TEXTURE_WINGULL = ResourceLocation.parse("alexsmobs:textures/entity/seagull_wingull.png");
+    private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/seagull.png");
+    private static final Identifier TEXTURE_WINGULL = Identifier.parse("alexsmobs:textures/entity/seagull_wingull.png");
 
     public RenderSeagull(EntityRendererProvider.Context renderManagerIn) {
         super(renderManagerIn, new ModelSeagull(), 0.2F);
@@ -27,7 +27,7 @@ public class RenderSeagull extends MobRenderer<EntitySeagull, ModelSeagull> {
     protected void scale(EntitySeagull entitylivingbaseIn, PoseStack matrixStackIn, float partialTickTime) {
     }
 
-    public ResourceLocation getTextureLocation(EntitySeagull entity) {
+    public Identifier getTextureLocation(EntitySeagull entity) {
         return entity.isWingull() ? TEXTURE_WINGULL : TEXTURE;
     }
 
@@ -47,8 +47,8 @@ public class RenderSeagull extends MobRenderer<EntitySeagull, ModelSeagull> {
             matrixStackIn.pushPose();
             translateToHand(matrixStackIn);
             matrixStackIn.translate(0, -0.24F, -0.25F);
-            matrixStackIn.mulPose(Axis.YP.rotationDegrees(-2.5F));
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(-90F));
+            matrixStackIn.rotate(Axis.YP.rotationDegrees(-2.5F));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(-90F));
             ItemInHandRenderer renderer = Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer();
             renderer.renderItem(entitylivingbaseIn, itemstack, ItemDisplayContext.GROUND, false, matrixStackIn, bufferIn, packedLightIn);
             matrixStackIn.popPose();

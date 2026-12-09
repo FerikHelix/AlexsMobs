@@ -21,7 +21,7 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -91,7 +91,7 @@ public class EntityToucan extends Animal implements ITargetsDroppedItems {
         switchNavigator(true);
     }
 
-    public static boolean canToucanSpawn(EntityType type, LevelAccessor worldIn, MobSpawnType reason, BlockPos pos, RandomSource randomIn) {
+    public static boolean canToucanSpawn(EntityType type, LevelAccessor worldIn, EntitySpawnReason reason, BlockPos pos, RandomSource randomIn) {
         return true;
     }
 
@@ -102,7 +102,7 @@ public class EntityToucan extends Animal implements ITargetsDroppedItems {
                 String[] split = str.split("\\|");
                 if (split.length >= 2) {
                     FEEDING_DATA.put(split[0], split[1]);
-                    FEEDING_STACKS.add(new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(split[0]))));
+                    FEEDING_STACKS.add(new ItemStack(BuiltInRegistries.ITEM.get(Identifier.parse(split[0]))));
                 }
             }
         }
@@ -136,16 +136,16 @@ public class EntityToucan extends Animal implements ITargetsDroppedItems {
         return false;
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.toucanSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
     @Nullable
     private BlockState getSaplingFor(ItemStack stack) {
-        ResourceLocation name = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        Identifier name = BuiltInRegistries.ITEM.getKey(stack.getItem());
         if (!stack.isEmpty() && name != null && FEEDING_DATA.containsKey(name.toString())) {
             String str = FEEDING_DATA.get(name.toString());
-            Block block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(str));
+            Block block = BuiltInRegistries.BLOCK.get(Identifier.parse(str));
             if (block != null) {
                 return block.defaultBlockState();
             }
@@ -219,7 +219,7 @@ public class EntityToucan extends Animal implements ITargetsDroppedItems {
         super.tick();
         prevFlyProgress = flyProgress;
         prevPeckProgress = peckProgress;
-        if (this.getGoldenTime() > 0 && !this.level().isClientSide) {
+        if (this.getGoldenTime() > 0 && !this.level().isClientSide()) {
             this.setGoldenTime(this.getGoldenTime() - 1);
         }
 
@@ -231,7 +231,7 @@ public class EntityToucan extends Animal implements ITargetsDroppedItems {
             if (flyProgress > 0F)
                 flyProgress--;
         }
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             if (flying) {
                 if (this.isLandNavigator)
                     switchNavigator(false);
@@ -242,7 +242,7 @@ public class EntityToucan extends Animal implements ITargetsDroppedItems {
             if (flying) {
                 this.setNoGravity(true);
                 if (this.isFlying() && !this.onGround()) {
-                    if (!this.isInWaterOrBubble()) {
+                    if (!this.isInWater()) {
                         this.setDeltaMovement(this.getDeltaMovement().multiply(1F, 0.6F, 1F));
                     }
                 }
@@ -409,16 +409,16 @@ public class EntityToucan extends Animal implements ITargetsDroppedItems {
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         BlockState blockstate = null;
-        if (compound.contains("SaplingState", 10)) {
-            blockstate = NbtUtils.readBlockState(this.level().holderLookup(Registries.BLOCK), compound.getCompound("SaplingState"));
+        if (compound.contains("SaplingState")) {
+            blockstate = NbtUtils.readBlockState(this.level().holderLookup(Registries.BLOCK), compound.getCompoundOrEmpty("SaplingState"));
             if (blockstate.isAir()) {
                 blockstate = null;
             }
         }
         this.setSaplingState(blockstate);
-        this.setVariant(compound.getInt("Variant"));
-        this.setGoldenTime(compound.getInt("GoldenTime"));
-        this.setEnchanted(compound.getBoolean("Enchanted"));
+        this.setVariant(compound.getIntOr("Variant", 0));
+        this.setGoldenTime(compound.getIntOr("GoldenTime", 0));
+        this.setEnchanted(compound.getBooleanOr("Enchanted", false));
     }
 
     public boolean isSam() {
@@ -472,7 +472,7 @@ public class EntityToucan extends Animal implements ITargetsDroppedItems {
     }
 
     @Nullable
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, EntitySpawnReason reason, @Nullable SpawnGroupData spawnDataIn) {
         this.setVariant(this.getRandom().nextInt(4));
         return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
     }
@@ -513,7 +513,7 @@ public class EntityToucan extends Animal implements ITargetsDroppedItems {
 
     private void peckBlockEffect() {
         BlockState beneath = this.getBlockStateOn();
-        if (this.level().isClientSide && !beneath.isAir() && beneath.getFluidState().isEmpty()) {
+        if (this.level().isClientSide() && !beneath.isAir() && beneath.getFluidState().isEmpty()) {
             for (int i = 0; i < 2 + random.nextInt(2); i++) {
                 final double d2 = this.random.nextGaussian() * 0.02D;
                 final double d0 = this.random.nextGaussian() * 0.02D;
@@ -550,7 +550,7 @@ public class EntityToucan extends Animal implements ITargetsDroppedItems {
     public void onGetItem(ItemEntity e) {
         ItemStack duplicate = e.getItem().copy();
         duplicate.setCount(1);
-        if (!this.getItemInHand(InteractionHand.MAIN_HAND).isEmpty() && !this.level().isClientSide) {
+        if (!this.getItemInHand(InteractionHand.MAIN_HAND).isEmpty() && !this.level().isClientSide()) {
             this.spawnAtLocation(this.getItemInHand(InteractionHand.MAIN_HAND), 0.0F);
         }
         peck();

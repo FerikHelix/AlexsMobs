@@ -7,7 +7,7 @@ import com.github.alexthe666.alexsmobs.item.AMItemRegistry;
 import com.github.alexthe666.alexsmobs.misc.AMSoundRegistry;
 import com.github.alexthe666.alexsmobs.misc.AMTagRegistry;
 import net.minecraft.ChatFormatting;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -37,7 +37,7 @@ import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -96,12 +96,12 @@ public class EntityKomodoDragon extends TamableAnimal implements ITargetsDropped
         this.entityData.set(COMMAND, Integer.valueOf(command));
     }
 
-    public static <T extends Mob> boolean canKomodoDragonSpawn(EntityType<? extends Animal> animal, LevelAccessor worldIn, MobSpawnType reason, BlockPos pos, RandomSource random) {
+    public static <T extends Mob> boolean canKomodoDragonSpawn(EntityType<? extends Animal> animal, LevelAccessor worldIn, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
         boolean spawnBlock = worldIn.getBlockState(pos.below()).is(AMTagRegistry.KOMODO_DRAGON_SPAWNS);
         return spawnBlock && worldIn.getRawBrightness(pos, 0) > 8;
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.komodoDragonSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
@@ -180,11 +180,11 @@ public class EntityKomodoDragon extends TamableAnimal implements ITargetsDropped
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         if (compound.contains("SpitTime")) {
-            this.timeUntilSpit = compound.getInt("SpitTime");
+            this.timeUntilSpit = compound.getIntOr("SpitTime", 0);
         }
-        this.setCommand(compound.getInt("KomodoCommand"));
-        this.jostleCooldown = compound.getInt("JostlingCooldown");
-        this.setSaddled(compound.getBoolean("Saddle"));
+        this.setCommand(compound.getIntOr("KomodoCommand", 0));
+        this.jostleCooldown = compound.getIntOr("JostlingCooldown", 0);
+        this.setSaddled(compound.getBooleanOr("Saddle", false));
     }
 
     public void addAdditionalSaveData(CompoundTag compound) {
@@ -209,7 +209,7 @@ public class EntityKomodoDragon extends TamableAnimal implements ITargetsDropped
         if(slaughterCooldown > 0){
             slaughterCooldown--;
         }
-        if (!this.level().isClientSide && this.isAlive() && !this.isBaby() && --this.timeUntilSpit <= 0) {
+        if (!this.level().isClientSide() && this.isAlive() && !this.isBaby() && --this.timeUntilSpit <= 0) {
             this.spawnAtLocation(AMItemRegistry.KOMODO_SPIT.get());
             this.timeUntilSpit = this.random.nextInt(12000) + 24000;
         }
@@ -261,7 +261,7 @@ public class EntityKomodoDragon extends TamableAnimal implements ITargetsDropped
             jostleCooldown--;
         }
 
-        if(!this.level().isClientSide){
+        if(!this.level().isClientSide()){
             if(this.getJostleAngle() < nextJostleAngleFromServer){
                 this.setJostleAngle(this.getJostleAngle() + 1);
 
@@ -465,7 +465,7 @@ public class EntityKomodoDragon extends TamableAnimal implements ITargetsDropped
     @Nullable
     public Entity getJostlingPartner() {
         UUID id = getJostlingPartnerUUID();
-        if (id != null && !this.level().isClientSide) {
+        if (id != null && !this.level().isClientSide()) {
             return ((ServerLevel) level()).getEntity(id);
         }
         return null;
@@ -508,7 +508,7 @@ public class EntityKomodoDragon extends TamableAnimal implements ITargetsDropped
     protected void dropEquipment() {
         super.dropEquipment();
         if (this.isSaddled()) {
-            if (!this.level().isClientSide) {
+            if (!this.level().isClientSide()) {
                 this.spawnAtLocation(Items.SADDLE);
             }
         }

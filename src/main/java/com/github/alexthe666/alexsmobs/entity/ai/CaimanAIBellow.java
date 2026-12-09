@@ -20,7 +20,7 @@ public class CaimanAIBellow extends Goal {
 
     @Override
     public boolean canUse() {
-        return caiman.getTarget() == null && caiman.bellowCooldown <= 0 && caiman.isInWaterOrBubble() && !caiman.shouldFollow();
+        return caiman.getTarget() == null && caiman.bellowCooldown <= 0 && caiman.isInWater() && !caiman.shouldFollow();
     }
 
     @Override
@@ -35,7 +35,7 @@ public class CaimanAIBellow extends Goal {
     }
 
     public void tick(){
-        if(caiman.isInWaterOrBubble()){
+        if(caiman.isInWater()){
             final double d1 = caiman.getFluidTypeHeight(NeoForgeMod.WATER_TYPE.value());
             caiman.getNavigation().stop();
             if(d1 > 0.3F){

@@ -30,7 +30,7 @@ public class LayerRainbow extends RenderLayer {
             float headPitch) {
         int i = RainbowUtil.getRainbowType((LivingEntity) entity);
         if (entity instanceof LivingEntity && i > 0) {
-            ItemRainbowJelly.RainbowType rainbowType = ItemRainbowJelly.RainbowType.values()[Mth.clamp(i - 1, 0,
+            ItemRainbowJelly.RainbowType rainbowType = ItemRainbowJelly.RainbowType.values()[Math.clamp(i - 1, 0,
                     ItemRainbowJelly.RainbowType.values().length - 1)];
             VertexConsumer ivertexbuilder = bufferIn.getBuffer(getRenderType(rainbowType));
             float alpha = 0.5F;

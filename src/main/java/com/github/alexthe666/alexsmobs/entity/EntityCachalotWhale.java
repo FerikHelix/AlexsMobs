@@ -125,9 +125,9 @@ public class EntityCachalotWhale extends Animal {
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 160.0D).add(Attributes.KNOCKBACK_RESISTANCE, 1.0D).add(Attributes.FOLLOW_RANGE, 32.0D).add(Attributes.MOVEMENT_SPEED, 1.2F).add(Attributes.ATTACK_DAMAGE, 30F);
     }
 
-    public static <T extends Mob> boolean canCachalotWhaleSpawn(EntityType<T> entityType, ServerLevelAccessor iServerWorld, MobSpawnType reason, BlockPos pos, RandomSource random) {
+    public static <T extends Mob> boolean canCachalotWhaleSpawn(EntityType<T> entityType, ServerLevelAccessor iServerWorld, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
         BlockPos up = pos;
-        while(up.getY() < iServerWorld.getMaxBuildHeight() && iServerWorld.getFluidState(up).is(FluidTags.WATER)){
+        while(up.getY() < iServerWorld.getMaxY() + 1 && iServerWorld.getFluidState(up).is(FluidTags.WATER)){
             up = up.above();
         }
         return iServerWorld.getFluidState(up.below()).is(FluidTags.WATER) && up.getY() < iServerWorld.getSeaLevel() + 15 && iServerWorld.canSeeSky(up);
@@ -195,13 +195,13 @@ public class EntityCachalotWhale extends Animal {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setAlbino(compound.getBoolean("Albino"));
-        this.setBeached(compound.getBoolean("Beached"));
-        this.setDespawnBeach(compound.getBoolean("BeachedDespawnFlag"));
-        if (compound.contains("DespawnDelay", 99)) {
-            this.despawnDelay = compound.getInt("DespawnDelay");
+        this.setAlbino(compound.getBooleanOr("Albino", false));
+        this.setBeached(compound.getBooleanOr("Beached", false));
+        this.setDespawnBeach(compound.getBooleanOr("BeachedDespawnFlag", false));
+        if (compound.contains("DespawnDelay")) {
+            this.despawnDelay = compound.getIntOr("DespawnDelay", 0);
         }
-        this.hasRewardedPlayer = compound.getBoolean("GivenReward");
+        this.hasRewardedPlayer = compound.getBooleanOr("GivenReward", false);
 
     }
 
@@ -237,7 +237,7 @@ public class EntityCachalotWhale extends Animal {
 
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new AIBreathe());
-        this.goalSelector.addGoal(1, new TryFindWaterGoal(this));
+        this.goalSelector.addGoal(1, new TryFindLiquidGoal(this));
         this.goalSelector.addGoal(2, new BreedGoal(this, 1.0D));
         this.goalSelector.addGoal(3, new AnimalAIFollowParentRanged(this, 1.1F, 32, 10));
         this.goalSelector.addGoal(4, new AnimalAIRandomSwimming(this, 0.6D, 10, 24, true) {
@@ -271,7 +271,7 @@ public class EntityCachalotWhale extends Animal {
             return;
         }
         boolean flag = false;
-        if (!this.level().isClientSide && this.blockBreakCounter == 0 && net.neoforged.neoforge.event.EventHooks.canEntityGrief(level(), this)) {
+        if (!this.level().isClientSide() && this.blockBreakCounter == 0 && net.neoforged.neoforge.event.EventHooks.canEntityGrief(level(), this)) {
             final TagKey<Block> breakables = this.isCharging() && this.getTarget() != null && AMConfig.cachalotDestruction ? AMTagRegistry.CACHALOT_WHALE_BREAKABLES : AMTagRegistry.ORCA_BREAKABLES;
             for (int a = (int) Math.round(this.getBoundingBox().minX); a <= (int) Math.round(this.getBoundingBox().maxX); a++) {
                 for (int b = (int) Math.round(this.getBoundingBox().minY) - 1; (b <= (int) Math.round(this.getBoundingBox().maxY) + 1) && (b <= 127); b++) {
@@ -427,9 +427,9 @@ public class EntityCachalotWhale extends Animal {
         if (this.isGrabbing()) {
             this.setXRot(0);
         } else {
-            this.setXRot(Mth.clamp(rPitch, -90, 90));
+            this.setXRot(Math.clamp(rPitch, -90, 90));
         }
-        if (this.onGround() && !this.isInWaterOrBubble()) {
+        if (this.onGround() && !this.isInWater()) {
             this.setBeached(true);
             this.setXRot(0);
             this.setSleeping(false);
@@ -437,7 +437,7 @@ public class EntityCachalotWhale extends Animal {
         if (this.isBeached()) {
             this.whaleSpeedMod = 0;
             this.setDeltaMovement(this.getDeltaMovement().multiply(0.5, 1F, 0.5));
-            if (this.isInWaterOrBubble()) {
+            if (this.isInWater()) {
                 Player entity = this.level().getNearestPlayer(REWARD_PLAYER_PREDICATE, this);
                 if (this.getLastHurtByMob() != entity) {
                     rewardPlayer = entity;
@@ -446,20 +446,20 @@ public class EntityCachalotWhale extends Animal {
                 this.setBeached(false);
             }
         }
-        if (rewardPlayer != null && !hasRewardedPlayer && this.isInWaterOrBubble()) {
+        if (rewardPlayer != null && !hasRewardedPlayer && this.isInWater()) {
             final double d0 = rewardPlayer.getX() - this.getX();
             final double d1 = rewardPlayer.getEyeY() - this.getEyeY();
             final double d2 = rewardPlayer.getZ() - this.getZ();
             final double d3 = Mth.sqrt((float) (d0 * d0 + d2 * d2));
             final float targetYaw = (float) (Mth.atan2(d2, d0) * Mth.RAD_TO_DEG) - 90.0F;
             final float targetPitch = (float) (-(Mth.atan2(d1, d3) * Mth.RAD_TO_DEG));
-            this.setYRot((this.getYRot() + Mth.clamp(targetYaw - this.getYRot(), -2, 2)));
-            this.setXRot((this.getXRot() + Mth.clamp(targetPitch - this.getXRot(), -2, 2)));
+            this.setYRot((this.getYRot() + Math.clamp(targetYaw - this.getYRot(), -2, 2)));
+            this.setXRot((this.getXRot() + Math.clamp(targetPitch - this.getXRot(), -2, 2)));
             this.yBodyRot = getYRot();
             this.whaleSpeedMod = 0.1F;
             this.getMoveControl().setWantedPosition(rewardPlayer.getX(), rewardPlayer.getY(), rewardPlayer.getZ(), 0.5D);
             if (this.distanceTo(rewardPlayer) < 10F) {
-                if (!this.level().isClientSide) {
+                if (!this.level().isClientSide()) {
                     final Vec3 vec = this.getMouthVec();
                     final ItemEntity itementity = new ItemEntity(this.level(), vec.x, vec.y, vec.z, new ItemStack(AMItemRegistry.AMBERGRIS.get(), 2 + random.nextInt(2)));
                     itementity.setDefaultPickUpDelay();
@@ -578,7 +578,7 @@ public class EntityCachalotWhale extends Animal {
                 this.whaleParts[l].zOld = avector3d[l].z;
             }
         }
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             LivingEntity target = this.getTarget();
             if (target == null || !target.isAlive()) {
                 this.setGrabbing(false);
@@ -619,7 +619,7 @@ public class EntityCachalotWhale extends Animal {
                     this.setCaughtSquidId(-1);
                     this.lookAt(target, 360, 360);
                     waitForEchoFlag = this.getLastHurtByMob() == null || !this.getLastHurtByMob().is(target);
-                    if (target instanceof Player || !target.isInWaterOrBubble()) {
+                    if (target instanceof Player || !target.isInWater()) {
                         waitForEchoFlag = false;
                     }
                     if (waitForEchoFlag && !receivedEcho) {
@@ -654,9 +654,9 @@ public class EntityCachalotWhale extends Animal {
                         final double d3 = Mth.sqrt((float) (d0 * d0 + d2 * d2));
                         final float targetYaw = (float) (Mth.atan2(d2, d0) * Mth.RAD_TO_DEG) - 90.0F;
                         final float targetPitch = (float) (-(Mth.atan2(d1, d3) * Mth.RAD_TO_DEG));
-                        this.setXRot((this.getXRot() + Mth.clamp(targetPitch - this.getXRot(), -2, 2)));
+                        this.setXRot((this.getXRot() + Math.clamp(targetPitch - this.getXRot(), -2, 2)));
                         if (d0 * d0 + d2 * d2 >= 4) {
-                            this.setYRot((this.getYRot() + Mth.clamp(targetYaw - this.getYRot(), -2, 2)));
+                            this.setYRot((this.getYRot() + Math.clamp(targetYaw - this.getYRot(), -2, 2)));
                             this.yBodyRot = getYRot();
                         }
                         if (chargeCooldown <= 0 && Math.abs(Mth.wrapDegrees(targetYaw) - Mth.wrapDegrees(this.getYRot())) < 4) {
@@ -720,7 +720,7 @@ public class EntityCachalotWhale extends Animal {
                 this.setXRot(0);
                 this.setDeltaMovement(this.getDeltaMovement().multiply(0, 0, 0));
             }
-            if (isSleepTime() && !this.isSleeping() && this.isInWaterOrBubble() && this.getTarget() == null) {
+            if (isSleepTime() && !this.isSleeping() && this.isInWater() && this.getTarget() == null) {
                 this.setSleeping(true);
             }
             if (this.isSleeping() && (!isSleepTime() || this.getTarget() != null)) {
@@ -741,7 +741,7 @@ public class EntityCachalotWhale extends Animal {
         if (this.isInWater() && !this.isEyeInFluid(FluidTags.WATER) && this.getAirSupply() > 140) {
             this.setDeltaMovement(this.getDeltaMovement().add(0, -0.06, 0));
         }
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             this.tryDespawn();
         }
         prevEyesInWater = this.isEyeInFluid(FluidTags.WATER);
@@ -759,7 +759,7 @@ public class EntityCachalotWhale extends Animal {
 
     private boolean isSleepTime() {
         final long time = level().getDayTime();
-        return time > 18000 && time < 22812 && this.isInWaterOrBubble();
+        return time > 18000 && time < 22812 && this.isInWater();
     }
 
     public Vec3 getReturnEchoVector() {
@@ -840,7 +840,7 @@ public class EntityCachalotWhale extends Animal {
     }
 
     @Nullable
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, EntitySpawnReason reason, @Nullable SpawnGroupData spawnDataIn) {
         this.setAirSupply(this.getMaxAirSupply());
         this.setXRot(0.0F);
         if (spawnDataIn == null) {
@@ -883,7 +883,7 @@ public class EntityCachalotWhale extends Animal {
     }
 
     protected int increaseAirSupply(int currentAir) {
-        if (!this.level().isClientSide && prevEyesInWater && spoutTimer <= 0 && !this.isEyeInFluid(FluidTags.WATER) && currentAir < this.getMaxAirSupply() / 2) {
+        if (!this.level().isClientSide() && prevEyesInWater && spoutTimer <= 0 && !this.isEyeInFluid(FluidTags.WATER) && currentAir < this.getMaxAirSupply() / 2) {
             spoutTimer = 20 + random.nextInt(10);
         }
         return this.getMaxAirSupply();
@@ -901,14 +901,14 @@ public class EntityCachalotWhale extends Animal {
         this.receivedEcho = true;
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.cachalotWhaleSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
     public Vec3 getDismountLocationForPassenger(LivingEntity dismount) {
         Vec3 mouth = this.getMouthVec();
         BlockPos pos = AMBlockPos.fromVec3(mouth);
-        while(!level().isEmptyBlock(pos) && !level().isWaterAt(pos) && pos.getY() < level().getMaxBuildHeight()){
+        while(!level().isEmptyBlock(pos) && !level().isWaterAt(pos) && pos.getY() < level().getMaxY() + 1){
             pos = pos.above();
         }
         return new Vec3(mouth.x, pos.getY() + 0.5F, mouth.z);

@@ -80,11 +80,11 @@ public class ModelMurmurHead extends AdvancedEntityModel<EntityMurmurHead> {
             double d3 = (double)Mth.sin(f * Mth.DEG_TO_RAD);
             double d4 = (double)(-Mth.cos(f * Mth.DEG_TO_RAD));
             float f1 = (float)d1 * 10.0F;
-            f1 = Mth.clamp(f1, -6.0F, 32.0F) * hairAnimateScale;
+            f1 = Math.clamp(f1, -6.0F, 32.0F) * hairAnimateScale;
             float f2 = (float)(d0 * d3 + d2 * d4) * 100.0F;
-            f2 = Mth.clamp(f2, 0.0F, 150.0F) * hairAnimateScale;
+            f2 = Math.clamp(f2, 0.0F, 150.0F) * hairAnimateScale;
             float f3 = (float)(d0 * d4 - d2 * d3) * 100.0F;
-            f3 = Mth.clamp(f3, -20.0F, 20.0F) * hairAnimateScale;
+            f3 = Math.clamp(f3, -20.0F, 20.0F) * hairAnimateScale;
             if (f2 < 0.0F) {
                 f2 = 0.0F;
             }

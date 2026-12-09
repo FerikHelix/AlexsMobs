@@ -103,12 +103,12 @@ public class EntityMudskipper extends TamableAnimal implements IFollower, ISemiA
         }
     }
 
-    public static <T extends Mob> boolean canMudskipperSpawn(EntityType type, LevelAccessor worldIn, MobSpawnType reason, BlockPos p_223317_3_, RandomSource random) {
+    public static <T extends Mob> boolean canMudskipperSpawn(EntityType type, LevelAccessor worldIn, EntitySpawnReason reason, BlockPos p_223317_3_, RandomSource random) {
         BlockState blockstate = worldIn.getBlockState(p_223317_3_.below());
         return blockstate.is(Blocks.MUD) || blockstate.is(Blocks.MUDDY_MANGROVE_ROOTS);
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.mudskipperSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
@@ -185,10 +185,10 @@ public class EntityMudskipper extends TamableAnimal implements IFollower, ISemiA
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setFromBucket(compound.getBoolean("FromBucket"));
-        this.displayCooldown = compound.getInt("DisplayCooldown");
-        this.setCommand(compound.getInt("MudskipperCommand"));
-        this.setOrderedToSit(compound.getBoolean("MudskipperSitting"));
+        this.setFromBucket(compound.getBooleanOr("FromBucket", false));
+        this.displayCooldown = compound.getIntOr("DisplayCooldown", 0);
+        this.setCommand(compound.getIntOr("MudskipperCommand", 0));
+        this.setOrderedToSit(compound.getBooleanOr("MudskipperSitting", false));
     }
 
     public void tick(){
@@ -219,15 +219,15 @@ public class EntityMudskipper extends TamableAnimal implements IFollower, ISemiA
                 mudProgress -= 0.5f;
         }
 
-        boolean swim = !this.onGround() && this.isInWaterOrBubble();
+        boolean swim = !this.onGround() && this.isInWater();
         if(swimProgress < 5F && swim){
             swimProgress++;
         }
         if(swimProgress > 0 && !swim){
             swimProgress--;
         }
-        if (!this.level().isClientSide) {
-            if (isInWaterOrBubble()) {
+        if (!this.level().isClientSide()) {
+            if (isInWater()) {
                 swimTimer++;
             } else {
                 swimTimer--;
@@ -236,7 +236,7 @@ public class EntityMudskipper extends TamableAnimal implements IFollower, ISemiA
         if (displayCooldown > 0) {
             displayCooldown--;
         }
-        if(!this.level().isClientSide){
+        if(!this.level().isClientSide()){
             if(this.getDisplayAngle() < nextDisplayAngleFromServer){
                 this.setDisplayAngle(this.getDisplayAngle() + 1);
 
@@ -300,7 +300,7 @@ public class EntityMudskipper extends TamableAnimal implements IFollower, ISemiA
     @javax.annotation.Nullable
     public Entity getDisplayingPartner() {
         UUID id = getDisplayingPartnerUUID();
-        if (id != null && !this.level().isClientSide) {
+        if (id != null && !this.level().isClientSide()) {
             return ((ServerLevel) level()).getEntity(id);
         }
         return null;
@@ -425,7 +425,7 @@ public class EntityMudskipper extends TamableAnimal implements IFollower, ISemiA
     public void loadFromBucketTag(@Nonnull CompoundTag compound) {
         Bucketable.loadDefaultDataFromBucketTag(this, compound);
         if (compound.contains("MudskipperData")) {
-            this.readAdditionalSaveData(compound.getCompound("MudskipperData"));
+            this.readAdditionalSaveData(compound.getCompoundOrEmpty("MudskipperData"));
         }
     }
 

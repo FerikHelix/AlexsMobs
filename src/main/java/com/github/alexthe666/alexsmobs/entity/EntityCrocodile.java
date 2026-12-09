@@ -12,7 +12,7 @@ import com.github.alexthe666.citadel.animation.Animation;
 import com.github.alexthe666.citadel.animation.AnimationHandler;
 import com.github.alexthe666.citadel.animation.IAnimatedEntity;
 import net.minecraft.ChatFormatting;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -44,7 +44,7 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -98,7 +98,7 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
         this.baskingType = random.nextInt(1);
     }
 
-    public static boolean canCrocodileSpawn(EntityType type, LevelAccessor worldIn, MobSpawnType reason, BlockPos pos, RandomSource randomIn) {
+    public static boolean canCrocodileSpawn(EntityType type, LevelAccessor worldIn, EntitySpawnReason reason, BlockPos pos, RandomSource randomIn) {
         boolean spawnBlock = worldIn.getBlockState(pos.below()).is(AMTagRegistry.CROCODILE_SPAWNS);
         return spawnBlock && pos.getY() < worldIn.getSeaLevel() + 4;
     }
@@ -107,7 +107,7 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 30.0D).add(Attributes.FOLLOW_RANGE, 15).add(Attributes.ARMOR, 8.0D).add(Attributes.ATTACK_DAMAGE, 10.0D).add(Attributes.KNOCKBACK_RESISTANCE, 0.4F).add(Attributes.MOVEMENT_SPEED, 0.25F);
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.crocSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
@@ -127,7 +127,7 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
     }
 
     @Nullable
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, EntitySpawnReason reason, @Nullable SpawnGroupData spawnDataIn) {
         this.setDesert(this.isBiomeDesert(worldIn, this.blockPosition()));
         return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
     }
@@ -163,14 +163,14 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setOrderedToSit(compound.getBoolean("CrocodileSitting"));
-        this.setDesert(compound.getBoolean("Desert"));
-        this.forcedSit = compound.getBoolean("ForcedToSit");
-        this.baskingType = compound.getInt("BaskingStyle");
-        this.baskingTimer = compound.getInt("BaskingTimer");
-        this.swimTimer = compound.getInt("SwimTimer");
-        this.setHasEgg(compound.getBoolean("HasEgg"));
-        this.setStunTicks(compound.getInt("StunTimer"));
+        this.setOrderedToSit(compound.getBooleanOr("CrocodileSitting", false));
+        this.setDesert(compound.getBooleanOr("Desert", false));
+        this.forcedSit = compound.getBooleanOr("ForcedToSit", false);
+        this.baskingType = compound.getIntOr("BaskingStyle", 0);
+        this.baskingTimer = compound.getIntOr("BaskingTimer", 0);
+        this.swimTimer = compound.getIntOr("SwimTimer", 0);
+        this.setHasEgg(compound.getBooleanOr("HasEgg", false));
+        this.setStunTicks(compound.getIntOr("StunTimer", 0));
     }
 
     private void switchNavigator(boolean onLand) {
@@ -273,7 +273,7 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
             }
         }
 
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             this.setBesideClimbableBlock(this.horizontalCollision);
         }
         if (baskingTimer < 0) {
@@ -282,7 +282,7 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
         if (passengerTimer > 0 && this.getPassengers().isEmpty()) {
             passengerTimer = 0;
         }
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             if (isInWater()) {
                 swimTimer++;
                 ticksSinceInWater = 0;
@@ -349,7 +349,7 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
         }
         if (this.getStunTicks() > 0) {
             this.setStunTicks(this.getStunTicks() - 1);
-            if (this.level().isClientSide) {
+            if (this.level().isClientSide()) {
                 final float angle = (Maths.STARTING_ANGLE * this.yBodyRot);
                 final double headX = 1.5F * getScale() * Mth.sin(Mth.PI + angle);
                 final double headZ = 1.5F * getScale() * Mth.cos(angle);
@@ -366,7 +366,7 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
 
     protected void damageShieldFor(Player holder, float damage) {
         if (holder.getUseItem().canPerformAction(ItemAbilities.SHIELD_BLOCK)) {
-            if (!this.level().isClientSide) {
+            if (!this.level().isClientSide()) {
                 holder.awardStat(Stats.ITEM_USED.get(holder.getUseItem().getItem()));
             }
 
@@ -380,7 +380,7 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
                     } else {
                         holder.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
                     }
-                    holder.playSound(SoundEvents.SHIELD_BREAK, 0.8F, 0.8F + this.level().random.nextFloat() * 0.4F);
+                    holder.playSound(SoundEvents.SHIELD_BREAK, 0.8F, 0.8F + this.level().getRandom().nextFloat() * 0.4F);
                 }
             }
 
@@ -745,7 +745,7 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
                 final BlockPos blockpos = this.turtle.blockPosition();
                 final Level world = this.turtle.level();
                 turtle.gameEvent(GameEvent.BLOCK_PLACE);
-                world.playSound(null, blockpos, SoundEvents.TURTLE_LAY_EGG, SoundSource.BLOCKS, 0.3F, 0.9F + world.random.nextFloat() * 0.2F);
+                world.playSound(null, blockpos, SoundEvents.TURTLE_LAY_EGG, SoundSource.BLOCKS, 0.3F, 0.9F + world.getRandom().nextFloat() * 0.2F);
                 world.setBlock(this.blockPos.above(), AMBlockRegistry.CROCODILE_EGG.get().defaultBlockState().setValue(BlockReptileEgg.EGGS, Integer.valueOf(this.turtle.random.nextInt(1) + 1)), 3);
                 this.turtle.setHasEgg(false);
                 this.turtle.setDigging(false);

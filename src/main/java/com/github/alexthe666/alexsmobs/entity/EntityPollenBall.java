@@ -39,7 +39,7 @@ public class EntityPollenBall extends EntityMobProjectile {
             shoot(d0, d1, d2, speed, 0);
             this.setYRot(-((float) Mth.atan2(d0, d2)) * Mth.RAD_TO_DEG);
         }
-        if(this.level().isClientSide && random.nextInt(2) == 0){
+        if(this.level().isClientSide() && random.nextInt(2) == 0){
             final float r1 = (random.nextFloat() - 0.5F) * 0.5F;
             final float r2 = (random.nextFloat() - 0.5F) * 0.5F;
             final float r3 = (random.nextFloat() - 0.5F) * 0.5F;

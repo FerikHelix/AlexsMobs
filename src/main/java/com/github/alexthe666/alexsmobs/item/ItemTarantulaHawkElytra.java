@@ -2,7 +2,7 @@ package com.github.alexthe666.alexsmobs.item;
 
 import com.github.alexthe666.alexsmobs.AlexsMobs;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
@@ -44,7 +44,7 @@ public class ItemTarantulaHawkElytra extends ArmorItem {
 
     @Override
     public boolean elytraFlightTick(ItemStack stack, net.minecraft.world.entity.LivingEntity entity, int flightTicks) {
-        if (!entity.level().isClientSide && (flightTicks + 1) % 20 == 0) {
+        if (!entity.level().isClientSide() && (flightTicks + 1) % 20 == 0) {
             stack.hurtAndBreak(1, entity, net.minecraft.world.entity.EquipmentSlot.CHEST);
         }
         return true;
@@ -60,7 +60,7 @@ public class ItemTarantulaHawkElytra extends ArmorItem {
 
     @Override
     @Nullable
-    public ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer, boolean innerModel) {
+    public Identifier getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer, boolean innerModel) {
         return AlexsMobs.prefix("textures/armor/tarantula_hawk_elytra.png");
     }
 }

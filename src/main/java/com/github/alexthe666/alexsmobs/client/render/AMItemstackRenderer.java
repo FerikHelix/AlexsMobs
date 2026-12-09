@@ -26,7 +26,7 @@ import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -46,25 +46,25 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
 
     public static int ticksExisted = 0;
     private static final ModelShieldOfTheDeep SHIELD_OF_THE_DEEP_MODEL = new ModelShieldOfTheDeep();
-    private static final ResourceLocation SHIELD_OF_THE_DEEP_TEXTURE = ResourceLocation
+    private static final Identifier SHIELD_OF_THE_DEEP_TEXTURE = Identifier
             .parse("alexsmobs:textures/armor/shield_of_the_deep.png");
     private static final ModelMysteriousWorm MYTERIOUS_WORM_MODEL = new ModelMysteriousWorm();
-    private static final ResourceLocation MYTERIOUS_WORM_TEXTURE = ResourceLocation
+    private static final Identifier MYTERIOUS_WORM_TEXTURE = Identifier
             .parse("alexsmobs:textures/item/mysterious_worm_model.png");
     private static final ModelEndPirateAnchor ANCHOR_MODEL = new ModelEndPirateAnchor();
-    private static final ResourceLocation ANCHOR_TEXTURE = ResourceLocation
+    private static final Identifier ANCHOR_TEXTURE = Identifier
             .parse("alexsmobs:textures/entity/end_pirate/anchor.png");
     private static final ModelEndPirateAnchorWinch WINCH_MODEL = new ModelEndPirateAnchorWinch();
-    private static final ResourceLocation WINCH_TEXTURE = ResourceLocation
+    private static final Identifier WINCH_TEXTURE = Identifier
             .parse("alexsmobs:textures/entity/end_pirate/anchor_winch.png");
     private static final ModelEndPirateShipWheel SHIP_WHEEL_MODEL = new ModelEndPirateShipWheel();
-    private static final ResourceLocation SHIP_WHEEL_TEXTURE = ResourceLocation
+    private static final Identifier SHIP_WHEEL_TEXTURE = Identifier
             .parse("alexsmobs:textures/entity/end_pirate/ship_wheel.png");
-    private static final ResourceLocation TRANSMUTATION_TABLE_TEXTURE = ResourceLocation
+    private static final Identifier TRANSMUTATION_TABLE_TEXTURE = Identifier
             .parse("alexsmobs:textures/entity/farseer/transmutation_table.png");
-    private static final ResourceLocation TRANSMUTATION_TABLE_GLOW_TEXTURE = ResourceLocation
+    private static final Identifier TRANSMUTATION_TABLE_GLOW_TEXTURE = Identifier
             .parse("alexsmobs:textures/entity/farseer/transmutation_table_glow.png");
-    private static final ResourceLocation TRANSMUTATION_TABLE_OVERLAY = ResourceLocation
+    private static final Identifier TRANSMUTATION_TABLE_OVERLAY = Identifier
             .parse("alexsmobs:textures/entity/farseer/transmutation_table_overlay.png");
     private static final ModelTransmutationTable TRANSMUTATION_TABLE_MODEL = new ModelTransmutationTable(0F);
     private static final ModelTransmutationTable TRANSMUTATION_TABLE_OVERLAY_MODEL = new ModelTransmutationTable(0.01F);
@@ -94,27 +94,27 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
         if (DIMENSIONAL_CARVER_SHARDS == null || DIMENSIONAL_CARVER_SHARDS.isEmpty()) {
             DIMENSIONAL_CARVER_SHARDS = Util.make(Lists.newArrayList(), (list) -> {
                 list.add(new ItemStack(
-                        BuiltInRegistries.ITEM.get(ResourceLocation.parse("alexsmobs:dimensional_carver_shard_0"))));
+                        BuiltInRegistries.ITEM.get(Identifier.parse("alexsmobs:dimensional_carver_shard_0"))));
                 list.add(new ItemStack(
-                        BuiltInRegistries.ITEM.get(ResourceLocation.parse("alexsmobs:dimensional_carver_shard_1"))));
+                        BuiltInRegistries.ITEM.get(Identifier.parse("alexsmobs:dimensional_carver_shard_1"))));
                 list.add(new ItemStack(
-                        BuiltInRegistries.ITEM.get(ResourceLocation.parse("alexsmobs:dimensional_carver_shard_2"))));
+                        BuiltInRegistries.ITEM.get(Identifier.parse("alexsmobs:dimensional_carver_shard_2"))));
                 list.add(new ItemStack(
-                        BuiltInRegistries.ITEM.get(ResourceLocation.parse("alexsmobs:dimensional_carver_shard_3"))));
+                        BuiltInRegistries.ITEM.get(Identifier.parse("alexsmobs:dimensional_carver_shard_3"))));
                 list.add(new ItemStack(
-                        BuiltInRegistries.ITEM.get(ResourceLocation.parse("alexsmobs:dimensional_carver_shard_4"))));
+                        BuiltInRegistries.ITEM.get(Identifier.parse("alexsmobs:dimensional_carver_shard_4"))));
                 list.add(new ItemStack(
-                        BuiltInRegistries.ITEM.get(ResourceLocation.parse("alexsmobs:dimensional_carver_shard_5"))));
+                        BuiltInRegistries.ITEM.get(Identifier.parse("alexsmobs:dimensional_carver_shard_5"))));
                 list.add(new ItemStack(
-                        BuiltInRegistries.ITEM.get(ResourceLocation.parse("alexsmobs:dimensional_carver_shard_6"))));
+                        BuiltInRegistries.ITEM.get(Identifier.parse("alexsmobs:dimensional_carver_shard_6"))));
                 list.add(new ItemStack(
-                        BuiltInRegistries.ITEM.get(ResourceLocation.parse("alexsmobs:dimensional_carver_shard_7"))));
+                        BuiltInRegistries.ITEM.get(Identifier.parse("alexsmobs:dimensional_carver_shard_7"))));
                 list.add(new ItemStack(
-                        BuiltInRegistries.ITEM.get(ResourceLocation.parse("alexsmobs:dimensional_carver_shard_8"))));
+                        BuiltInRegistries.ITEM.get(Identifier.parse("alexsmobs:dimensional_carver_shard_8"))));
                 list.add(new ItemStack(
-                        BuiltInRegistries.ITEM.get(ResourceLocation.parse("alexsmobs:dimensional_carver_shard_9"))));
+                        BuiltInRegistries.ITEM.get(Identifier.parse("alexsmobs:dimensional_carver_shard_9"))));
                 list.add(new ItemStack(
-                        BuiltInRegistries.ITEM.get(ResourceLocation.parse("alexsmobs:dimensional_carver_shard_10"))));
+                        BuiltInRegistries.ITEM.get(Identifier.parse("alexsmobs:dimensional_carver_shard_10"))));
             });
         }
         return DIMENSIONAL_CARVER_SHARDS;
@@ -126,7 +126,7 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
         float f1 = (float) Math.atan(mouseY / 40.0F);
         matrixstack.scale(scale, scale, scale);
         entity.setOnGround(false);
-        float partialTicks = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+        float partialTicks = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         Quaternionf quaternion = Axis.ZP.rotationDegrees(180.0F);
         Quaternionf quaternion1 = Axis.XP.rotationDegrees(20.0F);
         float partialTicksForRender = Minecraft.getInstance().isPaused() || entity instanceof EntityMimicOctopus ? 0
@@ -152,10 +152,10 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
             quaternion.mul(quaternion1);
         }
 
-        matrixstack.mulPose(quaternion);
-        matrixstack.mulPose(Axis.XP.rotationDegrees((float) (-xRot)));
-        matrixstack.mulPose(Axis.YP.rotationDegrees((float) yRot));
-        matrixstack.mulPose(Axis.ZP.rotationDegrees((float) zRot));
+        matrixstack.rotate(quaternion);
+        matrixstack.rotate(Axis.XP.rotationDegrees((float) (-xRot)));
+        matrixstack.rotate(Axis.YP.rotationDegrees((float) yRot));
+        matrixstack.rotate(Axis.ZP.rotationDegrees((float) zRot));
         EntityRenderDispatcher entityrenderdispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
         quaternion1.conjugate();
         entityrenderdispatcher.overrideCameraOrientation(quaternion1);
@@ -192,7 +192,7 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
         if (itemStackIn.getItem() == AMItemRegistry.SHIELD_OF_THE_DEEP.get()) {
             matrixStackIn.pushPose();
             matrixStackIn.translate(0.4F, -0.75F, 0.5F);
-            matrixStackIn.mulPose(Axis.YP.rotationDegrees(-180));
+            matrixStackIn.rotate(Axis.YP.rotationDegrees(-180));
             VertexConsumer vertexconsumer = ItemRenderer.getFoilBufferDirect(bufferIn,
                     RenderType.armorCutoutNoCull(SHIELD_OF_THE_DEEP_TEXTURE), false, itemStackIn.hasFoil());
             SHIELD_OF_THE_DEEP_MODEL.renderToBuffer(matrixStackIn, vertexconsumer, combinedLightIn, combinedOverlayIn, -1);
@@ -201,7 +201,7 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
         if (itemStackIn.getItem() == AMItemRegistry.MYSTERIOUS_WORM.get()) {
             matrixStackIn.pushPose();
             matrixStackIn.translate(0, -2F, 0);
-            matrixStackIn.mulPose(Axis.YP.rotationDegrees(-180));
+            matrixStackIn.rotate(Axis.YP.rotationDegrees(-180));
             MYTERIOUS_WORM_MODEL.animateStack(itemStackIn);
             MYTERIOUS_WORM_MODEL.renderToBuffer(matrixStackIn,
                     bufferIn.getBuffer(RenderType.entityCutoutNoCull(MYTERIOUS_WORM_TEXTURE)), combinedLightIn,
@@ -235,8 +235,8 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
                         matrixStackIn.translate(
                                 transformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND ? -0.3F : 0.3F, 0.0f, -0.5f);
                     }
-                    matrixStackIn.mulPose(Axis.YP
-                            .rotation(tick + Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false)));
+                    matrixStackIn.rotate(Axis.YP
+                            .rotation(tick + Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false)));
                 }
                 Minecraft.getInstance().getItemRenderer().renderStatic(
                         new ItemStack(AMItemRegistry.VINE_LASSO_HAND.get()), transformType, combinedLightIn,
@@ -269,7 +269,7 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
         if (itemStackIn.getItem() == AMBlockRegistry.TRANSMUTATION_TABLE.get().asItem()) {
             matrixStackIn.pushPose();
             matrixStackIn.translate(0.5F, 1.6F, 0.5F);
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(-180));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(-180));
             TRANSMUTATION_TABLE_MODEL.resetToDefaultPose();
             TRANSMUTATION_TABLE_MODEL.renderToBuffer(matrixStackIn,
                     bufferIn.getBuffer(RenderType.entityCutoutNoCull(TRANSMUTATION_TABLE_TEXTURE)), combinedLightIn,
@@ -285,14 +285,14 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
         }
         if (itemStackIn.getItem() == AMItemRegistry.SHATTERED_DIMENSIONAL_CARVER.get()) {
             matrixStackIn.translate(0.5F, 0.5f, 0.5f);
-            float f = tick + Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+            float f = tick + Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
             List<ItemStack> shards = getDimensionalCarverShards();
             matrixStackIn.pushPose();
             if (transformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND) {
                 matrixStackIn.translate(-0.2F, 0, 0);
                 matrixStackIn.scale(1.3F, 1.3F, 1.3F);
-                matrixStackIn.mulPose(Axis.YP.rotationDegrees(180));
-                matrixStackIn.mulPose(Axis.XP.rotationDegrees(60));
+                matrixStackIn.rotate(Axis.YP.rotationDegrees(180));
+                matrixStackIn.rotate(Axis.XP.rotationDegrees(60));
             }
             for (int i = 0; i < shards.size(); i++) {
                 matrixStackIn.pushPose();
@@ -330,7 +330,7 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
         if(itemStackIn.getItem() == AMBlockRegistry.END_PIRATE_ANCHOR.get().asItem()){
             matrixStackIn.pushPose();
             matrixStackIn.translate(1F, 0F, 0);
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(-180));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(-180));
             matrixStackIn.scale(0.75F, 0.75F, 0.75F);
             ANCHOR_MODEL.animateStack(itemStackIn);
             ANCHOR_MODEL.renderToBuffer(matrixStackIn,
@@ -341,7 +341,7 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
         if(itemStackIn.getItem() == AMBlockRegistry.END_PIRATE_ANCHOR_WINCH.get().asItem()){
             matrixStackIn.pushPose();
             matrixStackIn.translate(1, -1F, 0);
-            matrixStackIn.mulPose(Axis.YP.rotationDegrees(-180));
+            matrixStackIn.rotate(Axis.YP.rotationDegrees(-180));
             WINCH_MODEL.animateStack(itemStackIn);
             WINCH_MODEL.renderToBuffer(matrixStackIn,
                 bufferIn.getBuffer(RenderType.entityCutoutNoCull(WINCH_TEXTURE)),
@@ -350,7 +350,7 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
         }
         if(itemStackIn.getItem() == AMBlockRegistry.END_PIRATE_SHIP_WHEEL.get().asItem()){
             matrixStackIn.pushPose();
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(-90));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(-90));
             matrixStackIn.scale(0.8F, 0.8F, 0.8F);
             SHIP_WHEEL_MODEL.resetToDefaultPose();
             SHIP_WHEEL_MODEL.renderToBuffer(matrixStackIn,
@@ -367,12 +367,12 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
             if (level != null) {
                 if (ItemTabIcon.hasCustomEntityDisplay(itemStackIn)) {
                     CompoundTag tag = itemStackIn.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-                    flags = tag.getInt("DisplayMobFlags");
+                    flags = tag.getIntOr("DisplayMobFlags", 0);
                     String index = ItemTabIcon.getCustomDisplayEntityString(itemStackIn);
                     EntityType local = ItemTabIcon.getEntityType(tag);
                     scale = getScaleFor(local, mobIcons);
-                    if (tag.getFloat("DisplayMobScale") > 0) {
-                        scale = tag.getFloat("DisplayMobScale");
+                    if (tag.getFloatOr("DisplayMobScale", 0F) > 0) {
+                        scale = tag.getFloatOr("DisplayMobScale", 0F);
                     }
                     if (this.renderedEntites.get(index) == null && !blockedRenderEntities.contains(local)) {
                         try {
@@ -416,7 +416,7 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
             if (fakeEntity instanceof EntityCockroach) {
                 if (flags == 99) {
                     matrixStackIn.translate(0, 0.25F, 0);
-                    matrixStackIn.mulPose(Axis.XP.rotationDegrees(-80));
+                    matrixStackIn.rotate(Axis.XP.rotationDegrees(-80));
                     ((EntityCockroach) fakeEntity).setMaracas(true);
                 } else {
                     ((EntityCockroach) fakeEntity).setMaracas(false);
@@ -471,8 +471,8 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
                 double mouseY = mouseHelper.ypos() * (double) Minecraft.getInstance().getWindow().getGuiScaledHeight()
                         / (double) Minecraft.getInstance().getWindow().getGuiScaledHeight();
                 matrixStackIn.translate(0.5F, 0F, 0);
-                matrixStackIn.mulPose(Axis.XP.rotationDegrees(180F));
-                matrixStackIn.mulPose(Axis.YP.rotationDegrees(180F));
+                matrixStackIn.rotate(Axis.XP.rotationDegrees(180F));
+                matrixStackIn.rotate(Axis.YP.rotationDegrees(180F));
                 if (transformType != ItemDisplayContext.GUI) {
                     mouseX = 0;
                     mouseY = 0;

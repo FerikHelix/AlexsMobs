@@ -31,12 +31,12 @@ public class LayerRaccoonItem extends RenderLayer<EntityRaccoon, ModelRaccoon> {
         translateToHand(inHand, matrixStackIn);
         if(inHand){
             matrixStackIn.translate(0.2F, 0.4F, 0F);
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(90F * entitylivingbaseIn.washProgress * 0.2F));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(90F * entitylivingbaseIn.washProgress * 0.2F));
         }else {
             matrixStackIn.translate(0, 0.1F, -0.35F);
         }
-        matrixStackIn.mulPose(Axis.YP.rotationDegrees(-2.5F));
-        matrixStackIn.mulPose(Axis.XP.rotationDegrees(-90F));
+        matrixStackIn.rotate(Axis.YP.rotationDegrees(-2.5F));
+        matrixStackIn.rotate(Axis.XP.rotationDegrees(-90F));
         ItemInHandRenderer renderer = Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer();
         renderer.renderItem(entitylivingbaseIn, itemstack, ItemDisplayContext.GROUND, false, matrixStackIn, bufferIn, packedLightIn);
         matrixStackIn.popPose();

@@ -240,11 +240,11 @@ public class ModelUnderminerDwarf extends AdvancedEntityModel<EntityUnderminer> 
             case CROSSBOW_HOLD:
                 break;
             case SPYGLASS:
-                this.rightArm.rotateAngleX = Mth.clamp(this.head.rotateAngleX - 1.9198622F - (p_102876_.isCrouching() ? 0.2617994F : 0.0F), -2.4F, 3.3F);
+                this.rightArm.rotateAngleX = Math.clamp(this.head.rotateAngleX - 1.9198622F - (p_102876_.isCrouching() ? 0.2617994F : 0.0F), -2.4F, 3.3F);
                 this.rightArm.rotateAngleY = this.head.rotateAngleY - 0.2617994F;
                 break;
             case TOOT_HORN:
-                this.rightArm.rotateAngleX = Mth.clamp(this.head.rotateAngleX, -1.2F, 1.2F) - 1.4835298F;
+                this.rightArm.rotateAngleX = Math.clamp(this.head.rotateAngleX, -1.2F, 1.2F) - 1.4835298F;
                 this.rightArm.rotateAngleY = this.head.rotateAngleY - ((float)Math.PI / 6F);
         }
 
@@ -278,11 +278,11 @@ public class ModelUnderminerDwarf extends AdvancedEntityModel<EntityUnderminer> 
             case CROSSBOW_HOLD:
                 break;
             case SPYGLASS:
-                this.leftArm.rotateAngleX = Mth.clamp(this.head.rotateAngleX - 1.9198622F - (p_102879_.isCrouching() ? 0.2617994F : 0.0F), -2.4F, 3.3F);
+                this.leftArm.rotateAngleX = Math.clamp(this.head.rotateAngleX - 1.9198622F - (p_102879_.isCrouching() ? 0.2617994F : 0.0F), -2.4F, 3.3F);
                 this.leftArm.rotateAngleY = this.head.rotateAngleY + 0.2617994F;
                 break;
             case TOOT_HORN:
-                this.leftArm.rotateAngleX = Mth.clamp(this.head.rotateAngleX, -1.2F, 1.2F) - 1.4835298F;
+                this.leftArm.rotateAngleX = Math.clamp(this.head.rotateAngleX, -1.2F, 1.2F) - 1.4835298F;
                 this.leftArm.rotateAngleY = this.head.rotateAngleY + ((float)Math.PI / 6F);
         }
 

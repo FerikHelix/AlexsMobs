@@ -52,7 +52,7 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -75,7 +75,7 @@ import net.neoforged.neoforge.common.NeoForge;
 @OnlyIn(Dist.CLIENT)
 public class ClientEvents {
 
-    private static final ResourceLocation ROCKY_CHESTPLATE_TEXTURE = ResourceLocation.fromNamespaceAndPath("alexsmobs",
+    private static final Identifier ROCKY_CHESTPLATE_TEXTURE = Identifier.fromNamespaceAndPath("alexsmobs",
             "textures/armor/rocky_chestplate.png");
     private static final ModelRockyChestplateRolling ROCKY_CHESTPLATE_MODEL = new ModelRockyChestplateRolling();
 
@@ -104,7 +104,7 @@ public class ClientEvents {
             float endG = (float) (toColor >> 8 & 255) / 255.0F;
             float endB = (float) (toColor & 255) / 255.0F;
             float f = (float) (Math.cos(0.4F * (event.getEntityIn().tickCount
-                    + Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false))) + 1.0F) * 0.5F;
+                    + Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false))) + 1.0F) * 0.5F;
             float r = (endR - startR) * f + startR;
             float g = (endG - startG) * f + startG;
             float b = (endB - startB) * f + startB;
@@ -124,7 +124,7 @@ public class ClientEvents {
                 MobEffectInstance instance = Minecraft.getInstance().player.getEffect(AMEffectRegistry.POWER_DOWN);
                 EffectPowerDown powerDown = (EffectPowerDown) instance.getEffect();
                 int duration = instance.getDuration();
-                float partialTicks = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+                float partialTicks = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
                 float f = (Math.min(powerDown.getActiveTime(), duration) + partialTicks) * 0.1F;
                 event.setBrightness(0);
                 // Event allowed by default;
@@ -161,7 +161,7 @@ public class ClientEvents {
                 MobEffectInstance instance = Minecraft.getInstance().player.getEffect(AMEffectRegistry.POWER_DOWN);
                 EffectPowerDown powerDown = (EffectPowerDown) instance.getEffect().value();
                 int duration = instance.getDuration();
-                float partialTicks = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+                float partialTicks = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
                 float f = Math.min(20, (Math.min(powerDown.getActiveTime() + partialTicks, duration + partialTicks)))
                         * 0.05F;
                 event.setNearPlaneDistance(-8.0F);
@@ -191,9 +191,9 @@ public class ClientEvents {
                     event.getEntity().getItemBySlot(EquipmentSlot.CHEST).hasFoil());
             event.getPoseStack().translate(0.0D,
                     event.getEntity().getBbHeight() - event.getEntity().getBbHeight() * 0.5F, 0.0D);
-            event.getPoseStack().mulPose(Axis.YN.rotationDegrees(180F + yRot));
-            event.getPoseStack().mulPose(Axis.ZP.rotationDegrees(180.0F));
-            event.getPoseStack().mulPose(Axis.XP.rotationDegrees(100F * roll));
+            event.getPoseStack().rotate(Axis.YN.rotationDegrees(180F + yRot));
+            event.getPoseStack().rotate(Axis.ZP.rotationDegrees(180.0F));
+            event.getPoseStack().rotate(Axis.XP.rotationDegrees(100F * roll));
             ROCKY_CHESTPLATE_MODEL.setupAnim(event.getEntity(), limbSwing, limbSwingAmount,
                     event.getEntity().tickCount + event.getPartialTick(), 0, 0);
             ROCKY_CHESTPLATE_MODEL.renderToBuffer(event.getPoseStack(), vertexconsumer, event.getPackedLight(),
@@ -224,7 +224,7 @@ public class ClientEvents {
                         && event.getEntity().getBbWidth() > event.getEntity().getBbHeight()) {
             event.getPoseStack().pushPose();
             event.getPoseStack().translate(0.0D, event.getEntity().getBbHeight() + 0.1F, 0.0D);
-            event.getPoseStack().mulPose(Axis.ZP.rotationDegrees(180.0F));
+            event.getPoseStack().rotate(Axis.ZP.rotationDegrees(180.0F));
             event.getEntity().yBodyRotO = -event.getEntity().yBodyRotO;
             event.getEntity().yBodyRot = -event.getEntity().yBodyRot;
             event.getEntity().yHeadRotO = -event.getEntity().yHeadRotO;
@@ -232,7 +232,7 @@ public class ClientEvents {
         }
         if (event.getEntity().hasEffect(AMEffectRegistry.ENDER_FLU)) {
             event.getPoseStack().pushPose();
-            event.getPoseStack().mulPose(Axis.YP.rotationDegrees(
+            event.getPoseStack().rotate(Axis.YP.rotationDegrees(
                     (float) (Math.cos((double) event.getEntity().tickCount * 7F) * Math.PI * (double) 1.2F)));
             float vibrate = 0.05F;
             event.getPoseStack().translate((event.getEntity().getRandom().nextFloat() - 0.5F) * vibrate,
@@ -281,7 +281,7 @@ public class ClientEvents {
     @OnlyIn(Dist.CLIENT)
     public void onPoseHand(EventPosePlayerHand event) {
         LivingEntity player = (LivingEntity) event.getEntityIn();
-        float f = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+        float f = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         boolean leftHand = false;
         boolean usingLasso = player.isUsingItem() && player.getUseItem().is(AMItemRegistry.VINE_LASSO.get());
         if (player.getItemInHand(InteractionHand.MAIN_HAND).getItem() == AMItemRegistry.VINE_LASSO.get()) {
@@ -326,11 +326,11 @@ public class ClientEvents {
                     matrixStackIn.scale(0.5F, 0.5F, 0.5F);
                     matrixStackIn.translate(leftHand ? -falconry.getHandOffset() : falconry.getHandOffset(), -0.6F,
                             -1F);
-                    matrixStackIn.mulPose(Axis.YP.rotationDegrees(yaw));
+                    matrixStackIn.rotate(Axis.YP.rotationDegrees(yaw));
                     if (leftHand) {
-                        matrixStackIn.mulPose(Axis.YP.rotationDegrees(90));
+                        matrixStackIn.rotate(Axis.YP.rotationDegrees(90));
                     } else {
-                        matrixStackIn.mulPose(Axis.YN.rotationDegrees(90));
+                        matrixStackIn.rotate(Axis.YN.rotationDegrees(90));
                     }
                     renderEntity(entity, 0, 0, 0, 0, event.getPartialTick(), matrixStackIn,
                             event.getMultiBufferSource(), event.getPackedLight());
@@ -424,7 +424,7 @@ public class ClientEvents {
                             && Minecraft.getInstance().player
                                     .getEyeHeight() < Minecraft.getInstance().player.getBbHeight() * 0.45F) {
                         Minecraft.getInstance().gameRenderer
-                                .loadEffect(ResourceLocation.withDefaultNamespace("shaders/post/flip.json"));
+                                .loadEffect(Identifier.withDefaultNamespace("shaders/post/flip.json"));
                     } else if (Minecraft.getInstance().gameRenderer.currentEffect() != null
                             && Minecraft.getInstance().gameRenderer.currentEffect().getName()
                                     .equals("minecraft:shaders/post/flip.json")) {
@@ -475,7 +475,7 @@ public class ClientEvents {
         if (Minecraft.getInstance().player.getEffect(AMEffectRegistry.EARTHQUAKE) != null
                 && !Minecraft.getInstance().isPaused()) {
             int duration = Minecraft.getInstance().player.getEffect(AMEffectRegistry.EARTHQUAKE).getDuration();
-            float f = (Math.min(10, duration) + Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false))
+            float f = (Math.min(10, duration) + Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false))
                     * 0.1F;
             float intensity = (float) (f * Minecraft.getInstance().options.screenEffectScale().get());
             RandomSource rng = Minecraft.getInstance().player.getRandom();

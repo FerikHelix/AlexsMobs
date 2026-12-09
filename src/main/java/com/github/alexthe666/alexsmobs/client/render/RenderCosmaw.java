@@ -11,13 +11,13 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 public class RenderCosmaw extends MobRenderer<EntityCosmaw, ModelCosmaw> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.parse("alexsmobs:textures/entity/cosmaw.png");
-    private static final ResourceLocation TEXTURE_GLOW = ResourceLocation.parse("alexsmobs:textures/entity/cosmaw_glow.png");
+    private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/cosmaw.png");
+    private static final Identifier TEXTURE_GLOW = Identifier.parse("alexsmobs:textures/entity/cosmaw_glow.png");
 
     public RenderCosmaw(EntityRendererProvider.Context renderManagerIn) {
         super(renderManagerIn, new ModelCosmaw(), 0.9F);
@@ -29,7 +29,7 @@ public class RenderCosmaw extends MobRenderer<EntityCosmaw, ModelCosmaw> {
         matrixStackIn.translate(0, -0.5F, 0);
     }
 
-    public ResourceLocation getTextureLocation(EntityCosmaw entity) {
+    public Identifier getTextureLocation(EntityCosmaw entity) {
         return TEXTURE;
     }
 
@@ -44,9 +44,9 @@ public class RenderCosmaw extends MobRenderer<EntityCosmaw, ModelCosmaw> {
             matrixStackIn.pushPose();
             translateToHand(matrixStackIn);
             matrixStackIn.translate(-0.0, 0.1F, -1.35F);
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(-45F));
-            matrixStackIn.mulPose(Axis.YP.rotationDegrees(-180F));
-            matrixStackIn.mulPose(Axis.ZP.rotationDegrees(135F));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(-45F));
+            matrixStackIn.rotate(Axis.YP.rotationDegrees(-180F));
+            matrixStackIn.rotate(Axis.ZP.rotationDegrees(135F));
             matrixStackIn.scale(2, 2, 2);
             ItemInHandRenderer renderer = Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer();
             renderer.renderItem(entitylivingbaseIn, itemstack, ItemDisplayContext.GROUND, false, matrixStackIn, bufferIn, packedLightIn);

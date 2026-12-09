@@ -47,10 +47,10 @@ public class TileEntityTerrapinEgg extends BlockEntity {
     protected void loadAdditional(CompoundTag compound, net.minecraft.core.HolderLookup.Provider registries) {
         super.loadAdditional(compound, registries);
         if(compound.contains("Parent1Data")){
-            this.parent1 = new ParentData(compound.getCompound("Parent1Data"));
+            this.parent1 = new ParentData(compound.getCompoundOrEmpty("Parent1Data"));
         }
         if(compound.contains("Parent2Data")){
-            this.parent2 = new ParentData(compound.getCompound("Parent2Data"));
+            this.parent2 = new ParentData(compound.getCompoundOrEmpty("Parent2Data"));
         }
     }
 
@@ -87,12 +87,12 @@ public class TileEntityTerrapinEgg extends BlockEntity {
         }
 
         public ParentData(CompoundTag tag){
-            this(TerrapinTypes.values()[Mth.clamp(tag.getInt("TerrapinType"), 0, TerrapinTypes.values().length - 1)],
-                    tag.getInt("ShellType"),
-                    tag.getInt("SkinType"),
-                    tag.getInt("TurtleColor"),
-                    tag.getInt("ShellColor"),
-                    tag.getInt("SkinColor")
+            this(TerrapinTypes.values()[Math.clamp(tag.getIntOr("TerrapinType", 0), 0, TerrapinTypes.values().length - 1)],
+                    tag.getIntOr("ShellType", 0),
+                    tag.getIntOr("SkinType", 0),
+                    tag.getIntOr("TurtleColor", 0),
+                    tag.getIntOr("ShellColor", 0),
+                    tag.getIntOr("SkinColor", 0)
                     );
         }
 

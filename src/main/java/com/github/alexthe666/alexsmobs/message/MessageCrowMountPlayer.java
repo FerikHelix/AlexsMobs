@@ -5,13 +5,13 @@ import com.github.alexthe666.alexsmobs.entity.EntityCrow;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public class MessageCrowMountPlayer implements CustomPacketPayload {
-    public static final CustomPacketPayload.Type<MessageCrowMountPlayer> TYPE = new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(AlexsMobs.MODID, "crow_mount_player"));
+    public static final CustomPacketPayload.Type<MessageCrowMountPlayer> TYPE = new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath(AlexsMobs.MODID, "crow_mount_player"));
     public static final StreamCodec<FriendlyByteBuf, MessageCrowMountPlayer> CODEC = StreamCodec.ofMember(MessageCrowMountPlayer::write, MessageCrowMountPlayer::read);
 
     public int rider;

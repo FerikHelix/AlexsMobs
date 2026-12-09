@@ -39,8 +39,8 @@ public class LayerKangarooBaby extends RenderLayer<EntityKangaroo, ModelKangaroo
                     translateToPouch(matrixStackIn);
                     matrixStackIn.translate(0, 1.12F, -0.3F);
                     ModelKangaroo.renderOnlyHead = true;
-                    matrixStackIn.mulPose(Axis.ZP.rotationDegrees(180F));
-                    matrixStackIn.mulPose(Axis.YP.rotationDegrees(riderRot + 180F));
+                    matrixStackIn.rotate(Axis.ZP.rotationDegrees(180F));
+                    matrixStackIn.rotate(Axis.YP.rotationDegrees(riderRot + 180F));
                     renderEntity(passenger, 0, 0, 0, 0, partialTicks, matrixStackIn, bufferIn, packedLightIn);
                     ModelKangaroo.renderOnlyHead = false;
                     matrixStackIn.popPose();

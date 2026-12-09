@@ -26,11 +26,11 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
-import net.minecraft.world.entity.ai.goal.TryFindWaterGoal;
+import net.minecraft.world.entity.ai.goal.TryFindLiquidGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
 import net.minecraft.world.entity.animal.Bucketable;
-import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.world.entity.animal.fish.WaterAnimal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
@@ -94,7 +94,7 @@ public class EntityTriops extends WaterAnimal implements ITargetsDroppedItems, B
         super.registerGoals();
         this.goalSelector.addGoal(0, new BreedGoal());
         this.goalSelector.addGoal(1, new LayEggGoal());
-        this.goalSelector.addGoal(2, new TryFindWaterGoal(this));
+        this.goalSelector.addGoal(2, new TryFindLiquidGoal(this));
         this.goalSelector.addGoal(3, new PanicGoal(this, 1D));
         this.goalSelector.addGoal(4, new AnimalAISwimBottom(this, 1F, 7));
         this.targetSelector.addGoal(1, new CreatureAITargetItems(this, false, 10));
@@ -114,7 +114,7 @@ public class EntityTriops extends WaterAnimal implements ITargetsDroppedItems, B
     }
 
     public void travel(Vec3 travelVector) {
-        if (this.isEffectiveAi() && this.isInWaterOrBubble()) {
+        if (this.isEffectiveAi() && this.isInWater()) {
             this.moveRelative(this.getSpeed(), travelVector);
             this.move(MoverType.SELF, this.getDeltaMovement());
             this.setDeltaMovement(this.getDeltaMovement().multiply(0.9D, 0.8D, 0.9D));
@@ -165,7 +165,7 @@ public class EntityTriops extends WaterAnimal implements ITargetsDroppedItems, B
 
 
     protected void handleAirSupply(int i) {
-        if (this.isAlive() && !this.isInWaterOrBubble()) {
+        if (this.isAlive() && !this.isInWater()) {
             this.setAirSupply(i - 1);
             if (this.getAirSupply() == -20) {
                 this.setAirSupply(0);
@@ -208,12 +208,12 @@ public class EntityTriops extends WaterAnimal implements ITargetsDroppedItems, B
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setFromBucket(compound.getBoolean("FromBucket"));
-        this.fedCarrot = compound.getBoolean("FedCarrot");
-        this.pregnant = compound.getBoolean("Pregnant");
-        this.breedCooldown = compound.getInt("BreedCooldown");
-        this.setTriopsScale(compound.getFloat("TriopsScale"));
-        this.setBabyAge(compound.getInt("BabyAge"));
+        this.setFromBucket(compound.getBooleanOr("FromBucket", false));
+        this.fedCarrot = compound.getBooleanOr("FedCarrot", false);
+        this.pregnant = compound.getBooleanOr("Pregnant", false);
+        this.breedCooldown = compound.getIntOr("BreedCooldown", 0);
+        this.setTriopsScale(compound.getFloatOr("TriopsScale", 0F));
+        this.setBabyAge(compound.getIntOr("BabyAge", 0));
     }
 
     public static AttributeSupplier.Builder bakeAttributes() {
@@ -221,7 +221,7 @@ public class EntityTriops extends WaterAnimal implements ITargetsDroppedItems, B
     }
 
     @Nullable
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, EntitySpawnReason reason, @Nullable SpawnGroupData spawnDataIn) {
         this.setTriopsScale(0.9F + random.nextFloat() * 0.2F);
         return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
     }
@@ -235,7 +235,7 @@ public class EntityTriops extends WaterAnimal implements ITargetsDroppedItems, B
         this.prevSwimRot = swimRot;
         this.prevTail1Yaw = tail1Yaw;
         this.prevTail2Yaw = tail2Yaw;
-        final boolean onLand = !this.isInWaterOrBubble() && this.onGround();
+        final boolean onLand = !this.isInWater() && this.onGround();
         this.setXRot((float) -((float) this.getDeltaMovement().y * 2.2F * Mth.RAD_TO_DEG));
         if (onLand && onLandProgress < 5F) {
             onLandProgress++;
@@ -285,7 +285,7 @@ public class EntityTriops extends WaterAnimal implements ITargetsDroppedItems, B
             this.gameEvent(GameEvent.EAT);
             this.playSound(SoundEvents.CAT_EAT, this.getVoicePitch(), this.getSoundVolume());
             this.heal(5);
-            if (!this.level().isClientSide) {
+            if (!this.level().isClientSide()) {
                 if (breedCooldown == 0 && !fedCarrot) {
                     this.fedCarrot = true;
                     this.level().broadcastEntityEvent(this, (byte) 67);
@@ -305,7 +305,7 @@ public class EntityTriops extends WaterAnimal implements ITargetsDroppedItems, B
             this.playSound(SoundEvents.CAT_EAT, this.getVoicePitch(), this.getSoundVolume());
             this.heal(5);
             if (itemstack.is(AMTagRegistry.TRIOPS_BREEDABLES)) {
-                if (!this.level().isClientSide) {
+                if (!this.level().isClientSide()) {
                     if (breedCooldown == 0) {
                         this.level().broadcastEntityEvent(this, (byte) 67);
                     }
@@ -318,7 +318,7 @@ public class EntityTriops extends WaterAnimal implements ITargetsDroppedItems, B
     }
 
     public boolean isSearchingForMate() {
-        return this.isAlive() && this.isInWaterOrBubble() && this.fedCarrot && this.breedCooldown <= 0;
+        return this.isAlive() && this.isInWater() && this.fedCarrot && this.breedCooldown <= 0;
     }
 
     @Override
@@ -336,7 +336,7 @@ public class EntityTriops extends WaterAnimal implements ITargetsDroppedItems, B
     @Override
     public void loadFromBucketTag(@Nonnull CompoundTag compound) {
         if (compound.contains("TriopsTag")) {
-            this.readAdditionalSaveData(compound.getCompound("TriopsTag"));
+            this.readAdditionalSaveData(compound.getCompoundOrEmpty("TriopsTag"));
         }
         this.setAirSupply(2000);
     }
@@ -371,7 +371,7 @@ public class EntityTriops extends WaterAnimal implements ITargetsDroppedItems, B
 
         @Override
         public boolean canUse() {
-            if (!EntityTriops.this.isInWaterOrBubble() || !EntityTriops.this.fedCarrot || EntityTriops.this.breedCooldown > 0 || EntityTriops.this.breedWith != null) {
+            if (!EntityTriops.this.isInWater() || !EntityTriops.this.fedCarrot || EntityTriops.this.breedCooldown > 0 || EntityTriops.this.breedWith != null) {
                 return false;
             }
             if (executionCooldown > 0) {
@@ -454,7 +454,7 @@ public class EntityTriops extends WaterAnimal implements ITargetsDroppedItems, B
         public BlockPos getEggLayPos() {
             for (int i = 0; i < 10; i++) {
                 BlockPos offset = EntityTriops.this.blockPosition().offset(EntityTriops.this.getRandom().nextInt(10) - 5, 10, EntityTriops.this.getRandom().nextInt(10) - 5);
-                while (level().getBlockState(offset.below()).isAir() && offset.getY() > EntityTriops.this.level().getMinBuildHeight()) {
+                while (level().getBlockState(offset.below()).isAir() && offset.getY() > EntityTriops.this.level().getMinY()) {
                     offset = offset.below();
                 }
                 if (isValidPos(offset)) {

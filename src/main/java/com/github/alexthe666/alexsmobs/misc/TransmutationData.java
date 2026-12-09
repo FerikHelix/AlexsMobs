@@ -87,13 +87,13 @@ public class TransmutationData {
     public static TransmutationData fromNBT(CompoundTag compound, HolderLookup.Provider registries){
         TransmutationData data = new TransmutationData();
         if (compound.contains("TransmutationData")) {
-            ListTag listtag = compound.getList("TransmutationData", 10);
+            ListTag listtag = compound.getListOrEmpty("TransmutationData");
             for (int i = 0; i < listtag.size(); ++i) {
                 CompoundTag innerTag = listtag.getCompound(i);
                 try{
-                    ItemStack from = ItemStack.parseOptional(registries, innerTag.getCompound("Item"));
+                    ItemStack from = ItemStack.parseOptional(registries, innerTag.getCompoundOrEmpty("Item"));
                     if(!from.isEmpty()){
-                        data.putWeight(from, innerTag.getDouble("Weight"));
+                        data.putWeight(from, innerTag.getDoubleOr("Weight", 0D));
                     }
                 }catch (Exception e){
                     e.printStackTrace();

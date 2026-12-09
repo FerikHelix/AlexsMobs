@@ -97,12 +97,12 @@ public class EntityAnaconda extends Animal implements ISemiAquatic {
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 40.0D).add(Attributes.MOVEMENT_SPEED, 0.15F);
     }
 
-    public static boolean canAnacondaSpawn(EntityType type, LevelAccessor worldIn, MobSpawnType reason, BlockPos pos, RandomSource randomIn) {
+    public static boolean canAnacondaSpawn(EntityType type, LevelAccessor worldIn, EntitySpawnReason reason, BlockPos pos, RandomSource randomIn) {
         final boolean spawnBlock = worldIn.getBlockState(pos.below()).is(AMTagRegistry.ANACONDA_SPAWNS);
         return spawnBlock && pos.getY() < worldIn.getSeaLevel() + 4;
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.anacondaSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
@@ -154,20 +154,20 @@ public class EntityAnaconda extends Animal implements ISemiAquatic {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        if (compound.hasUUID("ChildUUID")) {
-            this.setChildId(compound.getUUID("ChildUUID"));
+        if (compound.contains("ChildUUID")) {
+            this.setChildId(compound.getIntArray("ChildUUID").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null));
         }
-        feedings = compound.getInt("Feedings");
-        this.setSheddingTime(compound.getInt("ShedTime"));
-        this.setYellow(compound.getBoolean("Yellow"));
-        shedCooldown = compound.getInt("ShedCooldown");
-        passiveFor = compound.getInt("PassiveFor");
+        feedings = compound.getIntOr("Feedings", 0);
+        this.setSheddingTime(compound.getIntOr("ShedTime", 0));
+        this.setYellow(compound.getBooleanOr("Yellow", false));
+        shedCooldown = compound.getIntOr("ShedCooldown", 0);
+        passiveFor = compound.getIntOr("PassiveFor", 0);
     }
 
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         if (this.getChildId() != null) {
-            compound.putUUID("ChildUUID", this.getChildId());
+            compound.putIntArray("ChildUUID", net.minecraft.core.UUIDUtil.uuidToIntArray(this.getChildId()));
         }
         compound.putInt("Feedings", feedings);
         compound.putInt("ShedTime", getSheddingTime());
@@ -235,7 +235,7 @@ public class EntityAnaconda extends Animal implements ISemiAquatic {
 
     public Entity getChild() {
         UUID id = getChildId();
-        if (id != null && !level().isClientSide) {
+        if (id != null && !level().isClientSide()) {
             return ((ServerLevel) level()).getEntity(id);
         }
         return null;
@@ -277,10 +277,10 @@ public class EntityAnaconda extends Animal implements ISemiAquatic {
         }
 
         this.yBodyRot = this.getYRot();
-        this.yHeadRot = Mth.clamp(this.yHeadRot, this.yBodyRot - 70, this.yBodyRot + 70);
+        this.yHeadRot = Math.clamp(this.yHeadRot, this.yBodyRot - 70, this.yBodyRot + 70);
 
         if (this.isStrangling()) {
-            if (!level().isClientSide && this.getTarget() != null && this.getTarget().isAlive()) {
+            if (!level().isClientSide() && this.getTarget() != null && this.getTarget().isAlive()) {
                 this.setXRot(0);
                 final LivingEntity target = this.getTarget();
                 final float radius = this.getTarget().getBbWidth() * -0.5F;
@@ -296,7 +296,7 @@ public class EntityAnaconda extends Animal implements ISemiAquatic {
                     target.setDeltaMovement(Vec3.ZERO);
                 }
                 if (strangleTimer >= 40 && strangleTimer % 20 == 0) {
-                    final double health = Mth.clamp(this.getTarget().getMaxHealth(), 4, 50);
+                    final double health = Math.clamp(this.getTarget().getMaxHealth(), 4, 50);
                     this.getTarget().hurt(this.damageSources().mobAttack(this), (float) Math.max(4F, 0.25F * health));
                 }
                 if (this.getTarget() == null || !this.getTarget().isAlive()) {
@@ -321,7 +321,7 @@ public class EntityAnaconda extends Animal implements ISemiAquatic {
         }
         this.ringBuffer[this.ringBufferIndex] = this.getYRot();
 
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             final int segments = 7;
             final Entity child = getChild();
             if (child == null) {
@@ -468,7 +468,7 @@ public class EntityAnaconda extends Animal implements ISemiAquatic {
 
     private float calcPartRotation(int i) {
         final float f = 1 - (this.strangleProgress * 0.2F);
-        final float strangleIntensity = (float) (Mth.clamp(strangleTimer * 3, 0, 100F) * (1.0F + 0.2F * Math.sin(0.15F * strangleTimer)));
+        final float strangleIntensity = (float) (Math.clamp(strangleTimer * 3, 0, 100F) * (1.0F + 0.2F * Math.sin(0.15F * strangleTimer)));
         return (float) (40 * -Math.sin(this.walkDist * 3 - (i))) * f + this.strangleProgress * 0.2F * i * strangleIntensity;
     }
 
@@ -476,7 +476,7 @@ public class EntityAnaconda extends Animal implements ISemiAquatic {
     public ItemEntity spawnItemAtOffset(ItemStack stack, float f, float f1) {
         if (stack.isEmpty()) {
             return null;
-        } else if (this.level().isClientSide) {
+        } else if (this.level().isClientSide()) {
             return null;
         } else {
             final Vec3 vec = new Vec3(0, 0, f).yRot(-f * Mth.DEG_TO_RAD);
@@ -564,7 +564,7 @@ public class EntityAnaconda extends Animal implements ISemiAquatic {
     }
 
     @Nullable
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, EntitySpawnReason reason, @Nullable SpawnGroupData spawnDataIn) {
         this.setYellow(random.nextBoolean());
         return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
     }

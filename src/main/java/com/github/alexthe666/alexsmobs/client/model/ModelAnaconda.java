@@ -74,7 +74,7 @@ public class ModelAnaconda<T extends LivingEntity> extends AdvancedEntityModel<T
             this.walk(jaw, 0.7F, 0.4F, true, 1F, -0.05F, ageInTicks, strangle * 0.2F);
         }else if(entity instanceof EntityAnacondaPart){ //body
             EntityAnacondaPart partEntity = (EntityAnacondaPart)entity;
-            //int i = Mth.clamp(partEntity.getBodyIndex(), 0 , 6);
+            //int i = Math.clamp(partEntity.getBodyIndex(), 0 , 6);
             float f = 1.01F;
             if(partEntity.getBodyIndex() % 2 == 1){
                 f = 1.0F;

@@ -4,7 +4,7 @@ import com.github.alexthe666.alexsmobs.AlexsMobs;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -25,7 +25,7 @@ public class ItemTabIcon extends ItemInventoryOnly {
 
     public static String getCustomDisplayEntityString(ItemStack stack) {
         return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag()
-                .getString("DisplayEntityType");
+                .getStringOr("DisplayEntityType", "");
     }
 
     @Override
@@ -36,8 +36,8 @@ public class ItemTabIcon extends ItemInventoryOnly {
     @Nullable
     public static EntityType getEntityType(@Nullable CompoundTag tag) {
         if (tag != null && tag.contains("DisplayEntityType")) {
-            String entityType = tag.getString("DisplayEntityType");
-            return BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.tryParse(entityType));
+            String entityType = tag.getStringOr("DisplayEntityType", "");
+            return BuiltInRegistries.ENTITY_TYPE.get(Identifier.tryParse(entityType));
         }
         return null;
     }

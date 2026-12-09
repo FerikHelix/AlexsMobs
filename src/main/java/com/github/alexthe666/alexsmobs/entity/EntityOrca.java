@@ -83,7 +83,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
         return !this.isTame();
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.orcaSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
@@ -145,7 +145,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
 
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new BreathAirGoal(this));
-        this.goalSelector.addGoal(1, new TryFindWaterGoal(this));
+        this.goalSelector.addGoal(1, new TryFindLiquidGoal(this));
         this.goalSelector.addGoal(2, new EntityOrca.SwimWithPlayerGoal(this, 4.0D));
         this.goalSelector.addGoal(4, new RandomSwimmingGoal(this, 1.0D, 10));
         this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
@@ -199,7 +199,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
             return;
         }
         boolean flag = false;
-        if (!this.level().isClientSide && this.blockBreakCounter == 0) {
+        if (!this.level().isClientSide() && this.blockBreakCounter == 0) {
             for (int a = (int) Math.round(this.getBoundingBox().minX); a <= (int) Math.round(this.getBoundingBox().maxX); a++) {
                 for (int b = (int) Math.round(this.getBoundingBox().minY) - 1; (b <= (int) Math.round(this.getBoundingBox().maxY) + 1) && (b <= 127); b++) {
                     for (int c = (int) Math.round(this.getBoundingBox().minZ); c <= (int) Math.round(this.getBoundingBox().maxZ); c++) {
@@ -255,7 +255,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
                 }
             }
 
-            if (this.level().isClientSide && this.isInWater() && this.getDeltaMovement().lengthSqr() > 0.03D) {
+            if (this.level().isClientSide() && this.isInWater() && this.getDeltaMovement().lengthSqr() > 0.03D) {
                 Vec3 vector3d = this.getViewVector(0.0F);
                 final float yRotRad = this.getYRot() * Mth.DEG_TO_RAD;
                 final float f = Mth.cos(yRotRad) * 0.9F;
@@ -294,7 +294,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
                 }
                 final float yRotRad = this.getYRot() * Mth.DEG_TO_RAD;
                 attackTarget.knockback(1F, Mth.sin(yRotRad), -Mth.cos(yRotRad));
-                float knockbackResist = (float) Mth.clamp((1.0D - this.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)), 0, 1);
+                float knockbackResist = (float) Math.clamp((1.0D - this.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)), 0, 1);
                 this.getTarget().setDeltaMovement(this.getTarget().getDeltaMovement().add(0, knockbackResist * 0.4F, 0));
 
             }
@@ -316,7 +316,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
     }
 
     public boolean doHurtTarget(Entity entityIn) {
-        if(this.isInWaterOrBubble() && random.nextBoolean()){
+        if(this.isInWater() && random.nextBoolean()){
             this.setAnimation(ANIMATION_TAILSWING);
         }else{
             this.setAnimation(ANIMATION_BITE);
@@ -364,7 +364,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
     }
 
     @Nullable
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, EntitySpawnReason
             reason, @Nullable SpawnGroupData spawnDataIn, @Nullable CompoundTag dataTag) {
         this.setAirSupply(this.getMaxAirSupply());
         this.setVariant(determineVariant(this.blockPosition()));
@@ -400,8 +400,8 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setMoistness(compound.getInt("Moistness"));
-        this.setVariant(compound.getInt("Variant"));
+        this.setMoistness(compound.getIntOr("Moistness", 0));
+        this.setVariant(compound.getIntOr("Variant", 0));
     }
 
     public void onJumpHit(LivingEntity entityIn) {
@@ -412,7 +412,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
         }
     }
 
-    public static boolean canOrcaSpawn(EntityType<EntityOrca> p_223364_0_, LevelAccessor p_223364_1_, MobSpawnType reason, BlockPos p_223364_3_, RandomSource p_223364_4_) {
+    public static boolean canOrcaSpawn(EntityType<EntityOrca> p_223364_0_, LevelAccessor p_223364_1_, EntitySpawnReason reason, BlockPos p_223364_3_, RandomSource p_223364_4_) {
         if (p_223364_3_.getY() > 45 && p_223364_3_.getY() < p_223364_1_.getSeaLevel()) {
             return p_223364_1_.getFluidState(p_223364_3_).is(FluidTags.WATER);
         } else {
@@ -460,7 +460,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
                 this.dolphin.getNavigation().moveTo(this.targetPlayer, this.speed);
             }
 
-            if (this.targetPlayer.isSwimming() && this.targetPlayer.level().random.nextInt(6) == 0) {
+            if (this.targetPlayer.isSwimming() && this.targetPlayer.level().getRandom().nextInt(6) == 0) {
                 this.targetPlayer.addEffect(new MobEffectInstance(AMEffectRegistry.ORCAS_MIGHT, 1000));
             }
         }
@@ -495,7 +495,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
                     if (this.dolphin.isInWater()) {
                         this.dolphin.setSpeed(f1 * 0.02F);
                         float f2 = -((float) (Mth.atan2(d1, Mth.sqrt((float) (d0 * d0 + d2 * d2))) * (double) Mth.RAD_TO_DEG));
-                        f2 = Mth.clamp(Mth.wrapDegrees(f2), -85.0F, 85.0F);
+                        f2 = Math.clamp(Mth.wrapDegrees(f2), -85.0F, 85.0F);
                         this.dolphin.setXRot(this.rotlerp(this.dolphin.getXRot(), f2, 5.0F));
                         final float xRotRad = this.dolphin.getXRot() * Mth.DEG_TO_RAD;
                         final float f3 = Mth.cos(xRotRad);

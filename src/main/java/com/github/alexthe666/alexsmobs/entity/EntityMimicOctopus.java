@@ -117,7 +117,7 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 16D).add(Attributes.ARMOR, 0.0D).add(Attributes.ATTACK_DAMAGE, 2.0D).add(Attributes.MOVEMENT_SPEED, 0.2F);
     }
 
-    public static boolean canMimicOctopusSpawn(EntityType<? extends Animal> animal, LevelAccessor worldIn, MobSpawnType reason, BlockPos pos, RandomSource random) {
+    public static boolean canMimicOctopusSpawn(EntityType<? extends Animal> animal, LevelAccessor worldIn, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
         BlockPos downPos = pos;
         while (downPos.getY() > 1 && !worldIn.getFluidState(downPos).isEmpty()) {
             downPos = downPos.below();
@@ -155,12 +155,12 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
         return worldIn.isUnobstructed(this);
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.mimicOctopusSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
     @Nullable
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, EntitySpawnReason reason, @Nullable SpawnGroupData spawnDataIn) {
         this.entityData.set(PREV_MIMIC_ORDINAL, 0);
         this.setMimickedBlock(null);
         this.setMimicState(MimicState.OVERLAY);
@@ -169,26 +169,26 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.entityData.set(MIMIC_ORDINAL, compound.getInt("MimicState"));
-        this.setUpgraded(compound.getBoolean("Upgraded"));
-        this.setOrderedToSit(compound.getBoolean("Sitting"));
-        this.setStopChange(compound.getBoolean("StopChange"));
-        this.setCommand(compound.getInt("OctoCommand"));
-        this.setMoistness(compound.getInt("Moistness"));
-        this.setFromBucket(compound.getBoolean("FromBucket"));
+        this.entityData.set(MIMIC_ORDINAL, compound.getIntOr("MimicState", 0));
+        this.setUpgraded(compound.getBooleanOr("Upgraded", false));
+        this.setOrderedToSit(compound.getBooleanOr("Sitting", false));
+        this.setStopChange(compound.getBooleanOr("StopChange", false));
+        this.setCommand(compound.getIntOr("OctoCommand", 0));
+        this.setMoistness(compound.getIntOr("Moistness", 0));
+        this.setFromBucket(compound.getBooleanOr("FromBucket", false));
         BlockState blockstate = null;
-        if (compound.contains("MimickedBlockState", 10)) {
-            blockstate = NbtUtils.readBlockState(this.level().holderLookup(Registries.BLOCK), compound.getCompound("MimickedBlockState"));
+        if (compound.contains("MimickedBlockState")) {
+            blockstate = NbtUtils.readBlockState(this.level().holderLookup(Registries.BLOCK), compound.getCompoundOrEmpty("MimickedBlockState"));
             if (blockstate.isAir()) {
                 blockstate = null;
             }
         }
         this.setMimickedBlock(blockstate);
-        this.camoCooldown = compound.getInt("CamoCooldown");
-        this.mimicCooldown = compound.getInt("MimicCooldown");
-        this.stopMimicCooldown = compound.getInt("StopMimicCooldown");
-        this.fishFeedings = compound.getInt("FishFeedings");
-        this.mimicreamFeedings = compound.getInt("MimicreamFeedings");
+        this.camoCooldown = compound.getIntOr("CamoCooldown", 0);
+        this.mimicCooldown = compound.getIntOr("MimicCooldown", 0);
+        this.stopMimicCooldown = compound.getIntOr("StopMimicCooldown", 0);
+        this.fishFeedings = compound.getIntOr("FishFeedings", 0);
+        this.mimicreamFeedings = compound.getIntOr("MimicreamFeedings", 0);
     }
 
     public void addAdditionalSaveData(CompoundTag compound) {
@@ -238,13 +238,13 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
     public void loadFromBucketTag(@Nonnull CompoundTag compound) {
         Bucketable.loadDefaultDataFromBucketTag(this, compound);
         if (compound.contains("MimicOctopusData")) {
-            this.readAdditionalSaveData(compound.getCompound("MimicOctopusData"));
+            this.readAdditionalSaveData(compound.getCompoundOrEmpty("MimicOctopusData"));
         }
         this.setMoistness(60000);
     }
 
     protected float getJumpPower() {
-        return super.getJumpPower() * (this.isInWaterOrBubble() ? 1.3F : 1F);
+        return super.getJumpPower() * (this.isInWater() ? 1.3F : 1F);
     }
 
     @Override
@@ -497,7 +497,7 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
         }
 
         BlockPos pos = AMBlockPos.fromCoords(this.getX(), this.getEyeY() - 1F, this.getZ());
-        boolean ground = level().getBlockState(pos).isFaceSturdy(level(), pos, Direction.UP) && this.getMimicState() != MimicState.GUARDIAN || !this.isInWaterOrBubble() || this.isSitting();
+        boolean ground = level().getBlockState(pos).isFaceSturdy(level(), pos, Direction.UP) && this.getMimicState() != MimicState.GUARDIAN || !this.isInWater() || this.isSitting();
         this.prevTransProgress = transProgress;
         this.prevColorShiftProgress = colorShiftProgress;
         this.prevGroundProgress = groundProgress;
@@ -526,7 +526,7 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
         if (!isSitting() && sitProgress > 0F) {
             sitProgress -= 0.5F;
         }
-        if (this.isInWaterOrBubble()) {
+        if (this.isInWater()) {
             float f2 = (float) -((float) this.getDeltaMovement().y * 3 * (double) Mth.RAD_TO_DEG);
             this.setXRot(f2);
         }
@@ -562,7 +562,7 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
             this.setMimickedBlock(null);
             stopMimicCooldown = -1;
         }
-        if (this.level().isClientSide && exclaimTime > 0) {
+        if (this.level().isClientSide() && exclaimTime > 0) {
             exclaimTime--;
             if (exclaimTime == 0) {
                 Entity e = level().getEntity(this.entityData.get(LAST_SCARED_MOB_ID));
@@ -580,7 +580,7 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
                 ++this.guardianLaserTime;
             }
             LivingEntity livingentity = this.getGuardianLaser();
-            if (livingentity != null && this.isInWaterOrBubble()) {
+            if (livingentity != null && this.isInWater()) {
                 this.getLookControl().setLookAt(livingentity, 90.0F, 90.0F);
                 this.getLookControl().tick();
                 double d5 = this.getLaserAttackAnimationScale(0.0F);
@@ -603,7 +603,7 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
                 }
             }
         }
-        if (!this.level().isClientSide && tickCount % 40 == 0) {
+        if (!this.level().isClientSide() && tickCount % 40 == 0) {
             this.heal(2);
         }
     /*if(!world.isRemote){
@@ -719,14 +719,14 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
     }
 
     public boolean hasGuardianLaser() {
-        return this.entityData.get(UPGRADED_LASER_ENTITY_ID) != -1 && this.isUpgraded() && this.isInWaterOrBubble();
+        return this.entityData.get(UPGRADED_LASER_ENTITY_ID) != -1 && this.isUpgraded() && this.isInWater();
     }
 
     @Nullable
     public LivingEntity getGuardianLaser() {
         if (!this.hasGuardianLaser()) {
             return null;
-        } else if (this.level().isClientSide) {
+        } else if (this.level().isClientSide()) {
             if (this.laserTargetEntity != null) {
                 return this.laserTargetEntity;
             } else {
@@ -776,7 +776,7 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
     }
 
     public MimicState getMimicState() {
-        return MimicState.values()[Mth.clamp(entityData.get(MIMIC_ORDINAL), 0, 4)];
+        return MimicState.values()[Math.clamp(entityData.get(MIMIC_ORDINAL), 0, 4)];
     }
 
     public void setMimicState(MimicState state) {
@@ -790,7 +790,7 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
         if (entityData.get(PREV_MIMIC_ORDINAL) == -1) {
             return null;
         }
-        return MimicState.values()[Mth.clamp(entityData.get(PREV_MIMIC_ORDINAL), 0, 4)];
+        return MimicState.values()[Math.clamp(entityData.get(PREV_MIMIC_ORDINAL), 0, 4)];
     }
 
     @Nullable
@@ -811,7 +811,7 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
     }
 
     protected void updateAir(int p_209207_1_) {
-        if (this.isAlive() && !this.isInWaterOrBubble()) {
+        if (this.isAlive() && !this.isInWater()) {
             this.setAirSupply(p_209207_1_ - 1);
             if (this.getAirSupply() == -20) {
                 this.setAirSupply(0);
@@ -824,12 +824,12 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
 
     @Override
     public boolean shouldEnterWater() {
-        return !this.isSitting() && (this.getTarget() == null || this.getTarget().isInWaterOrBubble());
+        return !this.isSitting() && (this.getTarget() == null || this.getTarget().isInWater());
     }
 
     @Override
     public boolean shouldLeaveWater() {
-        return this.getTarget() != null && !this.getTarget().isInWaterOrBubble();
+        return this.getTarget() != null && !this.getTarget().isInWater();
     }
 
     @Override
@@ -1211,7 +1211,7 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
                     if (!EntityMimicOctopus.this.isStopChange()) {
                         EntityMimicOctopus.this.setMimickedBlock(null);
                         MimicState prev = EntityMimicOctopus.this.getMimicState();
-                        if (EntityMimicOctopus.this.isInWaterOrBubble()) {
+                        if (EntityMimicOctopus.this.isInWater()) {
                             if (prev != MimicState.GUARDIAN && prev != MimicState.PUFFERFISH) {
                                 if (random.nextBoolean()) {
                                     EntityMimicOctopus.this.setMimicState(MimicState.GUARDIAN);

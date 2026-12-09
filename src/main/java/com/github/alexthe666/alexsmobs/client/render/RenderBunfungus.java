@@ -10,14 +10,14 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 public class RenderBunfungus extends MobRenderer<EntityBunfungus, ModelBunfungus> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.parse("alexsmobs:textures/entity/bunfungus.png");
-    private static final ResourceLocation TEXTURE_SLEEPING = ResourceLocation.parse("alexsmobs:textures/entity/bunfungus_sleeping.png");
+    private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/bunfungus.png");
+    private static final Identifier TEXTURE_SLEEPING = Identifier.parse("alexsmobs:textures/entity/bunfungus_sleeping.png");
 
     public RenderBunfungus(EntityRendererProvider.Context renderManagerIn) {
         super(renderManagerIn, new ModelBunfungus(), 0.6F);
@@ -32,7 +32,7 @@ public class RenderBunfungus extends MobRenderer<EntityBunfungus, ModelBunfungus
         matrixStackIn.scale(f2, f2, f2);
     }
 
-    public ResourceLocation getTextureLocation(EntityBunfungus entity) {
+    public Identifier getTextureLocation(EntityBunfungus entity) {
         return entity.isSleeping() ? TEXTURE_SLEEPING : TEXTURE;
     }
 
@@ -52,8 +52,8 @@ public class RenderBunfungus extends MobRenderer<EntityBunfungus, ModelBunfungus
             matrixStackIn.pushPose();
             translateToHand(matrixStackIn);
             matrixStackIn.translate(0.3F, 0.45F, -0.15F);
-            matrixStackIn.mulPose(Axis.YP.rotationDegrees(90F));
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(-90F));
+            matrixStackIn.rotate(Axis.YP.rotationDegrees(90F));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(-90F));
             matrixStackIn.scale(1.15F, 1.15F, 1.15F);
             ItemInHandRenderer renderer = Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer();
             renderer.renderItem(entitylivingbaseIn, itemstack, ItemDisplayContext.GROUND, false, matrixStackIn, bufferIn, packedLightIn);

@@ -46,7 +46,7 @@ public class ParticleInvertDig extends SimpleAnimatedParticle {
             if (creator instanceof final Player player) {
                 ItemStack item = player.getUseItem();
                 if (item.getItem() instanceof ItemDimensionalCarver) {
-                    this.age = Mth.clamp(lifetime - player.getUseItemRemainingTicks(), 0, lifetime);
+                    this.age = Math.clamp(lifetime - player.getUseItemRemainingTicks(), 0, lifetime);
                     live = true;
                 }
             }

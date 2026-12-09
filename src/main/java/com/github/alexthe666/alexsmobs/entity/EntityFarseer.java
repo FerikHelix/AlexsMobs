@@ -88,7 +88,7 @@ public class EntityFarseer extends Monster implements IAnimatedEntity {
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 70D).add(Attributes.ARMOR, 6.0D).add(Attributes.FLYING_SPEED, 0.5F).add(Attributes.ATTACK_DAMAGE, 4.5D).add(Attributes.MOVEMENT_SPEED, 0.35F);
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.farseerSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
@@ -133,7 +133,7 @@ public class EntityFarseer extends Monster implements IAnimatedEntity {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setHasEmerged(compound.getBoolean("Emerged"));
+        this.setHasEmerged(compound.getBooleanOr("Emerged", false));
     }
 
 
@@ -149,7 +149,7 @@ public class EntityFarseer extends Monster implements IAnimatedEntity {
         return AMSoundRegistry.FARSEER_HURT.get();
     }
 
-    public static boolean checkFarseerSpawnRules(EntityType<? extends Monster> animal, ServerLevelAccessor worldIn, MobSpawnType reason, BlockPos pos, RandomSource random) {
+    public static boolean checkFarseerSpawnRules(EntityType<? extends Monster> animal, ServerLevelAccessor worldIn, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
         boolean notPeaceful = worldIn.getDifficulty() != Difficulty.PEACEFUL;
         boolean darkEnough = isDarkEnoughToSpawn(worldIn, pos, random);
         boolean inFarseerArea = isFarseerArea(worldIn, pos);
@@ -203,7 +203,7 @@ public class EntityFarseer extends Monster implements IAnimatedEntity {
     public LivingEntity getLaserTarget() {
         if (!this.hasLaser()) {
             return null;
-        } else if (this.level().isClientSide) {
+        } else if (this.level().isClientSide()) {
             if (this.laserTargetEntity != null) {
                 return this.laserTargetEntity;
             } else {
@@ -266,7 +266,7 @@ public class EntityFarseer extends Monster implements IAnimatedEntity {
         }
         if (this.isAlive()) {
             if (random.nextInt(isAngry() ? 12 : 40) == 0 && claspingHand == -1) {
-                int i = Mth.clamp(random.nextInt(HANDS), 0, 3);
+                int i = Math.clamp(random.nextInt(HANDS), 0, 3);
                 if (claspProgress[i] == 0) {
                     claspingHand = i;
                 }
@@ -293,7 +293,7 @@ public class EntityFarseer extends Monster implements IAnimatedEntity {
                 this.setInvisible(this.hasEffect(MobEffects.INVISIBILITY));
             }
             if (this.getAnimation() == ANIMATION_EMERGE) {
-                if(this.level().isClientSide){
+                if(this.level().isClientSide()){
                     this.level().addParticle(AMParticleRegistry.STATIC_SPARK.get(), this.getRandomX(0.75F), this.getRandomY(), this.getRandomZ(0.75F), (this.getRandom().nextFloat() - 0.5F) * 0.2F, this.getRandom().nextFloat() * 0.2F, (this.getRandom().nextFloat() - 0.5F) * 0.2F);
                 }
                 if(this.getAnimationTick() == 1){

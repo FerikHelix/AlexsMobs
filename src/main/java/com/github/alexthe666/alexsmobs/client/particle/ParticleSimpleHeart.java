@@ -21,7 +21,7 @@ public class ParticleSimpleHeart extends TextureSheetParticle {
     }
 
     public float getQuadSize(float scaleFactor) {
-        return this.quadSize * Mth.clamp(((float)this.age + scaleFactor) / (float)this.lifetime * 16.0F, 0.0F, 1.0F);
+        return this.quadSize * Math.clamp(((float)this.age + scaleFactor) / (float)this.lifetime * 16.0F, 0.0F, 1.0F);
     }
 
     public void tick() {

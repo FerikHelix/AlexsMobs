@@ -38,8 +38,8 @@ public class LayerAnteaterBaby extends RenderLayer<EntityAnteater, ModelAnteater
                     matrixStackIn.pushPose();
                     translateToPouch(matrixStackIn);
                     matrixStackIn.translate(0, -0.12F, 0.1F);
-                    matrixStackIn.mulPose(Axis.ZP.rotationDegrees(180F));
-                    matrixStackIn.mulPose(Axis.YP.rotationDegrees(riderRot + 180F));
+                    matrixStackIn.rotate(Axis.ZP.rotationDegrees(180F));
+                    matrixStackIn.rotate(Axis.YP.rotationDegrees(riderRot + 180F));
                     renderEntity(passenger, 0, 0, 0, 0, partialTicks, matrixStackIn, bufferIn, packedLightIn);
                     matrixStackIn.popPose();
                     ClientProxy.currentUnrenderedEntities.add(passenger.getUUID());

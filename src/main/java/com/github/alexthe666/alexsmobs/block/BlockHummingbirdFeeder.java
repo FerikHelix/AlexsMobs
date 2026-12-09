@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -74,7 +74,7 @@ public class BlockHummingbirdFeeder extends Block {
     }
 
     @Override
-    public ItemInteractionResult useItemOn(ItemStack itemStack, BlockState state, Level worldIn, BlockPos pos, Player player, InteractionHand handIn, BlockHitResult hit) {
+    public InteractionResult useItemOn(ItemStack itemStack, BlockState state, Level worldIn, BlockPos pos, Player player, InteractionHand handIn, BlockHitResult hit) {
         int contents = state.getValue(CONTENTS);
         ItemStack waterBottle = AMEffectRegistry.createPotion(Potions.WATER);
         int setContent = -1;
@@ -99,7 +99,7 @@ public class BlockHummingbirdFeeder extends Block {
         }
         if(setContent >= 0){
             worldIn.setBlockAndUpdate(pos, state.setValue(CONTENTS, setContent));
-            return ItemInteractionResult.SUCCESS;
+            return InteractionResult.SUCCESS;
         }
         return super.useItemOn(itemStack, state, worldIn, pos, player, handIn, hit);
     }

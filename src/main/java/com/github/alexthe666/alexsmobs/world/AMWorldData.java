@@ -64,20 +64,20 @@ public class AMWorldData extends SavedData {
 
     public static AMWorldData load(CompoundTag nbt, HolderLookup.Provider provider) {
         AMWorldData data = new AMWorldData();
-        if (nbt.contains("BeachedCachalotSpawnDelay", 99)) {
-            data.beachedCachalotSpawnDelay = nbt.getInt("BeachedCachalotSpawnDelay");
+        if (nbt.contains("BeachedCachalotSpawnDelay")) {
+            data.beachedCachalotSpawnDelay = nbt.getIntOr("BeachedCachalotSpawnDelay", 0);
         }
-        if (nbt.contains("BeachedCachalotSpawnChance", 99)) {
-            data.beachedCachalotSpawnChance = nbt.getInt("BeachedCachalotSpawnChance");
+        if (nbt.contains("BeachedCachalotSpawnChance")) {
+            data.beachedCachalotSpawnChance = nbt.getIntOr("BeachedCachalotSpawnChance", 0);
         }
-        if (nbt.contains("BeachedCachalotId", 8)) {
-            data.beachedCachalotID = UUID.fromString(nbt.getString("BeachedCachalotId"));
+        if (nbt.contains("BeachedCachalotId")) {
+            data.beachedCachalotID = UUID.fromString(nbt.getStringOr("BeachedCachalotId", ""));
         }
         if (nbt.contains("PupfishChunkX") && nbt.contains("PupfishChunkZ")) {
-            data.pupfishChunk = new ChunkPos(nbt.getInt("PupfishChunkX"), nbt.getInt("PupfishChunkZ"));
+            data.pupfishChunk = new ChunkPos(nbt.getIntOr("PupfishChunkX", 0), nbt.getIntOr("PupfishChunkZ", 0));
         }
         if (nbt.contains("NoPupfishChunk")) {
-            data.noPupfishChunk = nbt.getBoolean("NoPupfishChunk");
+            data.noPupfishChunk = nbt.getBooleanOr("NoPupfishChunk", false);
         }
         return data;
     }
@@ -176,8 +176,8 @@ public class AMWorldData extends SavedData {
 
     public int getWaterHeight(NoiseBasedChunkGenerator generator, RandomState rand, int x, int z, LevelHeightAccessor level) {
         if(generator instanceof NoiseBasedChunkGeneratorAccessor accessor){
-            return accessor.invokeIterateNoiseColumn(level, rand, x, z, null, (state) -> !state.isAir()).orElse(level.getMinBuildHeight());
+            return accessor.invokeIterateNoiseColumn(level, rand, x, z, null, (state) -> !state.isAir()).orElse(level.getMinY());
         }
-        return level.getMinBuildHeight();
+        return level.getMinY();
     }
 }

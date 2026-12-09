@@ -9,11 +9,11 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
 public class RenderPollenBall extends EntityRenderer<EntityPollenBall> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.parse("alexsmobs:textures/entity/pollen_ball.png");
+    private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/pollen_ball.png");
     private static final ModelPollenBall MODEL_POLLEN_BALL = new ModelPollenBall();
 
     public RenderPollenBall(EntityRendererProvider.Context renderManager) {
@@ -21,7 +21,7 @@ public class RenderPollenBall extends EntityRenderer<EntityPollenBall> {
     }
 
     @Override
-    public ResourceLocation getTextureLocation(EntityPollenBall entity) {
+    public Identifier getTextureLocation(EntityPollenBall entity) {
         return TEXTURE;
     }
 
@@ -32,7 +32,7 @@ public class RenderPollenBall extends EntityRenderer<EntityPollenBall> {
         matrixStackIn.pushPose();
         matrixStackIn.translate(0.0D, (double) -0.25F, 0.0D);
         matrixStackIn
-                .mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 180F));
+                .rotate(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 180F));
         matrixStackIn.pushPose();
         matrixStackIn.translate(0, 0.5F, 0);
         matrixStackIn.scale(1F, 1F, 1F);

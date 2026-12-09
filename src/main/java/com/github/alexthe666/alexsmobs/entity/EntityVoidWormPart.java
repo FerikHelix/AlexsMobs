@@ -124,10 +124,10 @@ public class EntityVoidWormPart extends LivingEntity implements IHurtableMultipa
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         if (this.getParentId() != null) {
-            compound.putUUID("ParentUUID", this.getParentId());
+            compound.putIntArray("ParentUUID", net.minecraft.core.UUIDUtil.uuidToIntArray(this.getParentId()));
         }
         if (this.getChildId() != null) {
-            compound.putUUID("ChildUUID", this.getChildId());
+            compound.putIntArray("ChildUUID", net.minecraft.core.UUIDUtil.uuidToIntArray(this.getChildId()));
         }
         compound.putBoolean("TailPart", isTail());
         compound.putInt("BodyIndex", getBodyIndex());
@@ -140,19 +140,19 @@ public class EntityVoidWormPart extends LivingEntity implements IHurtableMultipa
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        if (compound.hasUUID("ParentUUID")) {
-            this.setParentId(compound.getUUID("ParentUUID"));
+        if (compound.contains("ParentUUID")) {
+            this.setParentId(compound.getIntArray("ParentUUID").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null));
         }
-        if (compound.hasUUID("ChildUUID")) {
-            this.setChildId(compound.getUUID("ChildUUID"));
+        if (compound.contains("ChildUUID")) {
+            this.setChildId(compound.getIntArray("ChildUUID").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null));
         }
-        this.setTail(compound.getBoolean("TailPart"));
-        this.setBodyIndex(compound.getInt("BodyIndex"));
-        this.setPortalTicks(compound.getInt("PortalTicks"));
-        this.angleYaw = compound.getFloat("PartAngle");
-        this.setWormScale(compound.getFloat("WormScale"));
-        this.radius = compound.getFloat("PartRadius");
-        this.offsetY = compound.getFloat("PartYOffset");
+        this.setTail(compound.getBooleanOr("TailPart", false));
+        this.setBodyIndex(compound.getIntOr("BodyIndex", 0));
+        this.setPortalTicks(compound.getIntOr("PortalTicks", 0));
+        this.angleYaw = compound.getFloatOr("PartAngle", 0F);
+        this.setWormScale(compound.getFloatOr("WormScale", 0F));
+        this.radius = compound.getFloatOr("PartRadius", 0F);
+        this.offsetY = compound.getFloatOr("PartYOffset", 0F);
     }
 
     @Override
@@ -215,10 +215,10 @@ public class EntityVoidWormPart extends LivingEntity implements IHurtableMultipa
         if (this.tickCount > 3) {
             Entity parent = getParent();
             refreshDimensions();
-            if (parent != null && !this.level().isClientSide) {
+            if (parent != null && !this.level().isClientSide()) {
                 this.setNoGravity(true);
                 Vec3 parentVec = parent.position().subtract(parent.xo, parent.yo, parent.zo);
-                double restrictRadius = Mth.clamp(radius - parentVec.lengthSqr() * 0.25F, radius * 0.5F, radius);
+                double restrictRadius = Math.clamp(radius - parentVec.lengthSqr() * 0.25F, radius * 0.5F, radius);
                 if (parent instanceof EntityVoidWorm) {
                     restrictRadius *= (isTail() ? 0.8F : 0.4F);
                 }
@@ -244,14 +244,14 @@ public class EntityVoidWormPart extends LivingEntity implements IHurtableMultipa
                 this.yHeadRot = this.getYRot();
                 this.yBodyRot = pitch;
                 if (parent instanceof LivingEntity) {
-                    if (!this.level().isClientSide && (((LivingEntity) parent).hurtTime > 0 || ((LivingEntity) parent).deathTime > 0)) {
+                    if (!this.level().isClientSide() && (((LivingEntity) parent).hurtTime > 0 || ((LivingEntity) parent).deathTime > 0)) {
                         AlexsMobs.sendMSGToAll(new MessageHurtMultipart(this.getId(), parent.getId(), 0));
                         this.hurtTime = ((LivingEntity) parent).hurtTime;
                         this.deathTime = ((LivingEntity) parent).deathTime;
                     }
                 }
                 this.pushEntities();
-                if (parent.isRemoved() && !this.level().isClientSide) {
+                if (parent.isRemoved() && !this.level().isClientSide()) {
                     this.remove(RemovalReason.DISCARDED);
                 }
                 if (parent instanceof EntityVoidWorm) {
@@ -259,7 +259,7 @@ public class EntityVoidWormPart extends LivingEntity implements IHurtableMultipa
                 } else if (parent instanceof EntityVoidWormPart) {
                     this.setWormAngle(((EntityVoidWormPart) parent).prevWormAngle);
                 }
-            } else if (tickCount > 20 && !this.level().isClientSide) {
+            } else if (tickCount > 20 && !this.level().isClientSide()) {
                 remove(RemovalReason.DISCARDED);
             }
         }
@@ -320,15 +320,15 @@ public class EntityVoidWormPart extends LivingEntity implements IHurtableMultipa
                 worm2.setChildId(segment.getUUID());
                 worm2.setSegmentCount(segments);
                 segment.setParent(worm2);
-                if (!this.level().isClientSide) {
+                if (!this.level().isClientSide()) {
                     level().addFreshEntity(worm2);
                 }
                 worm2.setSplitter(true);
                 worm2.setBaseMaxHealth(worm.getBaseMaxHealth() / 2F, true);
                 worm2.setSplitFromUuid(worm.getUUID());
-                worm2.setWormSpeed((float) Mth.clamp(worm.getWormSpeed() * 0.8, 0.4F, 1F));
+                worm2.setWormSpeed((float) Math.clamp(worm.getWormSpeed() * 0.8, 0.4F, 1F));
                 worm2.resetWormScales();
-                if (!this.level().isClientSide) {
+                if (!this.level().isClientSide()) {
                     if (cause != null && cause.getEntity() instanceof ServerPlayer) {
                         AMAdvancementTriggerRegistry.VOID_WORM_SPLIT.get().trigger((ServerPlayer) cause.getEntity());
                     }
@@ -356,7 +356,7 @@ public class EntityVoidWormPart extends LivingEntity implements IHurtableMultipa
 
     public Entity getChild() {
         UUID id = getChildId();
-        if (id != null && !this.level().isClientSide) {
+        if (id != null && !this.level().isClientSide()) {
             return ((ServerLevel) level()).getEntity(id);
         }
         return null;
@@ -364,7 +364,7 @@ public class EntityVoidWormPart extends LivingEntity implements IHurtableMultipa
 
     public Entity getParent() {
         UUID id = getParentId();
-        if (id != null && !this.level().isClientSide) {
+        if (id != null && !this.level().isClientSide()) {
             return ((ServerLevel) level()).getEntity(id);
         }
         return null;

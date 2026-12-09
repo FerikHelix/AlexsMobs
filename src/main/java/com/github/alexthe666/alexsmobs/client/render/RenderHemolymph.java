@@ -9,13 +9,13 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 public class RenderHemolymph extends EntityRenderer<EntityHemolymph> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.parse("alexsmobs:textures/entity/hemolymph.png");
+    private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/hemolymph.png");
 
     public RenderHemolymph(EntityRendererProvider.Context renderManagerIn) {
         super(renderManagerIn);
@@ -26,14 +26,14 @@ public class RenderHemolymph extends EntityRenderer<EntityHemolymph> {
         p_225623_4_.pushPose();
         p_225623_4_.mulPose(
                 Axis.YP.rotationDegrees(Mth.lerp(p_225623_3_, p_225623_1_.yRotO, p_225623_1_.getYRot()) - 90.0F));
-        p_225623_4_.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(p_225623_3_, p_225623_1_.xRotO, p_225623_1_.getXRot())));
+        p_225623_4_.rotate(Axis.ZP.rotationDegrees(Mth.lerp(p_225623_3_, p_225623_1_.xRotO, p_225623_1_.getXRot())));
         float lvt_17_1_ = 0;
         if (lvt_17_1_ > 0.0F) {
             float lvt_18_1_ = -Mth.sin(lvt_17_1_ * 3.0F) * lvt_17_1_;
-            p_225623_4_.mulPose(Axis.ZP.rotationDegrees(lvt_18_1_));
+            p_225623_4_.rotate(Axis.ZP.rotationDegrees(lvt_18_1_));
         }
 
-        p_225623_4_.mulPose(Axis.XP.rotationDegrees(45.0F));
+        p_225623_4_.rotate(Axis.XP.rotationDegrees(45.0F));
         p_225623_4_.scale(0.05625F, 0.05625F, 0.05625F);
         p_225623_4_.translate(-4.0D, 0.0D, 0.0D);
         VertexConsumer lvt_18_2_ = p_225623_5_.getBuffer(RenderType.entityCutout(this.getTextureLocation(p_225623_1_)));
@@ -50,7 +50,7 @@ public class RenderHemolymph extends EntityRenderer<EntityHemolymph> {
         this.drawVertex(lvt_20_1_, lvt_21_1_, lvt_18_2_, -7, -2, -2, 0.0F, 0.3125F, 1, 0, 0, 240);
 
         for (int lvt_22_1_ = 0; lvt_22_1_ < 4; ++lvt_22_1_) {
-            p_225623_4_.mulPose(Axis.XP.rotationDegrees(90.0F));
+            p_225623_4_.rotate(Axis.XP.rotationDegrees(90.0F));
             this.drawVertex(lvt_20_1_, lvt_21_1_, lvt_18_2_, -8, -2, 0, 0.0F, 0.0F, 0, 1, 0, 240);
             this.drawVertex(lvt_20_1_, lvt_21_1_, lvt_18_2_, 8, -2, 0, 0.5F, 0.0F, 0, 1, 0, 240);
             this.drawVertex(lvt_20_1_, lvt_21_1_, lvt_18_2_, 8, 2, 0, 0.5F, 0.15625F, 0, 1, 0, 240);
@@ -76,7 +76,7 @@ public class RenderHemolymph extends EntityRenderer<EntityHemolymph> {
     }
 
     @Override
-    public ResourceLocation getTextureLocation(EntityHemolymph entity) {
+    public Identifier getTextureLocation(EntityHemolymph entity) {
         return TEXTURE;
     }
 }

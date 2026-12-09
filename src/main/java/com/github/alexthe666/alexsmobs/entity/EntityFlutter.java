@@ -103,17 +103,17 @@ public class EntityFlutter extends TamableAnimal implements IFollower, FlyingAni
         return super.requiresCustomPersistence() || this.hasCustomName() || this.isTame() || this.isPotted();
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.flutterSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
-    public static boolean canFlutterSpawnInLight(EntityType<? extends EntityFlutter> p_223325_0_, ServerLevelAccessor p_223325_1_, MobSpawnType p_223325_2_, BlockPos p_223325_3_, RandomSource p_223325_4_) {
+    public static boolean canFlutterSpawnInLight(EntityType<? extends EntityFlutter> p_223325_0_, ServerLevelAccessor p_223325_1_, EntitySpawnReason p_223325_2_, BlockPos p_223325_3_, RandomSource p_223325_4_) {
         return checkMobSpawnRules(p_223325_0_, p_223325_1_, p_223325_2_, p_223325_3_, p_223325_4_);
     }
 
-    public static <T extends Mob> boolean canFlutterSpawn(EntityType<EntityFlutter> entityType, ServerLevelAccessor iServerWorld, MobSpawnType reason, BlockPos pos, RandomSource random) {
+    public static <T extends Mob> boolean canFlutterSpawn(EntityType<EntityFlutter> entityType, ServerLevelAccessor iServerWorld, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
         BlockState blockstate = iServerWorld.getBlockState(pos.below());
-        return reason == MobSpawnType.SPAWNER || !iServerWorld.canSeeSky(pos) && blockstate.is(AMTagRegistry.FLUTTER_SPAWNS) && pos.getY() <= 64 && canFlutterSpawnInLight(entityType, iServerWorld, reason, pos, random);
+        return reason == EntitySpawnReason.SPAWNER || !iServerWorld.canSeeSky(pos) && blockstate.is(AMTagRegistry.FLUTTER_SPAWNS) && pos.getY() <= 64 && canFlutterSpawnInLight(entityType, iServerWorld, reason, pos, random);
     }
 
     protected void registerGoals() {
@@ -200,7 +200,7 @@ public class EntityFlutter extends TamableAnimal implements IFollower, FlyingAni
     }
 
     public float getFlutterPitch() {
-        return Mth.clamp(entityData.get(FLUTTER_PITCH).floatValue(), -90, 90);
+        return Math.clamp(entityData.get(FLUTTER_PITCH).floatValue(), -90, 90);
     }
 
     public void setFlutterPitch(float pitch) {
@@ -271,7 +271,7 @@ public class EntityFlutter extends TamableAnimal implements IFollower, FlyingAni
         }
         this.FlutterRotation += this.rotationVelocity;
         if ((double) this.FlutterRotation > (Mth.TWO_PI)) {
-            if (this.level().isClientSide) {
+            if (this.level().isClientSide()) {
                 this.FlutterRotation = Mth.TWO_PI;
             } else {
                 this.FlutterRotation = (float) ((double) this.FlutterRotation - (Mth.TWO_PI));
@@ -296,7 +296,7 @@ public class EntityFlutter extends TamableAnimal implements IFollower, FlyingAni
                 randomMotionSpeed = 0.01F;
             }
         }
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             if (isFlying() && this.isLandNavigator) {
                 switchNavigator(false);
             }
@@ -341,7 +341,7 @@ public class EntityFlutter extends TamableAnimal implements IFollower, FlyingAni
         if (shooting) {
             this.incrementFlutterPitch(-30);
         }
-        if (!this.level().isClientSide && shooting && shootProgress == 5F) {
+        if (!this.level().isClientSide() && shooting && shootProgress == 5F) {
             if (this.getTarget() != null) {
                 this.spit(this.getTarget());
             }
@@ -431,7 +431,7 @@ public class EntityFlutter extends TamableAnimal implements IFollower, FlyingAni
                     player.drop(fish, false);
                 }
                 this.remove(RemovalReason.DISCARDED);
-                return InteractionResult.sidedSuccess(this.level().isClientSide);
+                return InteractionResult.sidedSuccess(this.level().isClientSide());
             } else {
                 this.setCommand(this.getCommand() + 1);
                 if (this.getCommand() == 3) {
@@ -478,7 +478,7 @@ public class EntityFlutter extends TamableAnimal implements IFollower, FlyingAni
     protected void dropEquipment() {
         super.dropEquipment();
         if (this.isPotted()) {
-            if (!this.level().isClientSide) {
+            if (!this.level().isClientSide()) {
                 this.spawnAtLocation(Items.FLOWER_POT);
             }
         }
@@ -514,9 +514,9 @@ public class EntityFlutter extends TamableAnimal implements IFollower, FlyingAni
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setFlying(compound.getBoolean("Flying"));
-        this.setPotted(compound.getBoolean("Potted"));
-        int flowerCount = compound.getInt("FlowersEaten");
+        this.setFlying(compound.getBooleanOr("Flying", false));
+        this.setPotted(compound.getBooleanOr("Potted", false));
+        int flowerCount = compound.getIntOr("FlowersEaten", 0);
         this.flowersEaten = new ArrayList<>();
         for (int i = 0; i < flowerCount; i++) {
             String s = compound.getString("FlowerEaten" + i);
@@ -524,8 +524,8 @@ public class EntityFlutter extends TamableAnimal implements IFollower, FlyingAni
                 flowersEaten.add(s);
             }
         }
-        this.setCommand(compound.getInt("FlutterCommand"));
-        this.setOrderedToSit(compound.getBoolean("FlutterSitting"));
+        this.setCommand(compound.getIntOr("FlutterCommand", 0));
+        this.setOrderedToSit(compound.getBooleanOr("FlutterSitting", false));
     }
 
 
@@ -663,10 +663,10 @@ public class EntityFlutter extends TamableAnimal implements IFollower, FlyingAni
             if (this.phage.isVehicle() || phage.isSitting() || phage.shouldFollow() || (phage.getTarget() != null && phage.getTarget().isAlive()) || this.phage.isPassenger()) {
                 return false;
             } else {
-                if (this.phage.getRandom().nextInt(30) != 0 && !phage.isFlying() && !phage.isInWaterOrBubble()) {
+                if (this.phage.getRandom().nextInt(30) != 0 && !phage.isFlying() && !phage.isInWater()) {
                     return false;
                 }
-                if (this.phage.onGround() && !phage.isInWaterOrBubble()) {
+                if (this.phage.onGround() && !phage.isInWater()) {
                     this.flightTarget = random.nextInt(4) == 0 && !phage.isBaby();
                 } else {
                     this.flightTarget = random.nextInt(5) > 0 && phage.timeFlying < 100 && !phage.isBaby();

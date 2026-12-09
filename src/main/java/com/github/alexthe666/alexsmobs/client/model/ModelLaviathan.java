@@ -173,7 +173,7 @@ public class ModelLaviathan extends AdvancedEntityModel<EntityLaviathan> {
             biteProgress = entity.biteProgress;
             headYaw = 0F; // Keep head still
         } else {
-            float partialTick = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+            float partialTick = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
             float hh1 = entity.prevHeadHeight;
             float hh2 = entity.getHeadHeight();
             rawHeadHeight = (hh1 + (hh2 - hh1) * partialTick) / 3F;
@@ -182,7 +182,7 @@ public class ModelLaviathan extends AdvancedEntityModel<EntityLaviathan> {
             headYaw = entity.getHeadYaw(partialTick);
         }
         
-        float clampedNeckRot = Mth.clamp(-rawHeadHeight, -1, 1);
+        float clampedNeckRot = Math.clamp(-rawHeadHeight, -1, 1);
         float headStillProgress = 1F - Math.abs(clampedNeckRot);
         float onLandProgress = Math.max(0, 5F - swimProgress);
         this.neck.rotateAngleX += clampedNeckRot;
@@ -191,7 +191,7 @@ public class ModelLaviathan extends AdvancedEntityModel<EntityLaviathan> {
         this.neck2.rotationPointZ += Math.abs(clampedNeckRot) * 2F;
         this.head.rotateAngleX -= clampedNeckRot * 0.6F;
         this.head.rotationPointZ += Math.abs(clampedNeckRot) * 2F;
-        this.neck.rotationPointY -= Mth.clamp(Math.abs(headYaw) / 50F, 0F, 1F);
+        this.neck.rotationPointY -= Math.clamp(Math.abs(headYaw) / 50F, 0F, 1F);
         this.neck.rotateAngleY += Math.toRadians(headYaw * 0.65F);
         this.neck2.rotateAngleY += Math.toRadians(headYaw * 0.6F);
         this.head.rotateAngleY += Math.toRadians(headYaw * 0.45F);

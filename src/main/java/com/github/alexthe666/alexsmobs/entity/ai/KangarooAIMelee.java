@@ -42,7 +42,7 @@ public class KangarooAIMelee extends MeleeAttackGoal {
                 } else {
                     kangaroo.setPathfindingMalus(PathType.WATER, 0);
                     kangaroo.setPathfindingMalus(PathType.WATER_BORDER, 0);
-                    double localSpeed = Mth.clamp(kangaroo.distanceToSqr(waterPos.getX(), waterPos.getY(), waterPos.getZ()) * 0.5F, 1D, 2.3D);
+                    double localSpeed = Math.clamp(kangaroo.distanceToSqr(waterPos.getX(), waterPos.getY(), waterPos.getZ()) * 0.5F, 1D, 2.3D);
                     kangaroo.getMoveControl().setWantedPosition(waterPos.getX(), waterPos.getY(), waterPos.getZ(), localSpeed);
                     if (kangaroo.isInWater()){
                         waterTimeout++;

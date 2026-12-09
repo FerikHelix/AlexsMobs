@@ -8,7 +8,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.api.distmarker.Dist;
@@ -32,7 +32,7 @@ import javax.annotation.Nullable;
 public class BlockCapsid extends BaseEntityBlock {
     public static final MapCodec<BlockCapsid> CODEC = simpleCodec(p -> new BlockCapsid());
 
-    public static final DirectionProperty HORIZONTAL_FACING = HorizontalDirectionalBlock.FACING;
+    public static final EnumProperty<Direction> HORIZONTAL_FACING = HorizontalDirectionalBlock.FACING;
     public BlockCapsid() {
         super(Properties.of().mapColor(MapColor.COLOR_PURPLE).noOcclusion().isValidSpawn(BlockCapsid::spawnOption).isRedstoneConductor(BlockCapsid::isntSolid).sound(SoundType.GLASS).lightLevel((state) -> 5).requiresCorrectToolForDrops().strength(1.5F));
     }
@@ -72,7 +72,7 @@ public class BlockCapsid extends BaseEntityBlock {
     }
 
     @Override
-    public ItemInteractionResult useItemOn(ItemStack heldItem, BlockState state, Level worldIn, BlockPos pos, Player player, InteractionHand handIn, BlockHitResult hit) {
+    public InteractionResult useItemOn(ItemStack heldItem, BlockState state, Level worldIn, BlockPos pos, Player player, InteractionHand handIn, BlockHitResult hit) {
         if (worldIn.getBlockEntity(pos) instanceof TileEntityCapsid && !player.isShiftKeyDown() && heldItem.getItem() != this.asItem()) {
             TileEntityCapsid capsid = (TileEntityCapsid)worldIn.getBlockEntity(pos);
             // Has item in hand: try to put in or swap
@@ -83,17 +83,17 @@ public class BlockCapsid extends BaseEntityBlock {
                 if(!player.isCreative()){
                     heldItem.shrink(1);
                 }
-                return ItemInteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS;
             }else if(ItemStack.isSameItem(capsid.getItem(0), copy) && capsid.getItem(0).getMaxStackSize() > capsid.getItem(0).getCount() + copy.getCount()){
                 capsid.getItem(0).grow(1);
                 if(!player.isCreative()){
                     heldItem.shrink(1);
                 }
-                return ItemInteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS;
             }else{
                 popResource(worldIn, pos, capsid.getItem(0).copy());
                 capsid.setItem(0, ItemStack.EMPTY);
-                return ItemInteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS;
             }
         }
         return super.useItemOn(heldItem, state, worldIn, pos, player, handIn, hit);

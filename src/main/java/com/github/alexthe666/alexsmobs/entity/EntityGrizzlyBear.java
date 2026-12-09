@@ -10,7 +10,7 @@ import com.github.alexthe666.alexsmobs.misc.AMTagRegistry;
 import com.github.alexthe666.citadel.animation.Animation;
 import com.github.alexthe666.citadel.animation.AnimationHandler;
 import com.github.alexthe666.citadel.animation.IAnimatedEntity;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -41,7 +41,7 @@ import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -111,7 +111,7 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
         return isStanding() ? STANDING_SIZE.scale(this.getScale()) : super.getDefaultDimensions(poseIn);
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.grizzlyBearSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
@@ -237,14 +237,14 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setHoneyed(compound.getBoolean("Honeyed"));
-        this.setSnowy(compound.getBoolean("Snowy"));
-        this.setStanding(compound.getBoolean("Standing"));
-        this.setOrderedToSit(compound.getBoolean("BearSitting"));
-        this.setCommand(compound.getInt("BearCommand"));
-        this.forcedSit = compound.getBoolean("ForcedToSit");
-        this.permSnow = compound.getBoolean("SnowPerm");
-        this.timeUntilNextFur = compound.getInt("FurTime");
+        this.setHoneyed(compound.getBooleanOr("Honeyed", false));
+        this.setSnowy(compound.getBooleanOr("Snowy", false));
+        this.setStanding(compound.getBooleanOr("Standing", false));
+        this.setOrderedToSit(compound.getBooleanOr("BearSitting", false));
+        this.setCommand(compound.getIntOr("BearCommand", 0));
+        this.forcedSit = compound.getBooleanOr("ForcedToSit", false);
+        this.permSnow = compound.getBooleanOr("SnowPerm", false);
+        this.timeUntilNextFur = compound.getIntOr("FurTime", 0);
     }
 
     public boolean isFood(ItemStack stack) {
@@ -279,7 +279,7 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack itemstack = player.getItemInHand(hand);
         Item item = itemstack.getItem();
-        if(item == Items.SNOW && !this.isSnowy() && !this.level().isClientSide){
+        if(item == Items.SNOW && !this.isSnowy() && !this.level().isClientSide()){
             this.usePlayerItem(player, hand, itemstack);
             this.permSnow = true;
             this.setSnowy(true);
@@ -287,7 +287,7 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
             this.playSound(SoundEvents.SNOW_PLACE, this.getSoundVolume(), this.getVoicePitch());
             return InteractionResult.SUCCESS;
         }
-        if(item instanceof ShovelItem && this.isSnowy() && !this.level().isClientSide){
+        if(item instanceof ShovelItem && this.isSnowy() && !this.level().isClientSide()){
             this.permSnow = false;
             if(!player.isCreative()){
                 if (itemstack.isDamageableItem()) itemstack.setDamageValue(itemstack.getDamageValue() + 1);
@@ -456,7 +456,7 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
             sittingTime = 0;
             maxSitTime = 75 + random.nextInt(50);
         }
-        if (!this.level().isClientSide && this.getAnimation() == NO_ANIMATION && !this.isStanding() && !this.isSitting() && random.nextInt(1500) == 0) {
+        if (!this.level().isClientSide() && this.getAnimation() == NO_ANIMATION && !this.isStanding() && !this.isSitting() && random.nextInt(1500) == 0) {
             maxSitTime = 300 + random.nextInt(250);
             this.setOrderedToSit(true);
         }
@@ -489,7 +489,7 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
             }
         }
         if (attackTarget != null) {
-            if(!this.level().isClientSide){
+            if(!this.level().isClientSide()){
                 this.setSprinting(true);
             }
             if (distanceTo(attackTarget) < attackTarget.getBbWidth() + this.getBbWidth() + 2.5F) {
@@ -509,11 +509,11 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
 
             }
         }else{
-            if(!this.level().isClientSide && this.getControllingPassenger() == null){
+            if(!this.level().isClientSide() && this.getControllingPassenger() == null){
                 this.setSprinting(false);
             }
         }
-        if(!this.level().isClientSide && isHoneyed() && --honeyedTime <= 0){
+        if(!this.level().isClientSide() && isHoneyed() && --honeyedTime <= 0){
             this.setHoneyed(false);
             honeyedTime = 0;
         }
@@ -523,23 +523,23 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
         if(this.isVehicle() && this.isSitting()){
             this.setOrderedToSit(false);
         }
-        if (!this.level().isClientSide && this.isAlive() && isTame() && !this.isBaby() && --this.timeUntilNextFur <= 0) {
+        if (!this.level().isClientSide() && this.isAlive() && isTame() && !this.isBaby() && --this.timeUntilNextFur <= 0) {
             this.spawnAtLocation(AMItemRegistry.BEAR_FUR.get());
             this.timeUntilNextFur = this.random.nextInt(24000) + 24000;
         }
         if(snowTimer > 0){
             snowTimer--;
         }
-        if (snowTimer == 0 && !this.level().isClientSide) {
+        if (snowTimer == 0 && !this.level().isClientSide()) {
             snowTimer = 200 + random.nextInt(400);
             if(this.isSnowy()){
                if(!permSnow){
-                   if (!this.level().isClientSide || this.getRemainingFireTicks() > 0 || this.isInWaterOrBubble() || !isSnowingAt(level(), this.blockPosition().above())) {
+                   if (!this.level().isClientSide() || this.getRemainingFireTicks() > 0 || this.isInWater() || !isSnowingAt(level(), this.blockPosition().above())) {
                        this.setSnowy(false);
                    }
                }
             }else{
-                if (!this.level().isClientSide &&  isSnowingAt(level(), this.blockPosition())) {
+                if (!this.level().isClientSide() &&  isSnowingAt(level(), this.blockPosition())) {
                     this.setSnowy(true);
                 }
             }
@@ -701,7 +701,7 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
         return !isSitting();
     }
 
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, EntitySpawnReason reason, @Nullable SpawnGroupData spawnDataIn) {
         if (spawnDataIn == null) {
             spawnDataIn = new AgeableMob.AgeableMobGroupData(1.0F);
         }
@@ -716,7 +716,7 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
     public void onGetItem(ItemEntity targetEntity) {
         ItemStack duplicate = targetEntity.getItem().copy();
         duplicate.setCount(1);
-        if (!this.getItemInHand(InteractionHand.MAIN_HAND).isEmpty() && !this.level().isClientSide) {
+        if (!this.getItemInHand(InteractionHand.MAIN_HAND).isEmpty() && !this.level().isClientSide()) {
             this.spawnAtLocation(this.getItemInHand(InteractionHand.MAIN_HAND), 0.0F);
         }
         this.setItemInHand(InteractionHand.MAIN_HAND, duplicate);

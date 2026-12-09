@@ -117,7 +117,7 @@ public class ModelAlligatorSnappingTurtle extends AdvancedEntityModel<EntityAlli
         float idleDegree = 0.25F;
         float walkSpeed = entityIn.isInWater() ? 0.5F : 1F;
         float walkDegree = 0.75F;
-        float partialTicks = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+        float partialTicks = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         float openProgress = entityIn.prevOpenMouthProgress + (entityIn.openMouthProgress - entityIn.prevOpenMouthProgress) * partialTicks;
         float snapProgress = entityIn.prevAttackProgress + (entityIn.attackProgress - entityIn.prevAttackProgress) * partialTicks;
         progressRotationPrev(neck, openProgress, Maths.rad(-10), 0, 0, 5F);

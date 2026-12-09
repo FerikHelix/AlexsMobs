@@ -22,7 +22,7 @@ public class RainbowUtil {
         CompoundTag tag = CitadelEntityData.getOrCreateCitadelTag(fabulous);
         tag.putInt(RAINBOW_TYPE, type);
         CitadelEntityData.setCitadelTag(fabulous, tag);
-        if (!fabulous.level().isClientSide) {
+        if (!fabulous.level().isClientSide()) {
             PacketDistributor.sendToPlayersTrackingEntityAndSelf(fabulous, new PropertiesMessage("CitadelPatreonConfig", tag, fabulous.getId()));
         } else {
             PacketDistributor.sendToServer(new PropertiesMessage("CitadelPatreonConfig", tag, fabulous.getId()));

@@ -118,7 +118,7 @@ public class EntityBlueJay extends Animal implements ITargetsDroppedItems{
     }
 
 
-    public static boolean checkBlueJaySpawnRules(EntityType type, LevelAccessor worldIn, MobSpawnType reason, BlockPos pos, RandomSource randomIn) {
+    public static boolean checkBlueJaySpawnRules(EntityType type, LevelAccessor worldIn, EntitySpawnReason reason, BlockPos pos, RandomSource randomIn) {
         return isBrightEnoughToSpawn(worldIn, pos);
     }
 
@@ -131,7 +131,7 @@ public class EntityBlueJay extends Animal implements ITargetsDroppedItems{
         return false;
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.blueJaySpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
@@ -215,7 +215,7 @@ public class EntityBlueJay extends Animal implements ITargetsDroppedItems{
         }else{
             this.crestAmount = Mth.approach(this.crestAmount, this.getTargetCrest(), 0.3F);
         }
-        if(!this.level().isClientSide){
+        if(!this.level().isClientSide()){
             if (isFlying()) {
                 if (this.isLandNavigator)
                     switchNavigator(false);
@@ -270,15 +270,15 @@ public class EntityBlueJay extends Animal implements ITargetsDroppedItems{
             if(this.prevSingTime % 15 == 0){
                this.playSound(AMSoundRegistry.BLUE_JAY_SONG.get(), this.getSoundVolume(), this.getVoicePitch());
             }
-            if(this.level().isClientSide){
-                if(this.getSingTime() % 5 == 0 && this.level().isClientSide){
+            if(this.level().isClientSide()){
+                if(this.getSingTime() % 5 == 0 && this.level().isClientSide()){
                     Vec3 modelFront = new Vec3(0, 0.2F, 0.3F).scale(this.getScale()).xRot(-this.getXRot() * Mth.DEG_TO_RAD).yRot(-this.getYRot() * Mth.DEG_TO_RAD);
                     Vec3 particleFrom = this.position().add(modelFront);
                     this.level().addParticle(AMParticleRegistry.BIRD_SONG.get(), particleFrom.x, particleFrom.y, particleFrom.z, modelFront.x, modelFront.y, modelFront.z);
                 }
             }
         }
-        if(prevSingTime < getSingTime() && !this.level().isClientSide){
+        if(prevSingTime < getSingTime() && !this.level().isClientSide()){
             blueTime = 1200;
             this.entityData.set(BLUE_VISUAL_FLAG, true);
             highlightMonsters();
@@ -318,7 +318,7 @@ public class EntityBlueJay extends Animal implements ITargetsDroppedItems{
 
     @Override
     public void remove(Entity.RemovalReason removalReason) {
-        if(this.getSingTime() > 0 && !this.level().isClientSide){
+        if(this.getSingTime() > 0 && !this.level().isClientSide()){
             this.entityData.set(BLUE_VISUAL_FLAG, false);
             this.level().broadcastEntityEvent(this, (byte) 68);
         }
@@ -442,13 +442,13 @@ public class EntityBlueJay extends Animal implements ITargetsDroppedItems{
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setFlying(compound.getBoolean("Flying"));
-        this.blueTime = compound.getInt("BlueTime");
-        if (compound.hasUUID("FeederUUID")) {
-            this.setLastFeederUUID(compound.getUUID("FeederUUID"));
+        this.setFlying(compound.getBooleanOr("Flying", false));
+        this.blueTime = compound.getIntOr("BlueTime", 0);
+        if (compound.contains("FeederUUID")) {
+            this.setLastFeederUUID(compound.getIntArray("FeederUUID").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null));
         }
-        if (compound.hasUUID("RaccoonUUID")) {
-            this.setRaccoonUUID(compound.getUUID("RaccoonUUID"));
+        if (compound.contains("RaccoonUUID")) {
+            this.setRaccoonUUID(compound.getIntArray("RaccoonUUID").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null));
         }
     }
 
@@ -457,10 +457,10 @@ public class EntityBlueJay extends Animal implements ITargetsDroppedItems{
         compound.putBoolean("Flying", this.isFlying());
         compound.putInt("BlueTime", this.blueTime);
         if (this.getLastFeederUUID() != null) {
-            compound.putUUID("FeederUUID", this.getLastFeederUUID());
+            compound.putIntArray("FeederUUID", net.minecraft.core.UUIDUtil.uuidToIntArray(this.getLastFeederUUID()));
         }
         if (this.getRaccoonUUID() != null) {
-            compound.putUUID("RaccoonUUID", this.getRaccoonUUID());
+            compound.putIntArray("RaccoonUUID", net.minecraft.core.UUIDUtil.uuidToIntArray(this.getRaccoonUUID()));
         }
     }
 
@@ -500,7 +500,7 @@ public class EntityBlueJay extends Animal implements ITargetsDroppedItems{
     @javax.annotation.Nullable
     public Entity getLastFeeder() {
         UUID id = getLastFeederUUID();
-        if (id != null && !this.level().isClientSide) {
+        if (id != null && !this.level().isClientSide()) {
             return ((ServerLevel) level()).getEntity(id);
         }
         return null;
@@ -526,7 +526,7 @@ public class EntityBlueJay extends Animal implements ITargetsDroppedItems{
     @javax.annotation.Nullable
     public Entity getRaccoon() {
         UUID id = getRaccoonUUID();
-        if (id != null && !this.level().isClientSide) {
+        if (id != null && !this.level().isClientSide()) {
             return ((ServerLevel) level()).getEntity(id);
         }
         return null;
@@ -567,7 +567,7 @@ public class EntityBlueJay extends Animal implements ITargetsDroppedItems{
 
     @Override
     public void onGetItem(ItemEntity e) {
-        if (!this.getItemInHand(InteractionHand.MAIN_HAND).isEmpty() && !this.level().isClientSide) {
+        if (!this.getItemInHand(InteractionHand.MAIN_HAND).isEmpty() && !this.level().isClientSide()) {
             this.spawnAtLocation(this.getItemInHand(InteractionHand.MAIN_HAND), 0.0F);
         }
         this.heal(3);

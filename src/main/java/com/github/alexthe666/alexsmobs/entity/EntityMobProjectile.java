@@ -70,7 +70,7 @@ public abstract class EntityMobProjectile extends Entity {
         this.updateRotation();
         if (this.isInWall() && (!isInWater() || removeInWater())) {
             this.remove(RemovalReason.DISCARDED);
-        } else if (this.isInWaterOrBubble() && this.removeInWater()) {
+        } else if (this.isInWater() && this.removeInWater()) {
             this.remove(RemovalReason.DISCARDED);
         } else {
             this.setDeltaMovement(vector3d.scale(0.99F));
@@ -97,7 +97,7 @@ public abstract class EntityMobProjectile extends Entity {
 
     protected void onHitBlock(BlockHitResult p_230299_1_) {
         BlockState blockstate = this.level().getBlockState(p_230299_1_.getBlockPos());
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             this.remove(RemovalReason.DISCARDED);
         }
     }
@@ -121,7 +121,7 @@ public abstract class EntityMobProjectile extends Entity {
 
     protected void addAdditionalSaveData(CompoundTag compound) {
         if (this.ownerUUID != null) {
-            compound.putUUID("Owner", this.ownerUUID);
+            compound.putIntArray("Owner", net.minecraft.core.UUIDUtil.uuidToIntArray(this.ownerUUID));
         }
 
         if (this.leftOwner) {
@@ -131,11 +131,11 @@ public abstract class EntityMobProjectile extends Entity {
     }
 
     protected void readAdditionalSaveData(CompoundTag compound) {
-        if (compound.hasUUID("Owner")) {
-            this.ownerUUID = compound.getUUID("Owner");
+        if (compound.contains("Owner")) {
+            this.ownerUUID = compound.getIntArray("Owner").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null);
         }
 
-        this.leftOwner = compound.getBoolean("LeftOwner");
+        this.leftOwner = compound.getBooleanOr("LeftOwner", false);
     }
 
     private boolean checkLeftOwner() {

@@ -10,13 +10,13 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class RenderEndPirateAnchorWinch<T extends TileEntityEndPirateAnchorWinch> implements BlockEntityRenderer<T> {
 
-    private static final ResourceLocation TEXTURE = ResourceLocation
+    private static final Identifier TEXTURE = Identifier
             .parse("alexsmobs:textures/entity/end_pirate/anchor_winch.png");
-    private static final ResourceLocation TEXTURE_CHAIN = ResourceLocation
+    private static final Identifier TEXTURE_CHAIN = Identifier
             .parse("alexsmobs:textures/entity/end_pirate/anchor_chain.png");
     private static final ModelEndPirateAnchorWinch WINCH_MODEL = new ModelEndPirateAnchorWinch();
     private static final ModelEndPirateAnchorChain CHAIN_MODEL = new ModelEndPirateAnchorChain();
@@ -31,14 +31,14 @@ public class RenderEndPirateAnchorWinch<T extends TileEntityEndPirateAnchorWinch
         boolean east = tileEntityIn.getBlockState().getValue(BlockEndPirateAnchorWinch.EASTORWEST);
         matrixStackIn.translate(0.5F, 1.5F, 0.5F);
         matrixStackIn.pushPose();
-        matrixStackIn.mulPose(Axis.XP.rotationDegrees(180.0F));
+        matrixStackIn.rotate(Axis.XP.rotationDegrees(180.0F));
         if (east) {
-            matrixStackIn.mulPose(Axis.YP.rotationDegrees(90.0F));
+            matrixStackIn.rotate(Axis.YP.rotationDegrees(90.0F));
         }
         boolean flag = false;
         matrixStackIn.pushPose();
         if (!tileEntityIn.isAnchorEW()) {
-            matrixStackIn.mulPose(Axis.YP.rotationDegrees(90.0F));
+            matrixStackIn.rotate(Axis.YP.rotationDegrees(90.0F));
         }
         float bottomOfChain = tileEntityIn.getChainLength(partialTicks);
         for (float i = 0; i < tileEntityIn.getChainLengthForRender(); i += 0.5F) {
@@ -49,7 +49,7 @@ public class RenderEndPirateAnchorWinch<T extends TileEntityEndPirateAnchorWinch
             // float leftovers = 1F - bottomOfChain % 0.5F;
             // }
             if (flag) {
-                matrixStackIn.mulPose(Axis.YP.rotationDegrees(90.0F));
+                matrixStackIn.rotate(Axis.YP.rotationDegrees(90.0F));
             }
             if (moveDown <= 1F) {
                 float modulatedScale = 0.5F + moveDown * 0.5F;
@@ -76,9 +76,9 @@ public class RenderEndPirateAnchorWinch<T extends TileEntityEndPirateAnchorWinch
             matrixStackIn.pushPose();
             matrixStackIn.translate(0.5F, -1.5F - bottomOfChain, 0.5F);
             matrixStackIn.pushPose();
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(180.0F));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(180.0F));
             if (tileEntityIn.isAnchorEW()) {
-                matrixStackIn.mulPose(Axis.YP.rotationDegrees(90.0F));
+                matrixStackIn.rotate(Axis.YP.rotationDegrees(90.0F));
             }
             RenderEndPirateAnchor.ANCHOR_MODEL.resetToDefaultPose();
             RenderEndPirateAnchor.ANCHOR_MODEL.renderToBuffer(matrixStackIn,

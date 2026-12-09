@@ -149,7 +149,7 @@ public class ModelCosmaw extends AdvancedEntityModel<EntityCosmaw> {
         float walkDegree = 0.4F;
         float idleSpeed = 0.1F;
         float idleDegree = 0.2F;
-        float partialTick = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+        float partialTick = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         float clutchProgress = entity.prevClutchProgress + (entity.clutchProgress - entity.prevClutchProgress) * partialTick;
         float biteProgress = entity.prevBiteProgress + (entity.biteProgress - entity.prevBiteProgress) * partialTick;
         float openProgress = Math.max(Math.max(entity.prevOpenProgress + (entity.openProgress - entity.prevOpenProgress) * partialTick, clutchProgress), biteProgress);
@@ -202,7 +202,7 @@ public class ModelCosmaw extends AdvancedEntityModel<EntityCosmaw> {
         progressRotationPrev(mouthArm2, biteProgress, Maths.rad(50), 0, 0, 5F);
         progressRotationPrev(leftArm, biteProgress, Maths.rad(10), 0, Maths.rad(-30), 5F);
         progressRotationPrev(rightArm, biteProgress, Maths.rad(10), 0, Maths.rad(30), 5F);
-        float eyeYaw = (Mth.clamp(netHeadYaw, -40, 40) / 57.295776F);
+        float eyeYaw = (Math.clamp(netHeadYaw, -40, 40) / 57.295776F);
         this.eyesBase.rotateAngleY += eyeYaw * 0.35F;
     }
 

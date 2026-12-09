@@ -10,25 +10,25 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
 
 public class RenderVoidWormBody extends LivingEntityRenderer<EntityVoidWormPart, EntityModel<EntityVoidWormPart>> {
-    private static final ResourceLocation TEXTURE_BODY = ResourceLocation.parse("alexsmobs:textures/entity/void_worm/void_worm_body.png");
-    private static final ResourceLocation TEXTURE_BODY_HURT = ResourceLocation.parse("alexsmobs:textures/entity/void_worm/void_worm_body_hurt.png");
-    private static final ResourceLocation TEXTURE_BODY_GLOW = ResourceLocation.parse("alexsmobs:textures/entity/void_worm/void_worm_body_glow.png");
-    private static final ResourceLocation TEXTURE_TAIL = ResourceLocation.parse("alexsmobs:textures/entity/void_worm/void_worm_tail.png");
-    private static final ResourceLocation TEXTURE_TAIL_HURT = ResourceLocation.parse("alexsmobs:textures/entity/void_worm/void_worm_tail_hurt.png");
-    private static final ResourceLocation TEXTURE_TAIL_GLOW = ResourceLocation.parse("alexsmobs:textures/entity/void_worm/void_worm_tail_glow.png");
+    private static final Identifier TEXTURE_BODY = Identifier.parse("alexsmobs:textures/entity/void_worm/void_worm_body.png");
+    private static final Identifier TEXTURE_BODY_HURT = Identifier.parse("alexsmobs:textures/entity/void_worm/void_worm_body_hurt.png");
+    private static final Identifier TEXTURE_BODY_GLOW = Identifier.parse("alexsmobs:textures/entity/void_worm/void_worm_body_glow.png");
+    private static final Identifier TEXTURE_TAIL = Identifier.parse("alexsmobs:textures/entity/void_worm/void_worm_tail.png");
+    private static final Identifier TEXTURE_TAIL_HURT = Identifier.parse("alexsmobs:textures/entity/void_worm/void_worm_tail_hurt.png");
+    private static final Identifier TEXTURE_TAIL_GLOW = Identifier.parse("alexsmobs:textures/entity/void_worm/void_worm_tail_glow.png");
     private final ModelVoidWormBody bodyModel = new ModelVoidWormBody(0.0F);
     private final ModelVoidWormTail tailModel = new ModelVoidWormTail(0.0F);
 
     public RenderVoidWormBody(EntityRendererProvider.Context renderManagerIn) {
         super(renderManagerIn, new ModelVoidWormBody(0.0F), 1F);
         this.addLayer(new LayerVoidWormGlow(this, renderManagerIn.getResourceManager(), new ModelVoidWormBody(0.0F)){
-            public ResourceLocation getGlowTexture(LivingEntity worm){
+            public Identifier getGlowTexture(LivingEntity worm){
                 return ((EntityVoidWormPart)worm).isTail() ? TEXTURE_TAIL_GLOW : TEXTURE_BODY_GLOW;
             }
             public boolean isGlowing(LivingEntity worm){
@@ -36,7 +36,7 @@ public class RenderVoidWormBody extends LivingEntityRenderer<EntityVoidWormPart,
             }
             public float getAlpha(LivingEntity livingEntity){
                 EntityVoidWormPart worm = (EntityVoidWormPart) livingEntity;
-                return (float) Mth.clamp((worm.getHealth() - worm.getHealthThreshold()) / (worm.getMaxHealth() - worm.getHealthThreshold()), 0, 1F);
+                return (float) Math.clamp((worm.getHealth() - worm.getHealthThreshold()) / (worm.getMaxHealth() - worm.getHealthThreshold()), 0, 1F);
             }
         });
     }
@@ -45,7 +45,7 @@ public class RenderVoidWormBody extends LivingEntityRenderer<EntityVoidWormPart,
         return worm.getPortalTicks() <= 0 && super.shouldRender(worm, camera, camX, camY, camZ);
     }
 
-    public ResourceLocation getTextureLocation(EntityVoidWormPart entity) {
+    public Identifier getTextureLocation(EntityVoidWormPart entity) {
         if (entity.isHurt()) {
             return entity.isTail() ? TEXTURE_TAIL_HURT : TEXTURE_BODY_HURT;
         } else {
@@ -56,7 +56,7 @@ public class RenderVoidWormBody extends LivingEntityRenderer<EntityVoidWormPart,
     protected void setupRotations(EntityVoidWormPart entityLiving, PoseStack matrixStackIn, float ageInTicks, float rotationYaw, float partialTicks, float tickDelta) {
         Pose pose = entityLiving.getPose();
         if (pose != Pose.SLEEPING) {
-            matrixStackIn.mulPose(Axis.YP.rotationDegrees(180.0F - entityLiving.getWormYaw(partialTicks)));
+            matrixStackIn.rotate(Axis.YP.rotationDegrees(180.0F - entityLiving.getWormYaw(partialTicks)));
         }
         if (entityLiving.deathTime > 0) {
             float f = ((float) entityLiving.deathTime + partialTicks - 1.0F) / 20.0F * 1.6F;
@@ -64,7 +64,7 @@ public class RenderVoidWormBody extends LivingEntityRenderer<EntityVoidWormPart,
             if (f > 1.0F) {
                 f = 1.0F;
             }
-            matrixStackIn.mulPose(Axis.ZP.rotationDegrees(f * this.getFlipDegrees(entityLiving)));
+            matrixStackIn.rotate(Axis.ZP.rotationDegrees(f * this.getFlipDegrees(entityLiving)));
         }
 
     }

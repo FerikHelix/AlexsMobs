@@ -137,7 +137,7 @@ public class EntityFart extends Entity {
 
     protected void addAdditionalSaveData(CompoundTag compound) {
         if (this.ownerUUID != null) {
-            compound.putUUID("Owner", this.ownerUUID);
+            compound.putIntArray("Owner", net.minecraft.core.UUIDUtil.uuidToIntArray(this.ownerUUID));
         }
 
         if (this.leftOwner) {
@@ -151,11 +151,11 @@ public class EntityFart extends Entity {
     }
 
     protected void readAdditionalSaveData(CompoundTag compound) {
-        if (compound.hasUUID("Owner")) {
-            this.ownerUUID = compound.getUUID("Owner");
+        if (compound.contains("Owner")) {
+            this.ownerUUID = compound.getIntArray("Owner").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null);
         }
 
-        this.leftOwner = compound.getBoolean("LeftOwner");
+        this.leftOwner = compound.getBooleanOr("LeftOwner", false);
     }
 
     @Nullable

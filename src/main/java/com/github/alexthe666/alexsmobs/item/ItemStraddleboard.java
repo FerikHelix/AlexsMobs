@@ -71,7 +71,7 @@ public class ItemStraddleboard extends Item {
                 if (!worldIn.noCollision(boatentity, boatentity.getBoundingBox().inflate(-0.1D))) {
                     return InteractionResultHolder.fail(itemstack);
                 } else {
-                    if (!worldIn.isClientSide) {
+                    if (!worldIn.isClientSide()) {
                         worldIn.addFreshEntity(boatentity);
                         if (!playerIn.getAbilities().instabuild) {
                             itemstack.shrink(1);

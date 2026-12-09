@@ -84,7 +84,7 @@ public class ItemEcholocator extends Item {
             left = true;
         }
         EntityCachalotEcho whaleEcho = new EntityCachalotEcho(worldIn, livingEntityIn, !left, type == EchoType.PUPFISH);
-        if (!worldIn.isClientSide && worldIn instanceof ServerLevel) {
+        if (!worldIn.isClientSide() && worldIn instanceof ServerLevel) {
             BlockPos playerPos = livingEntityIn.blockPosition();
             List<BlockPos> portals = getNearbyPortals(playerPos, (ServerLevel) worldIn, 128);
             BlockPos pos = null;
@@ -102,7 +102,7 @@ public class ItemEcholocator extends Item {
                 }
             }else{
                 CompoundTag nbt = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-                if(nbt.contains("CavePos") && nbt.getBoolean("ValidCavePos")){
+                if(nbt.contains("CavePos") && nbt.getBooleanOr("ValidCavePos", false)){
                     pos = BlockPos.of(nbt.getLong("CavePos"));
                     if(isCaveAir(worldIn, pos) || 1000000 < pos.distSqr(playerPos)){
                         nbt.putBoolean("ValidCavePos", false);

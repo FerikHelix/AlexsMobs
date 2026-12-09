@@ -3,7 +3,7 @@ package com.github.alexthe666.alexsmobs.item;
 import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.github.alexthe666.alexsmobs.entity.*;
 import net.minecraft.ChatFormatting;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
@@ -34,7 +34,7 @@ public class ItemAnimalDictionary extends Item {
             CriteriaTriggers.CONSUME_ITEM.trigger(serverplayerentity, itemStackIn);
             serverplayerentity.awardStat(Stats.ITEM_USED.get(this));
         }
-        if (playerIn.level().isClientSide && target.getEncodeId() != null && target.getEncodeId().contains(AlexsMobs.MODID + ":")) {
+        if (playerIn.level().isClientSide() && target.getEncodeId() != null && target.getEncodeId().contains(AlexsMobs.MODID + ":")) {
             usedOnEntity = true;
             String id = target.getEncodeId().replace(AlexsMobs.MODID + ":", "");
             if(target instanceof EntityBoneSerpent || target instanceof EntityBoneSerpentPart){
@@ -65,7 +65,7 @@ public class ItemAnimalDictionary extends Item {
                 CriteriaTriggers.CONSUME_ITEM.trigger(serverplayerentity, itemStackIn);
                 serverplayerentity.awardStat(Stats.ITEM_USED.get(this));
             }
-            if (worldIn.isClientSide) {
+            if (worldIn.isClientSide()) {
                 AlexsMobs.PROXY.openBookGUI(itemStackIn);
             }
         }

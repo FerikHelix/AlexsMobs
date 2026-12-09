@@ -13,20 +13,20 @@ import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Pose;
 
 public class RenderBananaSlug extends MobRenderer<EntityBananaSlug, ModelBananaSlug> {
-    private static final ResourceLocation TEXTURE_0 = ResourceLocation
+    private static final Identifier TEXTURE_0 = Identifier
             .parse("alexsmobs:textures/entity/banana_slug/banana_slug_0.png");
-    private static final ResourceLocation TEXTURE_1 = ResourceLocation
+    private static final Identifier TEXTURE_1 = Identifier
             .parse("alexsmobs:textures/entity/banana_slug/banana_slug_1.png");
-    private static final ResourceLocation TEXTURE_2 = ResourceLocation
+    private static final Identifier TEXTURE_2 = Identifier
             .parse("alexsmobs:textures/entity/banana_slug/banana_slug_2.png");
-    private static final ResourceLocation TEXTURE_3 = ResourceLocation
+    private static final Identifier TEXTURE_3 = Identifier
             .parse("alexsmobs:textures/entity/banana_slug/banana_slug_3.png");
-    private static final ResourceLocation TEXTURE_SLIME = ResourceLocation
+    private static final Identifier TEXTURE_SLIME = Identifier
             .parse("alexsmobs:textures/entity/banana_slug/banana_slug_slime.png");
 
     public RenderBananaSlug(EntityRendererProvider.Context renderManagerIn) {
@@ -44,24 +44,24 @@ public class RenderBananaSlug extends MobRenderer<EntityBananaSlug, ModelBananaS
 
     private void rotateForAngle(PoseStack matrixStackIn, Direction rotate, float f) {
         if (rotate.getAxis() != Direction.Axis.Y) {
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(90.0F * f));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(90.0F * f));
         }
         switch (rotate) {
             case DOWN:
-                matrixStackIn.mulPose(Axis.ZP.rotationDegrees(180.0F * f));
+                matrixStackIn.rotate(Axis.ZP.rotationDegrees(180.0F * f));
                 break;
             case UP:
                 break;
             case NORTH:
-                matrixStackIn.mulPose(Axis.ZP.rotationDegrees(180.0F * f));
+                matrixStackIn.rotate(Axis.ZP.rotationDegrees(180.0F * f));
                 break;
             case SOUTH:
                 break;
             case WEST:
-                matrixStackIn.mulPose(Axis.ZP.rotationDegrees(90F * f));
+                matrixStackIn.rotate(Axis.ZP.rotationDegrees(90F * f));
                 break;
             case EAST:
-                matrixStackIn.mulPose(Axis.ZP.rotationDegrees(-90F * f));
+                matrixStackIn.rotate(Axis.ZP.rotationDegrees(-90F * f));
                 break;
         }
     }
@@ -87,7 +87,7 @@ public class RenderBananaSlug extends MobRenderer<EntityBananaSlug, ModelBananaS
                     && entityLiving.getAttachmentFacing().getAxis() == Direction.Axis.Y) {
                 yawMul = 1.0F;
             }
-            matrixStackIn.mulPose(Axis.YP.rotationDegrees((180.0F - yawMul * rotationYaw)));
+            matrixStackIn.rotate(Axis.YP.rotationDegrees((180.0F - yawMul * rotationYaw)));
             matrixStackIn.translate(0.0D, trans, 0.0D);
             float prevProg = 1F - progress;
             rotateForAngle(matrixStackIn, rotate(entityLiving.prevAttachDir), prevProg);
@@ -95,7 +95,7 @@ public class RenderBananaSlug extends MobRenderer<EntityBananaSlug, ModelBananaS
             if (entityLiving.getAttachmentFacing() != Direction.DOWN) {
                 matrixStackIn.translate(0.0D, trans, 0.0D);
                 if (entityLiving.getDeltaMovement().y <= -0.001F) {
-                    matrixStackIn.mulPose(Axis.YN.rotationDegrees(180 * progress));
+                    matrixStackIn.rotate(Axis.YN.rotationDegrees(180 * progress));
                 }
                 matrixStackIn.translate(0.0D, -trans, 0.0D);
             }
@@ -109,22 +109,22 @@ public class RenderBananaSlug extends MobRenderer<EntityBananaSlug, ModelBananaS
                 f = 1.0F;
             }
 
-            matrixStackIn.mulPose(Axis.ZP.rotationDegrees(f * this.getFlipDegrees(entityLiving)));
+            matrixStackIn.rotate(Axis.ZP.rotationDegrees(f * this.getFlipDegrees(entityLiving)));
         } else if (entityLiving.isAutoSpinAttack()) {
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(-90.0F - entityLiving.getXRot()));
-            matrixStackIn.mulPose(Axis.YP.rotationDegrees(((float) entityLiving.tickCount + partialTicks) * -75.0F));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(-90.0F - entityLiving.getXRot()));
+            matrixStackIn.rotate(Axis.YP.rotationDegrees(((float) entityLiving.tickCount + partialTicks) * -75.0F));
         } else if (pose == Pose.SLEEPING) {
 
         } else if (entityLiving.hasCustomName()) {
             String s = ChatFormatting.stripFormatting(entityLiving.getName().getString());
             if (("Dinnerbone".equals(s) || "Grumm".equals(s))) {
                 matrixStackIn.translate(0.0D, (double) (entityLiving.getBbHeight() + 0.1F), 0.0D);
-                matrixStackIn.mulPose(Axis.ZP.rotationDegrees(180.0F));
+                matrixStackIn.rotate(Axis.ZP.rotationDegrees(180.0F));
             }
         }
     }
 
-    public ResourceLocation getTextureLocation(EntityBananaSlug entity) {
+    public Identifier getTextureLocation(EntityBananaSlug entity) {
         return switch (entity.getVariant()) {
             case 1 -> TEXTURE_1;
             case 2 -> TEXTURE_2;

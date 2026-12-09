@@ -33,15 +33,15 @@ public class LayerMimicubeHeldItem extends RenderLayer<EntityMimicube, ModelMimi
             translateToHand(false, matrixStackIn);
             matrixStackIn.translate(-0.5F, 0.1F - bob1, -0.1F);
             matrixStackIn.scale(0.9F * (1F - rightSwap), 0.9F * (1F - rightSwap), 0.9F * (1F - rightSwap));
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(180));
-            matrixStackIn.mulPose(Axis.YP.rotationDegrees(180));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(180));
+            matrixStackIn.rotate(Axis.YP.rotationDegrees(180));
             if(itemRight.getItem() instanceof ShieldItem){
                 matrixStackIn.translate(-0.1F,  0, -0.4F);
-                matrixStackIn.mulPose(Axis.YP.rotationDegrees(90));
+                matrixStackIn.rotate(Axis.YP.rotationDegrees(90));
             }
-            matrixStackIn.mulPose(Axis.ZP.rotationDegrees(-10));
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(360 * rightSwap));
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(-40 * attackprogress));
+            matrixStackIn.rotate(Axis.ZP.rotationDegrees(-10));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(360 * rightSwap));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(-40 * attackprogress));
             Minecraft.getInstance().getItemRenderer().renderStatic(itemRight, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, rightSwap > 0 ? (int) (-100 * rightSwap) : packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), matrixStackIn, bufferIn, entitylivingbaseIn.level(), 0);
             matrixStackIn.popPose();
         }
@@ -50,15 +50,15 @@ public class LayerMimicubeHeldItem extends RenderLayer<EntityMimicube, ModelMimi
             translateToHand(false, matrixStackIn);
             matrixStackIn.translate(0.45F,  0.1F - bob2, -0.1F);
             matrixStackIn.scale(0.9F * (1F - leftSwap), 0.9F * (1F - leftSwap), 0.9F * (1F - leftSwap));
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(180));
-            matrixStackIn.mulPose(Axis.YP.rotationDegrees(180));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(180));
+            matrixStackIn.rotate(Axis.YP.rotationDegrees(180));
             int clampedLight = (int) Math.floor(packedLightIn * (1F - leftSwap));
             if(itemLeft.getItem() instanceof ShieldItem){
                 matrixStackIn.translate(-0.2F,  0, -0.4F);
-                matrixStackIn.mulPose(Axis.YP.rotationDegrees(90));
+                matrixStackIn.rotate(Axis.YP.rotationDegrees(90));
             }
-            matrixStackIn.mulPose(Axis.ZP.rotationDegrees(10));
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(360 * leftSwap));
+            matrixStackIn.rotate(Axis.ZP.rotationDegrees(10));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(360 * leftSwap));
             Minecraft.getInstance().getItemRenderer().renderStatic(itemLeft, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, leftSwap > 0 ? (int) (-100 * leftSwap) : packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), matrixStackIn, bufferIn, entitylivingbaseIn.level(), 0);
             matrixStackIn.popPose();
         }

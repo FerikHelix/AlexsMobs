@@ -9,7 +9,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.world.entity.animal.fish.WaterAnimal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.NaturalSpawner;
@@ -360,8 +360,8 @@ public class AMEntityRegistry {
         }
     }
 
-    public static boolean rollSpawn(int rolls, RandomSource random, MobSpawnType reason){
-        if(reason == MobSpawnType.SPAWNER){
+    public static boolean rollSpawn(int rolls, RandomSource random, EntitySpawnReason reason){
+        if(reason == EntitySpawnReason.SPAWNER){
             return true;
         }else{
             return rolls <= 0 || random.nextInt(rolls) == 0;

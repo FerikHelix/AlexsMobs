@@ -11,15 +11,15 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Pose;
 
 public class RenderLeafcutterAnt extends MobRenderer<EntityLeafcutterAnt, AdvancedEntityModel<EntityLeafcutterAnt>> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.parse("alexsmobs:textures/entity/leafcutter_ant.png");
-    private static final ResourceLocation TEXTURE_QUEEN = ResourceLocation.parse("alexsmobs:textures/entity/leafcutter_ant_queen.png");
-    private static final ResourceLocation TEXTURE_ANGRY = ResourceLocation.parse("alexsmobs:textures/entity/leafcutter_ant_angry.png");
-    private static final ResourceLocation TEXTURE_QUEEN_ANGRY = ResourceLocation.parse("alexsmobs:textures/entity/leafcutter_ant_queen_angry.png");
+    private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/leafcutter_ant.png");
+    private static final Identifier TEXTURE_QUEEN = Identifier.parse("alexsmobs:textures/entity/leafcutter_ant_queen.png");
+    private static final Identifier TEXTURE_ANGRY = Identifier.parse("alexsmobs:textures/entity/leafcutter_ant_angry.png");
+    private static final Identifier TEXTURE_QUEEN_ANGRY = Identifier.parse("alexsmobs:textures/entity/leafcutter_ant_queen_angry.png");
     private final ModelLeafcutterAnt modelAnt = new ModelLeafcutterAnt();
     private final ModelLeafcutterAntQueen modelQueen = new ModelLeafcutterAntQueen();
 
@@ -40,45 +40,45 @@ public class RenderLeafcutterAnt extends MobRenderer<EntityLeafcutterAnt, Advanc
             float progresso = 1F - (entityLiving.prevAttachChangeProgress + (entityLiving.attachChangeProgress - entityLiving.prevAttachChangeProgress) * partialTicks);
 
             if(entityLiving.getAttachmentFacing() == Direction.DOWN){
-                matrixStackIn.mulPose(Axis.YP.rotationDegrees (180.0F - rotationYaw));
+                matrixStackIn.rotate(Axis.YP.rotationDegrees (180.0F - rotationYaw));
                 matrixStackIn.translate(0.0D, trans, 0.0D);
                 if(entityLiving.yo < entityLiving.getY()){
-                    matrixStackIn.mulPose(Axis.XP.rotationDegrees(90 * (1 - progresso)));
+                    matrixStackIn.rotate(Axis.XP.rotationDegrees(90 * (1 - progresso)));
                 }else{
-                    matrixStackIn.mulPose(Axis.XP.rotationDegrees(-90 * (1 - progresso)));
+                    matrixStackIn.rotate(Axis.XP.rotationDegrees(-90 * (1 - progresso)));
                 }
                 matrixStackIn.translate(0.0D, -trans, 0.0D);
 
             }else if(entityLiving.getAttachmentFacing() == Direction.UP){
-                matrixStackIn.mulPose(Axis.YP.rotationDegrees (180.0F - rotationYaw));
-                matrixStackIn.mulPose(Axis.XP.rotationDegrees(180));
-                matrixStackIn.mulPose(Axis.YP.rotationDegrees(180));
+                matrixStackIn.rotate(Axis.YP.rotationDegrees (180.0F - rotationYaw));
+                matrixStackIn.rotate(Axis.XP.rotationDegrees(180));
+                matrixStackIn.rotate(Axis.YP.rotationDegrees(180));
                 matrixStackIn.translate(0.0D, -trans, 0.0D);
 
             }else{
                 matrixStackIn.translate(0.0D, trans, 0.0D);
                 switch (entityLiving.getAttachmentFacing()){
                     case NORTH:
-                        matrixStackIn.mulPose(Axis.XP.rotationDegrees(90.0F * progresso));
-                        matrixStackIn.mulPose(Axis.ZP.rotationDegrees(0));
+                        matrixStackIn.rotate(Axis.XP.rotationDegrees(90.0F * progresso));
+                        matrixStackIn.rotate(Axis.ZP.rotationDegrees(0));
                         break;
                     case SOUTH:
-                        matrixStackIn.mulPose(Axis.YP.rotationDegrees(180.0F));
-                        matrixStackIn.mulPose(Axis.XP.rotationDegrees(90.0F * progresso ));
+                        matrixStackIn.rotate(Axis.YP.rotationDegrees(180.0F));
+                        matrixStackIn.rotate(Axis.XP.rotationDegrees(90.0F * progresso ));
                         break;
                     case WEST:
-                        matrixStackIn.mulPose(Axis.XP.rotationDegrees(90.0F));
-                        matrixStackIn.mulPose(Axis.YP.rotationDegrees(90F - 90.0F * progresso));
-                        matrixStackIn.mulPose(Axis.ZP.rotationDegrees(-90.0F));
+                        matrixStackIn.rotate(Axis.XP.rotationDegrees(90.0F));
+                        matrixStackIn.rotate(Axis.YP.rotationDegrees(90F - 90.0F * progresso));
+                        matrixStackIn.rotate(Axis.ZP.rotationDegrees(-90.0F));
                         break;
                     case EAST:
-                        matrixStackIn.mulPose(Axis.XP.rotationDegrees(90.0F ));
-                        matrixStackIn.mulPose(Axis.YP.rotationDegrees(90.0F * progresso - 90F));
-                        matrixStackIn.mulPose(Axis.ZP.rotationDegrees(90.0F));
+                        matrixStackIn.rotate(Axis.XP.rotationDegrees(90.0F ));
+                        matrixStackIn.rotate(Axis.YP.rotationDegrees(90.0F * progresso - 90F));
+                        matrixStackIn.rotate(Axis.ZP.rotationDegrees(90.0F));
                         break;
                 }
                 if(entityLiving.getDeltaMovement().y <= -0.001F){
-                    matrixStackIn.mulPose(Axis.YP.rotationDegrees(-180.0F));
+                    matrixStackIn.rotate(Axis.YP.rotationDegrees(-180.0F));
                 }
                 matrixStackIn.translate(0.0D, -trans, 0.0D);
             }
@@ -91,17 +91,17 @@ public class RenderLeafcutterAnt extends MobRenderer<EntityLeafcutterAnt, Advanc
                 f = 1.0F;
             }
 
-            matrixStackIn.mulPose(Axis.ZP.rotationDegrees(f * this.getFlipDegrees(entityLiving)));
+            matrixStackIn.rotate(Axis.ZP.rotationDegrees(f * this.getFlipDegrees(entityLiving)));
         } else if (entityLiving.isAutoSpinAttack()) {
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(-90.0F - entityLiving.getXRot()));
-            matrixStackIn.mulPose(Axis.YP.rotationDegrees(((float)entityLiving.tickCount + partialTicks) * -75.0F));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(-90.0F - entityLiving.getXRot()));
+            matrixStackIn.rotate(Axis.YP.rotationDegrees(((float)entityLiving.tickCount + partialTicks) * -75.0F));
         } else if (pose == Pose.SLEEPING) {
 
         } else if (entityLiving.hasCustomName() ) {
             String s = ChatFormatting.stripFormatting(entityLiving.getName().getString());
             if (("Dinnerbone".equals(s) || "Grumm".equals(s))) {
                 matrixStackIn.translate(0.0D, (double)(entityLiving.getBbHeight() + 0.1F), 0.0D);
-                matrixStackIn.mulPose(Axis.ZP.rotationDegrees(180.0F));
+                matrixStackIn.rotate(Axis.ZP.rotationDegrees(180.0F));
             }
         }
     }
@@ -111,7 +111,7 @@ public class RenderLeafcutterAnt extends MobRenderer<EntityLeafcutterAnt, Advanc
     }
 
 
-    public ResourceLocation getTextureLocation(EntityLeafcutterAnt entity) {
+    public Identifier getTextureLocation(EntityLeafcutterAnt entity) {
         if(entity.getRemainingPersistentAngerTime() > 0){
             return entity.isQueen() ? TEXTURE_QUEEN_ANGRY : TEXTURE_ANGRY;
         }else {

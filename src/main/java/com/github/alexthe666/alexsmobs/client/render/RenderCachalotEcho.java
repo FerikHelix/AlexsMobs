@@ -9,27 +9,27 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 public class RenderCachalotEcho extends EntityRenderer<EntityCachalotEcho> {
-    private static final ResourceLocation TEXTURE_0 = ResourceLocation
+    private static final Identifier TEXTURE_0 = Identifier
             .parse("alexsmobs:textures/entity/cachalot/whale_echo_0.png");
-    private static final ResourceLocation TEXTURE_1 = ResourceLocation
+    private static final Identifier TEXTURE_1 = Identifier
             .parse("alexsmobs:textures/entity/cachalot/whale_echo_1.png");
-    private static final ResourceLocation TEXTURE_2 = ResourceLocation
+    private static final Identifier TEXTURE_2 = Identifier
             .parse("alexsmobs:textures/entity/cachalot/whale_echo_2.png");
-    private static final ResourceLocation TEXTURE_3 = ResourceLocation
+    private static final Identifier TEXTURE_3 = Identifier
             .parse("alexsmobs:textures/entity/cachalot/whale_echo_3.png");
-    private static final ResourceLocation GREEN_TEXTURE_0 = ResourceLocation
+    private static final Identifier GREEN_TEXTURE_0 = Identifier
             .parse("alexsmobs:textures/entity/cachalot/whale_echo_0_green.png");
-    private static final ResourceLocation GREEN_TEXTURE_1 = ResourceLocation
+    private static final Identifier GREEN_TEXTURE_1 = Identifier
             .parse("alexsmobs:textures/entity/cachalot/whale_echo_1_green.png");
-    private static final ResourceLocation GREEN_TEXTURE_2 = ResourceLocation
+    private static final Identifier GREEN_TEXTURE_2 = Identifier
             .parse("alexsmobs:textures/entity/cachalot/whale_echo_2_green.png");
-    private static final ResourceLocation GREEN_TEXTURE_3 = ResourceLocation
+    private static final Identifier GREEN_TEXTURE_3 = Identifier
             .parse("alexsmobs:textures/entity/cachalot/whale_echo_3_green.png");
 
     public RenderCachalotEcho(EntityRendererProvider.Context renderManagerIn) {
@@ -41,9 +41,9 @@ public class RenderCachalotEcho extends EntityRenderer<EntityCachalotEcho> {
         matrixStackIn.pushPose();
         matrixStackIn.translate(0.0D, 0.25F, 0.0D);
         matrixStackIn
-                .mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 90.0F));
-        matrixStackIn.mulPose(Axis.XP.rotationDegrees(Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot())));
-        int arcs = Mth.clamp(Mth.floor(entityIn.tickCount / 5F), 1, 4);
+                .rotate(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 90.0F));
+        matrixStackIn.rotate(Axis.XP.rotationDegrees(Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot())));
+        int arcs = Math.clamp(Mth.floor(entityIn.tickCount / 5F), 1, 4);
         matrixStackIn.translate(0.0D, 0.0F, 0.4D);
         for (int i = 0; i < arcs; i++) {
             matrixStackIn.pushPose();
@@ -57,7 +57,7 @@ public class RenderCachalotEcho extends EntityRenderer<EntityCachalotEcho> {
 
     private void renderArc(PoseStack matrixStackIn, MultiBufferSource bufferIn, int age, boolean fast, boolean green) {
         matrixStackIn.pushPose();
-        ResourceLocation res;
+        Identifier res;
         if (fast) {
             res = getEntityTextureFaster(age, green);
         } else {
@@ -75,7 +75,7 @@ public class RenderCachalotEcho extends EntityRenderer<EntityCachalotEcho> {
     }
 
     @Override
-    public ResourceLocation getTextureLocation(EntityCachalotEcho entity) {
+    public Identifier getTextureLocation(EntityCachalotEcho entity) {
         return TEXTURE_0;
     }
 
@@ -96,7 +96,7 @@ public class RenderCachalotEcho extends EntityRenderer<EntityCachalotEcho> {
     /**
      * Returns the location of an entity's texture.
      */
-    public ResourceLocation getEntityTexture(int age) {
+    public Identifier getEntityTexture(int age) {
         if (age < 5) {
             return TEXTURE_0;
         } else if (age < 10) {
@@ -108,7 +108,7 @@ public class RenderCachalotEcho extends EntityRenderer<EntityCachalotEcho> {
         }
     }
 
-    public ResourceLocation getEntityTextureFaster(int age, boolean green) {
+    public Identifier getEntityTextureFaster(int age, boolean green) {
         if (age < 3) {
             return green ? GREEN_TEXTURE_0 : TEXTURE_0;
         } else if (age < 6) {

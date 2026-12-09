@@ -13,7 +13,7 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
@@ -24,7 +24,7 @@ import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 public class RenderVineLasso extends EntityRenderer<EntityVineLasso> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.parse("alexsmobs:textures/entity/vine_lasso.png");
+    private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/vine_lasso.png");
 
     private static final float VINES_COLOR_R = 96F / 255F;
     private static final float VINES_COLOR_G = 143F / 255F;
@@ -42,8 +42,8 @@ public class RenderVineLasso extends EntityRenderer<EntityVineLasso> {
         matrixStackIn.pushPose();
         matrixStackIn.translate(0.0D, 0.25F, 0.0D);
         matrixStackIn
-                .mulPose(Axis.YN.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 180F));
-        matrixStackIn.mulPose(Axis.XP.rotationDegrees(Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot())));
+                .rotate(Axis.YN.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 180F));
+        matrixStackIn.rotate(Axis.XP.rotationDegrees(Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot())));
         matrixStackIn.translate(0.0D, -0.1F, 0.0D);
         matrixStackIn.pushPose();
         matrixStackIn.scale(0.45F, 0.45F, 0.45F);
@@ -176,7 +176,7 @@ public class RenderVineLasso extends EntityRenderer<EntityVineLasso> {
     }
 
     @Override
-    public ResourceLocation getTextureLocation(EntityVineLasso entity) {
+    public Identifier getTextureLocation(EntityVineLasso entity) {
         return TEXTURE;
     }
 

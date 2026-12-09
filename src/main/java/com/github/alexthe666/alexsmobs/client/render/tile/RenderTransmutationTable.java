@@ -14,17 +14,17 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 public class RenderTransmutationTable<T extends TileEntityTransmutationTable> implements BlockEntityRenderer<T> {
 
-        private static final ResourceLocation TEXTURE = ResourceLocation
+        private static final Identifier TEXTURE = Identifier
                         .parse("alexsmobs:textures/entity/farseer/transmutation_table.png");
-        private static final ResourceLocation OVERLAY = ResourceLocation
+        private static final Identifier OVERLAY = Identifier
                         .parse("alexsmobs:textures/entity/farseer/transmutation_table_overlay.png");
-        private static final ResourceLocation GLOW_TEXTURE = ResourceLocation
+        private static final Identifier GLOW_TEXTURE = Identifier
                         .parse("alexsmobs:textures/entity/farseer/transmutation_table_glow.png");
         private static final ModelTransmutationTable MODEL = new ModelTransmutationTable(0F);
         private static final ModelTransmutationTable OVERLAY_MODEL = new ModelTransmutationTable(0.01F);
@@ -46,7 +46,7 @@ public class RenderTransmutationTable<T extends TileEntityTransmutationTable> im
                 float ageInTicks = partialTicks + tileEntityIn.ticksExisted;
 
                 matrixStackIn.mulPose(dir.getOpposite().getRotation());
-                matrixStackIn.mulPose(Axis.XP.rotationDegrees(90.0F));
+                matrixStackIn.rotate(Axis.XP.rotationDegrees(90.0F));
                 matrixStackIn.pushPose();
                 MODEL.animate(tileEntityIn, partialTicks);
                 MODEL.renderToBuffer(matrixStackIn, bufferIn.getBuffer(RenderType.entityTranslucent(TEXTURE)),

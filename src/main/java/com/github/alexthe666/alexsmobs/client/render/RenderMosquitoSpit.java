@@ -10,12 +10,12 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.projectile.LlamaSpit;
 
 public class RenderMosquitoSpit extends EntityRenderer<EntityMosquitoSpit> {
-    private static final ResourceLocation SPIT_TEXTURE = ResourceLocation
+    private static final Identifier SPIT_TEXTURE = Identifier
             .parse("alexsmobs:textures/entity/mosquito_spit.png");
     private final LlamaSpitModel<LlamaSpit> model;
 
@@ -29,8 +29,8 @@ public class RenderMosquitoSpit extends EntityRenderer<EntityMosquitoSpit> {
         matrixStackIn.pushPose();
         matrixStackIn.translate(0.0D, (double) 0.15F, 0.0D);
         matrixStackIn
-                .mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 90.0F));
-        matrixStackIn.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot())));
+                .rotate(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 90.0F));
+        matrixStackIn.rotate(Axis.ZP.rotationDegrees(Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot())));
         VertexConsumer ivertexbuilder = bufferIn.getBuffer(this.model.renderType(SPIT_TEXTURE));
         this.model.renderToBuffer(matrixStackIn, ivertexbuilder, 240, OverlayTexture.NO_OVERLAY, -1);
         matrixStackIn.popPose();
@@ -40,7 +40,7 @@ public class RenderMosquitoSpit extends EntityRenderer<EntityMosquitoSpit> {
     /**
      * Returns the location of an entity's texture.
      */
-    public ResourceLocation getTextureLocation(EntityMosquitoSpit entity) {
+    public Identifier getTextureLocation(EntityMosquitoSpit entity) {
         return SPIT_TEXTURE;
     }
 }

@@ -79,10 +79,10 @@ public class ItemDimensionalCarver extends Item {
             double y = raytraceresult.getLocation().y - dir.getNormal().getY() * 0.1F;
             double z = raytraceresult.getLocation().z - dir.getNormal().getZ() * 0.1F;
             CompoundTag tag = getCustomData(itemstack);
-            if (tag.getBoolean("HASBLOCK")) {
-                x = tag.getDouble("BLOCKX");
-                y = tag.getDouble("BLOCKY");
-                z = tag.getDouble("BLOCKZ");
+            if (tag.getBooleanOr("HASBLOCK", false)) {
+                x = tag.getDoubleOr("BLOCKX", 0D);
+                y = tag.getDoubleOr("BLOCKY", 0D);
+                z = tag.getDoubleOr("BLOCKZ", 0D);
             } else {
                 tag.putBoolean("HASBLOCK", true);
                 tag.putDouble("BLOCKX", x);
@@ -113,10 +113,10 @@ public class ItemDimensionalCarver extends Item {
         }
         boolean flag = false;
         CompoundTag tag = getCustomData(itemstack);
-        if (tag.getBoolean("HASBLOCK")) {
-            double x = tag.getDouble("BLOCKX");
-            double y = tag.getDouble("BLOCKY");
-            double z = tag.getDouble("BLOCKZ");
+        if (tag.getBooleanOr("HASBLOCK", false)) {
+            double x = tag.getDoubleOr("BLOCKX", 0D);
+            double y = tag.getDoubleOr("BLOCKY", 0D);
+            double z = tag.getDoubleOr("BLOCKZ", 0D);
             if (random.nextFloat() < 0.2) {
                 player.level().addParticle(AMParticleRegistry.WORM_PORTAL.get(), x + random.nextGaussian() * 0.1F, y + random.nextGaussian() * 0.1F, z + random.nextGaussian() * 0.1F, random.nextGaussian() * 0.1F, -0.1F, random.nextGaussian() * 0.1F);
             }
@@ -140,11 +140,11 @@ public class ItemDimensionalCarver extends Item {
 
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entityLiving) {
         CompoundTag tag = getCustomData(stack);
-        if (tag.getBoolean("HASBLOCK")) {
-            double x = tag.getDouble("BLOCKX");
-            double y = tag.getDouble("BLOCKY");
-            double z = tag.getDouble("BLOCKZ");
-            if (!level.isClientSide) {
+        if (tag.getBooleanOr("HASBLOCK", false)) {
+            double x = tag.getDoubleOr("BLOCKX", 0D);
+            double y = tag.getDoubleOr("BLOCKY", 0D);
+            double z = tag.getDoubleOr("BLOCKZ", 0D);
+            if (!level.isClientSide()) {
                 entityLiving.gameEvent(GameEvent.ITEM_INTERACT_START);
                 entityLiving.playSound(SoundEvents.GLASS_BREAK, 1, 0.5F);
                 EntityVoidPortal portal = new EntityVoidPortal(level, this);

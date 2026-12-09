@@ -106,7 +106,7 @@ public class EntityAnacondaPart extends LivingEntity implements IHurtableMultipa
         if (this.tickCount > 1) {
             final Entity parent = getParent();
             refreshDimensions();
-            if (!this.level().isClientSide) {
+            if (!this.level().isClientSide()) {
                 if (parent == null) {
                     this.remove(RemovalReason.DISCARDED);
                 }
@@ -166,7 +166,7 @@ public class EntityAnacondaPart extends LivingEntity implements IHurtableMultipa
         if (Math.abs(hgt - prevHeight) > 0.2F) {
             prevHeight = hgt;
         }
-        final double partYDest = Mth.clamp(this.getScale() * prevHeight, -0.6F, 0.6F);
+        final double partYDest = Math.clamp(this.getScale() * prevHeight, -0.6F, 0.6F);
         final float f = (float) (Mth.atan2(d2, d0) * 57.2957763671875D) - 90.0F;
         final float rawAngle = Mth.wrapDegrees((float) (-(Mth.atan2(partYDest, d3) * Mth.RAD_TO_DEG)));
         final float f2 = this.limitAngle(this.getXRot(), rawAngle, 10F);
@@ -306,7 +306,7 @@ public class EntityAnacondaPart extends LivingEntity implements IHurtableMultipa
     }
 
     public Entity getParent() {
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             final UUID id = getParentId();
             if (id != null) {
                 return ((ServerLevel) level()).getEntity(id);
@@ -330,7 +330,7 @@ public class EntityAnacondaPart extends LivingEntity implements IHurtableMultipa
     }
 
     public Entity getChild() {
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             final UUID id = getChildId();
             if (id != null) {
                 return ((ServerLevel) level()).getEntity(id);
@@ -352,10 +352,10 @@ public class EntityAnacondaPart extends LivingEntity implements IHurtableMultipa
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         if (this.getParentId() != null) {
-            compound.putUUID("ParentUUID", this.getParentId());
+            compound.putIntArray("ParentUUID", net.minecraft.core.UUIDUtil.uuidToIntArray(this.getParentId()));
         }
         if (this.getChildId() != null) {
-            compound.putUUID("ChildUUID", this.getChildId());
+            compound.putIntArray("ChildUUID", net.minecraft.core.UUIDUtil.uuidToIntArray(this.getChildId()));
         }
         compound.putInt("BodyModel", getPartType().ordinal());
         compound.putInt("BodyIndex", getBodyIndex());
@@ -363,14 +363,14 @@ public class EntityAnacondaPart extends LivingEntity implements IHurtableMultipa
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        if (compound.hasUUID("ParentUUID")) {
-            this.setParentId(compound.getUUID("ParentUUID"));
+        if (compound.contains("ParentUUID")) {
+            this.setParentId(compound.getIntArray("ParentUUID").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null));
         }
-        if (compound.hasUUID("ChildUUID")) {
-            this.setChildId(compound.getUUID("ChildUUID"));
+        if (compound.contains("ChildUUID")) {
+            this.setChildId(compound.getIntArray("ChildUUID").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null));
         }
-        this.setPartType(AnacondaPartIndex.fromOrdinal(compound.getInt("BodyModel")));
-        this.setBodyIndex(compound.getInt("BodyIndex"));
+        this.setPartType(AnacondaPartIndex.fromOrdinal(compound.getIntOr("BodyModel", 0)));
+        this.setBodyIndex(compound.getIntOr("BodyIndex", 0));
     }
 
     @Override

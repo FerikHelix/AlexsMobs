@@ -40,7 +40,7 @@ public class FlightMoveController extends MoveControl {
                 parentEntity.setDeltaMovement(parentEntity.getDeltaMovement().add(vector3d.scale(this.speedModifier * speedGeneral * 0.05D / d0)));
                 if (needsYSupport) {
                     double d1 = this.wantedY - parentEntity.getY();
-                    parentEntity.setDeltaMovement(parentEntity.getDeltaMovement().add(0.0D, (double) parentEntity.getSpeed() * speedGeneral * Mth.clamp(d1, -1, 1) * 0.6F, 0.0D));
+                    parentEntity.setDeltaMovement(parentEntity.getDeltaMovement().add(0.0D, (double) parentEntity.getSpeed() * speedGeneral * Math.clamp(d1, -1, 1) * 0.6F, 0.0D));
                 }
                 if (parentEntity.getTarget() == null || !shouldLookAtTarget) {
                     Vec3 vector3d1 = parentEntity.getDeltaMovement();

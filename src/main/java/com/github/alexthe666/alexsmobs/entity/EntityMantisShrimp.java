@@ -34,7 +34,7 @@ import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal;
-import net.minecraft.world.entity.animal.AbstractFish;
+import net.minecraft.world.entity.animal.fish.AbstractFish;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Shulker;
 import net.minecraft.world.entity.player.Player;
@@ -131,7 +131,7 @@ public class EntityMantisShrimp extends TamableAnimal implements ISemiAquatic, I
         super.awardKillScore(entity, score, src);
     }
 
-    public static boolean canMantisShrimpSpawn(EntityType type, LevelAccessor worldIn, MobSpawnType reason, BlockPos pos, RandomSource randomIn) {
+    public static boolean canMantisShrimpSpawn(EntityType type, LevelAccessor worldIn, EntitySpawnReason reason, BlockPos pos, RandomSource randomIn) {
         BlockPos downPos = pos;
         while (downPos.getY() > 1 && !worldIn.getFluidState(downPos).isEmpty()) {
             downPos = downPos.below();
@@ -152,7 +152,7 @@ public class EntityMantisShrimp extends TamableAnimal implements ISemiAquatic, I
         return !this.isTame();
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.mantisShrimpSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
@@ -391,10 +391,10 @@ public class EntityMantisShrimp extends TamableAnimal implements ISemiAquatic, I
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setOrderedToSit(compound.getBoolean("MantisShrimpSitting"));
-        this.setCommand(compound.getInt("Command"));
-        this.setVariant(compound.getInt("Variant"));
-        this.setMoistness(compound.getInt("Moisture"));
+        this.setOrderedToSit(compound.getBooleanOr("MantisShrimpSitting", false));
+        this.setCommand(compound.getIntOr("Command", 0));
+        this.setVariant(compound.getIntOr("Variant", 0));
+        this.setMoistness(compound.getIntOr("Moisture", 0));
     }
 
     public void aiStep() {
@@ -437,7 +437,7 @@ public class EntityMantisShrimp extends TamableAnimal implements ISemiAquatic, I
                     fish.readAdditionalSaveData(fishNbt);
                 }
                 this.getTarget().knockback(1.7F, this.getX() - this.getTarget().getX(), this.getZ() - this.getTarget().getZ());
-                float knockbackResist = (float) Mth.clamp((1.0D - this.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)), 0, 1);
+                float knockbackResist = (float) Math.clamp((1.0D - this.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)), 0, 1);
                 this.getTarget().setDeltaMovement(this.getTarget().getDeltaMovement().add(0, knockbackResist * 0.8F, 0));
                 if (!this.getTarget().isInWater()) {
                     this.getTarget().igniteForSeconds(2);
@@ -447,7 +447,7 @@ public class EntityMantisShrimp extends TamableAnimal implements ISemiAquatic, I
             if(punchProgress == 1){
                 this.playSound(AMSoundRegistry.MANTIS_SHRIMP_SNAP.get(), this.getVoicePitch(), this.getSoundVolume());
             }
-            if (punchProgress == 2 && this.level().isClientSide && this.isInWater()) {
+            if (punchProgress == 2 && this.level().isClientSide() && this.isInWater()) {
                 for (int i = 0; i < 10 + random.nextInt(8); i++) {
                     double d2 = this.random.nextGaussian() * 0.6D;
                     double d0 = this.random.nextGaussian() * 0.2D;
@@ -494,13 +494,13 @@ public class EntityMantisShrimp extends TamableAnimal implements ISemiAquatic, I
         float leftYawDist = Math.abs(this.getEyeYaw(true) - targetLeftYaw);
         float rightYawDist = Math.abs(this.getEyeYaw(false) - targetRightYaw);
         if (rightLookCooldown == 0 && this.random.nextInt(20) == 0 && rightPitchDist < 0.5F && rightYawDist < 0.5F) {
-            targetRightPitch = Mth.clamp(random.nextFloat() * 60F - 30, -30, 30);
-            targetRightYaw = Mth.clamp(random.nextFloat() * 60F - 30, -30, 30);
+            targetRightPitch = Math.clamp(random.nextFloat() * 60F - 30, -30, 30);
+            targetRightYaw = Math.clamp(random.nextFloat() * 60F - 30, -30, 30);
             rightLookCooldown = 3 + random.nextInt(15);
         }
         if (leftLookCooldown == 0 && this.random.nextInt(20) == 0 && leftPitchDist < 0.5F && leftYawDist < 0.5F) {
-            targetLeftPitch = Mth.clamp(random.nextFloat() * 60F - 30, -30, 30);
-            targetLeftYaw = Mth.clamp(random.nextFloat() * 60F - 30, -30, 30);
+            targetLeftPitch = Math.clamp(random.nextFloat() * 60F - 30, -30, 30);
+            targetLeftYaw = Math.clamp(random.nextFloat() * 60F - 30, -30, 30);
             leftLookCooldown = 3 + random.nextInt(15);
         }
 
@@ -554,9 +554,9 @@ public class EntityMantisShrimp extends TamableAnimal implements ISemiAquatic, I
     }
 
     @Nullable
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, EntitySpawnReason reason, @Nullable SpawnGroupData spawnDataIn) {
         int i;
-        if(reason == MobSpawnType.SPAWN_EGG){
+        if(reason == EntitySpawnReason.SPAWN_EGG){
             i = this.getRandom().nextInt(4);
         }else if(worldIn.getBiome(this.blockPosition()).is(AMTagRegistry.SPAWNS_WHITE_MANTIS_SHRIMP)){
             i = 3;

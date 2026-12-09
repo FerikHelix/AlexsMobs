@@ -32,7 +32,7 @@ import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Strider;
-import net.minecraft.world.entity.npc.AbstractVillager;
+import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.DismountHelper;
 import net.minecraft.world.level.Level;
@@ -79,7 +79,7 @@ public class EntityStraddler extends Monster implements IAnimatedEntity {
         return AMSoundRegistry.STRADDLER_HURT.get();
     }
 
-    public static boolean canStraddlerSpawn(EntityType animal, LevelAccessor worldIn, MobSpawnType reason, BlockPos pos, RandomSource random) {
+    public static boolean canStraddlerSpawn(EntityType animal, LevelAccessor worldIn, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
         boolean spawnBlock = worldIn.getBlockState(pos.below()).is(BlockTags.BASE_STONE_NETHER);
         return spawnBlock;
     }
@@ -102,7 +102,7 @@ public class EntityStraddler extends Monster implements IAnimatedEntity {
         this.entityData.set(STRADPOLE_COUNT, index);
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.straddlerSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
@@ -225,7 +225,7 @@ public class EntityStraddler extends Monster implements IAnimatedEntity {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setStradpoleCount(compound.getInt("StradpoleCount"));
+        this.setStradpoleCount(compound.getIntOr("StradpoleCount", 0));
     }
 
     public void tick() {
@@ -250,8 +250,8 @@ public class EntityStraddler extends Monster implements IAnimatedEntity {
             this.playSound(SoundEvents.CROSSBOW_LOADING_END.value(), 2F, 1F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
             pole.shoot(d1, d2 + (double)f3, d3, 2F, 0F);
             pole.setYRot(this.getYRot() % 360.0F);
-            pole.setXRot(Mth.clamp(this.getYRot(), -90.0F, 90.0F) % 360.0F);
-            if(!this.level().isClientSide){
+            pole.setXRot(Math.clamp(this.getYRot(), -90.0F, 90.0F) % 360.0F);
+            if(!this.level().isClientSide()){
                 this.level().addFreshEntity(pole);
             }
         }

@@ -33,8 +33,8 @@ public class LayerGrizzlyItem extends RenderLayer<EntityGrizzlyBear, ModelGrizzl
             translateToHand(false, matrixStackIn);
             matrixStackIn.translate(0.2F, 0.7F, -0.4F);
         }
-        matrixStackIn.mulPose(Axis.YP.rotationDegrees(10F));
-        matrixStackIn.mulPose(Axis.XP.rotationDegrees(100F));
+        matrixStackIn.rotate(Axis.YP.rotationDegrees(10F));
+        matrixStackIn.rotate(Axis.XP.rotationDegrees(100F));
         matrixStackIn.scale(1, 1, 1);
         renderer.renderItem(entitylivingbaseIn, itemstack, ItemDisplayContext.GROUND, false, matrixStackIn, bufferIn, packedLightIn);
         matrixStackIn.popPose();

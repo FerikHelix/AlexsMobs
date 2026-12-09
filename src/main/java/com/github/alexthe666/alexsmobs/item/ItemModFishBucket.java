@@ -14,7 +14,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.animal.Bucketable;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -51,8 +51,8 @@ public class ItemModFishBucket extends MobBucketItem {
         EntityType fishType = getFishType();
         CompoundTag compoundnbt = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         if (fishType == AMEntityRegistry.LOBSTER.get()) {
-            if (compoundnbt.contains("BucketVariantTag", 3)) {
-                int i = compoundnbt.getInt("BucketVariantTag");
+            if (compoundnbt.contains("BucketVariantTag")) {
+                int i = compoundnbt.getIntOr("BucketVariantTag", 0);
                 String s = "entity.alexsmobs.lobster.variant_" + EntityLobster.getVariantName(i);
                 tooltip.add(
                         (Component.translatable(s)).withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
@@ -60,16 +60,16 @@ public class ItemModFishBucket extends MobBucketItem {
         }
         if (fishType == AMEntityRegistry.TERRAPIN.get()) {
             if (compoundnbt.contains("TerrapinData")) {
-                int i = compoundnbt.getCompound("TerrapinData").getInt("TurtleType");
+                int i = compoundnbt.getCompoundOrEmpty("TerrapinData").getIntOr("TurtleType", 0);
                 tooltip.add((Component
-                        .translatable(TerrapinTypes.values()[Mth.clamp(i, 0, TerrapinTypes.values().length - 1)]
+                        .translatable(TerrapinTypes.values()[Math.clamp(i, 0, TerrapinTypes.values().length - 1)]
                                 .getTranslationName()))
                         .withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
             }
         }
         if (fishType == AMEntityRegistry.COMB_JELLY.get()) {
-            if (compoundnbt.contains("BucketVariantTag", 3)) {
-                int i = compoundnbt.getInt("BucketVariantTag");
+            if (compoundnbt.contains("BucketVariantTag")) {
+                int i = compoundnbt.getIntOr("BucketVariantTag", 0);
                 String s = "entity.alexsmobs.comb_jelly.variant_" + i;
                 tooltip.add(
                         (Component.translatable(s)).withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
@@ -86,7 +86,7 @@ public class ItemModFishBucket extends MobBucketItem {
     }
 
     private void spawnFish(ServerLevel serverLevel, ItemStack stack, BlockPos pos) {
-        Entity entity = getFishType().spawn(serverLevel, stack, (Player) null, pos, MobSpawnType.BUCKET, true, false);
+        Entity entity = getFishType().spawn(serverLevel, stack, (Player) null, pos, EntitySpawnReason.BUCKET, true, false);
         if (entity instanceof Bucketable) {
             Bucketable bucketable = (Bucketable) entity;
             bucketable.loadFromBucketTag(stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag());

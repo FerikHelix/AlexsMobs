@@ -29,7 +29,7 @@ import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.animal.FlyingAnimal;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.npc.AbstractVillager;
+import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -172,7 +172,7 @@ public class EntityMurmurHead extends Monster implements FlyingAnimal {
     }
 
     public Entity getBody() {
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             final UUID id = getBodyId();
             return id == null ? null : ((ServerLevel) level()).getEntity(id);
         }else{
@@ -183,8 +183,8 @@ public class EntityMurmurHead extends Monster implements FlyingAnimal {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        if (compound.hasUUID("BodyUUID")) {
-            this.setBodyId(compound.getUUID("BodyUUID"));
+        if (compound.contains("BodyUUID")) {
+            this.setBodyId(compound.getIntArray("BodyUUID").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null));
         }
     }
 
@@ -192,7 +192,7 @@ public class EntityMurmurHead extends Monster implements FlyingAnimal {
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         if (this.getBodyId() != null) {
-            compound.putUUID("BodyUUID", this.getBodyId());
+            compound.putIntArray("BodyUUID", net.minecraft.core.UUIDUtil.uuidToIntArray(this.getBodyId()));
         }
     }
 
@@ -200,7 +200,7 @@ public class EntityMurmurHead extends Monster implements FlyingAnimal {
 
     public void tick(){
         super.tick();
-        this.yHeadRot = Mth.clamp(this.yHeadRot, this.yBodyRot - 70, this.yBodyRot + 70);
+        this.yHeadRot = Math.clamp(this.yHeadRot, this.yBodyRot - 70, this.yBodyRot + 70);
         this.prevAngerProgress = angerProgress;
         if(this.isAngry() && angerProgress < 5F) {
             angerProgress++;
@@ -210,7 +210,7 @@ public class EntityMurmurHead extends Monster implements FlyingAnimal {
         }
         moveHair();
         Entity body = getBody();
-        if(!this.level().isClientSide) {
+        if(!this.level().isClientSide()) {
             if (body instanceof EntityMurmur) {
                 EntityMurmur murmur = (EntityMurmur) body;
                 this.entityData.set(BODY_ID, body.getId());

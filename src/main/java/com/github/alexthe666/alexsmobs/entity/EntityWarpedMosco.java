@@ -28,7 +28,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.MoveControl;
@@ -176,7 +176,7 @@ public class EntityWarpedMosco extends Monster implements IAnimatedEntity {
         if ((!flying || dashRight) && flyLeftProgress > 0F) {
             flyLeftProgress--;
         }
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             if (flying) {
                 if (this.isLandNavigator)
                     switchNavigator(false);
@@ -261,7 +261,7 @@ public class EntityWarpedMosco extends Monster implements IAnimatedEntity {
                 BlockPos ground = getMoscoGround(new BlockPos(Mth.floor(this.getX() + extraX), Mth.floor(this.getY() + extraY) - 1, Mth.floor(this.getZ() + extraZ)));
                 BlockState state = this.level().getBlockState(ground);
                 if (state.isSolid()) {
-                    if (this.level().isClientSide) {
+                    if (this.level().isClientSide()) {
                         level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, state), true, this.getX() + extraX, ground.getY() + extraY, this.getZ() + extraZ, motionX, motionY, motionZ);
                     }
                 }
@@ -357,7 +357,7 @@ public class EntityWarpedMosco extends Monster implements IAnimatedEntity {
 
     public void knockbackRidiculous(LivingEntity target, float power) {
         target.knockback(power, this.getX() - target.getX(), this.getZ() - target.getZ());
-        float knockbackResist = (float) Mth.clamp((1.0D - this.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)), 0, 1);
+        float knockbackResist = (float) Math.clamp((1.0D - this.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)), 0, 1);
         target.setDeltaMovement(target.getDeltaMovement().add(0, knockbackResist * power * 0.45F, 0));
     }
 
@@ -400,7 +400,7 @@ public class EntityWarpedMosco extends Monster implements IAnimatedEntity {
             float angle = (Maths.STARTING_ANGLE * this.yBodyRot);
             double extraX = radius * Mth.sin(Mth.PI + angle);
             double extraZ = radius * Mth.cos(angle);
-            double extraY = tick < 10 ? 0 : 0.15F * Mth.clamp(tick - 10, 0, 15);
+            double extraY = tick < 10 ? 0 : 0.15F * Math.clamp(tick - 10, 0, 15);
             passenger.setPos(this.getX() + extraX, this.getY() + extraY + 0.1F, this.getZ() + extraZ);
             if ((tick - 10) % 4 == 0) {
                 this.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1));
@@ -418,7 +418,7 @@ public class EntityWarpedMosco extends Monster implements IAnimatedEntity {
         return false;
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.warpedMoscoSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 

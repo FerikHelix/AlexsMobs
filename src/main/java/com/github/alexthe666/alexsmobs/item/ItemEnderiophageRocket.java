@@ -21,7 +21,7 @@ public class ItemEnderiophageRocket extends Item {
 
     public InteractionResult useOn(UseOnContext context) {
         Level world = context.getLevel();
-        if (!world.isClientSide) {
+        if (!world.isClientSide()) {
             ItemStack itemstack = context.getItemInHand();
             Vec3 vector3d = context.getClickLocation();
             Direction direction = context.getClickedFace();
@@ -31,13 +31,13 @@ public class ItemEnderiophageRocket extends Item {
                 itemstack.shrink(1);
             }
         }
-        return InteractionResult.sidedSuccess(world.isClientSide);
+        return InteractionResult.sidedSuccess(world.isClientSide());
     }
 
     public InteractionResultHolder<ItemStack> use(Level worldIn, Player playerIn, InteractionHand handIn) {
         if (playerIn.isFallFlying()) {
             ItemStack itemstack = playerIn.getItemInHand(handIn);
-            if (!worldIn.isClientSide) {
+            if (!worldIn.isClientSide()) {
                 worldIn.addFreshEntity(new EntityEnderiophageRocket(worldIn, itemstack, playerIn));
                 if (!playerIn.getAbilities().instabuild) {
                     itemstack.shrink(1);

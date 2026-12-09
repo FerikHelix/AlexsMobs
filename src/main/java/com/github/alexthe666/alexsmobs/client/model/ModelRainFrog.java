@@ -124,7 +124,7 @@ public class ModelRainFrog extends AdvancedEntityModel<EntityRainFrog> {
         float attackProgress = entity.prevAttackProgress + (entity.attackProgress - entity.prevAttackProgress) * partialTick;
         float stanceProgress = entity.prevStanceProgress + (entity.stanceProgress - entity.prevStanceProgress) * partialTick;
         float blinkAmount = Math.max(0, ((float)Math.sin(ageInTicks * 0.1F) - 0.5F) * 2F) * (5f - stanceProgress) * 0.2F;
-        float digAmount = Mth.clamp((float)Math.sin(burrowProgress * Math.PI / 5F), 0, 1F);
+        float digAmount = Math.clamp((float)Math.sin(burrowProgress * Math.PI / 5F), 0, 1F);
         progressPositionPrev(right_eye, blinkAmount, 0F, 0.9F, 0.1F, 1f);
         progressPositionPrev(left_eye, blinkAmount, 0F, 0.9F, 0.1F, 1f);
         progressPositionPrev(body, danceProgress, 0F, -2F, 0F, 5f);

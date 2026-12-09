@@ -15,7 +15,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -31,12 +31,12 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
-import net.minecraft.world.entity.ai.goal.TryFindWaterGoal;
+import net.minecraft.world.entity.ai.goal.TryFindLiquidGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
 import net.minecraft.world.entity.animal.Bucketable;
 import net.minecraft.world.entity.animal.FlyingAnimal;
-import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.world.entity.animal.fish.WaterAnimal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
@@ -65,7 +65,7 @@ import java.util.function.Predicate;
 
 public class EntityDevilsHolePupfish extends WaterAnimal implements FlyingAnimal, Bucketable {
 
-    public static final ResourceKey<LootTable> PUPFISH_REWARD = ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath("alexsmobs", "gameplay/pupfish_reward"));
+    public static final ResourceKey<LootTable> PUPFISH_REWARD = ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath("alexsmobs", "gameplay/pupfish_reward"));
     private static final EntityDataAccessor<Boolean> FROM_BUCKET = SynchedEntityData.defineId(EntityDevilsHolePupfish.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Float> PUPFISH_SCALE = SynchedEntityData.defineId(EntityDevilsHolePupfish.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> FEEDING_TIME = SynchedEntityData.defineId(EntityDevilsHolePupfish.class, EntityDataSerializers.INT);
@@ -102,7 +102,7 @@ public class EntityDevilsHolePupfish extends WaterAnimal implements FlyingAnimal
 
     protected void registerGoals() {
         super.registerGoals();
-        this.goalSelector.addGoal(1, new TryFindWaterGoal(this));
+        this.goalSelector.addGoal(1, new TryFindLiquidGoal(this));
         this.goalSelector.addGoal(2, new EatMossGoal(this));
         this.goalSelector.addGoal(3, new ChaseGoal(this));
         this.goalSelector.addGoal(4, new PanicGoal(this, 1D));
@@ -117,8 +117,8 @@ public class EntityDevilsHolePupfish extends WaterAnimal implements FlyingAnimal
         return super.requiresCustomPersistence() || this.hasCustomName() || this.fromBucket();
     }
 
-    public static boolean canPupfishSpawn(EntityType<EntityDevilsHolePupfish> entityType, ServerLevelAccessor iServerWorld, MobSpawnType reason, BlockPos pos, RandomSource random) {
-        return reason == MobSpawnType.SPAWNER || isPupfishChunk(iServerWorld, pos) && iServerWorld.getFluidState(pos).is(FluidTags.WATER) && isInCave(iServerWorld, pos);
+    public static boolean canPupfishSpawn(EntityType<EntityDevilsHolePupfish> entityType, ServerLevelAccessor iServerWorld, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
+        return reason == EntitySpawnReason.SPAWNER || isPupfishChunk(iServerWorld, pos) && iServerWorld.getFluidState(pos).is(FluidTags.WATER) && isInCave(iServerWorld, pos);
     }
 
     private static boolean isPupfishChunk(ServerLevelAccessor iServerWorld, BlockPos pos) {
@@ -133,7 +133,7 @@ public class EntityDevilsHolePupfish extends WaterAnimal implements FlyingAnimal
         return !iServerWorld.canSeeSky(pos) && pos.getY() < iServerWorld.getSeaLevel();
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.devilsHolePupfishSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
@@ -162,7 +162,7 @@ public class EntityDevilsHolePupfish extends WaterAnimal implements FlyingAnimal
         if(chaseCooldown > 0){
             chaseCooldown--;
         }
-        final boolean inWaterOrBubble = this.isInWaterOrBubble();
+        final boolean inWaterOrBubble = this.isInWater();
         if (!inWaterOrBubble && onLandProgress < 5F) {
             onLandProgress++;
         }
@@ -201,7 +201,7 @@ public class EntityDevilsHolePupfish extends WaterAnimal implements FlyingAnimal
                 }
             }
         }
-        if(!isInWaterOrBubble() && this.isAlive()){
+        if(!isInWater() && this.isAlive()){
             if (this.onGround() && random.nextFloat() < 0.5F) {
                 this.setDeltaMovement(this.getDeltaMovement().add((this.random.nextFloat() * 2.0F - 1.0F) * 0.2F, 0.5D, (this.random.nextFloat() * 2.0F - 1.0F) * 0.2F));
                 this.setYRot(this.random.nextFloat() * 360.0F);
@@ -243,13 +243,13 @@ public class EntityDevilsHolePupfish extends WaterAnimal implements FlyingAnimal
     public void loadFromBucketTag(@Nonnull CompoundTag compound) {
         Bucketable.loadDefaultDataFromBucketTag(this, compound);
         if (compound.contains("BucketScale")){
-            this.setPupfishScale(compound.getFloat("BucketScale"));
+            this.setPupfishScale(compound.getFloatOr("BucketScale", 0F));
         }
         if (compound.contains("BabyAge")){
-            this.setBabyAge(compound.getInt("BabyAge"));
+            this.setBabyAge(compound.getIntOr("BabyAge", 0));
         }
         if (compound.contains("BreedNextChase")){
-            this.breedNextChase = compound.getBoolean("BreedNextChase");
+            this.breedNextChase = compound.getBooleanOr("BreedNextChase", false);
         }
     }
 
@@ -306,20 +306,20 @@ public class EntityDevilsHolePupfish extends WaterAnimal implements FlyingAnimal
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setFromBucket(compound.getBoolean("FromBucket"));
-        this.breedNextChase = compound.getBoolean("BreedNextChase");
-        this.setPupfishScale(compound.getFloat("PupfishScale"));
-        this.setBabyAge(compound.getInt("BabyAge"));
+        this.setFromBucket(compound.getBooleanOr("FromBucket", false));
+        this.breedNextChase = compound.getBooleanOr("BreedNextChase", false);
+        this.setPupfishScale(compound.getFloatOr("PupfishScale", 0F));
+        this.setBabyAge(compound.getIntOr("BabyAge", 0));
     }
 
     @Nullable
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, EntitySpawnReason reason, @Nullable SpawnGroupData spawnDataIn) {
         this.setPupfishScale(0.65F + random.nextFloat() * 0.35F);
         return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
     }
 
     protected void handleAirSupply(int i) {
-        if (this.isAlive() && !this.isInWaterOrBubble()) {
+        if (this.isAlive() && !this.isInWater()) {
             this.setAirSupply(i - 1);
             if (this.getAirSupply() == -20) {
                 this.setAirSupply(0);
@@ -396,7 +396,7 @@ public class EntityDevilsHolePupfish extends WaterAnimal implements FlyingAnimal
 
         @Override
         public boolean canUse() {
-            if(!pupfish.isInWaterOrBubble() || pupfish.chaseTime > pupfish.maxChaseTime || pupfish.chaseCooldown > 0){
+            if(!pupfish.isInWater() || pupfish.chaseTime > pupfish.maxChaseTime || pupfish.chaseCooldown > 0){
                 return false;
             }
             if(pupfish.chasePartner != null && pupfish.chasePartner.isAlive()){
@@ -503,7 +503,7 @@ public class EntityDevilsHolePupfish extends WaterAnimal implements FlyingAnimal
 
         @Override
         public boolean canUse() {
-            if (!pupfish.isInWaterOrBubble()) {
+            if (!pupfish.isInWater()) {
                 return false;
             }
             if (this.runDelay > 0) {

@@ -48,7 +48,7 @@ public class ItemPocketSand extends Item {
         if(livingEntityIn.isCreative()){
             ammo = new ItemStack(Items.SAND);
         }
-        if (!worldIn.isClientSide && !ammo.isEmpty()) {
+        if (!worldIn.isClientSide() && !ammo.isEmpty()) {
             livingEntityIn.gameEvent(GameEvent.ITEM_INTERACT_START);
             worldIn.playSound((Player)null, livingEntityIn.getX(), livingEntityIn.getY(), livingEntityIn.getZ(), SoundEvents.SAND_BREAK, SoundSource.PLAYERS, 0.5F, 0.4F + (livingEntityIn.getRandom().nextFloat() * 0.4F + 0.8F));
             boolean left = false;
@@ -58,7 +58,7 @@ public class ItemPocketSand extends Item {
             EntitySandShot blood = new EntitySandShot(worldIn, livingEntityIn, !left);
             Vec3 vector3d = livingEntityIn.getViewVector(1.0F);
             blood.shoot((double) vector3d.x(), (double) vector3d.y(), (double) vector3d.z(), 1.2F, 11);
-            if (!worldIn.isClientSide) {
+            if (!worldIn.isClientSide()) {
                 worldIn.addFreshEntity(blood);
             }
             livingEntityIn.getCooldowns().addCooldown(this, 2);

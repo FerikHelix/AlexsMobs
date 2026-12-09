@@ -46,8 +46,8 @@ public class TileEntityLeafcutterAnthill extends BlockEntity {
     @Nullable
     public static Entity loadEntityAndExecute(CompoundTag compound, Level worldIn, Function<Entity, Entity> p_220335_2_) {
         return loadEntity(compound, worldIn).map(p_220335_2_).map((p_220346_3_) -> {
-            if (compound.contains("Passengers", 9)) {
-                ListTag listnbt = compound.getList("Passengers", 10);
+            if (compound.contains("Passengers")) {
+                ListTag listnbt = compound.getListOrEmpty("Passengers");
 
                 for (int i = 0; i < listnbt.size(); ++i) {
                     Entity entity = loadEntityAndExecute(listnbt.getCompound(i), worldIn, p_220335_2_);
@@ -190,7 +190,7 @@ public class TileEntityLeafcutterAnthill extends BlockEntity {
             CompoundTag compoundnbt = new CompoundTag();
             p_226962_1_.save(compoundnbt);
             if (p_226962_2_) {
-                if (!level.isClientSide && p_226962_1_.getRandom().nextFloat() < AMConfig.leafcutterAntFungusGrowChance) {
+                if (!level.isClientSide() && p_226962_1_.getRandom().nextFloat() < AMConfig.leafcutterAntFungusGrowChance) {
                     growFungus();
                 }
                 leafFeedings++;
@@ -319,7 +319,7 @@ public class TileEntityLeafcutterAnthill extends BlockEntity {
             BlockPos chamber = bottomChamber;
             if (isUnfilledChamber(chamber)) {
                 int fungalLevel = level.getBlockState(chamber).getValue(BlockLeafcutterAntChamber.FUNGUS);
-                int fungalLevel2 = Mth.clamp(fungalLevel + 1 + level.getRandom().nextInt(1), 0, 5);
+                int fungalLevel2 = Math.clamp(fungalLevel + 1 + level.getRandom().nextInt(1), 0, 5);
                 level.setBlockAndUpdate(chamber, AMBlockRegistry.LEAFCUTTER_ANT_CHAMBER.get().defaultBlockState().setValue(BlockLeafcutterAntChamber.FUNGUS, fungalLevel2));
             } else {
                 boolean flag = false;
@@ -343,7 +343,7 @@ public class TileEntityLeafcutterAnthill extends BlockEntity {
                     BlockPos newChamber = possibleChambers.get(0);
                     if (newChamber != null && isUnfilledChamber(newChamber)) {
                         int fungalLevel = level.getBlockState(newChamber).getValue(BlockLeafcutterAntChamber.FUNGUS);
-                        int fungalLevel2 = Mth.clamp(fungalLevel + 1 + level.getRandom().nextInt(1), 0, 5);
+                        int fungalLevel2 = Math.clamp(fungalLevel + 1 + level.getRandom().nextInt(1), 0, 5);
                         level.setBlockAndUpdate(newChamber, AMBlockRegistry.LEAFCUTTER_ANT_CHAMBER.get().defaultBlockState().setValue(BlockLeafcutterAntChamber.FUNGUS, fungalLevel2));
                     }
                 }
@@ -362,7 +362,7 @@ public class TileEntityLeafcutterAnthill extends BlockEntity {
         for (BlockState blockstate = this.getBlockState(); iterator.hasNext(); ant.ticksInHive++) {
             ant = iterator.next();
             if (ant.ticksInHive > ant.minOccupationTicks && !ant.queen) {
-                BeehiveBlockEntity.BeeReleaseStatus beehivetileentity$state = ant.entityData.getBoolean("HasNectar") ? BeehiveBlockEntity.BeeReleaseStatus.HONEY_DELIVERED : BeehiveBlockEntity.BeeReleaseStatus.BEE_RELEASED;
+                BeehiveBlockEntity.BeeReleaseStatus beehivetileentity$state = ant.entityData.getBooleanOr("HasNectar", false) ? BeehiveBlockEntity.BeeReleaseStatus.HONEY_DELIVERED : BeehiveBlockEntity.BeeReleaseStatus.BEE_RELEASED;
                 if (this.addAntToWorld(blockstate, ant, null, beehivetileentity$state)) {
                     iterator.remove();
                 }
@@ -375,12 +375,12 @@ public class TileEntityLeafcutterAnthill extends BlockEntity {
     public void loadAdditional(CompoundTag nbt, HolderLookup.Provider provider) {
         super.loadAdditional(nbt, provider);
         this.ants.clear();
-        this.leafFeedings = nbt.getInt("LeafFeedings");
-        ListTag listnbt = nbt.getList("Ants", 10);
+        this.leafFeedings = nbt.getIntOr("LeafFeedings", 0);
+        ListTag listnbt = nbt.getListOrEmpty("Ants");
 
         for (int i = 0; i < listnbt.size(); ++i) {
             CompoundTag compoundnbt = listnbt.getCompound(i);
-            Ant beehiveTileEntity$ant = new Ant(compoundnbt.getCompound("EntityData"), compoundnbt.getInt("TicksInHive"), compoundnbt.getInt("MinOccupationTicks"), compoundnbt.getBoolean("Queen"));
+            Ant beehiveTileEntity$ant = new Ant(compoundnbt.getCompoundOrEmpty("EntityData"), compoundnbt.getIntOr("TicksInHive", 0), compoundnbt.getIntOr("MinOccupationTicks", 0), compoundnbt.getBooleanOr("Queen", false));
             this.ants.add(beehiveTileEntity$ant);
         }
     }
@@ -393,7 +393,7 @@ public class TileEntityLeafcutterAnthill extends BlockEntity {
             CompoundTag compoundnbt = new CompoundTag();
             // Copy the entity id to the root level for NeoForge 1.21.1 serialization compatibility
             if (beehiveTileEntity$ant.entityData.contains("id")) {
-                compoundnbt.putString("id", beehiveTileEntity$ant.entityData.getString("id"));
+                compoundnbt.putString("id", beehiveTileEntity$ant.entityData.getStringOr("id", ""));
             } else {
                 compoundnbt.putString("id", AMEntityRegistry.LEAFCUTTER_ANT.getId().toString());
             }

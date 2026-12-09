@@ -7,14 +7,14 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public class MessageKangarooEat implements CustomPacketPayload {
-    public static final CustomPacketPayload.Type<MessageKangarooEat> TYPE = new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(AlexsMobs.MODID, "kangaroo_eat"));
+    public static final CustomPacketPayload.Type<MessageKangarooEat> TYPE = new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath(AlexsMobs.MODID, "kangaroo_eat"));
     public static final StreamCodec<RegistryFriendlyByteBuf, MessageKangarooEat> CODEC = StreamCodec.ofMember(MessageKangarooEat::write, MessageKangarooEat::read);
 
     public int kangaroo;

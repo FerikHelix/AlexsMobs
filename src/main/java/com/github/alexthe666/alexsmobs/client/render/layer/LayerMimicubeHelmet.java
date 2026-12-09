@@ -17,7 +17,7 @@ import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -29,7 +29,7 @@ import java.util.Map;
 
 public class LayerMimicubeHelmet extends RenderLayer<EntityMimicube, ModelMimicube> {
 
-    private static final Map<String, ResourceLocation> ARMOR_TEXTURE_RES_MAP = Maps.newHashMap();
+    private static final Map<String, Identifier> ARMOR_TEXTURE_RES_MAP = Maps.newHashMap();
     private final HumanoidModel defaultBipedModel;
     private final RenderMimicube renderer;
 
@@ -39,19 +39,19 @@ public class LayerMimicubeHelmet extends RenderLayer<EntityMimicube, ModelMimicu
         defaultBipedModel = new HumanoidModel(renderManagerIn.bakeLayer(ModelLayers.ARMOR_STAND_OUTER_ARMOR));
     }
 
-    public static ResourceLocation getArmorResource(net.minecraft.world.entity.Entity entity, ItemStack stack,
+    public static Identifier getArmorResource(net.minecraft.world.entity.Entity entity, ItemStack stack,
             EquipmentSlot slot, @javax.annotation.Nullable String type) {
         ArmorItem item = (ArmorItem) stack.getItem();
-        ResourceLocation materialName = item.getMaterial().unwrapKey().get().location();
+        Identifier materialName = item.getMaterial().unwrapKey().get().location();
         String domain = materialName.getNamespace();
         String texture = materialName.getPath();
         String s1 = String.format("%s:textures/models/armor/%s_layer_%d%s.png", domain, texture, (1),
                 type == null ? "" : String.format("_%s", type));
 
-        ResourceLocation resourcelocation = ARMOR_TEXTURE_RES_MAP.get(s1);
+        Identifier resourcelocation = ARMOR_TEXTURE_RES_MAP.get(s1);
 
         if (resourcelocation == null) {
-            resourcelocation = ResourceLocation.parse(s1);
+            resourcelocation = Identifier.parse(s1);
             ARMOR_TEXTURE_RES_MAP.put(s1, resourcelocation);
         }
 
@@ -80,7 +80,7 @@ public class LayerMimicubeHelmet extends RenderLayer<EntityMimicube, ModelMimicu
                         1F + 0.3F * (1 - helmetSwap));
                 boolean flag1 = itemstack.hasFoil();
                 int clampedLight = helmetSwap > 0 ? (int) (-100 * helmetSwap) : packedLightIn;
-                matrixStackIn.mulPose(Axis.YP.rotationDegrees(360 * helmetSwap));
+                matrixStackIn.rotate(Axis.YP.rotationDegrees(360 * helmetSwap));
                 DyedItemColor dyedColor = itemstack.get(DataComponents.DYED_COLOR);
                 if (dyedColor != null) {
                     int i = dyedColor.rgb();
@@ -103,7 +103,7 @@ public class LayerMimicubeHelmet extends RenderLayer<EntityMimicube, ModelMimicu
 
     private void renderArmor(EntityMimicube entity, PoseStack matrixStackIn, MultiBufferSource bufferIn,
             int packedLightIn, boolean glintIn, HumanoidModel modelIn, float red, float green, float blue,
-            ResourceLocation armorResource, boolean notAVanillaModel) {
+            Identifier armorResource, boolean notAVanillaModel) {
         VertexConsumer ivertexbuilder = ItemRenderer.getFoilBuffer(bufferIn,
                 RenderType.entityCutoutNoCull(armorResource), false, glintIn);
         if (notAVanillaModel) {

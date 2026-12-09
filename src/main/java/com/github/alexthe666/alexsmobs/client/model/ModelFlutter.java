@@ -134,7 +134,7 @@ public class ModelFlutter extends AdvancedEntityModel<EntityFlutter> {
             Vec3 vector3d = look.getEyePosition(0.0F);
             Vec3 vector3d1 = entity.getEyePosition(0.0F);
             double d0 = vector3d.y - vector3d1.y;
-            float f1 = (float)Mth.clamp(-d0 - 0.5F, -2.0F, 0F);
+            float f1 = (float)Math.clamp(-d0 - 0.5F, -2.0F, 0F);
             this.eyes.rotationPointY = f1;
             Vec3 vector3d2 = entity.getViewVector(0.0F);
             vector3d2 = new Vec3(vector3d2.x, 0.0D, vector3d2.z);

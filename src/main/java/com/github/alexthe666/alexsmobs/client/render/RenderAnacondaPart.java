@@ -9,7 +9,7 @@ import com.mojang.math.Axis;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Pose;
 
@@ -30,9 +30,9 @@ public class RenderAnacondaPart extends LivingEntityRenderer<EntityAnacondaPart,
 
         Pose pose = entity.getPose();
         if (pose != Pose.SLEEPING) {
-         //   stack.mulPose(Axis.YP.rotationDegrees(180.0F - yawIn));
-            stack.mulPose(Axis.YP.rotationDegrees(180.0F - newYaw));
-            stack.mulPose(Axis.XP.rotationDegrees(entity.getXRot()));
+         //   stack.rotate(Axis.YP.rotationDegrees(180.0F - yawIn));
+            stack.rotate(Axis.YP.rotationDegrees(180.0F - newYaw));
+            stack.rotate(Axis.XP.rotationDegrees(entity.getXRot()));
         }
 
         if (entity.deathTime > 0) {
@@ -42,12 +42,12 @@ public class RenderAnacondaPart extends LivingEntityRenderer<EntityAnacondaPart,
                 f = 1.0F;
             }
 
-            stack.mulPose(Axis.ZP.rotationDegrees(f * this.getFlipDegrees(entity)));
+            stack.rotate(Axis.ZP.rotationDegrees(f * this.getFlipDegrees(entity)));
          } else if (entity.hasCustomName()) {
             String s = ChatFormatting.stripFormatting(entity.getName().getString());
             if (("Dinnerbone".equals(s) || "Grumm".equals(s))) {
                 stack.translate(0.0D, (double)(entity.getBbHeight() + 0.1F), 0.0D);
-                stack.mulPose(Axis.ZP.rotationDegrees(180.0F));
+                stack.rotate(Axis.ZP.rotationDegrees(180.0F));
             }
         }
 
@@ -72,7 +72,7 @@ public class RenderAnacondaPart extends LivingEntityRenderer<EntityAnacondaPart,
     }
 
 
-    public ResourceLocation getTextureLocation(EntityAnacondaPart entity) {
+    public Identifier getTextureLocation(EntityAnacondaPart entity) {
         return RenderAnaconda.getAnacondaTexture(entity.isYellow(), entity.isShedding());
     }
 }

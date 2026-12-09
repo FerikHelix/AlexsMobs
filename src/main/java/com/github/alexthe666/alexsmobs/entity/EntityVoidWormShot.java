@@ -117,7 +117,7 @@ public class EntityVoidWormShot extends Entity {
         this.updateRotation();
         if (this.level().getBlockStates(this.getBoundingBox()).noneMatch(BlockBehaviour.BlockStateBase::isAir)) {
             this.remove(RemovalReason.DISCARDED);
-        } else if (this.isInWaterOrBubble()) {
+        } else if (this.isInWater()) {
             this.remove(RemovalReason.DISCARDED);
         } else {
             this.setDeltaMovement(vector3d.scale(0.99F));
@@ -148,7 +148,7 @@ public class EntityVoidWormShot extends Entity {
 
     protected void onHitBlock(BlockHitResult p_230299_1_) {
         BlockState blockstate = this.level().getBlockState(p_230299_1_.getBlockPos());
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             this.remove(RemovalReason.DISCARDED);
         }
     }
@@ -185,7 +185,7 @@ public class EntityVoidWormShot extends Entity {
 
     protected void addAdditionalSaveData(CompoundTag compound) {
         if (this.ownerUUID != null) {
-            compound.putUUID("Owner", this.ownerUUID);
+            compound.putIntArray("Owner", net.minecraft.core.UUIDUtil.uuidToIntArray(this.ownerUUID));
         }
 
         if (this.leftOwner) {
@@ -198,11 +198,11 @@ public class EntityVoidWormShot extends Entity {
      * (abstract) Protected helper method to read subclass entity data from NBT.
      */
     protected void readAdditionalSaveData(CompoundTag compound) {
-        if (compound.hasUUID("Owner")) {
-            this.ownerUUID = compound.getUUID("Owner");
+        if (compound.contains("Owner")) {
+            this.ownerUUID = compound.getIntArray("Owner").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null);
         }
-        this.setStopHomingProgress(compound.getFloat("HomeTime"));
-        this.leftOwner = compound.getBoolean("LeftOwner");
+        this.setStopHomingProgress(compound.getFloatOr("HomeTime", 0F));
+        this.leftOwner = compound.getBooleanOr("LeftOwner", false);
     }
 
     private boolean checkLeftOwner() {

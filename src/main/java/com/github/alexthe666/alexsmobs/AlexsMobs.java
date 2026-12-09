@@ -20,7 +20,7 @@ import com.github.alexthe666.alexsmobs.world.AMLeafcutterAntBiomeModifier;
 import com.github.alexthe666.alexsmobs.world.AMMobSpawnBiomeModifier;
 import com.github.alexthe666.alexsmobs.world.AMMobSpawnStructureModifier;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -179,8 +179,8 @@ public class AlexsMobs {
         event.enqueueWork(PROXY::clientInit);
     }
     
-    public static ResourceLocation prefix(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MODID, path);
+    public static Identifier prefix(String path) {
+        return Identifier.fromNamespaceAndPath(MODID, path);
     }
 
     // Safe dist proxy helper - uses Supplier to avoid loading client classes on dedicated server

@@ -10,11 +10,11 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
 public class RenderGust extends EntityRenderer<EntityGust> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.parse("alexsmobs:textures/entity/guster.png");
+    private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/guster.png");
     private final ModelGuster model = new ModelGuster();
 
     public RenderGust(EntityRendererProvider.Context renderManagerIn) {
@@ -25,12 +25,12 @@ public class RenderGust extends EntityRenderer<EntityGust> {
         matrixStackIn.pushPose();
         matrixStackIn.translate(0.0D, (double)0.5F, 0.0D);
         if(!entityIn.getVertical()){
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(180F));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(180F));
         }else{
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(-180F));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(-180F));
 
         }
-        matrixStackIn.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 90.0F));
+        matrixStackIn.rotate(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 90.0F));
         matrixStackIn.scale(0.5F, 0.5F, 0.5F);
         VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderType.entityTranslucent(TEXTURE));
         this.model.hideEyes();
@@ -41,7 +41,7 @@ public class RenderGust extends EntityRenderer<EntityGust> {
         super.render(entityIn, entityYaw, partialTicks, matrixStackIn, bufferIn, packedLightIn);
     }
 
-    public ResourceLocation getTextureLocation(EntityGust entity) {
+    public Identifier getTextureLocation(EntityGust entity) {
         return TEXTURE;
     }
 }

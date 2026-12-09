@@ -3,7 +3,7 @@ package com.github.alexthe666.alexsmobs.misc;
 import com.github.alexthe666.alexsmobs.AlexsMobs;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.decoration.PaintingVariant;
 
 /**
@@ -19,6 +19,6 @@ public class AMPaintingRegistry {
     public static final ResourceKey<PaintingVariant> DOG_POKER = create("dog_poker");
 
     private static ResourceKey<PaintingVariant> create(String name) {
-        return ResourceKey.create(Registries.PAINTING_VARIANT, ResourceLocation.fromNamespaceAndPath(AlexsMobs.MODID, name));
+        return ResourceKey.create(Registries.PAINTING_VARIANT, Identifier.fromNamespaceAndPath(AlexsMobs.MODID, name));
     }
 }

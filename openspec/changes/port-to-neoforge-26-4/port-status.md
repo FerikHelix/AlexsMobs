@@ -1,0 +1,252 @@
+# 26.4 Port Status
+
+Snapshot taken 2026-12-09 while applying this change. This file records the
+verified state so the port can resume without re-discovery.
+
+## Pinned versions
+
+| Component | Version / location |
+|---|---|
+| JDK | Temurin 25.0.5.1+2 at `C:\Users\Ferik\.jdks\jdk-25.0.5.1+2` |
+| Gradle wrapper | 9.9.3 (both Alex's Mobs and Citadel) |
+| ModDevGradle | 2.0.150 |
+| NeoForge | 26.4.0.0-beta (only 26.4 build published) |
+| Minecraft | 26.4 |
+| Alex's Mobs base | `upstream/1.21` = `d5ec3a16` |
+| Citadel base | `1.21` = `badebf6505f56650fd770887329d82b1a88f3f79` (2.7.1) |
+| Citadel checkout | `D:\Development\outside_work\game\minecraft\Citadel` |
+| Parchment | **unavailable for 26.4**; parchment blocks removed from both builds |
+
+Build command used for every compile check:
+
+```powershell
+$env:JAVA_HOME='C:\Users\Ferik\.jdks\jdk-25.0.5.1+2'
+..\Citadel\gradlew.bat -p ..\Citadel compileJava --no-daemon --console=plain
+```
+
+## Completed
+
+- `neoforge-1.21.1` (fallback) and `neoforge-26.4` branches created from
+  `upstream/1.21`; `1.20` untouched.
+- Gradle 9.9.3 wrapper regenerated for Alex's Mobs; `gradlew --version` reports
+  JVM 25.
+- Citadel build migrated to MC 26.4 / NeoForge 26.4.0.0-beta / Java 25 /
+  ModDevGradle 2.0.150. `gradlew help` succeeds.
+- Citadel **server, item, animation and common code now compile with zero
+  errors**. Ported in this pass:
+  - `ResourceLocation` → `Identifier` (190 refs).
+  - `Mth.clamp` → `Math.clamp`; `Level.isClientSide` field → `isClientSide()`;
+    `level.random` → `getRandom()`.
+  - `BlockPos` copy/double constructors → `BlockPos.containing(...)`; `ChunkPos`
+    record accessors and `ChunkPos.pack`; `LevelHeightAccessor#getMinY/getMaxY`.
+  - `WeightedRandomList` → `WeightedList`; dropped `Tuple` in favour of
+    `com.mojang.datafixers.util.Pair`.
+  - `BlockEntityType.Builder` → public constructor; `EventBusSubscriber#bus`
+    removed; `FMLEnvironment#getDist()`.
+  - NBT getters now return `Optional`; block-entity save/load moved to
+    `ValueInput`/`ValueOutput`.
+  - `SavedData` is codec/`SavedDataType` based; `DimensionDataStorage` →
+    `SavedDataStorage`.
+  - `Block#onRemove` → `affectNeighborsAfterRemoval(BlockState, ServerLevel,
+    BlockPos, boolean)`; analog signal and clone-item signatures updated.
+  - `Tier` removed → `CustomToolMaterial` is now a data holder with
+    `toToolMaterial()`.
+  - `SurfaceRules` → `MaterialRule`/`MaterialRules`/`MaterialCondition`;
+    `NoiseGeneratorSettings#materialRule` is wrapped by the mixin.
+  - `ChunkGenerator#getMobsAt` now takes `Level` and returns `WeightedList`;
+    biome spawn settings come from the `NATURAL_MOB_SPAWNS` environment
+    attribute.
+  - `BiomeModifier#modify` takes `RegistryAccess`; spawn probability is the
+    `CREATURE_WORLD_GEN_SPAWN_PROBABILITY` environment attribute.
+  - `LogicalSidedProvider` → `ServerLifecycleHooks.getCurrentServer()`;
+    `PacketDistributor#sendToServer` → `ClientPacketDistributor`.
+  - `CompoundTag` synched-data serializer → `ByteBufCodecs.COMPOUND_TAG`.
+  - `PoseStack#mulPose(Quaternionf)` → `rotate(Quaternionfc)`.
+
+## Current Citadel compile state
+
+`compileJava` still fails with **1,340 errors**: 1,198 in `client`, 80 in
+`client` mixins, 62 in client-root classes (`ClientProxy`,
+`CitadelItemRenderProperties`, `CitadelItemstackRenderer`, `ClientEvents`).
+
+Largest remaining files (from `citadel-compile9.log`):
+
+| Errors | File |
+|---|---|
+| 238 | `client/render/pathfinding/WorldRenderMacros.java` |
+| 110 | `client/render/pathfinding/UiRenderMacros.java` |
+| 98 | `client/gui/GuiBasicBook.java` |
+| 86 | `client/model/container/TabulaModelBlock.java` |
+| 66 | `client/CitadelItemstackRenderer.java` |
+| 44 | `client/game/Tetris.java` |
+| 40 | `client/model/container/BakedTabulaModel.java` |
+| 40 | `client/shader/PostEffectRegistry.java` |
+| 36 | `client/shader/CitadelShaderRenderTypes.java` |
+| 34 | `client/texture/ColorMappedTexture.java` |
+| 34 | `client/gui/GuiCitadelCapesConfig.java` |
+| 34 | `client/gui/LinkButton.java` |
+| 30 | `client/texture/VideoFrameTexture.java` |
+| 30 | `client/gui/BookBlit.java` |
+
+## Verified 26.4 API facts for the client rewrite
+
+- `GuiGraphics` → `net.minecraft.client.gui.GuiGraphicsExtractor`.
+  - `render*` → `extract*`; screens implement
+    `extractRenderState(GuiGraphicsExtractor)`.
+  - `drawString` → `text`, `drawCenteredString` → `centeredText`,
+    `renderItem` → `item`, `renderTooltip` → `setTooltipForNextFrame`,
+    `hLine/vLine` → `horizontalLine/verticalLine`, `renderOutline` → `outline`.
+  - `pose()` is a `Matrix3x2fStack`, not `PoseStack`; blits take `GuiPipeline`.
+  - Mouse and partial tick come from `graphics.mouseX()`, `mouseY()`,
+    `partialTicks()`.
+- Entity rendering is extract/submit:
+  - `EntityRenderer#render` → `submit(S state, PoseStack, SubmitNodeCollector,
+    CameraRenderState)`.
+  - override `createRenderState()` and `extractRenderState(T, S, float)`.
+  - `MultiBufferSource` is gone; custom geometry goes through
+    `SubmitNodeCollector#submitCustomGeometry(PoseStack, RenderType,
+    CustomGeometryRenderer)`.
+- `RenderType` moved to `net.minecraft.client.renderer.rendertype.RenderType`;
+  constants live in `RenderTypes` (`LINES`, `LINES_DEPTH_BIAS`,
+  `DEBUG_FILLED_BOX`, ...). Width/glint line variants no longer exist.
+- `BakedModel` is gone; models are `UnbakedModel`/`BlockStateModel`; item special
+  rendering is `SpecialModelRenderer` + `BuiltInClientRegistries`.
+- `AbstractTexture` is gone; use `TextureProvider`/`TextureHandle`.
+  `ShaderInstance` is gone; use `RenderPipeline`/`ShaderManager`.
+- Entity renderers, block-entity renderers, menu screens, particles and item
+  model types now register through `BuiltInClientRegistries` (see the 26.4
+  primer).
+- `Level#isClientSide` is a method; `EntityRenderDispatcher` camera state is a
+  `CameraRenderState`.
+- `ItemTransform(s)` → `net.minecraft.client.resources.model.cuboid.*`;
+  `BlockElement` → `CuboidModelElement`; `BlockElementFace` renamed/moved.
+- `FastColor` → `net.minecraft.util.ARGB`; `PlayerSkin` →
+  `net.minecraft.world.entity.player.PlayerSkin`.
+- `@EventBusSubscriber` has only `value` (Dist[]) and `modid`; mod-bus events
+  use the event bus passed to the `@Mod` constructor.
+- `EntityDataSerializers` has no `COMPOUND_TAG`; use
+  `EntityDataSerializer.forValueType(ByteBufCodecs.COMPOUND_TAG)`.
+
+Reference sources are extracted at:
+
+- Minecraft 26.4: `C:\Users\Ferik\AppData\Local\Temp\opencode\mc264-src`
+- NeoForge 26.4: `C:\Users\Ferik\AppData\Local\Temp\opencode\nf264-src`
+- 26.4 primer: `https://docs.neoforged.net/primer/docs/26.4/` (26.1–26.3 primers
+  document the rendering rewrite).
+
+## Next steps (in order)
+
+1. Citadel client: port `WorldRenderMacros`/`UiRenderMacros` or replace the
+   pathfinding debug path with `SubmitNodeCollector#submitCustomGeometry`.
+2. Citadel GUI: port `GuiBasicBook`, buttons, `BookBlit`, config screens to
+   `GuiGraphicsExtractor` + `GuiPipeline`.
+3. Citadel models: port `TabulaModelBlock`/`BakedTabulaModel`/handler to the
+   `UnbakedModel`/`BlockStateModel` system; port item renderer to
+   `SpecialModelRenderer`.
+4. Citadel shaders/textures: `PostEffectRegistry`, `CitadelShaderRenderTypes`,
+   `VideoFrameTexture`, `ColorMappedTexture`, `CitadelTextureManager` to
+   `RenderPipeline`/`TextureProvider`.
+5. Citadel entity/TESR renderers and client mixins to render states.
+6. Then section 3 of `tasks.md`: Alex's Mobs build/Citadel wiring, compile
+   spike, and the 752-file subsystem port (100 files use
+   `MultiBufferSource`/`RenderType`, 148 reference `EntityRenderer`, 165
+   renderers, 135 models).
+7. Data parity (section 8), audit (section 9), runtime verification (section 10),
+   docs (section 11), final build/commit (section 12).
+
+## Accepted platform differences so far
+
+- Parchment mappings are unavailable for 26.4.
+- `RenderType` width/glint debug line variants no longer exist; debug rendering
+  must use the available `RenderTypes` pipelines.
+- Tool materials are no longer `Tier` instances; they are data components.
+- `CitadelItemRenderProperties#initializeClient` no longer exists; item client
+  extensions must be registered through the client registry event.
+
+## Update: Citadel client port complete
+
+Citadel now compiles with **zero errors** (`compileJava`) and `build` produces
+`../Citadel/build/libs/citadel-26.4-2.7.1.jar`.
+
+Client work done in this pass:
+
+- Pathfinding debug rendering moved to the 26.4 `Gizmos` API.
+- Book GUI (`GuiBasicBook`, `BookBlit`, page/link/entity-link buttons) ported to
+  `GuiGraphicsExtractor` + `GuiPipeline`; recipes resolve through
+  `RecipeDisplay` displays (singleplayer only).
+- Lectern block entity renderer ported to `createRenderState` /
+  `extractRenderState` / `submit` + `submitCustomGeometry`.
+- Entity outline color and star brightness events moved to
+  `EntityRenderer#extractRenderState` and `SkyRenderer#extractRenderState`.
+- Hand-pose event posted from `HumanoidModel#setupAnim`.
+- Base models updated for the 26.4 `Model<S>`/`EntityRenderState` API; custom
+  Citadel models render through `renderToBufferCustom`.
+
+Accepted Citadel differences (not used by Alex's Mobs):
+
+- Removed patreon followers/capes, April-Fools Tetris, splash-text hook,
+  post-effect shaders, video/colour-mapped textures, custom item special
+  renderer, and Tabula JSON block-model loading. The `itabula` model data
+  records remain, but book pages no longer render Tabula models.
+- Removed the `ItemCustomRender` items (now plain items) and the
+  `custom_render_display` data component.
+
+## Update: Alex's Mobs build wired, compile spike complete
+
+- `gradle.properties`: Minecraft 26.4, NeoForge 26.4.0.0-beta, ranges updated,
+  Parchment and JEI removed (no 26.4 builds).
+- `build.gradle`: ModDevGradle 2.0.150, Java 25, Citadel dependency points at
+  `../Citadel/build/libs/citadel-26.4-2.7.1.jar`.
+- `neoforge.mods.toml`: Citadel declared as a required dependency
+  (`[2.7.1,)`).
+- Mechanical renames applied across Alex's Mobs: `ResourceLocation` →
+  `Identifier`, `MobSpawnType` → `EntitySpawnReason`,
+  `ItemInteractionResult` → `InteractionResult`, `Mth.clamp` → `Math.clamp`,
+  `isClientSide` field → method, NBT Optional getters, `ValueInput`/`ValueOutput`
+  casts still pending, UUID helpers, package moves, `renderType` paths,
+  `PoseStack#rotate`, and more.
+
+Current `compileJava` state: **11,340 errors**. Top categories:
+
+| Count | Category |
+|---|---|
+| 6,078 | cannot find symbol (mostly moved classes and model/render generics) |
+| 796 | override mismatches (old entity/model/renderer signatures) |
+| 240 | type inference (NBT/text/display helpers) |
+| 232 | `EntityRenderers.register` (client registry) |
+| 204 | wrong type argument count (models/render states) |
+| 184 | `MobSpawnSettings.SpawnerData` constructor |
+| 184 / 176 | `CompoundTag` → `ValueOutput` / `ValueInput` |
+| 110 | `void` used as boolean |
+| 102 | `EntityType#create(ServerLevel)` |
+| 86 | `RenderStateShard` |
+| 80 | `isInvulnerableTo` signature |
+| 70 | `Ingredient.of(TagKey<Item>)` |
+| 62 / 62 | `spawnAtLocation(Item/ItemStack)` |
+| 60 | `EntityType#create(Level)` |
+| 58 | wrong type argument count (2) |
+| 52 | `RenderType` package |
+| 48 | `ArmorItem` |
+| 38 | `Level` → `ServerLevel` |
+| 38 | `knockback` signature |
+| 38 | `doHurtTarget` signature |
+| 38 | `ItemParticleOption` constructor |
+| 36 | `ParticleProvider` interface |
+| 34 | remaining `mulPose(Quaternionf)` |
+
+### Next AM steps
+
+1. Port model hierarchy: make each `*Model` use a render-state type and drop
+   overrides of removed `setupAnim(Entity, ...)`/`renderToBuffer` methods
+   (mechanical but touches ~135 files).
+2. Port entity renderers to `createRenderState`/`extractRenderState`/`submit`
+   (~165 files) and register them through `BuiltInClientRegistries`.
+3. Replace `SoundType` with `BlockSoundSet` in block properties.
+4. Port block/item APIs: `ArmorItem`, `DirectionProperty` (done), `FluidType`,
+   `spawnAtLocation(ServerLevel, ...)`, `knockback`, `doHurtTarget`,
+   `isInvulnerableTo`, `InteractionResultHolder`.
+5. Port `EntityType` spawn helpers and `MobSpawnSettings.SpawnerData`.
+6. Port NBT save/load to `ValueInput`/`ValueOutput` and fix Optional getters.
+7. Then data parity, audit, runtime verification, docs and final build.
+
+Reference mappings and the unchanged environment pins are in the sections above.

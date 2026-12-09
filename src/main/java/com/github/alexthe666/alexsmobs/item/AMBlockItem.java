@@ -44,8 +44,8 @@ public class AMBlockItem extends BlockItem implements CustomTabBehavior {
             ItemStack itemstack = p_150700_.getItem();
             CustomData customData = itemstack.getOrDefault(DataComponents.BLOCK_ENTITY_DATA, CustomData.EMPTY);
             CompoundTag compoundtag = customData.copyTag();
-            if (compoundtag != null && compoundtag.contains("Items", 9)) {
-                ListTag listtag = compoundtag.getList("Items", 10);
+            if (compoundtag != null && compoundtag.contains("Items")) {
+                ListTag listtag = compoundtag.getListOrEmpty("Items");
                 ItemUtils.onContainerDestroyed(p_150700_, listtag.stream().map(CompoundTag.class::cast)
                         .map(tag -> ItemStack.parse(p_150700_.registryAccess(), tag).orElse(ItemStack.EMPTY)).toList());
             }

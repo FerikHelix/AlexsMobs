@@ -13,14 +13,14 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import org.joml.Quaternionf;
 
 public class RenderSugarGlider extends MobRenderer<EntitySugarGlider, ModelSugarGlider> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.parse("alexsmobs:textures/entity/sugar_glider.png");
+    private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/sugar_glider.png");
 
     public RenderSugarGlider(EntityRendererProvider.Context renderManagerIn) {
         super(renderManagerIn, new ModelSugarGlider(), 0.35F);
@@ -47,14 +47,14 @@ public class RenderSugarGlider extends MobRenderer<EntitySugarGlider, ModelSugar
             if(entityLiving.prevAttachDir == entityLiving.getAttachmentFacing() && entityLiving.getAttachmentFacing().getAxis() == Direction.Axis.Y){
                 yawMul = 1.0F;
             }
-            matrixStackIn.mulPose(Axis.YP.rotationDegrees ( (180.0F - yawMul * rotationYaw)));
+            matrixStackIn.rotate(Axis.YP.rotationDegrees ( (180.0F - yawMul * rotationYaw)));
 
             if(entityLiving.getAttachmentFacing() == Direction.DOWN){
                 matrixStackIn.translate(0.0D, trans, 0.0D);
                 if(entityLiving.yo <= entityLiving.getY()){
-                    matrixStackIn.mulPose(Axis.XP.rotationDegrees(90 * prevProg));
+                    matrixStackIn.rotate(Axis.XP.rotationDegrees(90 * prevProg));
                 }else{
-                    matrixStackIn.mulPose(Axis.XP.rotationDegrees(-90 * prevProg));
+                    matrixStackIn.rotate(Axis.XP.rotationDegrees(-90 * prevProg));
                 }
                 matrixStackIn.translate(0.0D, -trans, 0.0D);
             }
@@ -76,16 +76,16 @@ public class RenderSugarGlider extends MobRenderer<EntitySugarGlider, ModelSugar
                 f = 1.0F;
             }
 
-            matrixStackIn.mulPose(Axis.ZP.rotationDegrees(f * this.getFlipDegrees(entityLiving)));
+            matrixStackIn.rotate(Axis.ZP.rotationDegrees(f * this.getFlipDegrees(entityLiving)));
         } else if (entityLiving.isAutoSpinAttack()) {
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(-90.0F - entityLiving.getXRot()));
-            matrixStackIn.mulPose(Axis.YP.rotationDegrees(((float)entityLiving.tickCount + partialTicks) * -75.0F));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(-90.0F - entityLiving.getXRot()));
+            matrixStackIn.rotate(Axis.YP.rotationDegrees(((float)entityLiving.tickCount + partialTicks) * -75.0F));
         //} else if (pose == Pose.SLEEPING) {
         } else if (entityLiving.hasCustomName() ) {
             String s = ChatFormatting.stripFormatting(entityLiving.getName().getString());
             if (("Dinnerbone".equals(s) || "Grumm".equals(s))) {
                 matrixStackIn.translate(0.0D, (double)(entityLiving.getBbHeight() + 0.1F), 0.0D);
-                matrixStackIn.mulPose(Axis.ZP.rotationDegrees(180.0F));
+                matrixStackIn.rotate(Axis.ZP.rotationDegrees(180.0F));
             }
         }
     }
@@ -107,7 +107,7 @@ public class RenderSugarGlider extends MobRenderer<EntitySugarGlider, ModelSugar
     }
 
 
-    public ResourceLocation getTextureLocation(EntitySugarGlider entity) {
+    public Identifier getTextureLocation(EntitySugarGlider entity) {
         return TEXTURE;
     }
 }

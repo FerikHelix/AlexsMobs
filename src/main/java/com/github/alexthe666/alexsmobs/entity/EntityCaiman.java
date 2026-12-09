@@ -6,7 +6,7 @@ import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.ai.*;
 import com.github.alexthe666.alexsmobs.misc.AMSoundRegistry;
 import com.github.alexthe666.alexsmobs.misc.AMTagRegistry;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -33,12 +33,12 @@ import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
-import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.world.entity.animal.fish.WaterAnimal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
@@ -139,11 +139,11 @@ public class EntityCaiman extends TamableAnimal implements ISemiAquatic,IFollowe
         });
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.caimanSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
-    public static <T extends Mob> boolean canCaimanSpawn(EntityType type, LevelAccessor worldIn, MobSpawnType reason, BlockPos p_223317_3_, RandomSource random) {
+    public static <T extends Mob> boolean canCaimanSpawn(EntityType type, LevelAccessor worldIn, EntitySpawnReason reason, BlockPos p_223317_3_, RandomSource random) {
         BlockState blockstate = worldIn.getBlockState(p_223317_3_.below());
         return blockstate.is(Blocks.MUD) || blockstate.is(Blocks.MUDDY_MANGROVE_ROOTS) || blockstate.is(AMTagRegistry.CAIMAN_SPAWNS);
     }
@@ -191,7 +191,7 @@ public class EntityCaiman extends TamableAnimal implements ISemiAquatic,IFollowe
         this.prevSitProgress = sitProgress;
         this.prevVibrateProgress = vibrateProgress;
 
-        final boolean ground = !this.isInWaterOrBubble();
+        final boolean ground = !this.isInWater();
         final boolean bellowing = this.isBellowing();
         final boolean grabbing = this.getHeldMobId() != -1;
         final boolean sitting = this.isSitting() && ground;
@@ -226,7 +226,7 @@ public class EntityCaiman extends TamableAnimal implements ISemiAquatic,IFollowe
         if (!grabbing && holdProgress > 0F) {
             holdProgress -= 2.5F;
         }
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             if (isInWater()) {
                 swimTimer++;
             } else {
@@ -243,7 +243,7 @@ public class EntityCaiman extends TamableAnimal implements ISemiAquatic,IFollowe
                 fish.readAdditionalSaveData(fishNbt);
             }
         } else {
-            if (this.isInWaterOrBubble() && this.isBellowing()) {
+            if (this.isInWater() && this.isBellowing()) {
                 int particles = 4 + getRandom().nextInt(3);
                 for (int i = 0; i <= particles; i++) {
                     Vec3 particleVec = new Vec3(0, 0, 1.0F).yRot((i / (float) particles) * (Mth.PI) * 2F).add(this.position());
@@ -422,11 +422,11 @@ public class EntityCaiman extends TamableAnimal implements ISemiAquatic,IFollowe
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setHasEgg(compound.getBoolean("HasEgg"));
-        this.setBellowing(compound.getBoolean("Bellowing"));
-        this.bellowCooldown = compound.getInt("BellowCooldown");
-        this.setCommand(compound.getInt("CaimanCommand"));
-        this.setOrderedToSit(compound.getBoolean("CaimanSitting"));
+        this.setHasEgg(compound.getBooleanOr("HasEgg", false));
+        this.setBellowing(compound.getBooleanOr("Bellowing", false));
+        this.bellowCooldown = compound.getIntOr("BellowCooldown", 0);
+        this.setCommand(compound.getIntOr("CaimanCommand", 0));
+        this.setOrderedToSit(compound.getBooleanOr("CaimanSitting", false));
     }
 
     @Override
@@ -501,7 +501,7 @@ public class EntityCaiman extends TamableAnimal implements ISemiAquatic,IFollowe
             if (!this.caiman.isInWater() && this.isReachedTarget()) {
                 Level world = this.caiman.level();
                 caiman.gameEvent(GameEvent.BLOCK_PLACE);
-                world.playSound(null, blockpos, SoundEvents.TURTLE_LAY_EGG, SoundSource.BLOCKS, 0.3F, 0.9F + world.random.nextFloat() * 0.2F);
+                world.playSound(null, blockpos, SoundEvents.TURTLE_LAY_EGG, SoundSource.BLOCKS, 0.3F, 0.9F + world.getRandom().nextFloat() * 0.2F);
                 world.setBlock(this.blockPos.above(), AMBlockRegistry.CAIMAN_EGG.get().defaultBlockState().setValue(BlockReptileEgg.EGGS, Integer.valueOf(this.caiman.random.nextInt(1) + 3)), 3);
                 this.caiman.setHasEgg(false);
                 this.caiman.setInLoveTime(600);

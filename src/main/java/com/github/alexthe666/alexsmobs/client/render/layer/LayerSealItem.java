@@ -31,8 +31,8 @@ public class LayerSealItem extends RenderLayer<EntitySeal, ModelSeal> {
             matrixStackIn.translate(0.0D, 0.1F, -0.6D);
         }
         matrixStackIn.translate(-0.1F, 0.15F, -0.6F);
-        matrixStackIn.mulPose(Axis.YP.rotationDegrees(-45F));
-        matrixStackIn.mulPose(Axis.XP.rotationDegrees(-90F));
+        matrixStackIn.rotate(Axis.YP.rotationDegrees(-45F));
+        matrixStackIn.rotate(Axis.XP.rotationDegrees(-90F));
         ItemInHandRenderer renderer = Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer();
         renderer.renderItem(entitylivingbaseIn, itemstack, ItemDisplayContext.GROUND, false, matrixStackIn, bufferIn, packedLightIn);
         matrixStackIn.popPose();

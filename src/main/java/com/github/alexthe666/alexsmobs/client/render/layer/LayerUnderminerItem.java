@@ -42,8 +42,8 @@ public class LayerUnderminerItem extends RenderLayer<EntityUnderminer, EntityMod
             translateToHand(entitylivingbaseIn.getMainArm(), matrixStackIn);
             matrixStackIn.translate(f,  f1,  -0.15F);
 
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(-90));
-            matrixStackIn.mulPose(Axis.YP.rotationDegrees(180));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(-90));
+            matrixStackIn.rotate(Axis.YP.rotationDegrees(180));
             ItemInHandRenderer renderer = Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer();
             renderer.renderItem(entitylivingbaseIn, itemstack, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, false, matrixStackIn, bufferIn, packedLightIn);
             matrixStackIn.popPose();

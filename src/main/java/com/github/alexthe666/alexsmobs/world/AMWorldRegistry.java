@@ -8,7 +8,7 @@ import com.github.alexthe666.alexsmobs.misc.AMTagRegistry;
 import com.github.alexthe666.citadel.config.biome.SpawnBiomeData;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings;
@@ -37,7 +37,7 @@ public class AMWorldRegistry {
         }
     }
 
-    private static ResourceLocation getBiomeName(Holder<Biome> biome) {
+    private static Identifier getBiomeName(Holder<Biome> biome) {
         return biome.unwrap().map((resourceKey) -> resourceKey.location(), (noKey) -> null);
     }
 

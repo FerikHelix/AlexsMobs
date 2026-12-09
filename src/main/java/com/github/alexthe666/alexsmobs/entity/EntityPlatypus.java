@@ -10,7 +10,7 @@ import com.github.alexthe666.alexsmobs.item.AMItemRegistry;
 import com.github.alexthe666.alexsmobs.misc.AMSoundRegistry;
 import com.github.alexthe666.alexsmobs.misc.AMTagRegistry;
 import net.minecraft.ChatFormatting;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -78,11 +78,11 @@ public class EntityPlatypus extends Animal implements ISemiAquatic, ITargetsDrop
         switchNavigator(false);
     }
 
-    public static boolean canPlatypusSpawn(EntityType type, LevelAccessor worldIn, MobSpawnType reason, BlockPos pos, RandomSource randomIn) {
+    public static boolean canPlatypusSpawn(EntityType type, LevelAccessor worldIn, EntitySpawnReason reason, BlockPos pos, RandomSource randomIn) {
         return worldIn.getBlockState(pos.below()).is(AMTagRegistry.PLATYPUS_SPAWNS) && pos.getY() < worldIn.getSeaLevel() + 4;
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.platypusSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
@@ -134,7 +134,7 @@ public class EntityPlatypus extends Animal implements ISemiAquatic, ITargetsDrop
     public void loadFromBucketTag(@Nonnull CompoundTag compound) {
         Bucketable.loadDefaultDataFromBucketTag(this, compound);
         if (compound.contains("PlatypusData")) {
-            this.readAdditionalSaveData(compound.getCompound("PlatypusData"));
+            this.readAdditionalSaveData(compound.getCompoundOrEmpty("PlatypusData"));
         }
     }
 
@@ -147,7 +147,7 @@ public class EntityPlatypus extends Animal implements ISemiAquatic, ITargetsDrop
                 itemstack.shrink(1);
             }
             this.setFedora(true);
-            return InteractionResult.sidedSuccess(this.level().isClientSide);
+            return InteractionResult.sidedSuccess(this.level().isClientSide());
         }
         if (itemstack.is(AMTagRegistry.PLATYPUS_CHARGEABLES) && !this.isSensing()) {
             superCharged = itemstack.is(AMTagRegistry.PLATYPUS_SUPER_CHARGEABLES);
@@ -155,7 +155,7 @@ public class EntityPlatypus extends Animal implements ISemiAquatic, ITargetsDrop
                 itemstack.shrink(1);
             }
             this.setSensing(true);
-            return InteractionResult.sidedSuccess(this.level().isClientSide);
+            return InteractionResult.sidedSuccess(this.level().isClientSide());
         }
         return Bucketable.bucketMobPickup(player, hand, this).orElse(super.mobInteract(player, hand));
     }
@@ -240,7 +240,7 @@ public class EntityPlatypus extends Animal implements ISemiAquatic, ITargetsDrop
             BlockPos ground = this.getBlockPosBelowThatAffectsMyMovement();
             BlockState state = this.level().getBlockState(ground);
             if (state.isSolid()) {
-                if (this.level().isClientSide) {
+                if (this.level().isClientSide()) {
                     level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, state), true, this.getX() + extraX, ground.getY() + extraY, this.getZ() + extraZ, motionX, motionY, motionZ);
                 }
             }
@@ -248,7 +248,7 @@ public class EntityPlatypus extends Animal implements ISemiAquatic, ITargetsDrop
     }
 
     @Nullable
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, EntitySpawnReason
             reason, @Nullable SpawnGroupData spawnDataIn, @Nullable CompoundTag dataTag) {
         this.setAirSupply(this.getMaxAirSupply());
         return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
@@ -322,11 +322,11 @@ public class EntityPlatypus extends Animal implements ISemiAquatic, ITargetsDrop
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setFedora(compound.getBoolean("Fedora"));
-        this.setSensing(compound.getBoolean("Sensing"));
-        this.setFromBucket(compound.getBoolean("FromBucket"));
-        this.setHasEgg(compound.getBoolean("HasEgg"));
-        this.superCharged = compound.getBoolean("SuperCharged");
+        this.setFedora(compound.getBooleanOr("Fedora", false));
+        this.setSensing(compound.getBooleanOr("Sensing", false));
+        this.setFromBucket(compound.getBooleanOr("FromBucket", false));
+        this.setHasEgg(compound.getBooleanOr("HasEgg", false));
+        this.superCharged = compound.getBooleanOr("SuperCharged", false);
     }
 
     @Override
@@ -359,7 +359,7 @@ public class EntityPlatypus extends Animal implements ISemiAquatic, ITargetsDrop
         super.tick();
         prevInWaterProgress = inWaterProgress;
         prevDigProgress = digProgress;
-        boolean dig = isDigging() && isInWaterOrBubble();
+        boolean dig = isDigging() && isInWater();
         if (dig && digProgress < 5F) {
             digProgress++;
         }
@@ -367,7 +367,7 @@ public class EntityPlatypus extends Animal implements ISemiAquatic, ITargetsDrop
             digProgress--;
         }
 
-        if (this.isInWaterOrBubble()) {
+        if (this.isInWater()) {
             if (inWaterProgress < 5F)
                 inWaterProgress++;
 
@@ -387,7 +387,7 @@ public class EntityPlatypus extends Animal implements ISemiAquatic, ITargetsDrop
         if (inWaterProgress > 0) {
         } else {
         }
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             if (isInWater()) {
                 swimTimer++;
             } else {
@@ -546,7 +546,7 @@ public class EntityPlatypus extends Animal implements ISemiAquatic, ITargetsDrop
                 final BlockPos blockpos = this.turtle.blockPosition();
                 final Level world = this.turtle.level();
                 turtle.gameEvent(GameEvent.BLOCK_PLACE);
-                world.playSound(null, blockpos, SoundEvents.TURTLE_LAY_EGG, SoundSource.BLOCKS, 0.3F, 0.9F + world.random.nextFloat() * 0.2F);
+                world.playSound(null, blockpos, SoundEvents.TURTLE_LAY_EGG, SoundSource.BLOCKS, 0.3F, 0.9F + world.getRandom().nextFloat() * 0.2F);
                 world.setBlock(this.blockPos.above(), AMBlockRegistry.PLATYPUS_EGG.get().defaultBlockState().setValue(BlockReptileEgg.EGGS, this.turtle.random.nextInt(3) + 1), 3);
                 this.turtle.setHasEgg(false);
                 this.turtle.setDigging(false);

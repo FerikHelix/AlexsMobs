@@ -106,7 +106,7 @@ public class ModelPotoo extends AdvancedEntityModel<EntityPotoo> {
     @Override
     public void setupAnim(EntityPotoo entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch){
         this.resetToDefaultPose();
-        float partialTick = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+        float partialTick = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         float flyProgress = entity.prevFlyProgress + (entity.flyProgress - entity.prevFlyProgress) * partialTick;
         float perchProgress = entity.prevPerchProgress + (entity.perchProgress - entity.prevPerchProgress) * partialTick;
         float mouthProgress = entity.prevMouthProgress + (entity.mouthProgress - entity.prevMouthProgress) * partialTick;
@@ -114,7 +114,7 @@ public class ModelPotoo extends AdvancedEntityModel<EntityPotoo> {
         float flapDegree = 0.2F;
         float walkSpeed = 1.6f;
         float walkDegree = 0.8f;
-        float eyeScale = Mth.clamp((15F - entity.getEyeScale(10, partialTick)) / 15F, 0F, 1F);
+        float eyeScale = Math.clamp((15F - entity.getEyeScale(10, partialTick)) / 15F, 0F, 1F);
         this.left_pupil.setScale(0.5F, 1.0F + eyeScale * 2.1F, 1.0F + eyeScale * 2.1F);
         this.left_pupil.rotationPointX += 0.5F;
         this.right_pupil.setScale(0.5F, 1.0F + eyeScale * 2.1F, 1.0F + eyeScale * 2.1F);

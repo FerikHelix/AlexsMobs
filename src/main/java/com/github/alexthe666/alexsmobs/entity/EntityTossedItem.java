@@ -112,12 +112,12 @@ public class EntityTossedItem extends ThrowableItemProjectile {
     }
 
     public void readAdditionalSaveData(CompoundTag compound) {
-        this.setDart(compound.getBoolean("Dart"));
+        this.setDart(compound.getBooleanOr("Dart", false));
     }
 
     protected void onHit(HitResult result) {
         super.onHit(result);
-        if (!this.level().isClientSide && (!this.isDart() || result.getType() == HitResult.Type.BLOCK)) {
+        if (!this.level().isClientSide() && (!this.isDart() || result.getType() == HitResult.Type.BLOCK)) {
             this.level().broadcastEntityEvent(this, (byte)3);
             this.remove(RemovalReason.DISCARDED);
         }

@@ -103,7 +103,7 @@ public class EntityCachalotEcho extends Entity {
                 whale.recieveEcho();
             }
         }
-        if (!playerLaunched && !this.level().isClientSide && !this.isInWaterOrBubble()) {
+        if (!playerLaunched && !this.level().isClientSide() && !this.isInWater()) {
             remove(RemovalReason.DISCARDED);
         }
         if (this.tickCount > 100) {
@@ -148,7 +148,7 @@ public class EntityCachalotEcho extends Entity {
                 this.remove(RemovalReason.DISCARDED);
                 echo.setReturning(true);
                 echo.shoot(d0, d1, d2, 1, 0);
-                if (!this.level().isClientSide) {
+                if (!this.level().isClientSide()) {
                     level().addFreshEntity(echo);
                 }
             }
@@ -156,7 +156,7 @@ public class EntityCachalotEcho extends Entity {
     }
 
     protected void onHitBlock(BlockHitResult p_230299_1_) {
-        if (!this.level().isClientSide && !playerLaunched) {
+        if (!this.level().isClientSide() && !playerLaunched) {
             this.remove(RemovalReason.DISCARDED);
         }
     }
@@ -187,7 +187,7 @@ public class EntityCachalotEcho extends Entity {
 
     protected void addAdditionalSaveData(CompoundTag compound) {
         if (this.ownerUUID != null) {
-            compound.putUUID("Owner", this.ownerUUID);
+            compound.putIntArray("Owner", net.minecraft.core.UUIDUtil.uuidToIntArray(this.ownerUUID));
         }
 
         if (this.leftOwner) {
@@ -200,11 +200,11 @@ public class EntityCachalotEcho extends Entity {
      * (abstract) Protected helper method to read subclass entity data from NBT.
      */
     protected void readAdditionalSaveData(CompoundTag compound) {
-        if (compound.hasUUID("Owner")) {
-            this.ownerUUID = compound.getUUID("Owner");
+        if (compound.contains("Owner")) {
+            this.ownerUUID = compound.getIntArray("Owner").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null);
         }
-        this.setGreen(compound.getBoolean("Green"));
-        this.leftOwner = compound.getBoolean("LeftOwner");
+        this.setGreen(compound.getBooleanOr("Green", false));
+        this.leftOwner = compound.getBooleanOr("LeftOwner", false);
     }
 
     private boolean checkLeftOwner() {

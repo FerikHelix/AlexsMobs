@@ -34,7 +34,7 @@ public class ParticleBunfungusTransformation  extends TextureSheetParticle {
     }
 
     public float getQuadSize(float p_107504_) {
-        return this.quadSize * Mth.clamp(((float)this.age + p_107504_) / (float)this.lifetime * 32.0F, 0.0F, 1.0F);
+        return this.quadSize * Math.clamp(((float)this.age + p_107504_) / (float)this.lifetime * 32.0F, 0.0F, 1.0F);
     }
 
     public void tick() {

@@ -14,7 +14,7 @@ import net.minecraft.core.dispenser.DispenseItemBehavior;
 import com.github.alexthe666.alexsmobs.misc.AMProjectileDispenseBehavior;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.JukeboxSong;
@@ -215,8 +215,8 @@ public class AMItemRegistry {
 
     // Music discs - in 1.21+, use jukeboxPlayable component in item properties
     // The jukebox songs are data-driven and defined in data/alexsmobs/jukebox_song/
-    public static final ResourceKey<JukeboxSong> JUKEBOX_SONG_THIME = ResourceKey.create(Registries.JUKEBOX_SONG, ResourceLocation.fromNamespaceAndPath("alexsmobs", "thime"));
-    public static final ResourceKey<JukeboxSong> JUKEBOX_SONG_DAZE = ResourceKey.create(Registries.JUKEBOX_SONG, ResourceLocation.fromNamespaceAndPath("alexsmobs", "daze"));
+    public static final ResourceKey<JukeboxSong> JUKEBOX_SONG_THIME = ResourceKey.create(Registries.JUKEBOX_SONG, Identifier.fromNamespaceAndPath("alexsmobs", "thime"));
+    public static final ResourceKey<JukeboxSong> JUKEBOX_SONG_DAZE = ResourceKey.create(Registries.JUKEBOX_SONG, Identifier.fromNamespaceAndPath("alexsmobs", "daze"));
     public static final DeferredHolder<Item, Item> MUSIC_DISC_THIME = DEF_REG.register("music_disc_thime", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(JUKEBOX_SONG_THIME)));
     public static final DeferredHolder<Item, Item> MUSIC_DISC_DAZE = DEF_REG.register("music_disc_daze", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(JUKEBOX_SONG_DAZE)));
 
@@ -321,7 +321,7 @@ public class AMItemRegistry {
     }
 
     private static void registerPatternItem(String name) {
-        TagKey<BannerPattern> bannerPatternTagKey = TagKey.create(Registries.BANNER_PATTERN, ResourceLocation.fromNamespaceAndPath(AlexsMobs.MODID, "pattern_for_" + name));
+        TagKey<BannerPattern> bannerPatternTagKey = TagKey.create(Registries.BANNER_PATTERN, Identifier.fromNamespaceAndPath(AlexsMobs.MODID, "pattern_for_" + name));
         DEF_REG.register("banner_pattern_" + name, () -> new BannerPatternItem(bannerPatternTagKey, (new Item.Properties()).stacksTo(1)));
     }
 

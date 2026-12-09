@@ -62,7 +62,7 @@ import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.entity.npc.WanderingTrader;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -106,8 +106,8 @@ public class ServerEvents {
 
     public static final UUID ALEX_UUID = UUID.fromString("71363abe-fd03-49c9-940d-aae8b8209b7c");
     public static final UUID CARRO_UUID = UUID.fromString("98905d4a-1cbc-41a4-9ded-2300404e2290");
-    private static final net.minecraft.resources.ResourceLocation SAND_SPEED_MODIFIER = net.minecraft.resources.ResourceLocation.parse("alexsmobs:sand_speed_bonus");
-    private static final net.minecraft.resources.ResourceLocation SNEAK_SPEED_MODIFIER = net.minecraft.resources.ResourceLocation.parse("alexsmobs:sneak_speed_bonus");
+    private static final net.minecraft.resources.Identifier SAND_SPEED_MODIFIER = net.minecraft.resources.Identifier.parse("alexsmobs:sand_speed_bonus");
+    private static final net.minecraft.resources.Identifier SNEAK_SPEED_MODIFIER = net.minecraft.resources.Identifier.parse("alexsmobs:sneak_speed_bonus");
     private static final AttributeModifier SAND_SPEED_BONUS = new AttributeModifier(SAND_SPEED_MODIFIER,
             0.1F, AttributeModifier.Operation.ADD_VALUE);
     private static final AttributeModifier SNEAK_SPEED_BONUS = new AttributeModifier(SNEAK_SPEED_MODIFIER,
@@ -117,7 +117,7 @@ public class ServerEvents {
 
     @SubscribeEvent
     public static void onServerTick(LevelTickEvent.Post tick) {
-        if (!tick.getLevel().isClientSide && tick.getLevel() instanceof ServerLevel serverWorld) {
+        if (!tick.getLevel().isClientSide() && tick.getLevel() instanceof ServerLevel serverWorld) {
             BEACHED_CACHALOT_WHALE_SPAWNER_MAP.computeIfAbsent(serverWorld,
                     k -> new BeachedCachalotWhaleSpawner(serverWorld));
             BeachedCachalotWhaleSpawner spawner = BEACHED_CACHALOT_WHALE_SPAWNER_MAP.get(serverWorld);
@@ -198,7 +198,7 @@ public class ServerEvents {
         if (AMConfig.giveBookOnStartup) {
             CompoundTag playerData = event.getEntity().getPersistentData();
             CompoundTag data = playerData.getCompound(Player.PERSISTED_NBT_TAG);
-            if (data != null && !data.getBoolean("alexsmobs_has_book")) {
+            if (data != null && !data.getBooleanOr("alexsmobs_has_book", false)) {
                 ItemHandlerHelper.giveItemToPlayer(event.getEntity(),
                         new ItemStack(AMItemRegistry.ANIMAL_DICTIONARY.get()));
                 final boolean isAlex = Objects.equals(event.getEntity().getUUID(), ALEX_UUID);
@@ -229,20 +229,20 @@ public class ServerEvents {
             iLeftClick.onLeftClick(rightItem, event.getEntity());
             flag = true;
         }
-        if (flag && event.getLevel().isClientSide) {
+        if (flag && event.getLevel().isClientSide()) {
             AlexsMobs.sendMSGToServer(MessageSwingArm.INSTANCE);
         }
     }
 
     @SubscribeEvent
     public static void onStruckByLightning(EntityStruckByLightningEvent event) {
-        if (event.getEntity().getType() == EntityType.SQUID && !event.getEntity().level().isClientSide) {
+        if (event.getEntity().getType() == EntityType.SQUID && !event.getEntity().level().isClientSide()) {
             ServerLevel level = (ServerLevel) event.getEntity().level();
             event.setCanceled(true);
             EntityGiantSquid squid = AMEntityRegistry.GIANT_SQUID.get().create(level);
             squid.moveTo(event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(),
                     event.getEntity().getYRot(), event.getEntity().getXRot());
-            squid.finalizeSpawn(level, level.getCurrentDifficultyAt(squid.blockPosition()), MobSpawnType.CONVERSION,
+            squid.finalizeSpawn(level, level.getCurrentDifficultyAt(squid.blockPosition()), EntitySpawnReason.CONVERSION,
                     null);
             if (event.getEntity().hasCustomName()) {
                 squid.setCustomName(event.getEntity().getCustomName());
@@ -258,7 +258,7 @@ public class ServerEvents {
     @SubscribeEvent
     public static void onProjectileHit(ProjectileImpactEvent event) {
         if (event.getRayTraceResult() instanceof EntityHitResult hitResult
-                && hitResult.getEntity() instanceof EntityEmu emu && !event.getEntity().level().isClientSide) {
+                && hitResult.getEntity() instanceof EntityEmu emu && !event.getEntity().level().isClientSide()) {
             if (event.getEntity() instanceof AbstractArrow arrow) {
                 // In 1.21, setPierceLevel is private - arrow piercing is handled via item properties
                 // Restored using Mixin Accessor
@@ -290,7 +290,7 @@ public class ServerEvents {
                 if (!emu.horizontalCollision) {
                     emu.move(MoverType.SELF, new Vec3(vector3d2.x() * 0.25F, 0.1F, vector3d2.z() * 0.25F));
                 }
-                if (!event.getEntity().level().isClientSide) {
+                if (!event.getEntity().level().isClientSide()) {
                     if (event.getEntity() instanceof Projectile projectile) {
                         if (projectile.getOwner() instanceof ServerPlayer serverPlayer) {
                             AMAdvancementTriggerRegistry.EMU_DODGE.get().trigger(serverPlayer);
@@ -388,7 +388,7 @@ public class ServerEvents {
     public static void onInteractWithEntity(PlayerInteractEvent.EntityInteract event) {
         if (event.getTarget() instanceof LivingEntity living) {
             if (!event.getEntity().isShiftKeyDown() && VineLassoUtil.hasLassoData(living)) {
-                if (!event.getEntity().level().isClientSide) {
+                if (!event.getEntity().level().isClientSide()) {
                     event.getTarget().spawnAtLocation(new ItemStack(AMItemRegistry.VINE_LASSO.get()));
                 }
                 VineLassoUtil.lassoTo(null, living);
@@ -428,7 +428,7 @@ public class ServerEvents {
             if (living instanceof Rabbit rabbit && event.getItemStack().getItem() == AMItemRegistry.MUNGAL_SPORES.get()
                     && AMConfig.bunfungusTransformation) {
                 final var random = ThreadLocalRandom.current();
-                if (!event.getEntity().level().isClientSide && random.nextFloat() < 0.15F) {
+                if (!event.getEntity().level().isClientSide() && random.nextFloat() < 0.15F) {
                     final EntityBunfungus bunfungus = rabbit.convertTo(AMEntityRegistry.BUNFUNGUS.get(), true);
                     if (bunfungus != null) {
                         event.getEntity().level().addFreshEntity(bunfungus);
@@ -720,7 +720,7 @@ public class ServerEvents {
         final ItemStack boots = entity.getItemBySlot(EquipmentSlot.FEET);
         if (!boots.isEmpty() && boots.has(DataComponents.CUSTOM_DATA)
                 && boots.get(DataComponents.CUSTOM_DATA).contains("BisonFur")
-                && boots.get(DataComponents.CUSTOM_DATA).copyTag().getBoolean("BisonFur")) {
+                && boots.get(DataComponents.CUSTOM_DATA).copyTag().getBooleanOr("BisonFur", false)) {
             BlockPos posBelow = new BlockPos((int) event.getEntity().getX(),
                     (int) (entity.getBoundingBox().minY - 0.1F), (int) entity.getZ());
             if (entity.level().getBlockState(posBelow).is(Blocks.POWDER_SNOW)) {
@@ -743,12 +743,12 @@ public class ServerEvents {
                         && entity.isSuppressingSlidingDownLadder()) {
                     d2 = 0.0D;
                 }
-                motion = new Vec3(Mth.clamp(motion.x, -0.15F, 0.15F), d2, Mth.clamp(motion.z, -0.15F, 0.15F));
+                motion = new Vec3(Math.clamp(motion.x, -0.15F, 0.15F), d2, Math.clamp(motion.z, -0.15F, 0.15F));
                 entity.setDeltaMovement(motion);
             }
         }
         if (entity.getItemBySlot(EquipmentSlot.HEAD).getItem() == AMItemRegistry.SOMBRERO.get()
-                && !entity.level().isClientSide && AlexsMobs.isAprilFools() && entity.isInWaterOrBubble()) {
+                && !entity.level().isClientSide() && AlexsMobs.isAprilFools() && entity.isInWater()) {
             RandomSource random = entity.getRandom();
             if (random.nextInt(245) == 0 && !EntitySeaBear.isMobSafe(entity)) {
                 final int dist = 32;
@@ -820,7 +820,7 @@ public class ServerEvents {
                         living.addEffect(new MobEffectInstance(AMEffectRegistry.EXSANGUINATION, 60, 2));
                         flag = true;
                     }
-                    if (event.getEntity().isInWaterOrBubble()) {
+                    if (event.getEntity().isInWater()) {
                         event.getEntity().setAirSupply(
                                 Math.min(event.getEntity().getMaxAirSupply(), event.getEntity().getAirSupply() + 150));
                         flag = true;
@@ -840,7 +840,7 @@ public class ServerEvents {
     @SubscribeEvent
     public static void onTooltip(ItemTooltipEvent event) {
         CompoundTag tag = event.getItemStack().getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        if (tag.contains("BisonFur") && tag.getBoolean("BisonFur")) {
+        if (tag.contains("BisonFur") && tag.getBooleanOr("BisonFur", false)) {
             event.getToolTip()
                     .add(Component.translatable("item.alexsmobs.insulated_with_fur").withStyle(ChatFormatting.AQUA));
         }

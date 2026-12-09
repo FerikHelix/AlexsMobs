@@ -9,13 +9,13 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class RenderEndPirateAnchor<T extends TileEntityEndPirateAnchor> implements BlockEntityRenderer<T> {
 
-    protected static final ResourceLocation TEXTURE_ANCHOR = ResourceLocation
+    protected static final Identifier TEXTURE_ANCHOR = Identifier
             .parse("alexsmobs:textures/entity/end_pirate/anchor.png");
-    protected static final ResourceLocation TEXTURE_ANCHOR_GLOW = ResourceLocation
+    protected static final Identifier TEXTURE_ANCHOR_GLOW = Identifier
             .parse("alexsmobs:textures/entity/end_pirate/anchor_glow.png");
     protected static final ModelEndPirateAnchor ANCHOR_MODEL = new ModelEndPirateAnchor();
 
@@ -32,9 +32,9 @@ public class RenderEndPirateAnchor<T extends TileEntityEndPirateAnchor> implemen
         // BlockEndPirateAnchor.PieceType.CHAIN;
         matrixStackIn.translate(0.5F, 1.5F, 0.5F);
         matrixStackIn.pushPose();
-        matrixStackIn.mulPose(Axis.XP.rotationDegrees(180.0F));
+        matrixStackIn.rotate(Axis.XP.rotationDegrees(180.0F));
         if (east) {
-            matrixStackIn.mulPose(Axis.YP.rotationDegrees(90.0F));
+            matrixStackIn.rotate(Axis.YP.rotationDegrees(90.0F));
         }
         ANCHOR_MODEL.renderAnchor(tileEntityIn, partialTicks, east);
         ANCHOR_MODEL.renderToBuffer(matrixStackIn, bufferIn.getBuffer(RenderType.entityCutout(TEXTURE_ANCHOR)),

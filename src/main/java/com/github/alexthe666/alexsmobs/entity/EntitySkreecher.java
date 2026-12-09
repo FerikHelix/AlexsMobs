@@ -92,11 +92,11 @@ public class EntitySkreecher extends Monster {
         });
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.skreecherSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
-    public static boolean checkSkreecherSpawnRules(EntityType<? extends Monster> animal, ServerLevelAccessor worldIn, MobSpawnType reason, BlockPos pos, RandomSource random) {
+    public static boolean checkSkreecherSpawnRules(EntityType<? extends Monster> animal, ServerLevelAccessor worldIn, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
         boolean isOnSculk = worldIn.getBlockState(pos.below()).is(Blocks.SCULK);
         return worldIn.getDifficulty() != Difficulty.PEACEFUL && isDarkEnoughToSpawn(worldIn, pos, random) && isOnSculk;
     }
@@ -167,7 +167,7 @@ public class EntitySkreecher extends Monster {
                 clapProgress--;
         }
 
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             float technicalDistToCeiling = calculateDistanceToCeiling();
             float gap = Math.max(technicalDistToCeiling - this.getDistanceToCeiling(), 0F);
             if(this.isClinging()){
@@ -238,11 +238,11 @@ public class EntitySkreecher extends Monster {
                         spawnAt = spawnAt.below();
                     }
                     Holder<Biome> holder = level().getBiome(spawnAt);
-                    if(!this.level().isClientSide && getNearbyWardens().isEmpty() && holder.is(AMTagRegistry.SKREECHERS_CAN_SPAWN_WARDENS)){
+                    if(!this.level().isClientSide() && getNearbyWardens().isEmpty() && holder.is(AMTagRegistry.SKREECHERS_CAN_SPAWN_WARDENS)){
                         Warden warden = EntityType.WARDEN.create(this.level());
 
                         warden.moveTo(this.getX(), spawnAt.getY() + 1, this.getZ(), this.getYRot(), 0.0F);
-                        warden.finalizeSpawn((ServerLevelAccessor)level(), level().getCurrentDifficultyAt(this.blockPosition()), MobSpawnType.TRIGGERED, (SpawnGroupData)null);
+                        warden.finalizeSpawn((ServerLevelAccessor)level(), level().getCurrentDifficultyAt(this.blockPosition()), EntitySpawnReason.TRIGGERED, (SpawnGroupData)null);
                         warden.setAttackTarget(this);
                         warden.increaseAngerAt(this, 79, false);
                         this.level().addFreshEntity(warden);
@@ -251,7 +251,7 @@ public class EntitySkreecher extends Monster {
                 }
             }
             clapTick++;
-            if(!this.level().isClientSide){
+            if(!this.level().isClientSide()){
                 if(this.getTarget() != null && this.getTarget().isAlive() && this.hasLineOfSight(this.getTarget()) && !this.getTarget().hasEffect(MobEffects.INVISIBILITY) && !this.hasEffect(MobEffects.BLINDNESS)) {
                     double horizDist = this.getTarget().position().subtract(this.position()).horizontalDistance();
                     if (horizDist > 20) {
@@ -299,10 +299,10 @@ public class EntitySkreecher extends Monster {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setClinging(compound.getBoolean("Clinging"));
-        this.setDistanceToCeiling((float)compound.getDouble("CeilDist"));
-        this.hasAttemptedWardenSpawning = compound.getBoolean("SummonedWarden");
-        this.clingCooldown = compound.getInt("ClingCooldown");
+        this.setClinging(compound.getBooleanOr("Clinging", false));
+        this.setDistanceToCeiling((float)compound.getDoubleOr("CeilDist", 0D));
+        this.hasAttemptedWardenSpawning = compound.getBooleanOr("SummonedWarden", false);
+        this.clingCooldown = compound.getIntOr("ClingCooldown", 0);
     }
 
 
@@ -403,7 +403,7 @@ public class EntitySkreecher extends Monster {
     }
 
     public BlockPos getCeilingOf(BlockPos usPos){
-        while (!level().getBlockState(usPos).isFaceSturdy(level(), usPos, Direction.DOWN) && usPos.getY() < level().getMaxBuildHeight()){
+        while (!level().getBlockState(usPos).isFaceSturdy(level(), usPos, Direction.DOWN) && usPos.getY() < level().getMaxY() + 1){
             usPos = usPos.above();
         }
         return usPos;

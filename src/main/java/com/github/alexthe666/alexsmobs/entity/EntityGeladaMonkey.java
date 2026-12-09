@@ -70,7 +70,7 @@ public class EntityGeladaMonkey extends Animal implements IAnimatedEntity, IHerd
         this.setPathfindingMalus(PathType.WATER, -1.0F);
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.geladaMonkeySpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
@@ -137,10 +137,10 @@ public class EntityGeladaMonkey extends Animal implements IAnimatedEntity, IHerd
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setLeader(compound.getBoolean("Leader"));
-        this.setClearGrassTime(compound.getInt("GrassTime"));
-        this.setSitting(compound.getBoolean("MonkeySitting"));
-        this.leaderFightTime = compound.getInt("FightTime");
+        this.setLeader(compound.getBooleanOr("Leader", false));
+        this.setClearGrassTime(compound.getIntOr("GrassTime", 0));
+        this.setSitting(compound.getBooleanOr("MonkeySitting", false));
+        this.leaderFightTime = compound.getIntOr("FightTime", 0);
     }
 
     public boolean isFood(ItemStack stack) {
@@ -200,7 +200,7 @@ public class EntityGeladaMonkey extends Animal implements IAnimatedEntity, IHerd
                 sitProgress--;
         }
 
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             if (isSitting() && ++sittingTime > maxSitTime) {
                 this.setSitting(false);
                 sittingTime = 0;
@@ -386,7 +386,7 @@ public class EntityGeladaMonkey extends Animal implements IAnimatedEntity, IHerd
     }
 
     @javax.annotation.Nullable
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, @javax.annotation.Nullable SpawnGroupData spawnDataIn) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, EntitySpawnReason reason, @javax.annotation.Nullable SpawnGroupData spawnDataIn) {
         if (spawnDataIn instanceof AgeableMob.AgeableMobGroupData) {
             AgeableMob.AgeableMobGroupData pack = (AgeableMob.AgeableMobGroupData) spawnDataIn;
             if (pack.getGroupSize() == 0 || pack.getGroupSize() > 4 && random.nextInt(2) == 0) {

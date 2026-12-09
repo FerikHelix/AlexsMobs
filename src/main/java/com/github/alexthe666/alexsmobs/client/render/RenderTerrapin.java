@@ -9,25 +9,25 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Pose;
 
 public class RenderTerrapin extends MobRenderer<EntityTerrapin, ModelTerrapin> {
 
-    private static final ResourceLocation[] SHELL_TEXTURES = {
-            ResourceLocation.parse("alexsmobs:textures/entity/terrapin/overlay/terrapin_shell_pattern_0.png"),
-            ResourceLocation.parse("alexsmobs:textures/entity/terrapin/overlay/terrapin_shell_pattern_1.png"),
-            ResourceLocation.parse("alexsmobs:textures/entity/terrapin/overlay/terrapin_shell_pattern_2.png"),
-            ResourceLocation.parse("alexsmobs:textures/entity/terrapin/overlay/terrapin_shell_pattern_3.png"),
-            ResourceLocation.parse("alexsmobs:textures/entity/terrapin/overlay/terrapin_shell_pattern_4.png"),
-            ResourceLocation.parse("alexsmobs:textures/entity/terrapin/overlay/terrapin_shell_pattern_5.png")
+    private static final Identifier[] SHELL_TEXTURES = {
+            Identifier.parse("alexsmobs:textures/entity/terrapin/overlay/terrapin_shell_pattern_0.png"),
+            Identifier.parse("alexsmobs:textures/entity/terrapin/overlay/terrapin_shell_pattern_1.png"),
+            Identifier.parse("alexsmobs:textures/entity/terrapin/overlay/terrapin_shell_pattern_2.png"),
+            Identifier.parse("alexsmobs:textures/entity/terrapin/overlay/terrapin_shell_pattern_3.png"),
+            Identifier.parse("alexsmobs:textures/entity/terrapin/overlay/terrapin_shell_pattern_4.png"),
+            Identifier.parse("alexsmobs:textures/entity/terrapin/overlay/terrapin_shell_pattern_5.png")
     };
-    private static final ResourceLocation[] SKIN_PATTERN_TEXTURES = {
-            ResourceLocation.parse("alexsmobs:textures/entity/terrapin/overlay/terrapin_skin_pattern_0.png"),
-            ResourceLocation.parse("alexsmobs:textures/entity/terrapin/overlay/terrapin_skin_pattern_1.png"),
-            ResourceLocation.parse("alexsmobs:textures/entity/terrapin/overlay/terrapin_skin_pattern_2.png"),
-            ResourceLocation.parse("alexsmobs:textures/entity/terrapin/overlay/terrapin_skin_pattern_3.png")
+    private static final Identifier[] SKIN_PATTERN_TEXTURES = {
+            Identifier.parse("alexsmobs:textures/entity/terrapin/overlay/terrapin_skin_pattern_0.png"),
+            Identifier.parse("alexsmobs:textures/entity/terrapin/overlay/terrapin_skin_pattern_1.png"),
+            Identifier.parse("alexsmobs:textures/entity/terrapin/overlay/terrapin_skin_pattern_2.png"),
+            Identifier.parse("alexsmobs:textures/entity/terrapin/overlay/terrapin_skin_pattern_3.png")
     };
 
     public RenderTerrapin(EntityRendererProvider.Context renderManagerIn) {
@@ -41,7 +41,7 @@ public class RenderTerrapin extends MobRenderer<EntityTerrapin, ModelTerrapin> {
     }
 
 
-    public ResourceLocation getTextureLocation(EntityTerrapin entity) {
+    public Identifier getTextureLocation(EntityTerrapin entity) {
         if(entity.isKoopa()){
             return TerrapinTypes.KOOPA.getTexture();
         }
@@ -54,7 +54,7 @@ public class RenderTerrapin extends MobRenderer<EntityTerrapin, ModelTerrapin> {
         }
         Pose pose = entity.getPose();
         if (pose != Pose.SLEEPING && !entity.isSpinning()) {
-            stack.mulPose(Axis.YP.rotationDegrees(180.0F - yawIn));
+            stack.rotate(Axis.YP.rotationDegrees(180.0F - yawIn));
         }
 
         if (entity.deathTime > 0) {
@@ -64,14 +64,14 @@ public class RenderTerrapin extends MobRenderer<EntityTerrapin, ModelTerrapin> {
                 f = 1.0F;
             }
 
-            stack.mulPose(Axis.ZP.rotationDegrees(f * this.getFlipDegrees(entity)));
+            stack.rotate(Axis.ZP.rotationDegrees(f * this.getFlipDegrees(entity)));
         } else if (entity.isAutoSpinAttack()) {
-            stack.mulPose(Axis.XP.rotationDegrees(-90.0F - entity.getXRot()));
-            stack.mulPose(Axis.YP.rotationDegrees(((float)entity.tickCount + partialTickTime) * -75.0F));
+            stack.rotate(Axis.XP.rotationDegrees(-90.0F - entity.getXRot()));
+            stack.rotate(Axis.YP.rotationDegrees(((float)entity.tickCount + partialTickTime) * -75.0F));
         } else if (pose == Pose.SLEEPING) {
         } else if (isEntityUpsideDown(entity)) {
             stack.translate(0.0D, (double)(entity.getBbHeight() + 0.1F), 0.0D);
-            stack.mulPose(Axis.ZP.rotationDegrees(180.0F));
+            stack.rotate(Axis.ZP.rotationDegrees(180.0F));
         }
     }
 
@@ -86,7 +86,7 @@ public class RenderTerrapin extends MobRenderer<EntityTerrapin, ModelTerrapin> {
 
         public void render(PoseStack matrixStackIn, MultiBufferSource buffer, int packedLightIn, EntityTerrapin turtle, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
             if(turtle.getTurtleType() == TerrapinTypes.OVERLAY && !turtle.isKoopa()){
-                ResourceLocation tex = layer == 0 ? this.getTextureLocation(turtle) : layer == 1 ? SHELL_TEXTURES[turtle.getShellType() % SHELL_TEXTURES.length] : SKIN_PATTERN_TEXTURES[turtle.getSkinType() % SKIN_PATTERN_TEXTURES.length];
+                Identifier tex = layer == 0 ? this.getTextureLocation(turtle) : layer == 1 ? SHELL_TEXTURES[turtle.getShellType() % SHELL_TEXTURES.length] : SKIN_PATTERN_TEXTURES[turtle.getSkinType() % SKIN_PATTERN_TEXTURES.length];
                 int color = layer == 0 ? turtle.getTurtleColor() : layer == 1 ? turtle.getShellColor() : turtle.getSkinColor();
                 renderColoredCutoutModel(getParentModel(), tex, matrixStackIn, buffer, packedLightIn, turtle, color | 0xFF000000);
             }

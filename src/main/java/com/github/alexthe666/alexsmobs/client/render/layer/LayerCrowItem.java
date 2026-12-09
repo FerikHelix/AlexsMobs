@@ -29,8 +29,8 @@ public class LayerCrowItem extends RenderLayer<EntityCrow, ModelCrow> {
         matrixStackIn.pushPose();
         translateToHand(matrixStackIn);
         matrixStackIn.translate(0, -0.09F, -0.125F);
-        matrixStackIn.mulPose(Axis.YP.rotationDegrees(-2.5F));
-        matrixStackIn.mulPose(Axis.XP.rotationDegrees(-90F));
+        matrixStackIn.rotate(Axis.YP.rotationDegrees(-2.5F));
+        matrixStackIn.rotate(Axis.XP.rotationDegrees(-90F));
         matrixStackIn.scale(0.75F, 0.75F, 0.75F);
         ItemInHandRenderer renderer = Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer();
         renderer.renderItem(entitylivingbaseIn, itemstack, ItemDisplayContext.GROUND, false, matrixStackIn, bufferIn, packedLightIn);

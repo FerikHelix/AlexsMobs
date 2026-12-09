@@ -482,7 +482,7 @@ public class ModelGiantSquid extends AdvancedEntityModel<EntityGiantSquid> {
         if (look != null) {
             Vec3 vector3d = look.getEyePosition(partialTick);
             Vec3 vector3d1 = entity.getEyePosition(partialTick);
-            float dist = Mth.clamp((float) vector3d.subtract(vector3d1).length() * 0.2F, 0.4F, 1.0F);
+            float dist = Math.clamp((float) vector3d.subtract(vector3d1).length() * 0.2F, 0.4F, 1.0F);
             float eyeScale = 1.4F - dist;
             float maxEyeDist = 0.7F;
             double d0 = (vector3d.y - vector3d1.y);
@@ -492,17 +492,17 @@ public class ModelGiantSquid extends AdvancedEntityModel<EntityGiantSquid> {
             double d1 = vector3d2.dot(vector3d3);
             double eyeXz = Mth.sqrt((float) Math.abs(d1)) * -2F * (float) Math.signum(d1);
             this.left_pupil.setScale(eyeScale, eyeScale, eyeScale);
-            this.left_pupil.rotationPointZ -= (float) Mth.clamp(-eyeXz, -maxEyeDist / eyeScale, maxEyeDist / eyeScale);
-            this.left_pupil.rotationPointY += (float) Mth.clamp(-d0, -maxEyeDist / eyeScale, maxEyeDist / eyeScale);
+            this.left_pupil.rotationPointZ -= (float) Math.clamp(-eyeXz, -maxEyeDist / eyeScale, maxEyeDist / eyeScale);
+            this.left_pupil.rotationPointY += (float) Math.clamp(-d0, -maxEyeDist / eyeScale, maxEyeDist / eyeScale);
             this.right_pupil.setScale(eyeScale, eyeScale, eyeScale);
-            this.right_pupil.rotationPointZ += (float) Mth.clamp(eyeXz, -maxEyeDist / eyeScale, maxEyeDist / eyeScale);
-            this.right_pupil.rotationPointY += (float) Mth.clamp(-d0, -maxEyeDist / eyeScale, maxEyeDist / eyeScale);
+            this.right_pupil.rotationPointZ += (float) Math.clamp(eyeXz, -maxEyeDist / eyeScale, maxEyeDist / eyeScale);
+            this.right_pupil.rotationPointY += (float) Math.clamp(-d0, -maxEyeDist / eyeScale, maxEyeDist / eyeScale);
         }
     }
 
     private float getArmRot(EntityGiantSquid entity, int offset, float partialTick, boolean pitch) {
         float rotWrap = Mth.wrapDegrees(entity.getRingBuffer(offset, partialTick, pitch) - entity.getRingBuffer(0, partialTick, pitch));
-        return (Mth.clamp(rotWrap, -50, 50) * 0.4F) * Mth.DEG_TO_RAD;
+        return (Math.clamp(rotWrap, -50, 50) * 0.4F) * Mth.DEG_TO_RAD;
     }
 
     @Override

@@ -72,11 +72,11 @@ public class EntityGust extends Entity {
         double d0 = this.getX() + vector3d.x;
         double d1 = this.getY() + vector3d.y;
         double d2 = this.getZ() + vector3d.z;
-        if(this.getY() > this.level().getMaxBuildHeight()){
+        if(this.getY() > this.level().getMaxY() + 1){
             this.remove(RemovalReason.DISCARDED);
         }
         this.updateRotation();
-         if (this.isInWaterOrBubble()) {
+         if (this.isInWater()) {
             this.remove(RemovalReason.DISCARDED);
         } else {
             this.setDeltaMovement(vector3d);
@@ -131,7 +131,7 @@ public class EntityGust extends Entity {
         if( p_230299_1_.getBlockPos() != null){
             BlockPos pos = p_230299_1_.getBlockPos();
             if(level().isWaterAt(pos)){
-                if (!this.level().isClientSide) {
+                if (!this.level().isClientSide()) {
                     this.remove(RemovalReason.DISCARDED);
 
                 }
@@ -159,10 +159,10 @@ public class EntityGust extends Entity {
      * (abstract) Protected helper method to read subclass entity data from NBT.
      */
     protected void readAdditionalSaveData(CompoundTag compound) {
-        this.entityData.set(X_DIR, compound.getFloat("GustDirX"));
-        this.entityData.set(Y_DIR, compound.getFloat("GustDirX"));
-        this.entityData.set(Z_DIR, compound.getFloat("GustDirX"));
-        this.setVertical((compound.getBoolean("VerticalTornado")));
+        this.entityData.set(X_DIR, compound.getFloatOr("GustDirX", 0F));
+        this.entityData.set(Y_DIR, compound.getFloatOr("GustDirX", 0F));
+        this.entityData.set(Z_DIR, compound.getFloatOr("GustDirX", 0F));
+        this.setVertical((compound.getBooleanOr("VerticalTornado", false)));
     }
 
     public void setVertical(boolean vertical){

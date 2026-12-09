@@ -8,12 +8,12 @@ import com.mojang.math.Axis;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Pose;
 
 public class RenderCentipedeBody extends MobRenderer<EntityCentipedeBody, AdvancedEntityModel<EntityCentipedeBody>> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.parse("alexsmobs:textures/entity/cave_centipede.png");
+    private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/cave_centipede.png");
 
     public RenderCentipedeBody(EntityRendererProvider.Context renderManagerIn) {
         super(renderManagerIn, new ModelCaveCentipede<>(1), 0.5F);
@@ -32,8 +32,8 @@ public class RenderCentipedeBody extends MobRenderer<EntityCentipedeBody, Advanc
 
         Pose pose = entity.getPose();
         if (pose != Pose.SLEEPING) {
-            stack.mulPose(Axis.YP.rotationDegrees(180.0F - newYaw));
-            stack.mulPose(Axis.XP.rotationDegrees(entity.getXRot()));
+            stack.rotate(Axis.YP.rotationDegrees(180.0F - newYaw));
+            stack.rotate(Axis.XP.rotationDegrees(entity.getXRot()));
         }
 
         if (entity.deathTime > 0) {
@@ -43,17 +43,17 @@ public class RenderCentipedeBody extends MobRenderer<EntityCentipedeBody, Advanc
                 f = 1.0F;
             }
             stack.translate(0, f * 1.15F, 0);
-            stack.mulPose(Axis.ZP.rotationDegrees(f * this.getFlipDegrees(entity)));
+            stack.rotate(Axis.ZP.rotationDegrees(f * this.getFlipDegrees(entity)));
         } else if (entity.hasCustomName()) {
             String s = ChatFormatting.stripFormatting(entity.getName().getString());
             if (("Dinnerbone".equals(s) || "Grumm".equals(s))) {
                 stack.translate(0.0D, (double) (entity.getBbHeight() + 0.1F), 0.0D);
-                stack.mulPose(Axis.ZP.rotationDegrees(180.0F));
+                stack.rotate(Axis.ZP.rotationDegrees(180.0F));
             }
         }
     }
 
-        public ResourceLocation getTextureLocation(EntityCentipedeBody entity) {
+        public Identifier getTextureLocation(EntityCentipedeBody entity) {
         return TEXTURE;
     }
 }

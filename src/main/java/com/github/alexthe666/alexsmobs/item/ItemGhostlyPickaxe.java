@@ -46,7 +46,7 @@ public class ItemGhostlyPickaxe extends PickaxeItem {
         CompoundTag compoundtag = customData.copyTag();
         SimpleContainer container = new SimpleContainer(9);
         if(compoundtag.contains("Items")){
-            net.minecraft.nbt.ListTag listtag = compoundtag.getList("Items", 10);
+            net.minecraft.nbt.ListTag listtag = compoundtag.getListOrEmpty("Items");
             for(int i = 0; i < listtag.size(); ++i) {
                 CompoundTag compoundtag1 = listtag.getCompound(i);
                 int j = compoundtag1.getByte("Slot") & 255;
@@ -91,7 +91,7 @@ public class ItemGhostlyPickaxe extends PickaxeItem {
                 SimpleContainer container = new SimpleContainer(9);
                 boolean flag = false;
                 if(compoundtag.contains("Items")){
-                    net.minecraft.nbt.ListTag listtag = compoundtag.getList("Items", 10);
+                    net.minecraft.nbt.ListTag listtag = compoundtag.getListOrEmpty("Items");
                     for(int k = 0; k < listtag.size(); ++k) {
                         CompoundTag compoundtag1 = listtag.getCompound(k);
                         int j = compoundtag1.getByte("Slot") & 255;
@@ -134,9 +134,9 @@ public class ItemGhostlyPickaxe extends PickaxeItem {
         super.appendHoverText(stack, context, tooltip, flagIn);
         CustomData customData = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
         CompoundTag compoundtag = customData.copyTag();
-        if (compoundtag != null && compoundtag.contains("Items", 9)) {
+        if (compoundtag != null && compoundtag.contains("Items")) {
             SimpleContainer container = new SimpleContainer(9);
-            net.minecraft.nbt.ListTag listtag = compoundtag.getList("Items", 10);
+            net.minecraft.nbt.ListTag listtag = compoundtag.getListOrEmpty("Items");
             for(int k = 0; k < listtag.size(); ++k) {
                 CompoundTag compoundtag1 = listtag.getCompound(k);
                 int j = compoundtag1.getByte("Slot") & 255;
@@ -169,9 +169,9 @@ public class ItemGhostlyPickaxe extends PickaxeItem {
     private void dropAllContents(Level level, Vec3 vec3, ItemStack pickaxe){
         CustomData customData = pickaxe.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
         CompoundTag compoundtag = customData.copyTag();
-        if (compoundtag != null && compoundtag.contains("Items", 9)) {
+        if (compoundtag != null && compoundtag.contains("Items")) {
             SimpleContainer container = new SimpleContainer(9);
-            net.minecraft.nbt.ListTag listtag = compoundtag.getList("Items", 10);
+            net.minecraft.nbt.ListTag listtag = compoundtag.getListOrEmpty("Items");
             for(int k = 0; k < listtag.size(); ++k) {
                 CompoundTag compoundtag1 = listtag.getCompound(k);
                 int j = compoundtag1.getByte("Slot") & 255;

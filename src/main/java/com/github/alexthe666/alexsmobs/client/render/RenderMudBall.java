@@ -9,12 +9,12 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 public class RenderMudBall extends EntityRenderer<EntityMudBall> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.parse("alexsmobs:textures/entity/mud_ball.png");
+    private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/mud_ball.png");
 
     public RenderMudBall(EntityRendererProvider.Context p_173962_) {
         super(p_173962_);
@@ -25,7 +25,7 @@ public class RenderMudBall extends EntityRenderer<EntityMudBall> {
         p_114083_.pushPose();
         p_114083_.scale(0.7F, 0.7F, 0.7F);
         p_114083_.mulPose(this.entityRenderDispatcher.cameraOrientation());
-        p_114083_.mulPose(Axis.YP.rotationDegrees(180.0F));
+        p_114083_.rotate(Axis.YP.rotationDegrees(180.0F));
         PoseStack.Pose $$6 = p_114083_.last();
         Matrix4f $$7 = $$6.pose();
         Matrix3f $$8 = $$6.normal();
@@ -49,7 +49,7 @@ public class RenderMudBall extends EntityRenderer<EntityMudBall> {
                 .setNormal(normal.x, normal.y, normal.z);
     }
 
-    public ResourceLocation getTextureLocation(EntityMudBall mudball) {
+    public Identifier getTextureLocation(EntityMudBall mudball) {
         return TEXTURE;
     }
 }

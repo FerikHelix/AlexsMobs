@@ -12,7 +12,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -26,7 +26,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 import java.lang.reflect.Field;
 
 public class MessageMungusBiomeChange implements CustomPacketPayload {
-    public static final CustomPacketPayload.Type<MessageMungusBiomeChange> TYPE = new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(AlexsMobs.MODID, "mungus_biome_change"));
+    public static final CustomPacketPayload.Type<MessageMungusBiomeChange> TYPE = new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath(AlexsMobs.MODID, "mungus_biome_change"));
     public static final StreamCodec<FriendlyByteBuf, MessageMungusBiomeChange> CODEC = StreamCodec.ofMember(MessageMungusBiomeChange::write, MessageMungusBiomeChange::read);
 
     public int mungusID;
@@ -63,15 +63,15 @@ public class MessageMungusBiomeChange implements CustomPacketPayload {
             if (player != null && player.level() != null) {
                 Entity entity = player.level().getEntity(message.mungusID);
                 Registry<Biome> registry = player.level().registryAccess().registryOrThrow(Registries.BIOME);
-                Biome biome = registry.get(ResourceLocation.parse(message.biomeOption));
+                Biome biome = registry.get(Identifier.parse(message.biomeOption));
                 ResourceKey<Biome> resourceKey = registry.getResourceKey(biome).orElse(null);
                 Holder<Biome> holder = resourceKey != null ? registry.getHolder(resourceKey).orElse(null) : null;
                 if (AMConfig.mungusBiomeTransformationType == 2) {
                     if (entity instanceof EntityMungus && entity.distanceToSqr(message.posX, entity.getY(), message.posZ) < 1000 && biome != null && holder != null) {
                         LevelChunk chunk = player.level().getChunkAt(new BlockPos(message.posX, 0, message.posZ));
-                        int i = QuartPos.fromBlock(chunk.getMinBuildHeight());
+                        int i = QuartPos.fromBlock(chunk.getMinY());
                         int k = i + QuartPos.fromBlock(chunk.getHeight()) - 1;
-                        int l = Mth.clamp(QuartPos.fromBlock((int)entity.getY()), i, k);
+                        int l = Math.clamp(QuartPos.fromBlock((int)entity.getY()), i, k);
                         int j = chunk.getSectionIndex(QuartPos.toBlock(l));
                         LevelChunkSection section = chunk.getSection(j);
                         if (section != null) {

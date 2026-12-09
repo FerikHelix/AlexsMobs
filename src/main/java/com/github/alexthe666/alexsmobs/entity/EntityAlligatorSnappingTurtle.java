@@ -87,12 +87,12 @@ public class EntityAlligatorSnappingTurtle extends Animal implements ISemiAquati
     }
 
 
-    public static boolean canTurtleSpawn(EntityType type, LevelAccessor worldIn, MobSpawnType reason, BlockPos pos, RandomSource randomIn) {
+    public static boolean canTurtleSpawn(EntityType type, LevelAccessor worldIn, EntitySpawnReason reason, BlockPos pos, RandomSource randomIn) {
         boolean spawnBlock = worldIn.getBlockState(pos.below()).is(AMTagRegistry.ALLIGATOR_SNAPPING_TURTLE_SPAWNS);
         return spawnBlock && pos.getY() < worldIn.getSeaLevel() + 4;
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.alligatorSnappingTurtleSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
@@ -184,7 +184,7 @@ public class EntityAlligatorSnappingTurtle extends Animal implements ISemiAquati
         if (chaseTime < 0)
             chaseTime++;
 
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             this.setBesideClimbableBlock(this.horizontalCollision && this.isInWater());
             if (this.isWaiting()) {
                 waitTime++;
@@ -254,7 +254,7 @@ public class EntityAlligatorSnappingTurtle extends Animal implements ISemiAquati
     }
 
     @Nullable
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, EntitySpawnReason reason, @Nullable SpawnGroupData spawnDataIn) {
         this.setMoss(random.nextInt(6));
         this.setTurtleScale(0.8F + random.nextFloat() * 0.2F);
         return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
@@ -309,12 +309,12 @@ public class EntityAlligatorSnappingTurtle extends Animal implements ISemiAquati
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setWaiting(compound.getBoolean("Waiting"));
-        this.setMoss(compound.getInt("MossLevel"));
-        this.setTurtleScale(compound.getFloat("TurtleScale"));
-        this.mossTime = compound.getInt("MossTime");
-        this.waitTime = compound.getInt("WaitTime");
-        this.timeUntilWait = compound.getInt("WaitTime2");
+        this.setWaiting(compound.getBooleanOr("Waiting", false));
+        this.setMoss(compound.getIntOr("MossLevel", 0));
+        this.setTurtleScale(compound.getFloatOr("TurtleScale", 0F));
+        this.mossTime = compound.getIntOr("MossTime", 0);
+        this.waitTime = compound.getIntOr("WaitTime", 0);
+        this.timeUntilWait = compound.getIntOr("WaitTime2", 0);
     }
 
     @Override

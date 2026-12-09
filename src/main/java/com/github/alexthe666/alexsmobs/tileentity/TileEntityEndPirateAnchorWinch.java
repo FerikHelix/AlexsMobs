@@ -46,7 +46,7 @@ public class TileEntityEndPirateAnchorWinch extends BlockEntity {
 
     private int calcChainLength(boolean goBelowAnchor) {
         BlockPos down = this.getBlockPos().below();
-        while (level != null && down.getY() > level.getMinBuildHeight() && !isAnchorTop(level, down) && (isEmptyBlock(down) || isAnchorChain(level, down))) {
+        while (level != null && down.getY() > level.getMinY() && !isAnchorTop(level, down) && (isEmptyBlock(down) || isAnchorChain(level, down))) {
             down = down.below();
         }
         int i = 0;
@@ -65,7 +65,7 @@ public class TileEntityEndPirateAnchorWinch extends BlockEntity {
     }
 
     private int keepMovingBelowAnchor(BlockPos below) {
-        while (below.getY() > level.getMinBuildHeight() && isEmptyBlock(below)) {
+        while (below.getY() > level.getMinY() && isEmptyBlock(below)) {
             below = below.below();
         }
         return below.getY();
@@ -214,7 +214,7 @@ public class TileEntityEndPirateAnchorWinch extends BlockEntity {
     }
 
     private void syncToClient() {
-        if (level != null && !level.isClientSide) {
+        if (level != null && !level.isClientSide()) {
             setChanged();
             level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
         }
@@ -256,11 +256,11 @@ public class TileEntityEndPirateAnchorWinch extends BlockEntity {
     @Override
     protected void loadAdditional(CompoundTag compound, net.minecraft.core.HolderLookup.Provider registries) {
         super.loadAdditional(compound, registries);
-        this.pullingUp = compound.getBoolean("PullingUp");
-        this.draggingAnchor = compound.getBoolean("DraggingAnchor");
-        this.anchorEW = compound.getBoolean("EWAnchor");
-        this.prevChainLength = this.chainLength = compound.getFloat("ChainLength");
-        this.targetChainLength = compound.getInt("TargetChainLength");
+        this.pullingUp = compound.getBooleanOr("PullingUp", false);
+        this.draggingAnchor = compound.getBooleanOr("DraggingAnchor", false);
+        this.anchorEW = compound.getBooleanOr("EWAnchor", false);
+        this.prevChainLength = this.chainLength = compound.getFloatOr("ChainLength", 0F);
+        this.targetChainLength = compound.getIntOr("TargetChainLength", 0);
     }
 
     @Override

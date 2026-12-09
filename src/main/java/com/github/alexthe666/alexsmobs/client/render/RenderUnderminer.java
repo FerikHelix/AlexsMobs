@@ -19,7 +19,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
@@ -33,14 +33,14 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 public class RenderUnderminer extends MobRenderer<EntityUnderminer, EntityModel<EntityUnderminer>> {
-    private static final ResourceLocation TEXTURE_DWARF = ResourceLocation
+    private static final Identifier TEXTURE_DWARF = Identifier
             .parse("alexsmobs:textures/entity/underminer_dwarf.png");
-    private static final ResourceLocation TEXTURE_0 = ResourceLocation
+    private static final Identifier TEXTURE_0 = Identifier
             .parse("alexsmobs:textures/entity/underminer_0.png");
-    private static final ResourceLocation TEXTURE_1 = ResourceLocation
+    private static final Identifier TEXTURE_1 = Identifier
             .parse("alexsmobs:textures/entity/underminer_1.png");
-    public static final List<ResourceLocation> BREAKING_LOCATIONS = IntStream.range(0, 10)
-            .mapToObj((destroyStage) -> ResourceLocation
+    public static final List<Identifier> BREAKING_LOCATIONS = IntStream.range(0, 10)
+            .mapToObj((destroyStage) -> Identifier
                     .parse("alexsmobs:textures/block/ghostly_pickaxe/destroy_stage_" + destroyStage + ".png"))
             .collect(Collectors.toList());
     private static final ModelUnderminerDwarf DWARF_MODEL = new ModelUnderminerDwarf();
@@ -166,7 +166,7 @@ public class RenderUnderminer extends MobRenderer<EntityUnderminer, EntityModel<
             this.shadowRadius = 0.9F * alpha;
             int i = getOverlayCoords(entityIn, this.getWhiteOverlayProgress(entityIn, partialTicks));
             this.renderUnderminerModel(matrixStackIn, bufferIn, rendertype, partialTicks, packedLightIn, i,
-                    flag1 ? 0.15F : Mth.clamp(alpha, 0, 1), entityIn);
+                    flag1 ? 0.15F : Math.clamp(alpha, 0, 1), entityIn);
         } else {
             this.shadowRadius = 0;
         }
@@ -200,7 +200,7 @@ public class RenderUnderminer extends MobRenderer<EntityUnderminer, EntityModel<
             matrixStackIn.translate((double) miningPos.getX() - d0, (double) miningPos.getY() - d1,
                     (double) miningPos.getZ() - d2);
             int progress = (int) Math
-                    .round((DESTROY_TYPES.size() - 1) * (float) Mth.clamp(entityIn.getMiningProgress(), 0F, 1.0F));
+                    .round((DESTROY_TYPES.size() - 1) * (float) Math.clamp(entityIn.getMiningProgress(), 0F, 1.0F));
             PoseStack.Pose posestack$pose = matrixStackIn.last();
             VertexConsumer vertexconsumer1 = new SheetedDecalTextureGenerator(
                     bufferIn.getBuffer(DESTROY_TYPES.get(progress)), posestack$pose,
@@ -225,11 +225,11 @@ public class RenderUnderminer extends MobRenderer<EntityUnderminer, EntityModel<
 
     @Nullable
     protected RenderType getRenderType(EntityUnderminer farseer, boolean normal, boolean invis, boolean outline) {
-        ResourceLocation resourcelocation = this.getTextureLocation(farseer);
+        Identifier resourcelocation = this.getTextureLocation(farseer);
         return outline ? RenderType.outline(resourcelocation) : AMRenderTypes.getUnderminer(resourcelocation);
     }
 
-    public ResourceLocation getTextureLocation(EntityUnderminer entity) {
+    public Identifier getTextureLocation(EntityUnderminer entity) {
         return entity.isDwarf() ? TEXTURE_DWARF : entity.getVariant() == 0 ? TEXTURE_0 : TEXTURE_1;
     }
 

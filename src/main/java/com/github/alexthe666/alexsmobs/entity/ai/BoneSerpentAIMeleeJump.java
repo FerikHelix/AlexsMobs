@@ -42,9 +42,9 @@ public class BoneSerpentAIMeleeJump extends JumpGoal {
             double distanceXZ = dolphin.distanceToSqr(target.getX(), dolphin.getY(), target.getZ());
             if(distanceXZ < 150){
                 dolphin.lookAt(target, 260, 30);
-                final double smoothX = Mth.clamp(Math.abs(target.getX() - dolphin.getX()), 0, 1);
-                //double smoothY = Mth.clamp(Math.abs(target.getY() - dolphin.getY()), 0, 1);
-                final double smoothZ = Mth.clamp(Math.abs(target.getZ() - dolphin.getZ()), 0, 1);
+                final double smoothX = Math.clamp(Math.abs(target.getX() - dolphin.getX()), 0, 1);
+                //double smoothY = Math.clamp(Math.abs(target.getY() - dolphin.getY()), 0, 1);
+                final double smoothZ = Math.clamp(Math.abs(target.getZ() - dolphin.getZ()), 0, 1);
                 final double d0 = (target.getX() - this.dolphin.getX()) * 0.3 * smoothX;
                 //double d1 = Math.signum(target.getY() - this.dolphin.getY());
                 final double d2 = (target.getZ() - this.dolphin.getZ()) * 0.3 * smoothZ;

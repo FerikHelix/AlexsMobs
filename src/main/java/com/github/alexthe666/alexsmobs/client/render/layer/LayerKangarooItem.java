@@ -31,8 +31,8 @@ public class LayerKangarooItem extends RenderLayer<EntityKangaroo, ModelKangaroo
         translateToHand(matrixStackIn, left);
         matrixStackIn.translate(0F, 0.75F, -0.125F);
 
-        matrixStackIn.mulPose(Axis.XP.rotationDegrees(-110F));
-        matrixStackIn.mulPose(Axis.YP.rotationDegrees(180F));
+        matrixStackIn.rotate(Axis.XP.rotationDegrees(-110F));
+        matrixStackIn.rotate(Axis.YP.rotationDegrees(180F));
         matrixStackIn.scale(0.8F, 0.8F, 0.8F);
         ItemInHandRenderer renderer = Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer();
         renderer.renderItem(entitylivingbaseIn, itemstack, left ? ItemDisplayContext.THIRD_PERSON_LEFT_HAND : ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, false, matrixStackIn, bufferIn, packedLightIn);

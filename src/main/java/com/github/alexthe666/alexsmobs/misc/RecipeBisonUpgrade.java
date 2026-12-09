@@ -34,7 +34,7 @@ public class RecipeBisonUpgrade extends CustomRecipe {
                 ItemStack itemstack1 = container.getItem(j);
                 CustomData customData = itemstack1.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
                 CompoundTag tag = customData.copyTag();
-                boolean notFurred = !tag.getBoolean("BisonFur");
+                boolean notFurred = !tag.getBooleanOr("BisonFur", false);
                 if (!itemstack1.isEmpty() && notFurred && itemstack1.getEquipmentSlot() == EquipmentSlot.FEET) {
                     boots = itemstack1;
                 }

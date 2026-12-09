@@ -12,13 +12,13 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import org.joml.Quaternionf;
 
 public class RenderTossedItem extends EntityRenderer<EntityTossedItem> {
-    public static final ResourceLocation DART_TEXTURE = ResourceLocation
+    public static final Identifier DART_TEXTURE = Identifier
             .parse("alexsmobs:textures/entity/ancient_dart.png");
     public static final ModelAncientDart DART_MODEL = new ModelAncientDart();
 
@@ -27,7 +27,7 @@ public class RenderTossedItem extends EntityRenderer<EntityTossedItem> {
     }
 
     @Override
-    public ResourceLocation getTextureLocation(EntityTossedItem entity) {
+    public Identifier getTextureLocation(EntityTossedItem entity) {
         return TextureAtlas.LOCATION_BLOCKS;
     }
 
@@ -40,7 +40,7 @@ public class RenderTossedItem extends EntityRenderer<EntityTossedItem> {
             matrixStackIn.mulPose(
                     Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 180F));
             matrixStackIn.pushPose();
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot())));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot())));
             matrixStackIn.translate(0, 0.5F, 0);
             matrixStackIn.scale(1F, 1F, 1F);
             VertexConsumer ivertexbuilder = bufferIn.getBuffer(DART_MODEL.renderType(DART_TEXTURE));
@@ -49,7 +49,7 @@ public class RenderTossedItem extends EntityRenderer<EntityTossedItem> {
         } else {
             matrixStackIn.mulPose(
                     Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 90.0F));
-            matrixStackIn.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot())));
+            matrixStackIn.rotate(Axis.ZP.rotationDegrees(Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot())));
             matrixStackIn.translate(0, 0.5F, 0);
             matrixStackIn.scale(1F, 1F, 1F);
             matrixStackIn.mulPose((new Quaternionf()).rotateZ(Maths.rad(-(entityIn.tickCount + partialTicks) * 30F)));

@@ -25,7 +25,7 @@ public class FlyingFishBootsUtil {
         lassoedTag.putInt(BOOST_TICKS, ticks);
 
         CitadelEntityData.setCitadelTag(entity, lassoedTag);
-        if (!entity.level().isClientSide) {
+        if (!entity.level().isClientSide()) {
             PacketDistributor.sendToPlayersTrackingEntityAndSelf(entity, new PropertiesMessage("CitadelPatreonConfig", lassoedTag, entity.getId()));
         } else {
             PacketDistributor.sendToServer(new PropertiesMessage("CitadelPatreonConfig", lassoedTag, entity.getId()));
@@ -46,7 +46,7 @@ public class FlyingFishBootsUtil {
 
     public static void tickFlyingFishBoots(LivingEntity fishy) {
         int boostTime = getBoostTicks(fishy);
-        if(boostTime <= 15 && fishy.isInWaterOrBubble() && !fishy.onGround()){
+        if(boostTime <= 15 && fishy.isInWater() && !fishy.onGround()){
             // In 1.21+, we check if player is trying to swim up instead of directly accessing input
             boolean isJumping = fishy instanceof Player player && player.isSwimming() && player.getDeltaMovement().y > 0;
             if(fishy.getFluidHeight(FluidTags.WATER) < 0.4F && isJumping &&( !(fishy instanceof Player) || !((Player) fishy).getAbilities().flying)){
@@ -59,7 +59,7 @@ public class FlyingFishBootsUtil {
             }
         }
         if(boostTime > 0){
-            if(!fishy.isInWaterOrBubble() && !fishy.onGround()){
+            if(!fishy.isInWater() && !fishy.onGround()){
                 if(fishy.getDeltaMovement().y < 0){
                     fishy.setDeltaMovement(fishy.getDeltaMovement().multiply(1F, 0.75F, 1F));
                 }

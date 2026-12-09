@@ -28,7 +28,7 @@ import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.animal.AbstractFish;
+import net.minecraft.world.entity.animal.fish.AbstractFish;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Turtle;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -75,7 +75,7 @@ public class EntityShoebill extends Animal implements IAnimatedEntity, ITargetsD
         switchNavigator(false);
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.shoebillSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
@@ -185,7 +185,7 @@ public class EntityShoebill extends Animal implements IAnimatedEntity, ITargetsD
         if (revengeCooldown == 0 && this.getLastHurtByMob() != null) {
             this.setLastHurtByMob(null);
         }
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             if(fishingCooldown > 0){
                 fishingCooldown--;
             }
@@ -213,7 +213,7 @@ public class EntityShoebill extends Animal implements IAnimatedEntity, ITargetsD
                 this.setNoGravity(false);
             }
         }
-        if (!this.level().isClientSide && this.getTarget() != null && this.getAnimation() == ANIMATION_ATTACK && this.getAnimationTick() == 9 && this.hasLineOfSight(this.getTarget())) {
+        if (!this.level().isClientSide() && this.getTarget() != null && this.getAnimation() == ANIMATION_ATTACK && this.getAnimationTick() == 9 && this.hasLineOfSight(this.getTarget())) {
             getTarget().knockback(0.3F, getTarget().getX() - this.getX(), getTarget().getZ() - this.getZ());
             this.getTarget().hurt(this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
         }
@@ -232,11 +232,11 @@ public class EntityShoebill extends Animal implements IAnimatedEntity, ITargetsD
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setFlying(compound.getBoolean("Flying"));
-        this.fishingCooldown = compound.getInt("FishingTimer");
-        this.luckLevel = compound.getInt("FishingLuck");
-        this.lureLevel = compound.getInt("FishingLure");
-        this.revengeCooldown = compound.getInt("RevengeCooldownTimer");
+        this.setFlying(compound.getBooleanOr("Flying", false));
+        this.fishingCooldown = compound.getIntOr("FishingTimer", 0);
+        this.luckLevel = compound.getIntOr("FishingLuck", 0);
+        this.lureLevel = compound.getIntOr("FishingLure", 0);
+        this.revengeCooldown = compound.getIntOr("RevengeCooldownTimer", 0);
 
     }
 
@@ -290,7 +290,7 @@ public class EntityShoebill extends Animal implements IAnimatedEntity, ITargetsD
         ItemStack lvt_3_1_ = p_230254_1_.getItemInHand(p_230254_2_);
          if (lvt_3_1_.is(AMTagRegistry.SHOEBILL_LUCK_FOODS) && this.isAlive()) {
              if(this.luckLevel < 10) {
-                 luckLevel = Mth.clamp(luckLevel + 1, 0, 10);
+                 luckLevel = Math.clamp(luckLevel + 1, 0, 10);
                  for (int i = 0; i < 6 + random.nextInt(3); i++) {
                      double d2 = this.random.nextGaussian() * 0.02D;
                      double d0 = this.random.nextGaussian() * 0.02D;
@@ -300,7 +300,7 @@ public class EntityShoebill extends Animal implements IAnimatedEntity, ITargetsD
                  this.gameEvent(GameEvent.EAT);
                  this.playSound(SoundEvents.CAT_EAT, this.getSoundVolume(), this.getVoicePitch());
                  lvt_3_1_.shrink(1);
-                 return net.minecraft.world.InteractionResult.sidedSuccess(this.level().isClientSide);
+                 return net.minecraft.world.InteractionResult.sidedSuccess(this.level().isClientSide());
              }else{
                  if(this.getAnimation() == NO_ANIMATION){
                      this.setAnimation(ANIMATION_BEAKSHAKE);
@@ -309,8 +309,8 @@ public class EntityShoebill extends Animal implements IAnimatedEntity, ITargetsD
              }
          } else if (lvt_3_1_.is(AMTagRegistry.SHOEBILL_LURE_FOODS) && this.isAlive()) {
              if(this.lureLevel < 10){
-                 lureLevel = Mth.clamp(lureLevel + 1, 0, 10);
-                 fishingCooldown = Mth.clamp(fishingCooldown - 200, 200, 2400);
+                 lureLevel = Math.clamp(lureLevel + 1, 0, 10);
+                 fishingCooldown = Math.clamp(fishingCooldown - 200, 200, 2400);
                  for (int i = 0; i < 6 + random.nextInt(3); i++) {
                      double d2 = this.random.nextGaussian() * 0.02D;
                      double d0 = this.random.nextGaussian() * 0.02D;
@@ -320,7 +320,7 @@ public class EntityShoebill extends Animal implements IAnimatedEntity, ITargetsD
                  lvt_3_1_.shrink(1);
                  this.gameEvent(GameEvent.EAT);
                  this.playSound(SoundEvents.CAT_EAT, this.getSoundVolume(), this.getVoicePitch());
-                 return net.minecraft.world.InteractionResult.sidedSuccess(this.level().isClientSide);
+                 return net.minecraft.world.InteractionResult.sidedSuccess(this.level().isClientSide());
              }else{
                  if(this.getAnimation() == NO_ANIMATION){
                      this.setAnimation(ANIMATION_BEAKSHAKE);
@@ -353,10 +353,10 @@ public class EntityShoebill extends Animal implements IAnimatedEntity, ITargetsD
         this.gameEvent(GameEvent.EAT);
         this.playSound(SoundEvents.CAT_EAT, this.getSoundVolume(), this.getVoicePitch());
         if (e.getItem().is(AMTagRegistry.SHOEBILL_LUCK_FOODS)) {
-            luckLevel = Mth.clamp(luckLevel + 1, 0, 10);
+            luckLevel = Math.clamp(luckLevel + 1, 0, 10);
         }
         else if (e.getItem().is(AMTagRegistry.SHOEBILL_LURE_FOODS)) {
-            lureLevel = Mth.clamp(lureLevel + 1, 0, 10);
+            lureLevel = Math.clamp(lureLevel + 1, 0, 10);
         }
         this.heal(5);
     }

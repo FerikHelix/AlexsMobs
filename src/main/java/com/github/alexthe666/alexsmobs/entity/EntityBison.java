@@ -83,11 +83,11 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 40.0D).add(Attributes.ATTACK_DAMAGE, 8.0D).add(Attributes.FOLLOW_RANGE, 32.0D).add(Attributes.MOVEMENT_SPEED, 0.25F).add(Attributes.ATTACK_KNOCKBACK, 2.0D).add(Attributes.STEP_HEIGHT, 1.0D);
     }
 
-    public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
+    public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.bisonSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, @javax.annotation.Nullable SpawnGroupData spawnDataIn) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, EntitySpawnReason reason, @javax.annotation.Nullable SpawnGroupData spawnDataIn) {
         if (spawnDataIn == null) {
             spawnDataIn = new AgeableMob.AgeableMobGroupData(0.25F);
         }
@@ -156,11 +156,11 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setSnowy(compound.getBoolean("Snowy"));
-        this.setSheared(compound.getBoolean("Sheared"));
-        this.permSnow = compound.getBoolean("SnowPerm");
-        this.chargeCooldown = compound.getInt("ChargeCooldown");
-        this.feedingsSinceLastShear = compound.getInt("Feedings");
+        this.setSnowy(compound.getBooleanOr("Snowy", false));
+        this.setSheared(compound.getBooleanOr("Sheared", false));
+        this.permSnow = compound.getBooleanOr("SnowPerm", false);
+        this.chargeCooldown = compound.getIntOr("ChargeCooldown", 0);
+        this.feedingsSinceLastShear = compound.getIntOr("Feedings", 0);
     }
 
     public void addAdditionalSaveData(CompoundTag compound) {
@@ -185,12 +185,12 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
         if (!this.isCharging() && chargeProgress > 0F) {
             chargeProgress--;
         }
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             if (snowTimer == 0) {
                 snowTimer = 200 + random.nextInt(400);
                 if (this.isSnowy()) {
                     if (!permSnow) {
-                        if (this.getRemainingFireTicks() > 0 || this.isInWaterOrBubble() || !EntityGrizzlyBear.isSnowingAt(level(), this.blockPosition().above())) {
+                        if (this.getRemainingFireTicks() > 0 || this.isInWater() || !EntityGrizzlyBear.isSnowingAt(level(), this.blockPosition().above())) {
                             this.setSnowy(false);
                         }
                     }
@@ -266,7 +266,7 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
             feedingsSinceLastShear = 0;
             this.setSheared(false);
         }
-        if (!this.level().isClientSide && this.isCharging() && (this.getTarget() == null && this.chargePartner == null || this.isInWaterOrBubble())) {
+        if (!this.level().isClientSide() && this.isCharging() && (this.getTarget() == null && this.chargePartner == null || this.isInWater())) {
             this.setCharging(false);
         }
         AnimationHandler.INSTANCE.updateAnimations(this);
@@ -313,7 +313,7 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
         final ItemStack itemstack = player.getItemInHand(hand);
         final Item item = itemstack.getItem();
         final InteractionResult type = super.mobInteract(player, hand);
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             if (item == Items.SNOW && !this.isSnowy()) {
                 this.usePlayerItem(player, hand, itemstack);
                 this.permSnow = true;
@@ -348,7 +348,7 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
             return;
         }
         boolean flag = false;
-        if (!this.level().isClientSide && this.blockBreakCounter == 0 && net.neoforged.neoforge.event.EventHooks.canEntityGrief(level(), this)) {
+        if (!this.level().isClientSide() && this.blockBreakCounter == 0 && net.neoforged.neoforge.event.EventHooks.canEntityGrief(level(), this)) {
             for (int a = (int) Math.round(this.getBoundingBox().minX); a <= (int) Math.round(this.getBoundingBox().maxX); a++) {
                 for (int b = (int) Math.round(this.getBoundingBox().minY) - 1; (b <= (int) Math.round(this.getBoundingBox().maxY) + 1) && (b <= 127); b++) {
                     for (int c = (int) Math.round(this.getBoundingBox().minZ); c <= (int) Math.round(this.getBoundingBox().maxZ); c++) {
@@ -440,7 +440,7 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
     }
 
     public boolean isValidCharging() {
-        return !this.isBaby() && this.isAlive() && chargeCooldown == 0 && !this.isInWaterOrBubble();
+        return !this.isBaby() && this.isAlive() && chargeCooldown == 0 && !this.isInWater();
     }
 
 

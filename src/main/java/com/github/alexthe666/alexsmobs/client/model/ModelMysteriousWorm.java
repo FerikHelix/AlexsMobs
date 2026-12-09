@@ -77,7 +77,7 @@ public class ModelMysteriousWorm extends AdvancedEntityModel<Entity> {
 
     public void animateStack(ItemStack itemStackIn) {
         this.resetToDefaultPose();
-        float partialTick = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+        float partialTick = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         float tick = Minecraft.getInstance().player == null ? 0 : partialTick + Minecraft.getInstance().player.tickCount;
         if(Minecraft.getInstance().isPaused()){
             tick = AMItemstackRenderer.ticksExisted;
@@ -85,7 +85,7 @@ public class ModelMysteriousWorm extends AdvancedEntityModel<Entity> {
         AdvancedModelBox[] tail = new AdvancedModelBox[]{head, body1, body2, body3};
         this.chainSwing(tail, 0.7F, 0.2F, -3, tick, 1);
         this.chainFlap(tail, 0.7F, 0.2F, -3, tick, 1);
-        this.chainWave(tail, 0.7F, 0.2F, -3, tick, Mth.clamp((float)(1.0F + Math.sin(tick * 0.04)), 0, 0.5F) * 2);
+        this.chainWave(tail, 0.7F, 0.2F, -3, tick, Math.clamp((float)(1.0F + Math.sin(tick * 0.04)), 0, 0.5F) * 2);
 
     }
 }

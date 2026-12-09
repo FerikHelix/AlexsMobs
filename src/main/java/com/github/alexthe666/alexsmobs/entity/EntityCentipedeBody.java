@@ -74,7 +74,7 @@ public class EntityCentipedeBody extends Mob implements IHurtableMultipart {
         if (this.tickCount > 1) {
             final Entity parent = getParent();
             refreshDimensions();
-            if (parent != null && !this.level().isClientSide) {
+            if (parent != null && !this.level().isClientSide()) {
                 if (parent instanceof final LivingEntity parentEntity) {
                     if ((parentEntity.hurtTime > 0 || parentEntity.deathTime > 0)) {
                         AlexsMobs.sendMSGToAll(new MessageHurtMultipart(this.getId(), parent.getId(), 0));
@@ -85,7 +85,7 @@ public class EntityCentipedeBody extends Mob implements IHurtableMultipart {
                 if (parent.isRemoved()) {
                     this.remove(RemovalReason.DISCARDED);
                 }
-            } else if (!this.level().isClientSide && tickCount > 20) {
+            } else if (!this.level().isClientSide() && tickCount > 20) {
                 remove(RemovalReason.DISCARDED);
             }
         }
@@ -99,10 +99,10 @@ public class EntityCentipedeBody extends Mob implements IHurtableMultipart {
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         if (this.getParentId() != null) {
-            compound.putUUID("ParentUUID", this.getParentId());
+            compound.putIntArray("ParentUUID", net.minecraft.core.UUIDUtil.uuidToIntArray(this.getParentId()));
         }
         if (this.getChildId() != null) {
-            compound.putUUID("ChildUUID", this.getChildId());
+            compound.putIntArray("ChildUUID", net.minecraft.core.UUIDUtil.uuidToIntArray(this.getChildId()));
         }
         compound.putInt("BodyIndex", getBodyIndex());
         compound.putFloat("PartAngle", angleYaw);
@@ -111,15 +111,15 @@ public class EntityCentipedeBody extends Mob implements IHurtableMultipart {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        if (compound.hasUUID("ParentUUID")) {
-            this.setParentId(compound.getUUID("ParentUUID"));
+        if (compound.contains("ParentUUID")) {
+            this.setParentId(compound.getIntArray("ParentUUID").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null));
         }
-        if (compound.hasUUID("ChildUUID")) {
-            this.setChildId(compound.getUUID("ChildUUID"));
+        if (compound.contains("ChildUUID")) {
+            this.setChildId(compound.getIntArray("ChildUUID").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null));
         }
-        this.setBodyIndex(compound.getInt("BodyIndex"));
-        this.angleYaw = compound.getFloat("PartAngle");
-        this.radius = compound.getFloat("PartRadius");
+        this.setBodyIndex(compound.getIntOr("BodyIndex", 0));
+        this.angleYaw = compound.getFloatOr("PartAngle", 0F);
+        this.radius = compound.getFloatOr("PartRadius", 0F);
     }
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
@@ -132,7 +132,7 @@ public class EntityCentipedeBody extends Mob implements IHurtableMultipart {
 
     public Entity getParent() {
         final UUID id = getParentId();
-        if (id != null && !this.level().isClientSide) {
+        if (id != null && !this.level().isClientSide()) {
             return ((ServerLevel) level()).getEntity(id);
         }
         return null;
@@ -144,7 +144,7 @@ public class EntityCentipedeBody extends Mob implements IHurtableMultipart {
 
     public Entity getChild() {
         final UUID id = getChildId();
-        if (id != null && !this.level().isClientSide) {
+        if (id != null && !this.level().isClientSide()) {
             return ((ServerLevel) level()).getEntity(id);
         }
         return null;
@@ -168,7 +168,7 @@ public class EntityCentipedeBody extends Mob implements IHurtableMultipart {
     public boolean hurt(DamageSource source, float damage) {
         final Entity parent = getParent();
         final boolean prev = parent != null && parent.hurt(source, damage * this.damageMultiplier);
-        if (prev && !this.level().isClientSide) {
+        if (prev && !this.level().isClientSide()) {
             AlexsMobs.sendMSGToAll(new MessageHurtMultipart(this.getId(), parent.getId(), damage * this.damageMultiplier));
         }
         return prev;
@@ -231,7 +231,7 @@ public class EntityCentipedeBody extends Mob implements IHurtableMultipart {
         if(!isOpaqueBlockAt(parentFront.x,parentFront.y + 0.4F, parentFront.z) && Math.abs(prevHeight) > 1){
             prevHeight = 0;
         }
-        final double partYDest = Mth.clamp(prevHeight, -0.4F, 0.4F);
+        final double partYDest = Math.clamp(prevHeight, -0.4F, 0.4F);
         final float f = (float) (Mth.atan2(d2, d0) * 57.2957763671875D) - 90.0F;
         final float rawAngle = Mth.wrapDegrees((float) (-(Mth.atan2(partYDest, d3) * Mth.RAD_TO_DEG)));
         final float f2 = this.limitAngle(this.getXRot(), rawAngle, 10);

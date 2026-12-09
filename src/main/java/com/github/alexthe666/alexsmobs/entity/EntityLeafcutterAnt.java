@@ -20,7 +20,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
@@ -75,7 +75,7 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
 
     public static final Animation ANIMATION_BITE = Animation.create(13);
     protected static final EntityDimensions QUEEN_SIZE = EntityDimensions.fixed(1.25F, 0.98F);
-    public static final ResourceKey<LootTable> QUEEN_LOOT = ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath("alexsmobs", "entities/leafcutter_ant_queen"));
+    public static final ResourceKey<LootTable> QUEEN_LOOT = ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath("alexsmobs", "entities/leafcutter_ant_queen"));
     private static final EntityDataAccessor<Optional<BlockPos>> LEAF_HARVESTED_POS = SynchedEntityData.defineId(EntityLeafcutterAnt.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
     private static final EntityDataAccessor<Optional<BlockState>> LEAF_HARVESTED_STATE = SynchedEntityData.defineId(EntityLeafcutterAnt.class, EntityDataSerializers.OPTIONAL_BLOCK_STATE);
     private static final EntityDataAccessor<Boolean> HAS_LEAF = SynchedEntityData.defineId(EntityLeafcutterAnt.class, EntityDataSerializers.BOOLEAN);
@@ -219,7 +219,7 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
                     EntityLeafcutterAnt leafcutterAnt = AMEntityRegistry.LEAFCUTTER_ANT.get().create(level());
                     leafcutterAnt.copyPosition(this);
                     leafcutterAnt.setAge(-24000);
-                    if(!this.level().isClientSide){
+                    if(!this.level().isClientSide()){
                         level().broadcastEntityEvent(this, (byte)18);
                         level().addFreshEntity(leafcutterAnt);
                     }
@@ -270,9 +270,9 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
         }
         // Step height is now set via attributes in 1.21, not setMaxUpStep()
         Vec3 vector3d = this.getDeltaMovement();
-        if (!this.level().isClientSide && !this.isQueen()) {
+        if (!this.level().isClientSide() && !this.isQueen()) {
             this.setBesideClimbableBlock(this.horizontalCollision || this.verticalCollision && !this.onGround());
-            if (this.onGround() || this.isInWaterOrBubble() || this.isInLava()) {
+            if (this.onGround() || this.isInWater() || this.isInLava()) {
                 this.entityData.set(ATTACHED_FACE, Direction.DOWN);
             } else  if (this.verticalCollision) {
                 this.entityData.set(ATTACHED_FACE, Direction.UP);
@@ -322,7 +322,7 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
             attachChangeProgress = 1F;
         }
         this.prevAttachDir = attachmentFacing;
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             if (attachmentFacing == Direction.UP && !this.isUpsideDownNavigator) {
                 switchNavigator(false);
             }
@@ -404,7 +404,7 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
     }
 
     protected void customServerAiStep() {
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             this.updatePersistentAnger((ServerLevel)this.level(), false);
         }
     }
@@ -423,7 +423,7 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
     }
 
     @Nullable
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, EntitySpawnReason reason, @Nullable SpawnGroupData spawnDataIn) {
         this.setAntScale(0.75F + random.nextFloat() * 0.3F);
         return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
     }
@@ -481,27 +481,27 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         this.entityData.set(ATTACHED_FACE, Direction.from3DDataValue(compound.getByte("AttachFace")));
-        this.setLeaf(compound.getBoolean("Leaf"));
-        this.setQueen(compound.getBoolean("Queen"));
-        this.setAntScale(compound.getFloat("AntScale"));
+        this.setLeaf(compound.getBooleanOr("Leaf", false));
+        this.setQueen(compound.getBooleanOr("Queen", false));
+        this.setAntScale(compound.getFloatOr("AntScale", 0F));
         BlockState blockstate = null;
-        if (compound.contains("HarvestedLeafState", 10)) {
-            blockstate = NbtUtils.readBlockState(this.level().holderLookup(Registries.BLOCK), compound.getCompound("HarvestedLeafState"));
+        if (compound.contains("HarvestedLeafState")) {
+            blockstate = NbtUtils.readBlockState(this.level().holderLookup(Registries.BLOCK), compound.getCompoundOrEmpty("HarvestedLeafState"));
             if (blockstate.isAir()) {
                 blockstate = null;
             }
         }
-        this.stayOutOfHiveCountdown = compound.getInt("CannotEnterHiveTicks");
-        this.haveBabyCooldown = compound.getInt("BabyCooldown");
+        this.stayOutOfHiveCountdown = compound.getIntOr("CannotEnterHiveTicks", 0);
+        this.haveBabyCooldown = compound.getIntOr("BabyCooldown", 0);
         this.hivePos = null;
         if (compound.contains("HivePos")) {
             this.hivePos = NbtUtils.readBlockPos(compound, "HivePos").orElse(BlockPos.ZERO);
         }
         this.setLeafHarvestedState(blockstate);
         if (compound.contains("HLPX")) {
-            int i = compound.getInt("HLPX");
-            int j = compound.getInt("HLPY");
-            int k = compound.getInt("HLPZ");
+            int i = compound.getIntOr("HLPX", 0);
+            int j = compound.getIntOr("HLPY", 0);
+            int k = compound.getIntOr("HLPZ", 0);
             this.entityData.set(LEAF_HARVESTED_POS, Optional.of(new BlockPos(i, j, k)));
         } else {
             this.entityData.set(LEAF_HARVESTED_POS, Optional.empty());
