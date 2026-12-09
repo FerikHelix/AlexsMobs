@@ -50,8 +50,8 @@ public class ItemFishOil extends Item {
         return 40;
     }
 
-    public UseAnim getUseAnimation(ItemStack p_77661_1_) {
-        return UseAnim.DRINK;
+    public ItemUseAnimation getUseAnimation(ItemStack p_77661_1_) {
+        return ItemUseAnimation.DRINK;
     }
 
     public SoundEvent getDrinkingSound() {

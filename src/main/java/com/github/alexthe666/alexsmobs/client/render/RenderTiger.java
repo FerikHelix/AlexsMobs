@@ -9,7 +9,7 @@ import com.github.alexthe666.alexsmobs.misc.AMBlockPos;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -207,7 +207,7 @@ public class RenderTiger extends AMMobRenderer<EntityTiger, ModelTiger> {
         float f = (float) p_174321_ / 24.0F;
         int i = (int) Mth.lerp(f, (float) p_174313_, (float) p_174314_);
         int j = (int) Mth.lerp(f, (float) p_174315_, (float) p_174316_);
-        int k = LightTexture.pack(i, j);
+        int k = LightCoordsUtil.pack(i, j);
         float f1 = p_174321_ % 2 == (p_174322_ ? 1 : 0) ? 0.7F : 1.0F;
         float f2 = 0.5F * f1;
         float f3 = 0.4F * f1;

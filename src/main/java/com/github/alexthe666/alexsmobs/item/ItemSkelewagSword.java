@@ -19,10 +19,10 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.ItemAbility;
 
-public class ItemSkelewagSword extends SwordItem {
+public class ItemSkelewagSword extends Item {
 
     public ItemSkelewagSword(Item.Properties props) {
-        super(Tiers.IRON, props.attributes(createSkelewagAttributes()));
+        super(props.attributes(createSkelewagAttributes()));
     }
 
     private static ItemAttributeModifiers createSkelewagAttributes() {
@@ -41,8 +41,8 @@ public class ItemSkelewagSword extends SwordItem {
         return ItemAbilities.DEFAULT_SHIELD_ACTIONS.contains(ItemAbility);
     }
 
-    public UseAnim getUseAnimation(ItemStack stack) {
-        return UseAnim.BLOCK;
+    public ItemUseAnimation getUseAnimation(ItemStack stack) {
+        return ItemUseAnimation.BLOCK;
     }
 
     public int getUseDuration(ItemStack stack, LivingEntity entity) {

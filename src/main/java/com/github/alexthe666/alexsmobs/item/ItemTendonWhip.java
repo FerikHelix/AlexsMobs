@@ -16,7 +16,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -26,10 +25,10 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.ItemAbility;
 
-public class ItemTendonWhip extends SwordItem implements ILeftClick {
+public class ItemTendonWhip extends Item implements ILeftClick {
 
     public ItemTendonWhip(Item.Properties props) {
-        super(Tiers.IRON, props.attributes(createTendonAttributes()));
+        super(props.attributes(createTendonAttributes()));
     }
 
     private static ItemAttributeModifiers createTendonAttributes() {

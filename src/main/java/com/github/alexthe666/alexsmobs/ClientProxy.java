@@ -120,9 +120,9 @@ public class ClientProxy extends CommonProxy {
         spriteParticle(AMParticleRegistry.FUNGUS_BUBBLE, ParticleFungusBubble.Factory::new);
         spriteParticle(AMParticleRegistry.SUNBIRD_FEATHER, ParticleSunbirdFeather.Factory::new);
         spriteParticle(AMParticleRegistry.BIRD_SONG, ParticleBirdSong.Factory::new);
-        PARTICLE_PROVIDERS.registerProvider(AMParticleRegistry.BEAR_FREDDY, ParticleBearFreddy.Factory::new);
-        PARTICLE_PROVIDERS.registerProvider(AMParticleRegistry.STATIC_SPARK, ParticleStaticSpark.Factory::new);
-        PARTICLE_PROVIDERS.registerProvider(AMParticleRegistry.SKULK_BOOM, ParticleSkulkBoom.Factory::new);
+        spriteParticle(AMParticleRegistry.BEAR_FREDDY, ParticleBearFreddy.Factory::new);
+        spriteParticle(AMParticleRegistry.STATIC_SPARK, ParticleStaticSpark.Factory::new);
+        spriteParticle(AMParticleRegistry.SKULK_BOOM, ParticleSkulkBoom.Factory::new);
     }
 
     private static <T extends ParticleOptions> void spriteParticle(

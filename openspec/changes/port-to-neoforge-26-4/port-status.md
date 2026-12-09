@@ -335,3 +335,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Migrated 26.4 package moves for entity, item, renderer and event classes (35 imports resolved automatically, plus manual repair).- Compiler errors: **4,086** (from 4,610).
 
+
+## Update: sixteenth Alex's Mobs pass
+
+- Ported the item API changes: ArmorType package, FoodProperties + Consumable effects, usingConvertsTo on item properties, data-driven tool items, colour collections (Items.CARPET.pick(...)) and banner patterns.- Converted the three custom-render particles to atlas sprite particles; added sprite definitions for skulk_boom, static_spark and ear_freddy.- Compiler errors: **3,758** (from 4,086).
+

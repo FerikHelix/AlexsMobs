@@ -27,10 +27,10 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 import java.util.function.Consumer;
 
-public class ItemGhostlyPickaxe extends PickaxeItem {
+public class ItemGhostlyPickaxe extends Item {
 
     public ItemGhostlyPickaxe(Properties props) {
-        super(Tiers.IRON, props);
+        super(props);
     }
 
     public static boolean shouldStoreInGhost(LivingEntity player, ItemStack stack){

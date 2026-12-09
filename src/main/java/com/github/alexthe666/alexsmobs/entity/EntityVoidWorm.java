@@ -413,7 +413,7 @@ public class EntityVoidWorm extends Monster {
                     this.dropCustomDeathLoot(serverLevel, source, flag);
                 }
             }
-            this.dropEquipment();
+            this.dropEquipment((net.minecraft.server.level.ServerLevel) this.level());
             // dropExperience takes an Entity parameter in 1.21
             if (entity != null) {
                 this.dropExperience(entity);
