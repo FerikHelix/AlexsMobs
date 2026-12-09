@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -353,8 +355,9 @@ public class EntityAnacondaPart extends LivingEntity implements IHurtableMultipa
         this.entityData.set(CHILD_UUID, Optional.ofNullable(uniqueId));
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         if (this.getParentId() != null) {
             compound.putIntArray("ParentUUID", net.minecraft.core.UUIDUtil.uuidToIntArray(this.getParentId()));
         }
@@ -363,10 +366,13 @@ public class EntityAnacondaPart extends LivingEntity implements IHurtableMultipa
         }
         compound.putInt("BodyModel", getPartType().ordinal());
         compound.putInt("BodyIndex", getBodyIndex());
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         if (compound.contains("ParentUUID")) {
             this.setParentId(compound.getIntArray("ParentUUID").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null));
         }

@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -175,8 +177,9 @@ public class EntityCrimsonMosquito extends Monster {
     }
 
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putInt("FlightTicks", this.flightTicks);
         compound.putInt("SickTicks", this.sickTicks);
         compound.putFloat("MosquitoScale", this.getMosquitoScale());
@@ -184,10 +187,13 @@ public class EntityCrimsonMosquito extends Monster {
         compound.putBoolean("Shrinking", this.isShrinking());
         compound.putBoolean("IsFromFly", this.isFromFly());
         compound.putBoolean("Sick", this.isSick());
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.flightTicks = compound.getIntOr("FlightTicks", 0);
         this.sickTicks = compound.getIntOr("SickTicks", 0);
         this.setMosquitoScale(compound.getFloatOr("MosquitoScale", 0F));

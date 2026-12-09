@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -177,19 +179,23 @@ public class EntityMurmur extends Monster implements ISemiAquatic {
         return 5;
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         if (compound.contains("HeadUUID")) {
             this.setHeadUUID(compound.getIntArray("HeadUUID").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null));
         }
     }
 
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         if (this.getHeadUUID() != null) {
             compound.putIntArray("HeadUUID", net.minecraft.core.UUIDUtil.uuidToIntArray(this.getHeadUUID()));
         }
+    
+        AMValueIO.store(output, compound);
     }
 
     private LivingEntity createHead() {

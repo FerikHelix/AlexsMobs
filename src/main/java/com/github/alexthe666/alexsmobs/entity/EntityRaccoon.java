@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -288,23 +290,26 @@ public class EntityRaccoon extends TamableAnimal implements IAnimatedEntity, IFo
     }
 
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("RacSitting", this.isSitting());
         compound.putBoolean("ForcedToSit", this.forcedSit);
         compound.putInt("RacCommand", this.getCommand());
         compound.putInt("Carpet", this.entityData.get(CARPET_COLOR));
         compound.putInt("StealCooldown", stealCooldown);
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setOrderedToSit(compound.getBooleanOr("RacSitting", false));
         this.forcedSit = compound.getBooleanOr("ForcedToSit", false);
         this.setCommand(compound.getIntOr("RacCommand", 0));
         this.entityData.set(CARPET_COLOR, compound.getIntOr("Carpet", 0));
         this.stealCooldown = compound.getIntOr("StealCooldown", 0);
-
     }
 
     public void setCommand(int command) {

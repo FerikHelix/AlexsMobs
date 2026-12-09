@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -396,14 +398,18 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
     protected void updateAir(int p_209207_1_) {
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putInt("Moistness", this.getMoistness());
         compound.putInt("Variant", this.getVariant());
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setMoistness(compound.getIntOr("Moistness", 0));
         this.setVariant(compound.getIntOr("Variant", 0));
     }

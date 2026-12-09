@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -298,16 +300,20 @@ public class EntityGorilla extends TamableAnimal implements IAnimatedEntity, ITa
         this.entityData.set(EATING, eating);
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("Silverback", this.isSilverback());
         compound.putBoolean("Standing", this.isStanding());
         compound.putBoolean("GorillaSitting", this.isSitting());
         compound.putBoolean("ForcedToSit", this.forcedSit);
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setSilverback(compound.getBooleanOr("Silverback", false));
         this.setStanding(compound.getBooleanOr("Standing", false));
         this.setOrderedToSit(compound.getBooleanOr("GorillaSitting", false));

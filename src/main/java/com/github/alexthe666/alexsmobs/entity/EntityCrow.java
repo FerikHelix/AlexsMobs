@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -416,8 +418,9 @@ public class EntityCrow extends TamableAnimal implements ITargetsDroppedItems {
         }
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("Flying", this.isFlying());
         compound.putBoolean("MonkeySitting", this.isSitting());
         compound.putInt("Command", this.getCommand());
@@ -426,6 +429,8 @@ public class EntityCrow extends TamableAnimal implements ITargetsDroppedItems {
             compound.putInt("PerchY", this.getPerchPos().getY());
             compound.putInt("PerchZ", this.getPerchPos().getZ());
         }
+    
+        AMValueIO.store(output, compound);
     }
 
     public void travel(Vec3 vec3d) {
@@ -441,8 +446,9 @@ public class EntityCrow extends TamableAnimal implements ITargetsDroppedItems {
         super.travel(vec3d);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setFlying(compound.getBooleanOr("Flying", false));
         this.setOrderedToSit(compound.getBooleanOr("MonkeySitting", false));
         this.setCommand(compound.getIntOr("Command", 0));

@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -152,17 +154,21 @@ public class EntityGust extends Entity {
         builder.define(Z_DIR, 0F);
     }
 
-    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
         compound.putBoolean("VerticalTornado", getVertical());
         compound.putFloat("GustDirX", this.entityData.get(X_DIR));
         compound.putFloat("GustDirY", this.entityData.get(Y_DIR));
         compound.putFloat("GustDirZ", this.entityData.get(Z_DIR));
+    
+        AMValueIO.store(output, compound);
     }
 
     /**
      * (abstract) Protected helper method to read subclass entity data from NBT.
      */
-    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
         this.entityData.set(X_DIR, compound.getFloatOr("GustDirX", 0F));
         this.entityData.set(Y_DIR, compound.getFloatOr("GustDirX", 0F));
         this.entityData.set(Z_DIR, compound.getFloatOr("GustDirX", 0F));

@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -189,7 +191,8 @@ public class EntityCachalotEcho extends Entity {
         }
     }
 
-    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
         if (this.ownerUUID != null) {
             compound.putIntArray("Owner", net.minecraft.core.UUIDUtil.uuidToIntArray(this.ownerUUID));
         }
@@ -198,12 +201,15 @@ public class EntityCachalotEcho extends Entity {
             compound.putBoolean("LeftOwner", true);
         }
         compound.putBoolean("Green", isGreen());
+    
+        AMValueIO.store(output, compound);
     }
 
     /**
      * (abstract) Protected helper method to read subclass entity data from NBT.
      */
-    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
         if (compound.contains("Owner")) {
             this.ownerUUID = compound.getIntArray("Owner").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null);
         }

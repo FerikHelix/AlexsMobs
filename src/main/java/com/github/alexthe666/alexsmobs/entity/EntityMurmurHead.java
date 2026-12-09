@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -185,19 +187,23 @@ public class EntityMurmurHead extends Monster {
         }
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         if (compound.contains("BodyUUID")) {
             this.setBodyId(compound.getIntArray("BodyUUID").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null));
         }
     }
 
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         if (this.getBodyId() != null) {
             compound.putIntArray("BodyUUID", net.minecraft.core.UUIDUtil.uuidToIntArray(this.getBodyId()));
         }
+    
+        AMValueIO.store(output, compound);
     }
 
     // getStandingEyeHeight removed in 1.21 - eye height now defined in EntityDimensions

@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -283,18 +285,22 @@ public class EntityRainFrog extends Animal implements ITargetsDroppedItems,IDanc
         return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setDisturbed(compound.getBooleanOr("Disturbed", false));
         this.setVariant(compound.getIntOr("Variant", 0));
         this.weatherCooldown = compound.getIntOr("WeatherCooldown", 0);
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("Disturbed", isDisturbed());
         compound.putInt("Variant", getVariant());
         compound.putInt("WeatherCooldown", this.weatherCooldown);
+    
+        AMValueIO.store(output, compound);
     }
 
     public InteractionResult mobInteract(Player player, InteractionHand hand) {

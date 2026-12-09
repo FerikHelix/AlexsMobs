@@ -373,8 +373,9 @@ public class EntityCatfish extends WaterAnimal implements Bucketable, ContainerL
         return Bucketable.bucketMobPickup(player, hand, this).orElse(super.mobInteract(player, hand));
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("FromBucket", this.fromBucket());
         compound.putFloat("CatfishSize", this.getCatfishSize());
         if (catfishInventory != null) {
@@ -393,10 +394,13 @@ public class EntityCatfish extends WaterAnimal implements Bucketable, ContainerL
         compound.putString("ContainedEntityType", this.getSwallowedEntityType());
         compound.put("ContainedData", this.getSwallowedData());
         compound.putBoolean("HasSwallowedEntity", this.hasSwallowedEntity());
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setFromBucket(compound.getBooleanOr("FromBucket", false));
         this.setCatfishSize(compound.getIntOr("CatfishSize", 0));
         if (catfishInventory != null) {

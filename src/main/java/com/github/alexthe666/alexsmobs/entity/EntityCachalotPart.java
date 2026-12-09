@@ -105,12 +105,12 @@ public class EntityCachalotPart extends PartEntity<EntityCachalotWhale> {
     }
 
     @Override
-    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
 
     }
 
     @Override
-    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
 
     }
 }

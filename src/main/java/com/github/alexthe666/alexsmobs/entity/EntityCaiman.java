@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -408,17 +410,21 @@ public class EntityCaiman extends TamableAnimal implements ISemiAquatic,IFollowe
         }
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("HasEgg", this.hasEgg());
         compound.putBoolean("Bellowing", this.isBellowing());
         compound.putInt("CaimanCommand", this.getCommand());
         compound.putBoolean("CaimanSitting", this.isOrderedToSit());
         compound.putInt("BellowCooldown", this.bellowCooldown);
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setHasEgg(compound.getBooleanOr("HasEgg", false));
         this.setBellowing(compound.getBooleanOr("Bellowing", false));
         this.bellowCooldown = compound.getIntOr("BellowCooldown", 0);

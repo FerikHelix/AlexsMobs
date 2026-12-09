@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -482,8 +484,9 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
         this.entityData.set(QUEEN, Boolean.valueOf(queen));
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.entityData.set(ATTACHED_FACE, Direction.from3DDataValue(compound.getByteOr("AttachFace", (byte)0)));
         this.setLeaf(compound.getBooleanOr("Leaf", false));
         this.setQueen(compound.getBooleanOr("Queen", false));
@@ -512,8 +515,9 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
         }
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putByte("AttachFace", (byte) this.entityData.get(ATTACHED_FACE).get3DDataValue());
         compound.putBoolean("Leaf", this.hasLeaf());
         compound.putBoolean("Queen", this.isQueen());
@@ -534,6 +538,8 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
             compound.putInt("HLPZ", blockpos.getZ());
         }
 
+    
+        AMValueIO.store(output, compound);
     }
 
     public void setStayOutOfHiveCountdown(int p_226450_1_) {

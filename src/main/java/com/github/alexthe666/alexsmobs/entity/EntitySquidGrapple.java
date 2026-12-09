@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -262,17 +264,21 @@ public class EntitySquidGrapple extends Entity {
     }
 
     @Override
-    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
         if (this.getOwnerId() != null) {
             compound.putIntArray("OwnerUUID", net.minecraft.core.UUIDUtil.uuidToIntArray(this.getOwnerId()));
         }
     }
 
     @Override
-    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
         if (compound.contains("OwnerUUID")) {
             this.setOwnerId(compound.getIntArray("OwnerUUID").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null));
         }
+    
+        AMValueIO.store(output, compound);
     }
 
 }

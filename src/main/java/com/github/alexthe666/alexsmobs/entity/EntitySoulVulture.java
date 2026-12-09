@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -153,8 +155,9 @@ public class EntitySoulVulture extends Monster {
         builder.define(SOUL_LEVEL, 0);
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("Flying", this.isFlying());
         if(this.getPerchPos() != null){
             compound.putInt("PerchX", this.getPerchPos().getX());
@@ -163,10 +166,13 @@ public class EntitySoulVulture extends Monster {
         }
         compound.putInt("SoulLevel", this.getSoulLevel());
         compound.putInt("LandingCooldown", landingCooldown);
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setFlying(compound.getBooleanOr("Flying", false));
         this.setSoulLevel(compound.getIntOr("SoulLevel", 0));
         this.landingCooldown = compound.getIntOr("LandingCooldown", 0);

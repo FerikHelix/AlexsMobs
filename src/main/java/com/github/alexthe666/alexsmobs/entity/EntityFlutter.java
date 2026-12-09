@@ -506,8 +506,9 @@ public class EntityFlutter extends TamableAnimal implements IFollower {
         return super.isAlliedTo(entityIn);
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("Flying", this.isFlying());
         compound.putBoolean("Potted", this.isPotted());
         compound.putInt("FlowersEaten", flowersEaten.size());
@@ -516,10 +517,13 @@ public class EntityFlutter extends TamableAnimal implements IFollower {
         }
         compound.putInt("FlutterCommand", this.getCommand());
         compound.putBoolean("FlutterSitting", this.isSitting());
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setFlying(compound.getBooleanOr("Flying", false));
         this.setPotted(compound.getBooleanOr("Potted", false));
         int flowerCount = compound.getIntOr("FlowersEaten", 0);

@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -209,16 +211,20 @@ public class EntityFroststalker extends Animal implements IAnimatedEntity, ISemi
         builder.define(TACKLING, false);
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("Spiked", this.hasSpikes());
         compound.putBoolean("Bipedal", this.isBipedal());
         compound.putBoolean("SpikeShaking", this.isSpikeShaking());
         compound.putInt("StandingTime", standingTime);
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setSpiked(compound.getBooleanOr("Spiked", false));
         this.setBipedal(compound.getBooleanOr("Bipedal", false));
         this.setSpikeShaking(compound.getBooleanOr("SpikeShaking", false));

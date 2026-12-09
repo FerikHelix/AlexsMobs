@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -282,20 +284,24 @@ public class EntityTusklin extends Animal implements IAnimatedEntity {
     }
 
     public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p_31808_) {
+        CompoundTag compound = new CompoundTag();
         super.addAdditionalSaveData(p_31808_);
         if (!this.getShoeStack().isEmpty()) {
-            p_31808_.put("ShoeItem", this.getShoeStack().save(this.registryAccess()));
+            compound.put("ShoeItem", this.getShoeStack().save(this.registryAccess()));
         }
-        p_31808_.putInt("PassiveTicks", this.getPassiveTicks());
+        compound.putInt("PassiveTicks", this.getPassiveTicks());
 
-        p_31808_.putBoolean("Saddle", this.isSaddled());
+        compound.putBoolean("Saddle", this.isSaddled());
+    
+        AMValueIO.store(p_31808_, compound);
     }
 
     public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p_31795_) {
+        CompoundTag compound = AMValueIO.toCompound(p_31795_);
         super.readAdditionalSaveData(p_31795_);
-        this.setSaddled(p_31795_.getBooleanOr("Saddle", false));
-        this.setPassiveTicks(p_31795_.getIntOr("PassiveTicks", 0));
-        CompoundTag compoundtag = p_31795_.getCompoundOrEmpty("ShoeItem");
+        this.setSaddled(compound.getBooleanOr("Saddle", false));
+        this.setPassiveTicks(compound.getIntOr("PassiveTicks", 0));
+        CompoundTag compoundtag = compound.getCompoundOrEmpty("ShoeItem");
         if (compoundtag != null && !compoundtag.isEmpty()) {
             ItemStack itemstack = ItemStack.parseOptional(this.registryAccess(), compoundtag);
             if (itemstack.isEmpty()) {

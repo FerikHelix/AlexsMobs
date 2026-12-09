@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -273,8 +275,9 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
         return type;
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("KangarooSitting", this.isSitting());
         compound.putBoolean("KangarooSittingForced", this.forcedSit());
         compound.putBoolean("Standing", this.isStanding());
@@ -295,10 +298,13 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
             }
             compound.put("Items", nbttaglist);
         }
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setOrderedToSit(compound.getBooleanOr("KangarooSitting", false));
         this.entityData.set(FORCED_SIT, compound.getBooleanOr("KangarooSittingForced", false));
         this.setStanding(compound.getBooleanOr("Standing", false));

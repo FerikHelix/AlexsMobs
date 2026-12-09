@@ -202,18 +202,22 @@ public class EntityTriops extends WaterAnimal implements ITargetsDroppedItems, B
         return getBabyAge() < 0;
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("FromBucket", this.fromBucket());
         compound.putBoolean("FedCarrot", this.fedCarrot);
         compound.putBoolean("Pregnant", this.pregnant);
         compound.putInt("BreedCooldown", this.breedCooldown);
         compound.putFloat("TriopsScale", this.getTriopsScale());
         compound.putInt("BabyAge", this.getBabyAge());
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setFromBucket(compound.getBooleanOr("FromBucket", false));
         this.fedCarrot = compound.getBooleanOr("FedCarrot", false);
         this.pregnant = compound.getBooleanOr("Pregnant", false);

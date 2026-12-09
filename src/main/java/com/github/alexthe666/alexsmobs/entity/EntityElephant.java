@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -652,8 +654,9 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
         return baby;
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("Tusked", this.isTusked());
         compound.putBoolean("ElephantSitting", this.isSitting());
         compound.putBoolean("Standing", this.isStanding());
@@ -677,6 +680,8 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
             }
             compound.put("Items", nbttaglist);
         }
+    
+        AMValueIO.store(output, compound);
     }
 
     public boolean canBeAffected(MobEffectInstance potioneffectIn) {
@@ -686,8 +691,9 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
         return super.canBeAffected(potioneffectIn);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setTame(compound.getBooleanOr("Tamed", false), false);
         this.setTusked(compound.getBooleanOr("Tusked", false));
         this.setStanding(compound.getBooleanOr("Standing", false));
@@ -718,7 +724,6 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
         if (compound.contains("DespawnDelay")) {
             this.despawnDelay = compound.getIntOr("DespawnDelay", 0);
         }
-
     }
 
     public boolean isChested() {

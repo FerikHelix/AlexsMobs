@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -218,8 +220,9 @@ public class EntityVoidWorm extends Monster {
         return new DirectPathNavigator(this, level());
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         if (compound.contains("ChildUUID")) {
             this.setChildId(compound.getIntArray("ChildUUID").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null));
         }
@@ -231,7 +234,6 @@ public class EntityVoidWorm extends Monster {
         if (this.hasCustomName()) {
             this.bossInfo.setName(this.getDisplayName());
         }
-
     }
 
     public void setCustomName(@Nullable Component name) {
@@ -243,8 +245,9 @@ public class EntityVoidWorm extends Monster {
         return true;
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         if (this.getChildId() != null) {
             compound.putIntArray("ChildUUID", net.minecraft.core.UUIDUtil.uuidToIntArray(this.getChildId()));
         }
@@ -253,6 +256,8 @@ public class EntityVoidWorm extends Monster {
         compound.putInt("MakePortalCooldown", makePortalCooldown);
         compound.putFloat("WormSpeed", getWormSpeed());
         compound.putBoolean("Splitter", isSplitter());
+    
+        AMValueIO.store(output, compound);
     }
 
     public Entity getChild() {

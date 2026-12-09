@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -164,8 +166,9 @@ public class EntityHummingbird extends Animal {
         return worldIn.getBlockState(pos).isAir() ? 10.0F : 0.0F;
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putInt("Variant", this.getVariant());
         compound.putInt("CropsPollinated", this.getCropsPollinated());
         compound.putInt("PollinateCooldown", this.pollinateCooldown);
@@ -176,10 +179,13 @@ public class EntityHummingbird extends Animal {
             compound.putInt("HLPZ", blockpos.getZ());
         }
 
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setVariant(compound.getIntOr("Variant", 0));
         this.setCropsPollinated(compound.getIntOr("CropsPollinated", 0));
         this.pollinateCooldown = compound.getIntOr("PollinateCooldown", 0);

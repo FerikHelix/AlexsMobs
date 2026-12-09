@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -281,8 +283,9 @@ public class EntitySunbird extends Animal {
     }
 
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         if (compound.contains("BeaconPosX")) {
             int i = compound.getIntOr("BeaconPosX", 0);
             int j = compound.getIntOr("BeaconPosY", 0);
@@ -293,8 +296,9 @@ public class EntitySunbird extends Animal {
         }
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         BlockPos blockpos = this.beaconPos;
         if (blockpos != null) {
             compound.putInt("BeaconPosX", blockpos.getX());
@@ -302,6 +306,8 @@ public class EntitySunbird extends Animal {
             compound.putInt("BeaconPosZ", blockpos.getZ());
         }
 
+    
+        AMValueIO.store(output, compound);
     }
 
 

@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -130,15 +132,19 @@ public class EntityTiger extends Animal implements ICustomCollisions, IAnimatedE
         return !worldIn.containsAnyLiquid(this.getBoundingBox());
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("TigerSitting", this.isSitting());
         compound.putBoolean("TigerSleeping", this.isSleeping());
         compound.putBoolean("White", this.isWhite());
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setSitting(compound.getBooleanOr("TigerSitting", false));
         this.setSleeping(compound.getBooleanOr("TigerSleeping", false));
         this.setWhite(compound.getBooleanOr("White", false));

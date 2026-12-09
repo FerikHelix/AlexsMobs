@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -227,23 +229,26 @@ public class EntityShoebill extends Animal implements IAnimatedEntity, ITargetsD
     }
 
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("Flying", this.isFlying());
         compound.putInt("FishingTimer", this.fishingCooldown);
         compound.putInt("FishingLuck", this.luckLevel);
         compound.putInt("FishingLure", this.lureLevel);
         compound.putInt("RevengeCooldownTimer", this.revengeCooldown);
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setFlying(compound.getBooleanOr("Flying", false));
         this.fishingCooldown = compound.getIntOr("FishingTimer", 0);
         this.luckLevel = compound.getIntOr("FishingLuck", 0);
         this.lureLevel = compound.getIntOr("FishingLure", 0);
         this.revengeCooldown = compound.getIntOr("RevengeCooldownTimer", 0);
-
     }
 
 

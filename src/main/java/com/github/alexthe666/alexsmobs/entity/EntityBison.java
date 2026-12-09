@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -158,8 +160,9 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
         return AMEntityRegistry.BISON.get().create(level(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setSnowy(compound.getBooleanOr("Snowy", false));
         this.setSheared(compound.getBooleanOr("Sheared", false));
         this.permSnow = compound.getBooleanOr("SnowPerm", false);
@@ -167,13 +170,16 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
         this.feedingsSinceLastShear = compound.getIntOr("Feedings", 0);
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("Snowy", this.isSnowy());
         compound.putBoolean("Sheared", this.isSheared());
         compound.putBoolean("SnowPerm", this.permSnow);
         compound.putInt("ChargeCooldown", this.chargeCooldown);
         compound.putInt("Feedings", this.feedingsSinceLastShear);
+    
+        AMValueIO.store(output, compound);
     }
 
     protected PathNavigation createNavigation(Level worldIn) {

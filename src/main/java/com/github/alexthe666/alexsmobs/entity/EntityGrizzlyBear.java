@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -229,8 +231,9 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
         this.targetSelector.addGoal(7, new ResetUniversalAngerTargetGoal<>(this, false));
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("Honeyed", this.isHoneyed());
         compound.putBoolean("Snowy", this.isSnowy());
         compound.putBoolean("Standing", this.isStanding());
@@ -239,10 +242,13 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
         compound.putBoolean("SnowPerm", this.permSnow);
         compound.putInt("FurTime", this.timeUntilNextFur);
         compound.putInt("BearCommand", this.getCommand());
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setHoneyed(compound.getBooleanOr("Honeyed", false));
         this.setSnowy(compound.getBooleanOr("Snowy", false));
         this.setStanding(compound.getBooleanOr("Standing", false));

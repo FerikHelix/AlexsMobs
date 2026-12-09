@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -394,6 +396,7 @@ public class EntityRhinoceros extends Animal implements IAnimatedEntity {
         return super.isAlliedTo(entityIn) || trusts(entityIn.getUUID());
     }
     public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput tag) {
+        CompoundTag compound = new CompoundTag();
         super.addAdditionalSaveData(tag);
         List<UUID> list = this.getTrustedUUIDs();
         ListTag listtag = new ListTag();
@@ -406,26 +409,29 @@ public class EntityRhinoceros extends Animal implements IAnimatedEntity {
             }
         }
 
-        tag.put("Trusted", listtag);
-        tag.putBoolean("Sleeping", this.isSleeping());
-        tag.putString("PotionName", this.getAppliedPotionId());
-        tag.putInt("PotionLevel", this.getPotionLevel());
-        tag.putInt("PotionDuration", this.getPotionDuration());
-        tag.putInt("InflictedCount", this.getInflictedCount());
+        compound.put("Trusted", listtag);
+        compound.putBoolean("Sleeping", this.isSleeping());
+        compound.putString("PotionName", this.getAppliedPotionId());
+        compound.putInt("PotionLevel", this.getPotionLevel());
+        compound.putInt("PotionDuration", this.getPotionDuration());
+        compound.putInt("InflictedCount", this.getInflictedCount());
+    
+        AMValueIO.store(tag, compound);
     }
 
     public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput tag) {
+        CompoundTag compound = AMValueIO.toCompound(tag);
         super.readAdditionalSaveData(tag);
-        ListTag listtag = tag.getListOrEmpty("Trusted");
+        ListTag listtag = compound.getListOrEmpty("Trusted");
 
         for(int i = 0; i < listtag.size(); ++i) {
             this.addTrustedUUID(NbtUtils.loadUUID(listtag.get(i)));
         }
 
-        this.setAppliedPotionId(tag.getStringOr("PotionName", ""));
-        this.setPotionLevel(tag.getIntOr("PotionLevel", 0));
-        this.setPotionDuration(tag.getIntOr("PotionDuration", 0));
-        this.setInflictedCount(tag.getIntOr("InflictedCount", 0));
+        this.setAppliedPotionId(compound.getStringOr("PotionName", ""));
+        this.setPotionLevel(compound.getIntOr("PotionLevel", 0));
+        this.setPotionDuration(compound.getIntOr("PotionDuration", 0));
+        this.setInflictedCount(compound.getIntOr("InflictedCount", 0));
     }
 
 

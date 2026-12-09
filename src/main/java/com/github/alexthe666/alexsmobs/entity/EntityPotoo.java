@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -359,8 +361,9 @@ public class EntityPotoo extends Animal implements IFalconry {
         this.entityData.set(PERCHING, perching);
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("Flying", this.isFlying());
         compound.putBoolean("Perching", this.isPerching());
         compound.putInt("PerchDir", this.getPerchDirection().ordinal());
@@ -369,10 +372,13 @@ public class EntityPotoo extends Animal implements IFalconry {
             compound.putInt("PerchY", this.getPerchPos().getY());
             compound.putInt("PerchZ", this.getPerchPos().getZ());
         }
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setFlying(compound.getBooleanOr("Flying", false));
         this.setPerching(compound.getBooleanOr("Perching", false));
         this.setPerchDirection(Direction.from3DDataValue(compound.getIntOr("PerchDir", 0)));

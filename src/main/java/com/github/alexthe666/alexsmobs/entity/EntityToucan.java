@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -399,8 +401,9 @@ public class EntityToucan extends Animal implements ITargetsDroppedItems {
         }
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         BlockState blockstate = this.getSaplingState();
         if (blockstate != null) {
             compound.put("SaplingState", NbtUtils.writeBlockState(blockstate));
@@ -408,10 +411,13 @@ public class EntityToucan extends Animal implements ITargetsDroppedItems {
         compound.putInt("Variant", this.getVariant());
         compound.putInt("GoldenTime", this.getGoldenTime());
         compound.putBoolean("Enchanted", this.isEnchanted());
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         BlockState blockstate = null;
         if (compound.contains("SaplingState")) {
             blockstate = NbtUtils.readBlockState(this.level().holderLookup(Registries.BLOCK), compound.getCompoundOrEmpty("SaplingState"));

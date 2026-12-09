@@ -32,4 +32,22 @@ public final class AMValueIO {
     public static ValueInput input(CompoundTag tag, Level level) {
         return TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), tag);
     }
+
+    /**
+     * Reads the whole backing tag so legacy compound-based entity code can keep working unchanged.
+     */
+    public static CompoundTag toCompound(ValueInput input) {
+        return input.read(com.mojang.serialization.MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new);
+    }
+
+    /**
+     * Writes a legacy compound into a {@link ValueOutput}. Every vanilla/NeoForge save path is tag-backed.
+     */
+    public static void store(ValueOutput output, CompoundTag tag) {
+        if (output instanceof TagValueOutput tagOutput) {
+            tagOutput.store(tag);
+        } else {
+            throw new IllegalArgumentException("Not a tag-backed output: " + output);
+        }
+    }
 }

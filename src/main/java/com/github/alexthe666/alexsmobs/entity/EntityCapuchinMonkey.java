@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -182,17 +184,21 @@ public class EntityCapuchinMonkey extends TamableAnimal implements IAnimatedEnti
         return super.isAlliedTo(entityIn);
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("MonkeySitting", this.isSitting());
         compound.putBoolean("HasDart", this.hasDart());
         compound.putBoolean("ForcedToSit", this.forcedSit);
         compound.putInt("Command", this.getCommand());
         compound.putInt("Variant", this.getVariant());
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setOrderedToSit(compound.getBooleanOr("MonkeySitting", false));
         this.forcedSit = compound.getBooleanOr("ForcedToSit", false);
         this.setCommand(compound.getIntOr("Command", 0));

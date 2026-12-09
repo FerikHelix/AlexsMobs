@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -183,8 +185,9 @@ public class EntityKomodoDragon extends TamableAnimal implements ITargetsDropped
         return AMSoundRegistry.KOMODO_DRAGON_HURT.get();
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         if (compound.contains("SpitTime")) {
             this.timeUntilSpit = compound.getIntOr("SpitTime", 0);
         }
@@ -193,12 +196,15 @@ public class EntityKomodoDragon extends TamableAnimal implements ITargetsDropped
         this.setSaddled(compound.getBooleanOr("Saddle", false));
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putInt("SpitTime", this.timeUntilSpit);
         compound.putInt("KomodoCommand", this.getCommand());
         compound.putBoolean("Saddle", this.isSaddled());
         compound.putInt("JostlingCooldown", this.jostleCooldown);
+    
+        AMValueIO.store(output, compound);
     }
 
     public boolean isFood(ItemStack stack) {

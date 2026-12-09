@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -133,8 +135,9 @@ public class EntityUnderminer extends PathfinderMob {
         builder.define(VARIANT, 0);
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("Dwarf", this.isDwarf());
         compound.putBoolean("Hiding", this.isHiding());
         compound.putInt("Variant", this.getVariant());
@@ -143,10 +146,13 @@ public class EntityUnderminer extends PathfinderMob {
         if(lastGivenStack != null && !lastGivenStack.isEmpty()){
             compound.put("MineStack", lastGivenStack.save(this.registryAccess()));
         }
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setDwarf(compound.getBooleanOr("Dwarf", false));
         this.setHiding(compound.getBooleanOr("Hiding", false));
         this.setVariant(compound.getIntOr("Variant", 0));

@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -422,7 +424,8 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
     }
 
     @Override
-    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
         this.setDefaultColor(compound.getBooleanOr("IsDefColor", false));
         if (compound.contains("BoardStack")) {
             this.setItemStack(ItemStack.parseOptional(this.registryAccess(), compound.getCompoundOrEmpty("BoardStack")));
@@ -431,7 +434,8 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
     }
 
     @Override
-    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
         compound.putBoolean("IsDefColor", this.isDefaultColor());
         compound.putInt("Color", this.getColor());
         if (!this.getItemStack().isEmpty()) {
@@ -439,6 +443,8 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
             compound.put("BoardStack", this.getItemStack().save(this.registryAccess()));
         }
 
+    
+        AMValueIO.store(output, compound);
     }
 
     @Override

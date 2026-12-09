@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -421,8 +423,9 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
         builder.define(SACK_SWELL, 0);
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         BlockState blockstate = this.getMushroomState();
         if (blockstate != null) {
             compound.put("MushroomState", NbtUtils.writeBlockState(blockstate));
@@ -435,10 +438,13 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
             compound.put("BeamTarget", NbtUtils.writeBlockPos(this.getBeamTarget()));
         }
         compound.putInt("EggTime", this.timeUntilNextEgg);
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         BlockState blockstate = null;
         if (compound.contains("MushroomState")) {
             blockstate = NbtUtils.readBlockState(this.level().holderLookup(Registries.BLOCK), compound.getCompoundOrEmpty("MushroomState"));

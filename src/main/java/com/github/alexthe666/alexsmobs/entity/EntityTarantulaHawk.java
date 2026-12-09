@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -198,8 +200,9 @@ public class EntityTarantulaHawk extends TamableAnimal implements IFollower {
         return super.hurtServer(level, source, amount);
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("HawkSitting", this.isSitting());
         compound.putBoolean("Nether", this.isNether());
         compound.putBoolean("Digging", this.isDigging());
@@ -207,10 +210,13 @@ public class EntityTarantulaHawk extends TamableAnimal implements IFollower {
         compound.putInt("Command", this.getCommand());
         compound.putInt("SpiderFeedings", this.spiderFeedings);
         compound.putBoolean("BreedFlag", this.bredBuryFlag);
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setOrderedToSit(compound.getBooleanOr("HawkSitting", false));
         this.setNether(compound.getBooleanOr("Nether", false));
         this.setDigging(compound.getBooleanOr("Digging", false));

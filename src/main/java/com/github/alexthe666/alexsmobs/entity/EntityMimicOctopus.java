@@ -173,8 +173,9 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
         return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.entityData.set(MIMIC_ORDINAL, compound.getIntOr("MimicState", 0));
         this.setUpgraded(compound.getBooleanOr("Upgraded", false));
         this.setOrderedToSit(compound.getBooleanOr("Sitting", false));
@@ -197,8 +198,9 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
         this.mimicreamFeedings = compound.getIntOr("MimicreamFeedings", 0);
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putInt("MimicState", this.getMimicState().ordinal());
         compound.putBoolean("Upgraded", this.isUpgraded());
         compound.putBoolean("Sitting", this.isSitting());
@@ -215,6 +217,8 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
         compound.putInt("StopMimicCooldown", this.stopMimicCooldown);
         compound.putInt("FishFeedings", this.fishFeedings);
         compound.putInt("MimicreamFeedings", this.mimicreamFeedings);
+    
+        AMValueIO.store(output, compound);
     }
 
     @Override

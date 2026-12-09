@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -301,18 +303,22 @@ public class EntityAlligatorSnappingTurtle extends Animal implements ISemiAquati
 
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("Waiting", this.isWaiting());
         compound.putInt("MossLevel", this.getMoss());
         compound.putFloat("TurtleScale", this.getTurtleScale());
         compound.putInt("MossTime", this.mossTime);
         compound.putInt("WaitTime", this.waitTime);
         compound.putInt("WaitTime2", this.timeUntilWait);
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setWaiting(compound.getBooleanOr("Waiting", false));
         this.setMoss(compound.getIntOr("MossLevel", 0));
         this.setTurtleScale(compound.getFloatOr("TurtleScale", 0F));

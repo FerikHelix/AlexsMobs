@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -153,8 +155,9 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
     }
 
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("CrocodileSitting", this.isSitting());
         compound.putBoolean("Desert", this.isDesert());
         compound.putBoolean("ForcedToSit", this.forcedSit);
@@ -163,10 +166,13 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
         compound.putInt("SwimTimer", this.swimTimer);
         compound.putInt("StunTimer", this.getStunTicks());
         compound.putBoolean("HasEgg", this.hasEgg());
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setOrderedToSit(compound.getBooleanOr("CrocodileSitting", false));
         this.setDesert(compound.getBooleanOr("Desert", false));
         this.forcedSit = compound.getBooleanOr("ForcedToSit", false);

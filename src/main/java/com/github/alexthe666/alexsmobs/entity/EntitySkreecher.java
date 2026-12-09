@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -293,16 +295,20 @@ public class EntitySkreecher extends Monster {
         return this.level().getEntitiesOfClass(Warden.class, angerBox);
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("Clinging", this.isClinging());
         compound.putDouble("CeilDist", this.getDistanceToCeiling());
         compound.putBoolean("SummonedWarden", this.hasAttemptedWardenSpawning);
         compound.putInt("ClingCooldown", this.clingCooldown);
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setClinging(compound.getBooleanOr("Clinging", false));
         this.setDistanceToCeiling((float)compound.getDoubleOr("CeilDist", 0D));
         this.hasAttemptedWardenSpawning = compound.getBooleanOr("SummonedWarden", false);

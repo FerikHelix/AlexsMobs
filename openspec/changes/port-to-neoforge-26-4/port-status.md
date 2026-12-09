@@ -350,3 +350,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Bridged compound-tag bucket/swallowed-entity data through `TagValueInput`/`TagValueOutput` (AMValueIO).- Rewrote block `updateShape` overrides for the scheduled-tick signature, chunk-pos accessors, swing/awardKillScore, widget visibility and target goals.- Compiler errors: **3,250** (from 3,728).
 
+
+## Update: nineteenth Alex's Mobs pass
+
+- Entity save/load overrides now round-trip a plain `CompoundTag` through `AMValueIO` so the 1.20.1 bodies keep working.- Compiler errors: **3,072** (from 3,250).
+

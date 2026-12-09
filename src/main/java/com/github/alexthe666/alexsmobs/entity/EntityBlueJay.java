@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -444,8 +446,9 @@ public class EntityBlueJay extends Animal implements ITargetsDroppedItems{
         this.entityData.set(FLYING, flying);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setFlying(compound.getBooleanOr("Flying", false));
         this.blueTime = compound.getIntOr("BlueTime", 0);
         if (compound.contains("FeederUUID")) {
@@ -456,8 +459,9 @@ public class EntityBlueJay extends Animal implements ITargetsDroppedItems{
         }
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("Flying", this.isFlying());
         compound.putInt("BlueTime", this.blueTime);
         if (this.getLastFeederUUID() != null) {
@@ -466,6 +470,8 @@ public class EntityBlueJay extends Animal implements ITargetsDroppedItems{
         if (this.getRaccoonUUID() != null) {
             compound.putIntArray("RaccoonUUID", net.minecraft.core.UUIDUtil.uuidToIntArray(this.getRaccoonUUID()));
         }
+    
+        AMValueIO.store(output, compound);
     }
 
     public int getFeedTime() {

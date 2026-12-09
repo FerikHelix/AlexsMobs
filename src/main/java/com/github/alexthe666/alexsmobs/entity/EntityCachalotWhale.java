@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -188,17 +190,21 @@ public class EntityCachalotWhale extends Animal {
         return super.mobInteract(player, hand);
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("Albino", this.isAlbino());
         compound.putBoolean("Beached", this.isBeached());
         compound.putBoolean("BeachedDespawnFlag", this.isDespawnBeach());
         compound.putBoolean("GivenReward", this.hasRewardedPlayer);
         compound.putInt("DespawnDelay", this.despawnDelay);
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setAlbino(compound.getBooleanOr("Albino", false));
         this.setBeached(compound.getBooleanOr("Beached", false));
         this.setDespawnBeach(compound.getBooleanOr("BeachedDespawnFlag", false));
@@ -206,7 +212,6 @@ public class EntityCachalotWhale extends Animal {
             this.despawnDelay = compound.getIntOr("DespawnDelay", 0);
         }
         this.hasRewardedPlayer = compound.getBooleanOr("GivenReward", false);
-
     }
 
     @Override

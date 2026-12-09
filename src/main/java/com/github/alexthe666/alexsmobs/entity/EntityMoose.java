@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -163,8 +165,9 @@ public class EntityMoose extends Animal implements IAnimatedEntity {
         builder.define(JOSTLER_UUID, Optional.empty());
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setSnowy(compound.getBooleanOr("Snowy", false));
         if (compound.contains("AntlerTime")) {
             this.timeUntilAntlerDrop = compound.getIntOr("AntlerTime", 0);
@@ -172,16 +175,18 @@ public class EntityMoose extends Animal implements IAnimatedEntity {
         this.setAntlered(compound.getBooleanOr("Antlered", false));
         this.jostleCooldown = compound.getIntOr("JostlingCooldown", 0);
         this.permSnow = compound.getBooleanOr("SnowPerm", false);
-
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("Snowy", this.isSnowy());
         compound.putBoolean("SnowPerm", this.permSnow);
         compound.putInt("AntlerTime", this.timeUntilAntlerDrop);
         compound.putBoolean("Antlered", this.isAntlered());
         compound.putInt("JostlingCooldown", this.jostleCooldown);
+    
+        AMValueIO.store(output, compound);
     }
 
     public void tick() {

@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -116,8 +118,9 @@ public class EntitySeagull extends Animal implements ITargetsDroppedItems {
         return AMSoundRegistry.SEAGULL_HURT.get();
     }
 
-    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        super.addAdditionalSaveData(output);
         compound.putBoolean("Flying", this.isFlying());
         compound.putBoolean("Sitting", this.isSitting());
         compound.putInt("StealCooldown", this.stealCooldown);
@@ -130,10 +133,13 @@ public class EntitySeagull extends Animal implements ITargetsDroppedItems {
             compound.putInt("TresY", this.getTreasurePos().getY());
             compound.putInt("TresZ", this.getTreasurePos().getZ());
         }
+    
+        AMValueIO.store(output, compound);
     }
 
-    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag compound = AMValueIO.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.setFlying(compound.getBooleanOr("Flying", false));
         this.setSitting(compound.getBooleanOr("Sitting", false));
         this.stealCooldown = compound.getIntOr("StealCooldown", 0);
