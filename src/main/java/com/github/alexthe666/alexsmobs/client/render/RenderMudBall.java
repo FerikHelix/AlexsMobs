@@ -26,7 +26,7 @@ public class RenderMudBall extends AMEntityRenderer<EntityMudBall> {
             int p_114085_) {
         p_114083_.pushPose();
         p_114083_.scale(0.7F, 0.7F, 0.7F);
-        p_114083_.rotate(this.entityRenderDispatcher.cameraOrientation());
+        p_114083_.rotate(this.entityRenderDispatcher.camera.rotation());
         p_114083_.rotate(Axis.YP.rotationDegrees(180.0F));
         PoseStack.Pose $$6 = p_114083_.last();
         Matrix4f $$7 = $$6.pose();

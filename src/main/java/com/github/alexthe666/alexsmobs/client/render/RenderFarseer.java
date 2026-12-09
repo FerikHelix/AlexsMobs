@@ -92,7 +92,7 @@ public class RenderFarseer extends AMMobRenderer<EntityFarseer, ModelFarseer> {
         
         LivingEntity laserTarget = entityIn.getLaserTarget();
         float faceCameraAmount = entityIn.getFacingCameraAmount(partialTicks);
-        Quaternionf camera = this.entityRenderDispatcher.cameraOrientation();
+        Quaternionf camera = this.entityRenderDispatcher.camera.rotation();
 
         matrixStackIn.pushPose();
         this.model.attackTime = this.getAttackAnim(entityIn, partialTicks);
@@ -183,14 +183,7 @@ public class RenderFarseer extends AMMobRenderer<EntityFarseer, ModelFarseer> {
         }
 
         matrixStackIn.popPose();
-        RenderNameTagEvent renderNameplateEvent = new RenderNameTagEvent(entityIn, entityIn.getDisplayName(), this,
-                matrixStackIn, bufferIn, packedLightIn, partialTicks);
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(renderNameplateEvent);
-        if (renderNameplateEvent.canRender().isTrue()
-                || (renderNameplateEvent.canRender().isDefault()
-                        && this.shouldShowName(entityIn, 0.0D))) {
-            this.renderNameTag(entityIn, renderNameplateEvent.getContent(), matrixStackIn, bufferIn, packedLightIn, partialTicks);
-        }
+        this.renderNameTag(entityIn, entityIn.getDisplayName(), matrixStackIn, bufferIn, packedLightIn, partialTicks);
         
 
         // emergence portal

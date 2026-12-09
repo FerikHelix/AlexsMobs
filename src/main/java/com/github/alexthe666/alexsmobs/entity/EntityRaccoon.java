@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.misc.AMItemUtil;
+
 import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
 
 import net.minecraft.world.level.storage.ValueOutput;
@@ -251,8 +253,8 @@ public class EntityRaccoon extends TamableAnimal implements IAnimatedEntity, IFo
                 copy.setCount(1);
                 this.setItemInHand(InteractionHand.MAIN_HAND, copy);
                 this.onEatItem();
-                if (itemstack.hasCraftingRemainingItem()) {
-                    this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), itemstack.getCraftingRemainingItem());
+                if (!AMItemUtil.craftingRemainder(itemstack).isEmpty()) {
+                    this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemUtil.craftingRemainder(itemstack));
                 }
                 if (!player.isCreative()) {
                     itemstack.shrink(1);
@@ -421,8 +423,8 @@ public class EntityRaccoon extends TamableAnimal implements IAnimatedEntity, IFo
                 lookForWaterBeforeEatingTimer--;
             } else if (!isWashing() && canTargetItem(this.getMainHandItem())) {
                 onEatItem();
-                if (this.getMainHandItem().hasCraftingRemainingItem()) {
-                    this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), this.getMainHandItem().getCraftingRemainingItem());
+                if (!AMItemUtil.craftingRemainder(this.getMainHandItem()).isEmpty()) {
+                    this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemUtil.craftingRemainder(this.getMainHandItem()));
                 }
                 this.getMainHandItem().shrink(1);
             }

@@ -310,7 +310,7 @@ public class EntityFroststalker extends Animal implements IAnimatedEntity, ISemi
                 }
                 if (this.isHotBiome() && !isInWaterRainOrBubble()) {
                     this.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 400));
-                    if (random.nextInt(2) == 0 && !this.isInWaterRainOrBubble()) {
+                    if (random.nextInt(2) == 0 && !this.isInWaterOrRain()) {
                         this.setSpiked(false);
                     }
                 }

@@ -101,8 +101,8 @@ public class RecipeMimicreamRepair extends CustomRecipe {
 
         for (int i = 0; i < nonnulllist.size(); ++i) {
             ItemStack itemstack = inv.getItem(i);
-            if (itemstack.hasCraftingRemainingItem()) {
-                nonnulllist.set(i, itemstack.getCraftingRemainingItem());
+            if (!AMItemUtil.craftingRemainder(itemstack).isEmpty()) {
+                nonnulllist.set(i, AMItemUtil.craftingRemainder(itemstack));
             } else if (itemstack.isDamageableItem()) {
                 ItemStack itemstack1 = itemstack.copy();
                 itemstack1.setCount(1);

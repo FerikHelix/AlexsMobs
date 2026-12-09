@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.misc.AMItemUtil;
+
 import com.github.alexthe666.alexsmobs.misc.AMEntityDataSerializers;
 
 import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
@@ -437,8 +439,8 @@ public class EntityCockroach extends Animal implements Shearable, net.neoforged.
         if (e.getItem().getItem() == AMItemRegistry.MARACA.get()) {
             this.setMaracas(true);
         } else {
-            if (e.getItem().hasCraftingRemainingItem()) {
-                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), e.getItem().getCraftingRemainingItem().copy());
+            if (!AMItemUtil.craftingRemainder(e.getItem()).isEmpty()) {
+                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemUtil.craftingRemainder(e.getItem()).copy());
             }
             this.heal(5);
             if (e.getItem().is(AMTagRegistry.COCKROACH_FOODSTUFFS)) {

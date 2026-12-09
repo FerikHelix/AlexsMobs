@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.server.level.ServerLevel;
+
 import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
 
 import net.minecraft.world.level.storage.ValueOutput;

@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.block;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+
 import net.minecraft.world.level.LevelReader;
 
 import net.minecraft.world.level.ScheduledTickAccess;

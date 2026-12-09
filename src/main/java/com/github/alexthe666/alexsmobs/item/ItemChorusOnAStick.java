@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.item;
 
+import net.minecraft.world.InteractionResult;
+
 import com.github.alexthe666.alexsmobs.entity.EntityEndergrade;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;

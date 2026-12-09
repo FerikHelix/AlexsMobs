@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity.ai;
 
+import net.minecraft.server.level.ServerLevel;
+
 import com.github.alexthe666.alexsmobs.entity.EntityMungus;
 import com.github.alexthe666.alexsmobs.item.AMItemRegistry;
 import net.minecraft.world.entity.ai.goal.Goal;

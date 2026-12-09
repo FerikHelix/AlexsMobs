@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.message;
 
+import net.minecraft.server.level.ServerLevel;
+
 import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.github.alexthe666.alexsmobs.entity.IHurtableMultipart;
 import net.minecraft.core.Holder;

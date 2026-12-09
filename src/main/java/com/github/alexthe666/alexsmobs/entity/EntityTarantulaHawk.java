@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.gamerules.GameRules;
+
 import com.github.alexthe666.alexsmobs.misc.AMIngredients;
 
 import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;

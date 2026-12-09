@@ -207,7 +207,7 @@ public class EntityFly extends Animal {
                 EntityCrimsonMosquito mosquito = AMEntityRegistry.CRIMSON_MOSQUITO.get().create(level(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
                 mosquito.copyPosition(this);
                 if(!this.level().isClientSide()){
-                    mosquito.finalizeSpawn((ServerLevelAccessor)level(), level().getCurrentDifficultyAt(this.blockPosition()), EntitySpawnReason.CONVERSION, null);
+                    mosquito.finalizeSpawn((ServerLevelAccessor)level(), ((net.minecraft.server.level.ServerLevel) level()).getCurrentDifficultyAt(this.blockPosition()), EntitySpawnReason.CONVERSION, null);
                 }
                 level().addFreshEntity(mosquito);
                 mosquito.onSpawnFromFly();

@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.server.level.ServerLevel;
+
 import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
 
 import net.minecraft.world.level.storage.ValueOutput;
@@ -554,7 +556,7 @@ public class EntityCrimsonMosquito extends Monster {
                     EntityWarpedMosco mosco = AMEntityRegistry.WARPED_MOSCO.get().create(level(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
                     mosco.copyPosition(this);
                     if (!this.level().isClientSide()) {
-                        mosco.finalizeSpawn((ServerLevelAccessor) level(), level().getCurrentDifficultyAt(this.blockPosition()), EntitySpawnReason.CONVERSION, null);
+                        mosco.finalizeSpawn((ServerLevelAccessor) level(), ((net.minecraft.server.level.ServerLevel) level()).getCurrentDifficultyAt(this.blockPosition()), EntitySpawnReason.CONVERSION, null);
                     }
 
                     if (!this.level().isClientSide()) {

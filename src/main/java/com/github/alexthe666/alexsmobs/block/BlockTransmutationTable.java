@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.block;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+
 import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.inventory.MenuTransmutationTable;

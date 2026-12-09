@@ -107,7 +107,7 @@ public class RenderLaviathan extends AMMobRenderer<EntityLaviathan, ModelLaviath
     }
 
     protected boolean isShaking(EntityLaviathan entity) {
-        return entity.isInWaterRainOrBubble() && !entity.isObsidian() && !renderWithoutShaking;
+        return entity.isInWaterOrRain() && !entity.isObsidian() && !renderWithoutShaking;
     }
 
     public Identifier getTextureLocation(EntityLaviathan entity) {

@@ -177,14 +177,7 @@ public class RenderUnderminer extends AMMobRenderer<EntityUnderminer, EntityMode
         }
 
         matrixStackIn.popPose();
-        RenderNameTagEvent renderNameplateEvent = new RenderNameTagEvent(entityIn, entityIn.getDisplayName(), this,
-                matrixStackIn, bufferIn, packedLightIn, partialTicks);
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(renderNameplateEvent);
-        if (renderNameplateEvent.canRender().isTrue()
-                || (renderNameplateEvent.canRender().isDefault()
-                        && this.shouldShowName(entityIn, 0.0D))) {
-            this.renderNameTag(entityIn, renderNameplateEvent.getContent(), matrixStackIn, bufferIn, packedLightIn, partialTicks);
-        }
+        this.renderNameTag(entityIn, entityIn.getDisplayName(), matrixStackIn, bufferIn, packedLightIn, partialTicks);
         
 
         BlockPos miningPos = entityIn.getMiningPos();

@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.item;
 
+import net.minecraft.world.InteractionResult;
+
 import com.github.alexthe666.alexsmobs.entity.EntityHemolymph;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;

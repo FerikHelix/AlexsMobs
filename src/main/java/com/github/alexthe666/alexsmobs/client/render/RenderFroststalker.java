@@ -23,7 +23,7 @@ public class RenderFroststalker extends AMMobRenderer<EntityFroststalker, ModelF
     }
 
     protected boolean isShaking(EntityFroststalker entity) {
-        return entity.isInWaterRainOrBubble() && !entity.hasSpikes();
+        return entity.isInWaterOrRain() && !entity.hasSpikes();
     }
 
 }

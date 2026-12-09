@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.item;
 
+import net.minecraft.world.InteractionResult;
+
 import com.github.alexthe666.alexsmobs.AlexsMobs;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;

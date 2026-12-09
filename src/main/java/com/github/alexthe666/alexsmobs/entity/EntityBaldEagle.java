@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.misc.AMItemUtil;
+
 import com.github.alexthe666.alexsmobs.misc.AMIngredients;
 
 import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
@@ -362,8 +364,8 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
             this.level().broadcastEntityEvent(this, (byte) 7);
             return InteractionResult.CONSUME;
         } else if (itemstack.is(AMTagRegistry.BALD_EAGLE_TAMEABLES)) {
-            if (itemstack.hasCraftingRemainingItem() && !player.getAbilities().instabuild) {
-                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), itemstack.getCraftingRemainingItem());
+            if (!AMItemUtil.craftingRemainder(itemstack).isEmpty() && !player.getAbilities().instabuild) {
+                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemUtil.craftingRemainder(itemstack));
             }
             if (!player.isCreative()) {
                 itemstack.shrink(1);

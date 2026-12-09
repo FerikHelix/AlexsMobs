@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.block;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+
 import com.github.alexthe666.alexsmobs.tileentity.AMTileEntityRegistry;
 import com.github.alexthe666.alexsmobs.tileentity.TileEntityCapsid;
 import com.mojang.serialization.MapCodec;

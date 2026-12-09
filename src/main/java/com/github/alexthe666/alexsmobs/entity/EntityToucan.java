@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.misc.AMItemUtil;
+
 import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
 
 import net.minecraft.world.level.storage.ValueOutput;
@@ -278,8 +280,8 @@ public class EntityToucan extends Animal implements ITargetsDroppedItems {
                 this.heal(4);
                 this.gameEvent(GameEvent.EAT);
                 this.playSound(SoundEvents.GENERIC_EAT, this.getSoundVolume(), this.getVoicePitch());
-                if (this.getMainHandItem().hasCraftingRemainingItem()) {
-                    this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), this.getMainHandItem().getCraftingRemainingItem());
+                if (!AMItemUtil.craftingRemainder(this.getMainHandItem()).isEmpty()) {
+                    this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemUtil.craftingRemainder(this.getMainHandItem()));
                 }
                 final var mainHandItem = this.getMainHandItem();
                 if (mainHandItem.is(AMTagRegistry.TOUCAN_GOLDEN_FOODS)) {

@@ -248,7 +248,7 @@ public class EntitySkreecher extends Monster {
                         Warden warden = EntityTypes.WARDEN.create(this.level(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
 
                         warden.snapTo(this.getX(), spawnAt.getY() + 1, this.getZ(), this.getYRot(), 0.0F);
-                        warden.finalizeSpawn((ServerLevelAccessor)level(), level().getCurrentDifficultyAt(this.blockPosition()), EntitySpawnReason.TRIGGERED, (SpawnGroupData)null);
+                        warden.finalizeSpawn((ServerLevelAccessor)level(), ((net.minecraft.server.level.ServerLevel) level()).getCurrentDifficultyAt(this.blockPosition()), EntitySpawnReason.TRIGGERED, (SpawnGroupData)null);
                         warden.setAttackTarget(this);
                         warden.increaseAngerAt(this, 79, false);
                         this.level().addFreshEntity(warden);

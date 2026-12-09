@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.block;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+
 import com.github.alexthe666.alexsmobs.tileentity.AMTileEntityRegistry;
 import com.github.alexthe666.alexsmobs.tileentity.TileEntityEndPirateAnchor;
 import com.mojang.serialization.MapCodec;
@@ -200,7 +202,7 @@ public class BlockEndPirateAnchor extends BaseEntityBlock implements AMSpecialRe
     }
 
     public RenderShape getRenderShape(BlockState state) {
-        return state.getValue(PIECE) == PieceType.ANCHOR_SIDE ? RenderShape.INVISIBLE : RenderShape.ENTITYBLOCK_ANIMATED;
+        return state.getValue(PIECE) == PieceType.ANCHOR_SIDE ? RenderShape.INVISIBLE : RenderShape.MODEL;
     }
 
     public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {

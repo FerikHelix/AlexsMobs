@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.item;
 
+import net.minecraft.world.InteractionResult;
+
 import com.github.alexthe666.alexsmobs.entity.EntityStraddleboard;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.stats.Stats;

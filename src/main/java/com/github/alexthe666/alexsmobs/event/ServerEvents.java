@@ -244,7 +244,7 @@ public class ServerEvents {
             EntityGiantSquid squid = AMEntityRegistry.GIANT_SQUID.get().create(level, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
             squid.snapTo(event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(),
                     event.getEntity().getYRot(), event.getEntity().getXRot());
-            squid.finalizeSpawn(level, level.getCurrentDifficultyAt(squid.blockPosition()), EntitySpawnReason.CONVERSION,
+            squid.finalizeSpawn(level, ((net.minecraft.server.level.ServerLevel) level).getCurrentDifficultyAt(squid.blockPosition()), EntitySpawnReason.CONVERSION,
                     null);
             if (event.getEntity().hasCustomName()) {
                 squid.setCustomName(event.getEntity().getCustomName());
@@ -314,42 +314,8 @@ public class ServerEvents {
         }
     }
 
-    @SubscribeEvent
-    public static void onTradeSetup(VillagerTradesEvent event) {
-        if (event.getType() == VillagerProfession.FISHERMAN) {
-            VillagerTrades.ItemListing ambergrisTrade = new EmeraldsForItemsTrade(AMItemRegistry.AMBERGRIS.get(), 20, 3,
-                    4);
-            final var list = event.getTrades().get(2);
-            list.add(ambergrisTrade);
-            event.getTrades().put(2, list);
-        }
-    }
-
-    @SubscribeEvent
-    public static void onWanderingTradeSetup(WandererTradesEvent event) {
-        if (AMConfig.wanderingTraderOffers) {
-            List<VillagerTrades.ItemListing> genericTrades = event.getGenericTrades();
-            List<VillagerTrades.ItemListing> rareTrades = event.getRareTrades();
-            genericTrades.add(new ItemsForEmeraldsTrade(AMItemRegistry.ANIMAL_DICTIONARY.get(), 4, 1, 2, 1));
-            genericTrades.add(new ItemsForEmeraldsTrade(AMItemRegistry.ACACIA_BLOSSOM.get(), 3, 2, 2, 1));
-            if (AMConfig.cockroachSpawnWeight > 0) {
-                genericTrades.add(new ItemsForEmeraldsTrade(AMItemRegistry.COCKROACH_OOTHECA.get(), 2, 1, 2, 1));
-            }
-            if (AMConfig.blobfishSpawnWeight > 0) {
-                genericTrades.add(new ItemsForEmeraldsTrade(AMItemRegistry.BLOBFISH_BUCKET.get(), 4, 1, 3, 1));
-            }
-            if (AMConfig.crocodileSpawnWeight > 0) {
-                genericTrades.add(new ItemsForEmeraldsTrade(AMBlockRegistry.CROCODILE_EGG.get().asItem(), 6, 1, 2, 1));
-            }
-            genericTrades.add(new ItemsForEmeraldsTrade(AMItemRegistry.BEAR_FUR.get(), 1, 1, 2, 1));
-            genericTrades.add(new ItemsForEmeraldsTrade(AMItemRegistry.CROCODILE_SCUTE.get(), 5, 1, 2, 1));
-            genericTrades.add(new ItemsForEmeraldsTrade(AMItemRegistry.ROADRUNNER_FEATHER.get(), 1, 2, 2, 2));
-            genericTrades.add(new ItemsForEmeraldsTrade(AMItemRegistry.MOSQUITO_LARVA.get(), 1, 3, 5, 1));
-            rareTrades.add(new ItemsForEmeraldsTrade(AMItemRegistry.SOMBRERO.get(), 20, 1, 1, 1));
-            rareTrades.add(new ItemsForEmeraldsTrade(AMBlockRegistry.BANANA_PEEL.get(), 1, 2, 1, 1));
-            rareTrades.add(new ItemsForEmeraldsTrade(AMItemRegistry.BLOOD_SAC.get(), 5, 2, 3, 1));
-        }
-    }
+    // 26.4 removed VillagerTradesEvent/WandererTradesEvent: villager offers are datapack-driven now.
+    // TODO(port): re-express the ambergris, animal dictionary and wandering trader offers as trade JSON.
 
     @SubscribeEvent
     public static void onUseItem(PlayerInteractEvent.RightClickItem event) {

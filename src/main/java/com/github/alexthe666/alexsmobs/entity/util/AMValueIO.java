@@ -44,6 +44,13 @@ public final class AMValueIO {
     }
 
     /**
+     * 26.4 removed {@code CompoundTag#getUUID}; ids are stored as int arrays now.
+     */
+    public static java.util.UUID getUuid(CompoundTag tag, String name) {
+        return tag.getIntArray(name).map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null);
+    }
+
+    /**
      * Reads the whole backing tag so legacy compound-based entity code can keep working unchanged.
      */
     public static CompoundTag toCompound(ValueInput input) {

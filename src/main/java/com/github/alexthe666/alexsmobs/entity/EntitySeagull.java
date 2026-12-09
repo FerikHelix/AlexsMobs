@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.misc.AMItemUtil;
+
 import com.github.alexthe666.alexsmobs.misc.AMIngredients;
 
 import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
@@ -364,8 +366,8 @@ public class EntitySeagull extends Animal implements ITargetsDroppedItems {
                 this.heal(4);
                 this.gameEvent(GameEvent.EAT);
                 this.playSound(SoundEvents.GENERIC_EAT, this.getSoundVolume(), this.getVoicePitch());
-                if (this.getMainHandItem().hasCraftingRemainingItem()) {
-                    this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), this.getMainHandItem().getCraftingRemainingItem());
+                if (!AMItemUtil.craftingRemainder(this.getMainHandItem()).isEmpty()) {
+                    this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemUtil.craftingRemainder(this.getMainHandItem()));
                 }
                 eatItemEffect(this.getMainHandItem());
                 this.getMainHandItem().shrink(1);

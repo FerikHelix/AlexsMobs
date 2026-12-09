@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.entity.ai;
 
+import com.github.alexthe666.alexsmobs.misc.AMItemUtil;
+
+import net.minecraft.server.level.ServerLevel;
+
 import com.github.alexthe666.alexsmobs.entity.EntityRaccoon;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -81,8 +85,8 @@ public class RaccoonAIWash extends Goal {
                         raccoon.onEatItem();
                     }
                     this.raccoon.postWashItem(raccoon.getMainHandItem());
-                    if(this.raccoon.getMainHandItem().hasCraftingRemainingItem()){
-                        this.raccoon.spawnAtLocation((net.minecraft.server.level.ServerLevel) raccoon.level(), this.raccoon.getMainHandItem().getCraftingRemainingItem());
+                    if(!AMItemUtil.craftingRemainder(this.raccoon.getMainHandItem()).isEmpty()){
+                        this.raccoon.spawnAtLocation((net.minecraft.server.level.ServerLevel) raccoon.level(), AMItemUtil.craftingRemainder(this.raccoon.getMainHandItem()));
                     }
                     this.raccoon.getMainHandItem().shrink(1);
                     // Reset timer to 0 after consuming item to prevent immediate re-wash

@@ -245,7 +245,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
             this.setAirSupply(this.getMaxAirSupply());
         } else {
 
-            if (this.isInWaterRainOrBubble()) {
+            if (this.isInWaterOrRain()) {
                 this.setMoistness(2400);
             } else {
                 this.setMoistness(this.getMoistness() - 1);

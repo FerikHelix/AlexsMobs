@@ -69,7 +69,7 @@ public class RenderSeal extends AMMobRenderer<EntitySeal, ModelSeal> {
 
                 poseStack.pushPose();
                 poseStack.translate(0.0D, (double)f, 0.0D);
-                poseStack.rotate(this.entityRenderDispatcher.cameraOrientation());
+                poseStack.rotate(this.entityRenderDispatcher.camera.rotation());
                 poseStack.scale(-0.025F, -0.025F, 0.025F);
                 Matrix4f matrix4f = poseStack.last().pose();
                 float f1 = 1F;//Minecraft.getInstance().options.getBackgroundOpacity(1.25F);

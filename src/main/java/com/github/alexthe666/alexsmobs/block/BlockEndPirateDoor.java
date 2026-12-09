@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.block;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+
 import net.minecraft.util.RandomSource;
 
 import net.minecraft.world.level.ScheduledTickAccess;
@@ -94,7 +96,7 @@ public class BlockEndPirateDoor extends BaseEntityBlock {
     }
 
     public RenderShape getRenderShape(BlockState state) {
-        return state.getValue(SEGMENT) == 0 ? RenderShape.ENTITYBLOCK_ANIMATED : RenderShape.INVISIBLE;
+        return state.getValue(SEGMENT) == 0 ? RenderShape.MODEL : RenderShape.INVISIBLE;
     }
 
     @Nullable

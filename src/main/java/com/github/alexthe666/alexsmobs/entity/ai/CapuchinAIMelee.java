@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity.ai;
 
+import net.minecraft.server.level.ServerLevel;
+
 import com.github.alexthe666.alexsmobs.entity.EntityCapuchinMonkey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;

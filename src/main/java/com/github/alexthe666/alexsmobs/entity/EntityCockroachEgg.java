@@ -48,7 +48,7 @@ public class EntityCockroachEgg extends ThrowableItemProjectile {
                 final EntityCockroach croc = AMEntityRegistry.COCKROACH.get().create(this.level(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
                 croc.setAge(-24000);
                 croc.snapTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), 0.0F);
-                croc.finalizeSpawn((ServerLevel)level(), level().getCurrentDifficultyAt(this.blockPosition()), EntitySpawnReason.TRIGGERED, (SpawnGroupData)null);
+                croc.finalizeSpawn((ServerLevel)level(), ((net.minecraft.server.level.ServerLevel) level()).getCurrentDifficultyAt(this.blockPosition()), EntitySpawnReason.TRIGGERED, (SpawnGroupData)null);
                 croc.setHomeTo(this.blockPosition(), 20);
                 this.level().addFreshEntity(croc);
             }

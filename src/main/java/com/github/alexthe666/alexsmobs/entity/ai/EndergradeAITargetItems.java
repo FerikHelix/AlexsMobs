@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity.ai;
 
+import net.minecraft.server.level.ServerLevel;
+
 import com.github.alexthe666.alexsmobs.entity.EntityEndergrade;
 import com.google.common.base.Predicate;
 import net.minecraft.world.InteractionHand;

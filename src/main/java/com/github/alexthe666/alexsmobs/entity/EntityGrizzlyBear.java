@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.misc.AMItemUtil;
+
 import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
 
 import net.minecraft.world.level.storage.ValueOutput;
@@ -450,8 +452,8 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
                            this.level().broadcastEntityEvent(this, (byte)6);
                        }
                     }
-                    if(stack.hasCraftingRemainingItem()){
-                        this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), stack.getCraftingRemainingItem());
+                    if(!AMItemUtil.craftingRemainder(stack).isEmpty()){
+                        this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemUtil.craftingRemainder(stack));
                     }
                     stack.shrink(1);
                 }

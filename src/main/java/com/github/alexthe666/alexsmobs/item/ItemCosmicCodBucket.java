@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.item;
 
+import net.minecraft.world.InteractionResult;
+
 import com.github.alexthe666.alexsmobs.entity.AMEntityRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

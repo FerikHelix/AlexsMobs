@@ -50,7 +50,7 @@ public class RenderSunbird extends AMMobRenderer<EntitySunbird, ModelSunbird> {
         if (scale > 0.0F) {
             poseStack.pushPose();
             poseStack.translate(0, entity.getBbHeight() * 0.5F, 0);
-            poseStack.rotate(this.entityRenderDispatcher.cameraOrientation());
+            poseStack.rotate(this.entityRenderDispatcher.camera.rotation());
             poseStack.rotate(Axis.YP.rotationDegrees(180.0F));
             poseStack.pushPose();
             poseStack.rotate(Axis.ZP.rotationDegrees(ageInTicks * 8F));

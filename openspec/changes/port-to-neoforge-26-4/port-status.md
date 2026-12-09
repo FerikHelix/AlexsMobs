@@ -360,3 +360,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Rebuilt the optional-UUID entity serializer, flattened tag ingredients into holder sets, and moved home/restriction, game-rule and item-parsing call sites to 26.4 APIs.- Compiler errors: **2,790** (from 3,072).
 
+
+## Update: twenty-first Alex's Mobs pass
+
+- Item remainder, UUID tags, difficulty lookups, render shapes, camera rotation and block-entity builders moved to 26.4 APIs.- Villager trade events removed (26.4 trades are datapack-driven) - tracked as debt.- Compiler errors: **2,512** (from 2,790).
+
