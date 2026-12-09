@@ -118,7 +118,7 @@ public class EntityHummingbird extends Animal {
 
     protected void registerGoals() {
         this.goalSelector.addGoal(1, new BreedGoal(this, 1));
-        this.goalSelector.addGoal(2, new TemptGoal(this, 1, Ingredient.of(AMTagRegistry.HUMMINGBIRD_BREEDABLES), false));
+        this.goalSelector.addGoal(2, new TemptGoal(this, 1, com.github.alexthe666.alexsmobs.misc.AMIngredientUtil.of(AMTagRegistry.HUMMINGBIRD_BREEDABLES), false));
         this.goalSelector.addGoal(3, new FollowParentGoal(this, 1));
         this.goalSelector.addGoal(4, new AIUseFeeder(this));
         this.goalSelector.addGoal(4, new HummingbirdAIPollinate(this));

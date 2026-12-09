@@ -295,3 +295,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Removed the deleted FlyingAnimal interface, fixed Bucketable's package, updated knockback calls for the new damage-source signature, and added spawn reasons to more EntityType#create calls.- Compiler errors: **9,392** (from 9,592).
 
+
+## Update: eighth Alex's Mobs pass
+
+- Added AMIngredientUtil to resolve tag-backed ingredients through BuiltInRegistries.ITEM.getTags(), replacing the removed Ingredient.of(TagKey).- Compiler errors: **9,324** (from 9,392).
+

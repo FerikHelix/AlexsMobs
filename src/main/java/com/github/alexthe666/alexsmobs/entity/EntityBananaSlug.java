@@ -158,7 +158,7 @@ public class EntityBananaSlug extends Animal {
 
     protected void registerGoals() {
         this.goalSelector.addGoal(1, new FloatGoal(this));
-        this.goalSelector.addGoal(2, new TemptGoal(this, 1.0D, Ingredient.of(AMTagRegistry.BANANA_SLUG_BREEDABLES), false));
+        this.goalSelector.addGoal(2, new TemptGoal(this, 1.0D, com.github.alexthe666.alexsmobs.misc.AMIngredientUtil.of(AMTagRegistry.BANANA_SLUG_BREEDABLES), false));
         this.goalSelector.addGoal(3, new BreedGoal(this, 1.0D));
         this.goalSelector.addGoal(4, new AnimalAIWanderRanged(this, 40, 1.0D, 10, 7));
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 5.0F));

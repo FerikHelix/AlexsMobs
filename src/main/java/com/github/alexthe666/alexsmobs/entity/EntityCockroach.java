@@ -118,7 +118,7 @@ public class EntityCockroach extends Animal implements Shearable, net.neoforged.
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, new PanicGoal(this, 1.1D));
         this.goalSelector.addGoal(2, new BreedGoal(this, 1.0D));
-        this.goalSelector.addGoal(3, new TemptGoal(this, 1.0D, Ingredient.of(AMTagRegistry.COCKROACH_FOODSTUFFS), false));
+        this.goalSelector.addGoal(3, new TemptGoal(this, 1.0D, com.github.alexthe666.alexsmobs.misc.AMIngredientUtil.of(AMTagRegistry.COCKROACH_FOODSTUFFS), false));
         this.goalSelector.addGoal(4, new AvoidEntityGoal(this, EntityCentipedeHead.class, 16, 1.3D, 1.0D));
         this.goalSelector.addGoal(4, new AvoidEntityGoal(this, Player.class, 8, 1.3D, 1.0D) {
             public boolean canUse() {

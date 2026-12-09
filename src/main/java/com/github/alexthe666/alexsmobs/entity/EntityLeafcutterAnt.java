@@ -100,7 +100,7 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
     private int animationTick;
     private Animation currentAnimation;
     private boolean isUpsideDownNavigator;
-    private static final Ingredient TEMPTATION_ITEMS = Ingredient.of(AMTagRegistry.LEAFCUTTER_ANT_FOODSTUFFS);
+    private static final Ingredient TEMPTATION_ITEMS = com.github.alexthe666.alexsmobs.misc.AMIngredientUtil.of(AMTagRegistry.LEAFCUTTER_ANT_FOODSTUFFS);
     private int haveBabyCooldown = 0;
     public EntityLeafcutterAnt(EntityType type, Level world) {
         super(type, world);

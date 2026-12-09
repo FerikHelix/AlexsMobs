@@ -94,7 +94,7 @@ public class EntityAnteater extends Animal implements NeutralMob, IAnimatedEntit
         this.goalSelector.addGoal(3, new AnteaterAIRaidNest(this));
         this.goalSelector.addGoal(4, new BreedGoal(this, 1D));
         this.goalSelector.addGoal(5, new AnimalAIRideParent(this, 1.25D));
-        this.goalSelector.addGoal(6, new TemptGoal(this, 1.2D, Ingredient.of(AMTagRegistry.ANTEATER_FOODSTUFFS), false));
+        this.goalSelector.addGoal(6, new TemptGoal(this, 1.2D, com.github.alexthe666.alexsmobs.misc.AMIngredientUtil.of(AMTagRegistry.ANTEATER_FOODSTUFFS), false));
         this.goalSelector.addGoal(7, new AnimalAIWanderRanged(this, 110, 1.0D, 10, 7));
         this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 10.0F));
         this.goalSelector.addGoal(9, new RandomLookAroundGoal(this));

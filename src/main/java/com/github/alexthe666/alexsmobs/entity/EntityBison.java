@@ -124,7 +124,7 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
         this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1D, true));
         this.goalSelector.addGoal(3, new AnimalAIPanicBaby(this, 1.25D));
         this.goalSelector.addGoal(4, new BreedGoal(this, 1.0D));
-        this.goalSelector.addGoal(4, new TemptGoal(this, 1.0D, Ingredient.of(AMTagRegistry.BISON_BREEDABLES), false));
+        this.goalSelector.addGoal(4, new TemptGoal(this, 1.0D, com.github.alexthe666.alexsmobs.misc.AMIngredientUtil.of(AMTagRegistry.BISON_BREEDABLES), false));
         this.goalSelector.addGoal(5, new FollowParentGoal(this, 1.1D));
         this.goalSelector.addGoal(6, new AIChargeFurthest());
         this.goalSelector.addGoal(7, new AnimalAIWanderRanged(this, 70, 1.0D, 18, 7));

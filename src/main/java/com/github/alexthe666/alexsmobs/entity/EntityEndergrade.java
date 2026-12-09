@@ -113,7 +113,7 @@ public class EntityEndergrade extends Animal {
                 EntityEndergrade.this.stopWandering = false;
             }
         });
-        this.goalSelector.addGoal(3, new TemptGoal(this, 1.1D, Ingredient.of(AMTagRegistry.ENDERGRADE_BREEDABLES), false) {
+        this.goalSelector.addGoal(3, new TemptGoal(this, 1.1D, com.github.alexthe666.alexsmobs.misc.AMIngredientUtil.of(AMTagRegistry.ENDERGRADE_BREEDABLES), false) {
             public void start() {
                 super.start();
                 EntityEndergrade.this.stopWandering = true;
@@ -124,7 +124,7 @@ public class EntityEndergrade extends Animal {
                 EntityEndergrade.this.stopWandering = false;
             }
         });
-        this.goalSelector.addGoal(3, new TemptGoal(this, 1.1D, Ingredient.of(AMTagRegistry.ENDERGRADE_FOLLOWS), false) {
+        this.goalSelector.addGoal(3, new TemptGoal(this, 1.1D, com.github.alexthe666.alexsmobs.misc.AMIngredientUtil.of(AMTagRegistry.ENDERGRADE_FOLLOWS), false) {
             public void start() {
                 super.start();
                 EntityEndergrade.this.stopWandering = true;

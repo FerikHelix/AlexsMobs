@@ -120,7 +120,7 @@ public class EntityFlutter extends TamableAnimal implements IFollower {
         super.registerGoals();
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, new FlyAwayFromTarget(this));
-        this.goalSelector.addGoal(2, new TameableAITempt(this, 1.1D, Ingredient.of(AMTagRegistry.FLUTTER_BREEDABLES), false) {
+        this.goalSelector.addGoal(2, new TameableAITempt(this, 1.1D, com.github.alexthe666.alexsmobs.misc.AMIngredientUtil.of(AMTagRegistry.FLUTTER_BREEDABLES), false) {
             @Override
             public boolean shouldFollowAM(LivingEntity le) {
                 return EntityFlutter.this.canEatFlower(le.getMainHandItem()) || EntityFlutter.this.canEatFlower(le.getOffhandItem()) || super.shouldFollowAM(le);
