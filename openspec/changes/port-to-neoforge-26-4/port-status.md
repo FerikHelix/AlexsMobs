@@ -330,3 +330,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Removed the JEI integration (no 26.4 JEI build) and rewrote ClientEvents against the 26.4 render/name-tag/hand/fog events, dropping the legacy Tesselator static overlay, shader flip, lava-vision fluid swap, Rocky chestplate rolling for remote players and the wandering-trader model swap.- ClientProxy now registers entity renderers, block entity renderers, menu screens and particle providers through NeoForge DeferredClientRegister; colour handlers and item properties are pending the data-driven tint/model port.- Compiler errors: **4,610** (from 5,016).
 
+
+## Update: fifteenth Alex's Mobs pass
+
+- Migrated 26.4 package moves for entity, item, renderer and event classes (35 imports resolved automatically, plus manual repair).- Compiler errors: **4,086** (from 4,610).
+

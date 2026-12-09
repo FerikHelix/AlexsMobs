@@ -5,7 +5,7 @@ import com.github.alexthe666.alexsmobs.entity.EntitySandShot;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.client.model.LlamaSpitModel;
+import net.minecraft.client.model.animal.llama.LlamaSpitModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
