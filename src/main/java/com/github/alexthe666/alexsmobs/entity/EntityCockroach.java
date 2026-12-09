@@ -157,7 +157,7 @@ public class EntityCockroach extends Animal implements Shearable, net.neoforged.
         return stack.is(AMTagRegistry.COCKROACH_BREEDABLES);
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("Maracas", this.hasMaracas());
         compound.putBoolean("Dancing", this.isDancing());
@@ -165,7 +165,7 @@ public class EntityCockroach extends Animal implements Shearable, net.neoforged.
         compound.putInt("EggTime", this.timeUntilNextEgg);
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setMaracas(compound.getBooleanOr("Maracas", false));
         this.setDancing(compound.getBooleanOr("Dancing", false));

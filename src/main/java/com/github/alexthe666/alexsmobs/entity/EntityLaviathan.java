@@ -321,7 +321,7 @@ public class EntityLaviathan extends Animal implements ISemiAquatic, IHerdPanic 
         }
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("Obsidian", this.isObsidian());
         compound.putBoolean("HeadGear", this.hasHeadGear());
@@ -329,7 +329,7 @@ public class EntityLaviathan extends Animal implements ISemiAquatic, IHerdPanic 
         compound.putInt("ChillTime", this.getChillTime());
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setObsidian(compound.getBooleanOr("Obsidian", false));
         this.setHeadGear(compound.getBooleanOr("HeadGear", false));

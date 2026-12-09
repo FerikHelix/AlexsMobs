@@ -174,7 +174,7 @@ public class EntityCentipedeHead extends Monster {
         return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         if (this.getChildId() != null) {
             compound.putIntArray("ChildUUID", net.minecraft.core.UUIDUtil.uuidToIntArray(this.getChildId()));
@@ -183,7 +183,7 @@ public class EntityCentipedeHead extends Monster {
 
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         if (compound.contains("ChildUUID")) {
             this.setChildId(compound.getIntArray("ChildUUID").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null));

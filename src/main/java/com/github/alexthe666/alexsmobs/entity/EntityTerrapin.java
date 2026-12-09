@@ -270,7 +270,7 @@ public class EntityTerrapin extends Animal implements ISemiAquatic, Bucketable {
         builder.define(FROM_BUCKET, false);
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putInt("TurtleType", this.getTurtleTypeOrdinal());
         compound.putInt("ShellType", this.getShellType());
@@ -282,7 +282,7 @@ public class EntityTerrapin extends Animal implements ISemiAquatic, Bucketable {
         compound.putBoolean("Bucketed", this.fromBucket());
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setTurtleTypeOrdinal(compound.getIntOr("TurtleType", 0));
         this.setShellType(compound.getIntOr("ShellType", 0));

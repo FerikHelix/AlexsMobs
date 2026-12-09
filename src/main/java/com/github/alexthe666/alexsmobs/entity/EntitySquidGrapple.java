@@ -258,14 +258,14 @@ public class EntitySquidGrapple extends Entity {
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag compound) {
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         if (this.getOwnerId() != null) {
             compound.putIntArray("OwnerUUID", net.minecraft.core.UUIDUtil.uuidToIntArray(this.getOwnerId()));
         }
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag compound) {
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         if (compound.contains("OwnerUUID")) {
             this.setOwnerId(compound.getIntArray("OwnerUUID").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null));
         }

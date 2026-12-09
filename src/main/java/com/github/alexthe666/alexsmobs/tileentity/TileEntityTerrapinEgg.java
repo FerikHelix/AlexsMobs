@@ -44,8 +44,8 @@ public class TileEntityTerrapinEgg extends BlockEntity {
 
 
     @Override
-    protected void loadAdditional(CompoundTag compound, net.minecraft.core.HolderLookup.Provider registries) {
-        super.loadAdditional(compound, registries);
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput compound) {
+        super.loadAdditional(compound);
         if(compound.contains("Parent1Data")){
             this.parent1 = new ParentData(compound.getCompoundOrEmpty("Parent1Data"));
         }
@@ -55,8 +55,8 @@ public class TileEntityTerrapinEgg extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compound, net.minecraft.core.HolderLookup.Provider registries) {
-        super.saveAdditional(compound, registries);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput compound) {
+        super.saveAdditional(compound);
         if(this.parent1 != null){
             CompoundTag tag = new CompoundTag();
             parent1.writeToNBT(tag);

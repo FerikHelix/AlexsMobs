@@ -160,7 +160,7 @@ public class EntityHummingbird extends Animal {
         return worldIn.getBlockState(pos).isAir() ? 10.0F : 0.0F;
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putInt("Variant", this.getVariant());
         compound.putInt("CropsPollinated", this.getCropsPollinated());
@@ -174,7 +174,7 @@ public class EntityHummingbird extends Animal {
 
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setVariant(compound.getIntOr("Variant", 0));
         this.setCropsPollinated(compound.getIntOr("CropsPollinated", 0));

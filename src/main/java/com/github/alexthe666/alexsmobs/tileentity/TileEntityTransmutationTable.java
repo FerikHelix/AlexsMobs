@@ -64,8 +64,8 @@ public class TileEntityTransmutationTable  extends BlockEntity {
 
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    public void loadAdditional(net.minecraft.world.level.storage.ValueInput tag) {
+        super.loadAdditional(tag);
         totalTransmuteCount = tag.getIntOr("TotalCount", 0);
         ListTag list = tag.getListOrEmpty("PlayerTransmutationData");
         if(!list.isEmpty()){
@@ -86,8 +86,8 @@ public class TileEntityTransmutationTable  extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput tag) {
+        super.saveAdditional(tag);
         tag.putInt("TotalCount", totalTransmuteCount);
         ListTag list = new ListTag();
         for(Map.Entry<UUID, TransmutationData> entry : playerToData.entrySet()){

@@ -208,14 +208,14 @@ public class EntityCombJelly extends WaterAnimal implements Bucketable {
         }
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("FromBucket", this.fromBucket());
         compound.putFloat("JellyScale", this.getJellyScale());
         compound.putInt("Variant", this.getVariant());
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setFromBucket(compound.getBooleanOr("FromBucket", false));
         this.setJellyScale(compound.getFloatOr("JellyScale", 0F));

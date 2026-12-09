@@ -312,12 +312,12 @@ public class EntityTendonSegment  extends Entity {
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag p_20052_) {
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p_20052_) {
 
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag p_20139_) {
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p_20139_) {
 
     }
 

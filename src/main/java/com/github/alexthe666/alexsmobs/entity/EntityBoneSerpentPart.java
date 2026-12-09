@@ -68,7 +68,7 @@ public class EntityBoneSerpentPart extends LivingEntity implements IHurtableMult
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 10.0D).add(Attributes.MOVEMENT_SPEED, 0.15F);
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         if (this.getParentId() != null) {
             compound.putIntArray("ParentUUID", net.minecraft.core.UUIDUtil.uuidToIntArray(this.getParentId()));
@@ -79,7 +79,7 @@ public class EntityBoneSerpentPart extends LivingEntity implements IHurtableMult
         compound.putFloat("PartRadius", radius);
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         if (compound.contains("ParentUUID")) {
             this.setParentId(compound.getIntArray("ParentUUID").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null));

@@ -67,12 +67,12 @@ public class EntityFly extends Animal implements FlyingAnimal {
 
     protected void playStepSound(BlockPos pos, BlockState blockIn) {}
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("NoFlyDespawn", this.isNoDespawn());
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setNoDespawn(compound.getBooleanOr("NoFlyDespawn", false));
     }

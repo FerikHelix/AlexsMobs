@@ -153,12 +153,12 @@ public class EntityGazelle extends Animal implements IAnimatedEntity, IHerdPanic
         AnimationHandler.INSTANCE.updateAnimations(this);
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("GazelleRunning", this.isRunning());
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setRunning(compound.getBooleanOr("GazelleRunning", false));
     }

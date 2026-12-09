@@ -149,7 +149,7 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
     }
 
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("CrocodileSitting", this.isSitting());
         compound.putBoolean("Desert", this.isDesert());
@@ -161,7 +161,7 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
         compound.putBoolean("HasEgg", this.hasEgg());
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setOrderedToSit(compound.getBooleanOr("CrocodileSitting", false));
         this.setDesert(compound.getBooleanOr("Desert", false));

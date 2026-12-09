@@ -107,11 +107,11 @@ public class EntityTossedItem extends ThrowableItemProjectile {
         }
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         compound.putBoolean("Dart", this.isDart());
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         this.setDart(compound.getBooleanOr("Dart", false));
     }
 

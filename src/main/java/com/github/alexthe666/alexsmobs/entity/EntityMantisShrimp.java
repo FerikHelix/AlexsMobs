@@ -381,7 +381,7 @@ public class EntityMantisShrimp extends TamableAnimal implements ISemiAquatic, I
         return type;
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("MantisShrimpSitting", this.isSitting());
         compound.putInt("Command", this.getCommand());
@@ -389,7 +389,7 @@ public class EntityMantisShrimp extends TamableAnimal implements ISemiAquatic, I
         compound.putInt("Variant", this.getVariant());
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setOrderedToSit(compound.getBooleanOr("MantisShrimpSitting", false));
         this.setCommand(compound.getIntOr("Command", 0));

@@ -184,7 +184,7 @@ public class EntityCachalotWhale extends Animal {
         return super.mobInteract(player, hand);
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("Albino", this.isAlbino());
         compound.putBoolean("Beached", this.isBeached());
@@ -193,7 +193,7 @@ public class EntityCachalotWhale extends Animal {
         compound.putInt("DespawnDelay", this.despawnDelay);
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setAlbino(compound.getBooleanOr("Albino", false));
         this.setBeached(compound.getBooleanOr("Beached", false));

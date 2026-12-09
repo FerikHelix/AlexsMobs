@@ -316,13 +316,13 @@ public class EntityBananaSlug extends Animal {
         return slug;
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putInt("Variant", this.getVariant());
         compound.putInt("SlimeTime", this.timeUntilSlime);
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         if (compound.contains("SlimeTime")) {
             this.timeUntilSlime = compound.getIntOr("SlimeTime", 0);

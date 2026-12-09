@@ -223,7 +223,7 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
         this.targetSelector.addGoal(7, new ResetUniversalAngerTargetGoal<>(this, false));
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("Honeyed", this.isHoneyed());
         compound.putBoolean("Snowy", this.isSnowy());
@@ -235,7 +235,7 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
         compound.putInt("BearCommand", this.getCommand());
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setHoneyed(compound.getBooleanOr("Honeyed", false));
         this.setSnowy(compound.getBooleanOr("Snowy", false));

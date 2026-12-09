@@ -181,7 +181,7 @@ public class EntityMurmurHead extends Monster implements FlyingAnimal {
         }
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         if (compound.contains("BodyUUID")) {
             this.setBodyId(compound.getIntArray("BodyUUID").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null));
@@ -189,7 +189,7 @@ public class EntityMurmurHead extends Monster implements FlyingAnimal {
     }
 
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         if (this.getBodyId() != null) {
             compound.putIntArray("BodyUUID", net.minecraft.core.UUIDUtil.uuidToIntArray(this.getBodyId()));

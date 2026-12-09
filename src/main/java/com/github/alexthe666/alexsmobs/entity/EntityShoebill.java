@@ -221,7 +221,7 @@ public class EntityShoebill extends Animal implements IAnimatedEntity, ITargetsD
     }
 
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("Flying", this.isFlying());
         compound.putInt("FishingTimer", this.fishingCooldown);
@@ -230,7 +230,7 @@ public class EntityShoebill extends Animal implements IAnimatedEntity, ITargetsD
         compound.putInt("RevengeCooldownTimer", this.revengeCooldown);
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setFlying(compound.getBooleanOr("Flying", false));
         this.fishingCooldown = compound.getIntOr("FishingTimer", 0);

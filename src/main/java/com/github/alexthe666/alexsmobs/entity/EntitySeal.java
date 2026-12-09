@@ -352,7 +352,7 @@ public class EntitySeal extends Animal implements ISemiAquatic, IHerdPanic, ITar
         return super.finalizeSpawn(worldIn, difficultyIn, reason, data);
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("Arctic", this.isArctic());
         compound.putBoolean("Basking", this.isBasking());
@@ -365,7 +365,7 @@ public class EntitySeal extends Animal implements ISemiAquatic, IHerdPanic, ITar
         }
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setArctic(compound.getBooleanOr("Arctic", false));
         this.setBasking(compound.getBooleanOr("Basking", false));

@@ -149,7 +149,7 @@ public class EntitySoulVulture extends Monster implements FlyingAnimal {
         builder.define(SOUL_LEVEL, 0);
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("Flying", this.isFlying());
         if(this.getPerchPos() != null){
@@ -161,7 +161,7 @@ public class EntitySoulVulture extends Monster implements FlyingAnimal {
         compound.putInt("LandingCooldown", landingCooldown);
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setFlying(compound.getBooleanOr("Flying", false));
         this.setSoulLevel(compound.getIntOr("SoulLevel", 0));

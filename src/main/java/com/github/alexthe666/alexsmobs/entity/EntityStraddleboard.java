@@ -418,7 +418,7 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag compound) {
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         this.setDefaultColor(compound.getBooleanOr("IsDefColor", false));
         if (compound.contains("BoardStack")) {
             this.setItemStack(ItemStack.parseOptional(this.registryAccess(), compound.getCompoundOrEmpty("BoardStack")));
@@ -427,7 +427,7 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag compound) {
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         compound.putBoolean("IsDefColor", this.isDefaultColor());
         compound.putInt("Color", this.getColor());
         if (!this.getItemStack().isEmpty()) {

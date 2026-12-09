@@ -175,7 +175,7 @@ public class EntityMudskipper extends TamableAnimal implements IFollower, ISemiA
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 12.0D).add(Attributes.ATTACK_DAMAGE, 2.0D).add(Attributes.MOVEMENT_SPEED, 0.2F);
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("FromBucket", this.fromBucket());
         compound.putInt("DisplayCooldown", this.displayCooldown);
@@ -183,7 +183,7 @@ public class EntityMudskipper extends TamableAnimal implements IFollower, ISemiA
         compound.putBoolean("MudskipperSitting", this.isOrderedToSit());
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setFromBucket(compound.getBooleanOr("FromBucket", false));
         this.displayCooldown = compound.getIntOr("DisplayCooldown", 0);

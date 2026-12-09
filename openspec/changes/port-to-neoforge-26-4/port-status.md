@@ -285,3 +285,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Entity damage overrides moved to hurtServer(ServerLevel, DamageSource, float).- Structure/biome spawns use SpawnerData(type, IntProvider) plus the builder weight and UniformInt.- Single-argument ChunkPos construction uses ChunkPos.containing.- Compiler errors: **10,014**.
 
+
+## Update: sixth Alex's Mobs pass
+
+- Entity and block-entity save/load overrides now use ValueOutput/ValueInput.- Entity renderer registration goes through BuiltInClientRegistries.ENTITY_RENDERER with a helper in ClientProxy.- Compiler errors: **9,592** (from 10,014). Remaining method-reference errors are downstream of the renderer generic rewrite.
+

@@ -127,7 +127,7 @@ public class EntityGeladaMonkey extends Animal implements IAnimatedEntity, IHerd
         }));
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("Leader", this.isLeader());
         compound.putInt("GrassTime", this.getClearGrassTime());
@@ -135,7 +135,7 @@ public class EntityGeladaMonkey extends Animal implements IAnimatedEntity, IHerd
         compound.putBoolean("MonkeySitting", this.isSitting());
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setLeader(compound.getBooleanOr("Leader", false));
         this.setClearGrassTime(compound.getIntOr("GrassTime", 0));

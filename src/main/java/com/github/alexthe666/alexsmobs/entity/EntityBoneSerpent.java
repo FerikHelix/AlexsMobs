@@ -180,7 +180,7 @@ public class EntityBoneSerpent extends Monster {
         }
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         if (this.getChildId() != null) {
             compound.putIntArray("ChildUUID", net.minecraft.core.UUIDUtil.uuidToIntArray(this.getChildId()));
@@ -198,7 +198,7 @@ public class EntityBoneSerpent extends Monster {
         return source.is(DamageTypes.FALL) || source.is(DamageTypes.DROWN) || source.is(DamageTypes.IN_WALL)  || source.is(DamageTypes.LAVA) || source.is(DamageTypeTags.IS_FIRE) || super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source);
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         if (compound.contains("ChildUUID")) {
             this.setChildId(compound.getIntArray("ChildUUID").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null));

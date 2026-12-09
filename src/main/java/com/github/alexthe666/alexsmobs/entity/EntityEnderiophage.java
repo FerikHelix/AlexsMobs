@@ -492,7 +492,7 @@ public class EntityEnderiophage extends Animal implements Enemy, FlyingAnimal {
         }
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("Flying", this.isFlying());
         compound.putBoolean("MissingEye", this.isMissingEye());
@@ -500,7 +500,7 @@ public class EntityEnderiophage extends Animal implements Enemy, FlyingAnimal {
         compound.putInt("SlowDownTicks", slowDownTicks);
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setFlying(compound.getBooleanOr("Flying", false));
         this.setMissingEye(compound.getBooleanOr("MissingEye", false));

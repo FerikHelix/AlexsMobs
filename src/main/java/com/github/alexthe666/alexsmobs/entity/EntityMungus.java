@@ -417,7 +417,7 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
         builder.define(SACK_SWELL, 0);
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         BlockState blockstate = this.getMushroomState();
         if (blockstate != null) {
@@ -433,7 +433,7 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
         compound.putInt("EggTime", this.timeUntilNextEgg);
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         BlockState blockstate = null;
         if (compound.contains("MushroomState")) {

@@ -296,7 +296,7 @@ public class EntityDevilsHolePupfish extends WaterAnimal implements FlyingAnimal
         return getBabyAge() < 0;
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("FromBucket", this.fromBucket());
         compound.putBoolean("BreedNextChase", this.breedNextChase);
@@ -304,7 +304,7 @@ public class EntityDevilsHolePupfish extends WaterAnimal implements FlyingAnimal
         compound.putInt("BabyAge", this.getBabyAge());
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setFromBucket(compound.getBooleanOr("FromBucket", false));
         this.breedNextChase = compound.getBooleanOr("BreedNextChase", false);

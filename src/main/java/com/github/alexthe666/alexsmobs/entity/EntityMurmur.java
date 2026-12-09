@@ -173,7 +173,7 @@ public class EntityMurmur extends Monster implements ISemiAquatic {
         return 5;
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         if (compound.contains("HeadUUID")) {
             this.setHeadUUID(compound.getIntArray("HeadUUID").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null));
@@ -181,7 +181,7 @@ public class EntityMurmur extends Monster implements ISemiAquatic {
     }
 
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         if (this.getHeadUUID() != null) {
             compound.putIntArray("HeadUUID", net.minecraft.core.UUIDUtil.uuidToIntArray(this.getHeadUUID()));

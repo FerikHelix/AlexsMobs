@@ -154,7 +154,7 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
         return AMEntityRegistry.BISON.get().create(level(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setSnowy(compound.getBooleanOr("Snowy", false));
         this.setSheared(compound.getBooleanOr("Sheared", false));
@@ -163,7 +163,7 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
         this.feedingsSinceLastShear = compound.getIntOr("Feedings", 0);
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("Snowy", this.isSnowy());
         compound.putBoolean("Sheared", this.isSheared());

@@ -387,7 +387,7 @@ public class EntityRhinoceros extends Animal implements IAnimatedEntity {
         }
         return super.isAlliedTo(entityIn) || trusts(entityIn.getUUID());
     }
-    public void addAdditionalSaveData(CompoundTag tag) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput tag) {
         super.addAdditionalSaveData(tag);
         List<UUID> list = this.getTrustedUUIDs();
         ListTag listtag = new ListTag();
@@ -408,7 +408,7 @@ public class EntityRhinoceros extends Animal implements IAnimatedEntity {
         tag.putInt("InflictedCount", this.getInflictedCount());
     }
 
-    public void readAdditionalSaveData(CompoundTag tag) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput tag) {
         super.readAdditionalSaveData(tag);
         ListTag listtag = tag.getListOrEmpty("Trusted");
 

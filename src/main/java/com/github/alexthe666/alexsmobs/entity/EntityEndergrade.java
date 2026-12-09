@@ -80,13 +80,13 @@ public class EntityEndergrade extends Animal implements FlyingAnimal {
         return new DirectPathNavigator(this, worldIn);
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("Saddled", this.isSaddled());
         compound.putInt("BoostTime", this.entityData.get(BOOST_TIME));
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setSaddled(compound.getBooleanOr("Saddled", false));
         this.entityData.set(BOOST_TIME, compound.getIntOr("BoostTime", 0));

@@ -167,7 +167,7 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
         return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.entityData.set(MIMIC_ORDINAL, compound.getIntOr("MimicState", 0));
         this.setUpgraded(compound.getBooleanOr("Upgraded", false));
@@ -191,7 +191,7 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
         this.mimicreamFeedings = compound.getIntOr("MimicreamFeedings", 0);
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putInt("MimicState", this.getMimicState().ordinal());
         compound.putBoolean("Upgraded", this.isUpgraded());

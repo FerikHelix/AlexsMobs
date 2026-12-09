@@ -279,14 +279,14 @@ public class EntityRainFrog extends Animal implements ITargetsDroppedItems,IDanc
         return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setDisturbed(compound.getBooleanOr("Disturbed", false));
         this.setVariant(compound.getIntOr("Variant", 0));
         this.weatherCooldown = compound.getIntOr("WeatherCooldown", 0);
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("Disturbed", isDisturbed());
         compound.putInt("Variant", getVariant());

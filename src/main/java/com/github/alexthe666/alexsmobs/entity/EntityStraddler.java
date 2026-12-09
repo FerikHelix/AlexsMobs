@@ -218,12 +218,12 @@ public class EntityStraddler extends Monster implements IAnimatedEntity {
         return p_230285_1_.is(FluidTags.LAVA);
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putInt("StradpoleCount", getStradpoleCount());
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setStradpoleCount(compound.getIntOr("StradpoleCount", 0));
     }

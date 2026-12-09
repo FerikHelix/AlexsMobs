@@ -159,7 +159,7 @@ public class EntityMoose extends Animal implements IAnimatedEntity {
         builder.define(JOSTLER_UUID, Optional.empty());
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setSnowy(compound.getBooleanOr("Snowy", false));
         if (compound.contains("AntlerTime")) {
@@ -171,7 +171,7 @@ public class EntityMoose extends Animal implements IAnimatedEntity {
 
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("Snowy", this.isSnowy());
         compound.putBoolean("SnowPerm", this.permSnow);

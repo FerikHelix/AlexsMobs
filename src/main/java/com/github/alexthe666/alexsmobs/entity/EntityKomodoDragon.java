@@ -177,7 +177,7 @@ public class EntityKomodoDragon extends TamableAnimal implements ITargetsDropped
         return AMSoundRegistry.KOMODO_DRAGON_HURT.get();
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         if (compound.contains("SpitTime")) {
             this.timeUntilSpit = compound.getIntOr("SpitTime", 0);
@@ -187,7 +187,7 @@ public class EntityKomodoDragon extends TamableAnimal implements ITargetsDropped
         this.setSaddled(compound.getBooleanOr("Saddle", false));
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putInt("SpitTime", this.timeUntilSpit);
         compound.putInt("KomodoCommand", this.getCommand());

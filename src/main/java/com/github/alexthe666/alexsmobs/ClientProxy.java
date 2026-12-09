@@ -119,128 +119,128 @@ public class ClientProxy extends CommonProxy {
         ItemBlockRenderTypes.setRenderLayer(Fluids.LAVA, RenderType.translucent());
         initializedRainbowBuffers = true;
         ItemRenderer itemRendererIn = Minecraft.getInstance().getItemRenderer();
-        EntityRenderers.register(AMEntityRegistry.GRIZZLY_BEAR.get(), RenderGrizzlyBear::new);
-        EntityRenderers.register(AMEntityRegistry.ROADRUNNER.get(), RenderRoadrunner::new);
-        EntityRenderers.register(AMEntityRegistry.BONE_SERPENT.get(), RenderBoneSerpent::new);
-        EntityRenderers.register(AMEntityRegistry.BONE_SERPENT_PART.get(), RenderBoneSerpentPart::new);
-        EntityRenderers.register(AMEntityRegistry.GAZELLE.get(), RenderGazelle::new);
-        EntityRenderers.register(AMEntityRegistry.CROCODILE.get(), RenderCrocodile::new);
-        EntityRenderers.register(AMEntityRegistry.FLY.get(), RenderFly::new);
-        EntityRenderers.register(AMEntityRegistry.HUMMINGBIRD.get(), RenderHummingbird::new);
-        EntityRenderers.register(AMEntityRegistry.ORCA.get(), RenderOrca::new);
-        EntityRenderers.register(AMEntityRegistry.SUNBIRD.get(), RenderSunbird::new);
-        EntityRenderers.register(AMEntityRegistry.GORILLA.get(), RenderGorilla::new);
-        EntityRenderers.register(AMEntityRegistry.CRIMSON_MOSQUITO.get(), RenderCrimsonMosquito::new);
-        EntityRenderers.register(AMEntityRegistry.MOSQUITO_SPIT.get(), RenderMosquitoSpit::new);
-        EntityRenderers.register(AMEntityRegistry.RATTLESNAKE.get(), RenderRattlesnake::new);
-        EntityRenderers.register(AMEntityRegistry.ENDERGRADE.get(), RenderEndergrade::new);
-        EntityRenderers.register(AMEntityRegistry.HAMMERHEAD_SHARK.get(), RenderHammerheadShark::new);
-        EntityRenderers.register(AMEntityRegistry.SHARK_TOOTH_ARROW.get(), RenderSharkToothArrow::new);
-        EntityRenderers.register(AMEntityRegistry.LOBSTER.get(), RenderLobster::new);
-        EntityRenderers.register(AMEntityRegistry.KOMODO_DRAGON.get(), RenderKomodoDragon::new);
-        EntityRenderers.register(AMEntityRegistry.CAPUCHIN_MONKEY.get(), RenderCapuchinMonkey::new);
-        EntityRenderers.register(AMEntityRegistry.TOSSED_ITEM.get(), RenderTossedItem::new);
-        EntityRenderers.register(AMEntityRegistry.CENTIPEDE_HEAD.get(), RenderCentipedeHead::new);
-        EntityRenderers.register(AMEntityRegistry.CENTIPEDE_BODY.get(), RenderCentipedeBody::new);
-        EntityRenderers.register(AMEntityRegistry.CENTIPEDE_TAIL.get(), RenderCentipedeTail::new);
-        EntityRenderers.register(AMEntityRegistry.WARPED_TOAD.get(), RenderWarpedToad::new);
-        EntityRenderers.register(AMEntityRegistry.MOOSE.get(), RenderMoose::new);
-        EntityRenderers.register(AMEntityRegistry.MIMICUBE.get(), RenderMimicube::new);
-        EntityRenderers.register(AMEntityRegistry.RACCOON.get(), RenderRaccoon::new);
-        EntityRenderers.register(AMEntityRegistry.BLOBFISH.get(), RenderBlobfish::new);
-        EntityRenderers.register(AMEntityRegistry.SEAL.get(), RenderSeal::new);
-        EntityRenderers.register(AMEntityRegistry.COCKROACH.get(), RenderCockroach::new);
-        EntityRenderers.register(AMEntityRegistry.COCKROACH_EGG.get(), (render) -> {
+        registerRenderer(AMEntityRegistry.GRIZZLY_BEAR.get(), RenderGrizzlyBear::new);
+        registerRenderer(AMEntityRegistry.ROADRUNNER.get(), RenderRoadrunner::new);
+        registerRenderer(AMEntityRegistry.BONE_SERPENT.get(), RenderBoneSerpent::new);
+        registerRenderer(AMEntityRegistry.BONE_SERPENT_PART.get(), RenderBoneSerpentPart::new);
+        registerRenderer(AMEntityRegistry.GAZELLE.get(), RenderGazelle::new);
+        registerRenderer(AMEntityRegistry.CROCODILE.get(), RenderCrocodile::new);
+        registerRenderer(AMEntityRegistry.FLY.get(), RenderFly::new);
+        registerRenderer(AMEntityRegistry.HUMMINGBIRD.get(), RenderHummingbird::new);
+        registerRenderer(AMEntityRegistry.ORCA.get(), RenderOrca::new);
+        registerRenderer(AMEntityRegistry.SUNBIRD.get(), RenderSunbird::new);
+        registerRenderer(AMEntityRegistry.GORILLA.get(), RenderGorilla::new);
+        registerRenderer(AMEntityRegistry.CRIMSON_MOSQUITO.get(), RenderCrimsonMosquito::new);
+        registerRenderer(AMEntityRegistry.MOSQUITO_SPIT.get(), RenderMosquitoSpit::new);
+        registerRenderer(AMEntityRegistry.RATTLESNAKE.get(), RenderRattlesnake::new);
+        registerRenderer(AMEntityRegistry.ENDERGRADE.get(), RenderEndergrade::new);
+        registerRenderer(AMEntityRegistry.HAMMERHEAD_SHARK.get(), RenderHammerheadShark::new);
+        registerRenderer(AMEntityRegistry.SHARK_TOOTH_ARROW.get(), RenderSharkToothArrow::new);
+        registerRenderer(AMEntityRegistry.LOBSTER.get(), RenderLobster::new);
+        registerRenderer(AMEntityRegistry.KOMODO_DRAGON.get(), RenderKomodoDragon::new);
+        registerRenderer(AMEntityRegistry.CAPUCHIN_MONKEY.get(), RenderCapuchinMonkey::new);
+        registerRenderer(AMEntityRegistry.TOSSED_ITEM.get(), RenderTossedItem::new);
+        registerRenderer(AMEntityRegistry.CENTIPEDE_HEAD.get(), RenderCentipedeHead::new);
+        registerRenderer(AMEntityRegistry.CENTIPEDE_BODY.get(), RenderCentipedeBody::new);
+        registerRenderer(AMEntityRegistry.CENTIPEDE_TAIL.get(), RenderCentipedeTail::new);
+        registerRenderer(AMEntityRegistry.WARPED_TOAD.get(), RenderWarpedToad::new);
+        registerRenderer(AMEntityRegistry.MOOSE.get(), RenderMoose::new);
+        registerRenderer(AMEntityRegistry.MIMICUBE.get(), RenderMimicube::new);
+        registerRenderer(AMEntityRegistry.RACCOON.get(), RenderRaccoon::new);
+        registerRenderer(AMEntityRegistry.BLOBFISH.get(), RenderBlobfish::new);
+        registerRenderer(AMEntityRegistry.SEAL.get(), RenderSeal::new);
+        registerRenderer(AMEntityRegistry.COCKROACH.get(), RenderCockroach::new);
+        registerRenderer(AMEntityRegistry.COCKROACH_EGG.get(), (render) -> {
             return new ThrownItemRenderer<>(render, 0.75F, true);
         });
-        EntityRenderers.register(AMEntityRegistry.SHOEBILL.get(), RenderShoebill::new);
-        EntityRenderers.register(AMEntityRegistry.ELEPHANT.get(), RenderElephant::new);
-        EntityRenderers.register(AMEntityRegistry.SOUL_VULTURE.get(), RenderSoulVulture::new);
-        EntityRenderers.register(AMEntityRegistry.SNOW_LEOPARD.get(), RenderSnowLeopard::new);
-        EntityRenderers.register(AMEntityRegistry.SPECTRE.get(), RenderSpectre::new);
-        EntityRenderers.register(AMEntityRegistry.CROW.get(), RenderCrow::new);
-        EntityRenderers.register(AMEntityRegistry.ALLIGATOR_SNAPPING_TURTLE.get(), RenderAlligatorSnappingTurtle::new);
-        EntityRenderers.register(AMEntityRegistry.MUNGUS.get(), RenderMungus::new);
-        EntityRenderers.register(AMEntityRegistry.MANTIS_SHRIMP.get(), RenderMantisShrimp::new);
-        EntityRenderers.register(AMEntityRegistry.GUSTER.get(), RenderGuster::new);
-        EntityRenderers.register(AMEntityRegistry.SAND_SHOT.get(), RenderSandShot::new);
-        EntityRenderers.register(AMEntityRegistry.GUST.get(), RenderGust::new);
-        EntityRenderers.register(AMEntityRegistry.WARPED_MOSCO.get(), RenderWarpedMosco::new);
-        EntityRenderers.register(AMEntityRegistry.HEMOLYMPH.get(), RenderHemolymph::new);
-        EntityRenderers.register(AMEntityRegistry.STRADDLER.get(), RenderStraddler::new);
-        EntityRenderers.register(AMEntityRegistry.STRADPOLE.get(), RenderStradpole::new);
-        EntityRenderers.register(AMEntityRegistry.STRADDLEBOARD.get(), RenderStraddleboard::new);
-        EntityRenderers.register(AMEntityRegistry.EMU.get(), RenderEmu::new);
-        EntityRenderers.register(AMEntityRegistry.EMU_EGG.get(), (render) -> {
+        registerRenderer(AMEntityRegistry.SHOEBILL.get(), RenderShoebill::new);
+        registerRenderer(AMEntityRegistry.ELEPHANT.get(), RenderElephant::new);
+        registerRenderer(AMEntityRegistry.SOUL_VULTURE.get(), RenderSoulVulture::new);
+        registerRenderer(AMEntityRegistry.SNOW_LEOPARD.get(), RenderSnowLeopard::new);
+        registerRenderer(AMEntityRegistry.SPECTRE.get(), RenderSpectre::new);
+        registerRenderer(AMEntityRegistry.CROW.get(), RenderCrow::new);
+        registerRenderer(AMEntityRegistry.ALLIGATOR_SNAPPING_TURTLE.get(), RenderAlligatorSnappingTurtle::new);
+        registerRenderer(AMEntityRegistry.MUNGUS.get(), RenderMungus::new);
+        registerRenderer(AMEntityRegistry.MANTIS_SHRIMP.get(), RenderMantisShrimp::new);
+        registerRenderer(AMEntityRegistry.GUSTER.get(), RenderGuster::new);
+        registerRenderer(AMEntityRegistry.SAND_SHOT.get(), RenderSandShot::new);
+        registerRenderer(AMEntityRegistry.GUST.get(), RenderGust::new);
+        registerRenderer(AMEntityRegistry.WARPED_MOSCO.get(), RenderWarpedMosco::new);
+        registerRenderer(AMEntityRegistry.HEMOLYMPH.get(), RenderHemolymph::new);
+        registerRenderer(AMEntityRegistry.STRADDLER.get(), RenderStraddler::new);
+        registerRenderer(AMEntityRegistry.STRADPOLE.get(), RenderStradpole::new);
+        registerRenderer(AMEntityRegistry.STRADDLEBOARD.get(), RenderStraddleboard::new);
+        registerRenderer(AMEntityRegistry.EMU.get(), RenderEmu::new);
+        registerRenderer(AMEntityRegistry.EMU_EGG.get(), (render) -> {
             return new ThrownItemRenderer<>(render, 0.75F, true);
         });
-        EntityRenderers.register(AMEntityRegistry.PLATYPUS.get(), RenderPlatypus::new);
-        EntityRenderers.register(AMEntityRegistry.DROPBEAR.get(), RenderDropBear::new);
-        EntityRenderers.register(AMEntityRegistry.TASMANIAN_DEVIL.get(), RenderTasmanianDevil::new);
-        EntityRenderers.register(AMEntityRegistry.KANGAROO.get(), RenderKangaroo::new);
-        EntityRenderers.register(AMEntityRegistry.CACHALOT_WHALE.get(), RenderCachalotWhale::new);
-        EntityRenderers.register(AMEntityRegistry.CACHALOT_ECHO.get(), RenderCachalotEcho::new);
-        EntityRenderers.register(AMEntityRegistry.LEAFCUTTER_ANT.get(), RenderLeafcutterAnt::new);
-        EntityRenderers.register(AMEntityRegistry.ENDERIOPHAGE.get(), RenderEnderiophage::new);
-        EntityRenderers.register(AMEntityRegistry.ENDERIOPHAGE_ROCKET.get(), (render) -> {
+        registerRenderer(AMEntityRegistry.PLATYPUS.get(), RenderPlatypus::new);
+        registerRenderer(AMEntityRegistry.DROPBEAR.get(), RenderDropBear::new);
+        registerRenderer(AMEntityRegistry.TASMANIAN_DEVIL.get(), RenderTasmanianDevil::new);
+        registerRenderer(AMEntityRegistry.KANGAROO.get(), RenderKangaroo::new);
+        registerRenderer(AMEntityRegistry.CACHALOT_WHALE.get(), RenderCachalotWhale::new);
+        registerRenderer(AMEntityRegistry.CACHALOT_ECHO.get(), RenderCachalotEcho::new);
+        registerRenderer(AMEntityRegistry.LEAFCUTTER_ANT.get(), RenderLeafcutterAnt::new);
+        registerRenderer(AMEntityRegistry.ENDERIOPHAGE.get(), RenderEnderiophage::new);
+        registerRenderer(AMEntityRegistry.ENDERIOPHAGE_ROCKET.get(), (render) -> {
             return new ThrownItemRenderer<>(render, 0.75F, true);
         });
-        EntityRenderers.register(AMEntityRegistry.BALD_EAGLE.get(), RenderBaldEagle::new);
-        EntityRenderers.register(AMEntityRegistry.TIGER.get(), RenderTiger::new);
-        EntityRenderers.register(AMEntityRegistry.TARANTULA_HAWK.get(), RenderTarantulaHawk::new);
-        EntityRenderers.register(AMEntityRegistry.VOID_WORM.get(), RenderVoidWormHead::new);
-        EntityRenderers.register(AMEntityRegistry.VOID_WORM_PART.get(), RenderVoidWormBody::new);
-        EntityRenderers.register(AMEntityRegistry.VOID_WORM_SHOT.get(), RenderVoidWormShot::new);
-        EntityRenderers.register(AMEntityRegistry.VOID_PORTAL.get(), RenderVoidPortal::new);
-        EntityRenderers.register(AMEntityRegistry.FRILLED_SHARK.get(), RenderFrilledShark::new);
-        EntityRenderers.register(AMEntityRegistry.MIMIC_OCTOPUS.get(), RenderMimicOctopus::new);
-        EntityRenderers.register(AMEntityRegistry.SEAGULL.get(), RenderSeagull::new);
-        EntityRenderers.register(AMEntityRegistry.FROSTSTALKER.get(), RenderFroststalker::new);
-        EntityRenderers.register(AMEntityRegistry.ICE_SHARD.get(), RenderIceShard::new);
-        EntityRenderers.register(AMEntityRegistry.TUSKLIN.get(), RenderTusklin::new);
-        EntityRenderers.register(AMEntityRegistry.LAVIATHAN.get(), RenderLaviathan::new);
-        EntityRenderers.register(AMEntityRegistry.COSMAW.get(), RenderCosmaw::new);
-        EntityRenderers.register(AMEntityRegistry.TOUCAN.get(), RenderToucan::new);
-        EntityRenderers.register(AMEntityRegistry.MANED_WOLF.get(), RenderManedWolf::new);
-        EntityRenderers.register(AMEntityRegistry.ANACONDA.get(), RenderAnaconda::new);
-        EntityRenderers.register(AMEntityRegistry.ANACONDA_PART.get(), RenderAnacondaPart::new);
-        EntityRenderers.register(AMEntityRegistry.VINE_LASSO.get(), RenderVineLasso::new);
-        EntityRenderers.register(AMEntityRegistry.ANTEATER.get(), RenderAnteater::new);
-        EntityRenderers.register(AMEntityRegistry.ROCKY_ROLLER.get(), RenderRockyRoller::new);
-        EntityRenderers.register(AMEntityRegistry.FLUTTER.get(), RenderFlutter::new);
-        EntityRenderers.register(AMEntityRegistry.POLLEN_BALL.get(), RenderPollenBall::new);
-        EntityRenderers.register(AMEntityRegistry.GELADA_MONKEY.get(), RenderGeladaMonkey::new);
-        EntityRenderers.register(AMEntityRegistry.JERBOA.get(), RenderJerboa::new);
-        EntityRenderers.register(AMEntityRegistry.TERRAPIN.get(), RenderTerrapin::new);
-        EntityRenderers.register(AMEntityRegistry.COMB_JELLY.get(), RenderCombJelly::new);
-        EntityRenderers.register(AMEntityRegistry.COSMIC_COD.get(), RenderCosmicCod::new);
-        EntityRenderers.register(AMEntityRegistry.BUNFUNGUS.get(), RenderBunfungus::new);
-        EntityRenderers.register(AMEntityRegistry.BISON.get(), RenderBison::new);
-        EntityRenderers.register(AMEntityRegistry.GIANT_SQUID.get(), RenderGiantSquid::new);
-        EntityRenderers.register(AMEntityRegistry.SQUID_GRAPPLE.get(), RenderSquidGrapple::new);
-        EntityRenderers.register(AMEntityRegistry.SEA_BEAR.get(), RenderSeaBear::new);
-        EntityRenderers.register(AMEntityRegistry.DEVILS_HOLE_PUPFISH.get(), RenderDevilsHolePupfish::new);
-        EntityRenderers.register(AMEntityRegistry.CATFISH.get(), RenderCatfish::new);
-        EntityRenderers.register(AMEntityRegistry.FLYING_FISH.get(), RenderFlyingFish::new);
-        EntityRenderers.register(AMEntityRegistry.SKELEWAG.get(), RenderSkelewag::new);
-        EntityRenderers.register(AMEntityRegistry.RAIN_FROG.get(), RenderRainFrog::new);
-        EntityRenderers.register(AMEntityRegistry.POTOO.get(), RenderPotoo::new);
-        EntityRenderers.register(AMEntityRegistry.MUDSKIPPER.get(), RenderMudskipper::new);
-        EntityRenderers.register(AMEntityRegistry.MUD_BALL.get(), RenderMudBall::new);
-        EntityRenderers.register(AMEntityRegistry.RHINOCEROS.get(), RenderRhinoceros::new);
-        EntityRenderers.register(AMEntityRegistry.SUGAR_GLIDER.get(), RenderSugarGlider::new);
-        EntityRenderers.register(AMEntityRegistry.FARSEER.get(), RenderFarseer::new);
-        EntityRenderers.register(AMEntityRegistry.SKREECHER.get(), RenderSkreecher::new);
-        EntityRenderers.register(AMEntityRegistry.UNDERMINER.get(), RenderUnderminer::new);
-        EntityRenderers.register(AMEntityRegistry.MURMUR.get(), RenderMurmurBody::new);
-        EntityRenderers.register(AMEntityRegistry.MURMUR_HEAD.get(), RenderMurmurHead::new);
-        EntityRenderers.register(AMEntityRegistry.TENDON_SEGMENT.get(), RenderTendonSegment::new);
-        EntityRenderers.register(AMEntityRegistry.SKUNK.get(), RenderSkunk::new);
-        EntityRenderers.register(AMEntityRegistry.FART.get(), RenderFart::new);
-        EntityRenderers.register(AMEntityRegistry.BANANA_SLUG.get(), RenderBananaSlug::new);
-        EntityRenderers.register(AMEntityRegistry.BLUE_JAY.get(), RenderBlueJay::new);
-        EntityRenderers.register(AMEntityRegistry.CAIMAN.get(), RenderCaiman::new);
-        EntityRenderers.register(AMEntityRegistry.TRIOPS.get(), RenderTriops::new);
+        registerRenderer(AMEntityRegistry.BALD_EAGLE.get(), RenderBaldEagle::new);
+        registerRenderer(AMEntityRegistry.TIGER.get(), RenderTiger::new);
+        registerRenderer(AMEntityRegistry.TARANTULA_HAWK.get(), RenderTarantulaHawk::new);
+        registerRenderer(AMEntityRegistry.VOID_WORM.get(), RenderVoidWormHead::new);
+        registerRenderer(AMEntityRegistry.VOID_WORM_PART.get(), RenderVoidWormBody::new);
+        registerRenderer(AMEntityRegistry.VOID_WORM_SHOT.get(), RenderVoidWormShot::new);
+        registerRenderer(AMEntityRegistry.VOID_PORTAL.get(), RenderVoidPortal::new);
+        registerRenderer(AMEntityRegistry.FRILLED_SHARK.get(), RenderFrilledShark::new);
+        registerRenderer(AMEntityRegistry.MIMIC_OCTOPUS.get(), RenderMimicOctopus::new);
+        registerRenderer(AMEntityRegistry.SEAGULL.get(), RenderSeagull::new);
+        registerRenderer(AMEntityRegistry.FROSTSTALKER.get(), RenderFroststalker::new);
+        registerRenderer(AMEntityRegistry.ICE_SHARD.get(), RenderIceShard::new);
+        registerRenderer(AMEntityRegistry.TUSKLIN.get(), RenderTusklin::new);
+        registerRenderer(AMEntityRegistry.LAVIATHAN.get(), RenderLaviathan::new);
+        registerRenderer(AMEntityRegistry.COSMAW.get(), RenderCosmaw::new);
+        registerRenderer(AMEntityRegistry.TOUCAN.get(), RenderToucan::new);
+        registerRenderer(AMEntityRegistry.MANED_WOLF.get(), RenderManedWolf::new);
+        registerRenderer(AMEntityRegistry.ANACONDA.get(), RenderAnaconda::new);
+        registerRenderer(AMEntityRegistry.ANACONDA_PART.get(), RenderAnacondaPart::new);
+        registerRenderer(AMEntityRegistry.VINE_LASSO.get(), RenderVineLasso::new);
+        registerRenderer(AMEntityRegistry.ANTEATER.get(), RenderAnteater::new);
+        registerRenderer(AMEntityRegistry.ROCKY_ROLLER.get(), RenderRockyRoller::new);
+        registerRenderer(AMEntityRegistry.FLUTTER.get(), RenderFlutter::new);
+        registerRenderer(AMEntityRegistry.POLLEN_BALL.get(), RenderPollenBall::new);
+        registerRenderer(AMEntityRegistry.GELADA_MONKEY.get(), RenderGeladaMonkey::new);
+        registerRenderer(AMEntityRegistry.JERBOA.get(), RenderJerboa::new);
+        registerRenderer(AMEntityRegistry.TERRAPIN.get(), RenderTerrapin::new);
+        registerRenderer(AMEntityRegistry.COMB_JELLY.get(), RenderCombJelly::new);
+        registerRenderer(AMEntityRegistry.COSMIC_COD.get(), RenderCosmicCod::new);
+        registerRenderer(AMEntityRegistry.BUNFUNGUS.get(), RenderBunfungus::new);
+        registerRenderer(AMEntityRegistry.BISON.get(), RenderBison::new);
+        registerRenderer(AMEntityRegistry.GIANT_SQUID.get(), RenderGiantSquid::new);
+        registerRenderer(AMEntityRegistry.SQUID_GRAPPLE.get(), RenderSquidGrapple::new);
+        registerRenderer(AMEntityRegistry.SEA_BEAR.get(), RenderSeaBear::new);
+        registerRenderer(AMEntityRegistry.DEVILS_HOLE_PUPFISH.get(), RenderDevilsHolePupfish::new);
+        registerRenderer(AMEntityRegistry.CATFISH.get(), RenderCatfish::new);
+        registerRenderer(AMEntityRegistry.FLYING_FISH.get(), RenderFlyingFish::new);
+        registerRenderer(AMEntityRegistry.SKELEWAG.get(), RenderSkelewag::new);
+        registerRenderer(AMEntityRegistry.RAIN_FROG.get(), RenderRainFrog::new);
+        registerRenderer(AMEntityRegistry.POTOO.get(), RenderPotoo::new);
+        registerRenderer(AMEntityRegistry.MUDSKIPPER.get(), RenderMudskipper::new);
+        registerRenderer(AMEntityRegistry.MUD_BALL.get(), RenderMudBall::new);
+        registerRenderer(AMEntityRegistry.RHINOCEROS.get(), RenderRhinoceros::new);
+        registerRenderer(AMEntityRegistry.SUGAR_GLIDER.get(), RenderSugarGlider::new);
+        registerRenderer(AMEntityRegistry.FARSEER.get(), RenderFarseer::new);
+        registerRenderer(AMEntityRegistry.SKREECHER.get(), RenderSkreecher::new);
+        registerRenderer(AMEntityRegistry.UNDERMINER.get(), RenderUnderminer::new);
+        registerRenderer(AMEntityRegistry.MURMUR.get(), RenderMurmurBody::new);
+        registerRenderer(AMEntityRegistry.MURMUR_HEAD.get(), RenderMurmurHead::new);
+        registerRenderer(AMEntityRegistry.TENDON_SEGMENT.get(), RenderTendonSegment::new);
+        registerRenderer(AMEntityRegistry.SKUNK.get(), RenderSkunk::new);
+        registerRenderer(AMEntityRegistry.FART.get(), RenderFart::new);
+        registerRenderer(AMEntityRegistry.BANANA_SLUG.get(), RenderBananaSlug::new);
+        registerRenderer(AMEntityRegistry.BLUE_JAY.get(), RenderBlueJay::new);
+        registerRenderer(AMEntityRegistry.CAIMAN.get(), RenderCaiman::new);
+        registerRenderer(AMEntityRegistry.TRIOPS.get(), RenderTriops::new);
         try {
             ItemProperties.register(AMItemRegistry.BLOOD_SPRAYER.get(), Identifier.withDefaultNamespace("empty"),
                     (stack, p_239428_1_, p_239428_2_, j) -> {
@@ -291,15 +291,15 @@ public class ClientProxy extends CommonProxy {
         } catch (Exception e) {
             AlexsMobs.LOGGER.warn("Could not load item models for weapons");
         }
-        BlockEntityRenderers.register(AMTileEntityRegistry.CAPSID.get(), RenderCapsid::new);
-        BlockEntityRenderers.register(AMTileEntityRegistry.VOID_WORM_BEAK.get(), RenderVoidWormBeak::new);
-        BlockEntityRenderers.register(AMTileEntityRegistry.TRANSMUTATION_TABLE.get(), RenderTransmutationTable::new);
+        BlockregisterRenderer(AMTileEntityRegistry.CAPSID.get(), RenderCapsid::new);
+        BlockregisterRenderer(AMTileEntityRegistry.VOID_WORM_BEAK.get(), RenderVoidWormBeak::new);
+        BlockregisterRenderer(AMTileEntityRegistry.TRANSMUTATION_TABLE.get(), RenderTransmutationTable::new);
         // End Pirate TileEntity renderers
-        BlockEntityRenderers.register(AMTileEntityRegistry.END_PIRATE_DOOR.get(), RenderEndPirateDoor::new);
-        BlockEntityRenderers.register(AMTileEntityRegistry.END_PIRATE_ANCHOR.get(), RenderEndPirateAnchor::new);
-        BlockEntityRenderers.register(AMTileEntityRegistry.END_PIRATE_ANCHOR_WINCH.get(), RenderEndPirateAnchorWinch::new);
-        BlockEntityRenderers.register(AMTileEntityRegistry.END_PIRATE_SHIP_WHEEL.get(), RenderEndPirateShipWheel::new);
-        BlockEntityRenderers.register(AMTileEntityRegistry.END_PIRATE_FLAG.get(), RenderEndPirateFlag::new);
+        BlockregisterRenderer(AMTileEntityRegistry.END_PIRATE_DOOR.get(), RenderEndPirateDoor::new);
+        BlockregisterRenderer(AMTileEntityRegistry.END_PIRATE_ANCHOR.get(), RenderEndPirateAnchor::new);
+        BlockregisterRenderer(AMTileEntityRegistry.END_PIRATE_ANCHOR_WINCH.get(), RenderEndPirateAnchorWinch::new);
+        BlockregisterRenderer(AMTileEntityRegistry.END_PIRATE_SHIP_WHEEL.get(), RenderEndPirateShipWheel::new);
+        BlockregisterRenderer(AMTileEntityRegistry.END_PIRATE_FLAG.get(), RenderEndPirateFlag::new);
         // MenuScreens.register handled via RegisterMenuScreensEvent
     }
 
@@ -519,4 +519,12 @@ public class ClientProxy extends CommonProxy {
         return singingBlueJayId;
     }
 
+
+    private static void registerRenderer(net.minecraft.world.entity.EntityType<?> type, net.minecraft.client.renderer.entity.EntityRendererProvider provider) {
+        net.minecraft.core.Registry.register(
+            net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER,
+            net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type),
+            provider
+        );
+    }
 }

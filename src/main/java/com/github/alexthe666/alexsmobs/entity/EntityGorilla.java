@@ -294,7 +294,7 @@ public class EntityGorilla extends TamableAnimal implements IAnimatedEntity, ITa
         this.entityData.set(EATING, eating);
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("Silverback", this.isSilverback());
         compound.putBoolean("Standing", this.isStanding());
@@ -302,7 +302,7 @@ public class EntityGorilla extends TamableAnimal implements IAnimatedEntity, ITa
         compound.putBoolean("ForcedToSit", this.forcedSit);
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setSilverback(compound.getBooleanOr("Silverback", false));
         this.setStanding(compound.getBooleanOr("Standing", false));

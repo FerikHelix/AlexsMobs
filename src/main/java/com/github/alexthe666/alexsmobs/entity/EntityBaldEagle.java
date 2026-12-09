@@ -215,7 +215,7 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
         }
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("BirdSitting", this.isSitting());
         compound.putBoolean("Launched", this.isLaunched());
@@ -224,7 +224,7 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
         compound.putInt("LaunchTime", this.launchTime);
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setOrderedToSit(compound.getBooleanOr("BirdSitting", false));
         this.setLaunched(compound.getBooleanOr("Launched", false));

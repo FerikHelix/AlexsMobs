@@ -275,7 +275,7 @@ public class EntityTusklin extends Animal implements IAnimatedEntity {
         builder.define(SHOE_STACK, ItemStack.EMPTY);
     }
 
-    public void addAdditionalSaveData(CompoundTag p_31808_) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p_31808_) {
         super.addAdditionalSaveData(p_31808_);
         if (!this.getShoeStack().isEmpty()) {
             p_31808_.put("ShoeItem", this.getShoeStack().save(this.registryAccess()));
@@ -285,7 +285,7 @@ public class EntityTusklin extends Animal implements IAnimatedEntity {
         p_31808_.putBoolean("Saddle", this.isSaddled());
     }
 
-    public void readAdditionalSaveData(CompoundTag p_31795_) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p_31795_) {
         super.readAdditionalSaveData(p_31795_);
         this.setSaddled(p_31795_.getBooleanOr("Saddle", false));
         this.setPassiveTicks(p_31795_.getIntOr("PassiveTicks", 0));

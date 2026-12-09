@@ -411,7 +411,7 @@ public class EntityCaiman extends TamableAnimal implements ISemiAquatic,IFollowe
         }
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("HasEgg", this.hasEgg());
         compound.putBoolean("Bellowing", this.isBellowing());
@@ -420,7 +420,7 @@ public class EntityCaiman extends TamableAnimal implements ISemiAquatic,IFollowe
         compound.putInt("BellowCooldown", this.bellowCooldown);
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setHasEgg(compound.getBooleanOr("HasEgg", false));
         this.setBellowing(compound.getBooleanOr("Bellowing", false));

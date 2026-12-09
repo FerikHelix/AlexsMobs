@@ -372,8 +372,8 @@ public class TileEntityLeafcutterAnthill extends BlockEntity {
     }
 
     @Override
-    public void loadAdditional(CompoundTag nbt, HolderLookup.Provider provider) {
-        super.loadAdditional(nbt, provider);
+    public void loadAdditional(net.minecraft.world.level.storage.ValueInput nbt) {
+        super.loadAdditional(nbt);
         this.ants.clear();
         this.leafFeedings = nbt.getIntOr("LeafFeedings", 0);
         ListTag listnbt = nbt.getListOrEmpty("Ants");
@@ -407,8 +407,8 @@ public class TileEntityLeafcutterAnthill extends BlockEntity {
     }
 
     @Override
-    public void saveAdditional(CompoundTag compound, HolderLookup.Provider provider) {
-        super.saveAdditional(compound, provider);
+    public void saveAdditional(net.minecraft.world.level.storage.ValueOutput compound) {
+        super.saveAdditional(compound);
         compound.put("Ants", this.getAnts());
         compound.putInt("LeafFeedings", leafFeedings);
     }

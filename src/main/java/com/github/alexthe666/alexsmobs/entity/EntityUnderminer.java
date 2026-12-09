@@ -129,7 +129,7 @@ public class EntityUnderminer extends PathfinderMob {
         builder.define(VARIANT, 0);
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("Dwarf", this.isDwarf());
         compound.putBoolean("Hiding", this.isHiding());
@@ -141,7 +141,7 @@ public class EntityUnderminer extends PathfinderMob {
         }
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setDwarf(compound.getBooleanOr("Dwarf", false));
         this.setHiding(compound.getBooleanOr("Hiding", false));

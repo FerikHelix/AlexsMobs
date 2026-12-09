@@ -148,7 +148,7 @@ public class EntityGust extends Entity {
         builder.define(Z_DIR, 0F);
     }
 
-    protected void addAdditionalSaveData(CompoundTag compound) {
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         compound.putBoolean("VerticalTornado", getVertical());
         compound.putFloat("GustDirX", this.entityData.get(X_DIR));
         compound.putFloat("GustDirY", this.entityData.get(Y_DIR));
@@ -158,7 +158,7 @@ public class EntityGust extends Entity {
     /**
      * (abstract) Protected helper method to read subclass entity data from NBT.
      */
-    protected void readAdditionalSaveData(CompoundTag compound) {
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         this.entityData.set(X_DIR, compound.getFloatOr("GustDirX", 0F));
         this.entityData.set(Y_DIR, compound.getFloatOr("GustDirX", 0F));
         this.entityData.set(Z_DIR, compound.getFloatOr("GustDirX", 0F));

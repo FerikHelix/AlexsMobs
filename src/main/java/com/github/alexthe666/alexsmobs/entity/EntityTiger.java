@@ -124,14 +124,14 @@ public class EntityTiger extends Animal implements ICustomCollisions, IAnimatedE
         return !worldIn.containsAnyLiquid(this.getBoundingBox());
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("TigerSitting", this.isSitting());
         compound.putBoolean("TigerSleeping", this.isSleeping());
         compound.putBoolean("White", this.isWhite());
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setSitting(compound.getBooleanOr("TigerSitting", false));
         this.setSleeping(compound.getBooleanOr("TigerSleeping", false));

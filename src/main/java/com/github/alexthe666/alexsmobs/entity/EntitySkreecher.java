@@ -289,7 +289,7 @@ public class EntitySkreecher extends Monster {
         return this.level().getEntitiesOfClass(Warden.class, angerBox);
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("Clinging", this.isClinging());
         compound.putDouble("CeilDist", this.getDistanceToCeiling());
@@ -297,7 +297,7 @@ public class EntitySkreecher extends Monster {
         compound.putInt("ClingCooldown", this.clingCooldown);
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setClinging(compound.getBooleanOr("Clinging", false));
         this.setDistanceToCeiling((float)compound.getDoubleOr("CeilDist", 0D));

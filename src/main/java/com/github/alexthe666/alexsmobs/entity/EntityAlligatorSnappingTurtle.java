@@ -297,7 +297,7 @@ public class EntityAlligatorSnappingTurtle extends Animal implements ISemiAquati
 
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("Waiting", this.isWaiting());
         compound.putInt("MossLevel", this.getMoss());
@@ -307,7 +307,7 @@ public class EntityAlligatorSnappingTurtle extends Animal implements ISemiAquati
         compound.putInt("WaitTime2", this.timeUntilWait);
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setWaiting(compound.getBooleanOr("Waiting", false));
         this.setMoss(compound.getIntOr("MossLevel", 0));

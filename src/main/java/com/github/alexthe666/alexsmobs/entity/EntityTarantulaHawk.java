@@ -194,7 +194,7 @@ public class EntityTarantulaHawk extends TamableAnimal implements IFollower {
         return super.hurtServer(level, source, amount);
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("HawkSitting", this.isSitting());
         compound.putBoolean("Nether", this.isNether());
@@ -205,7 +205,7 @@ public class EntityTarantulaHawk extends TamableAnimal implements IFollower {
         compound.putBoolean("BreedFlag", this.bredBuryFlag);
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setOrderedToSit(compound.getBooleanOr("HawkSitting", false));
         this.setNether(compound.getBooleanOr("Nether", false));

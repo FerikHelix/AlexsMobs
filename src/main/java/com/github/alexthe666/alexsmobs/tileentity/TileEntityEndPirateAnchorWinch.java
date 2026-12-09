@@ -254,8 +254,8 @@ public class TileEntityEndPirateAnchorWinch extends BlockEntity {
 
 
     @Override
-    protected void loadAdditional(CompoundTag compound, net.minecraft.core.HolderLookup.Provider registries) {
-        super.loadAdditional(compound, registries);
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput compound) {
+        super.loadAdditional(compound);
         this.pullingUp = compound.getBooleanOr("PullingUp", false);
         this.draggingAnchor = compound.getBooleanOr("DraggingAnchor", false);
         this.anchorEW = compound.getBooleanOr("EWAnchor", false);
@@ -264,8 +264,8 @@ public class TileEntityEndPirateAnchorWinch extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compound, net.minecraft.core.HolderLookup.Provider registries) {
-        super.saveAdditional(compound, registries);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput compound) {
+        super.saveAdditional(compound);
         compound.putBoolean("PullingUp", pullingUp);
         compound.putBoolean("DraggingAnchor", draggingAnchor);
         compound.putBoolean("EWAnchor", anchorEW);

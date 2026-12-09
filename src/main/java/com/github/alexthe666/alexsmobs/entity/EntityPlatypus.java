@@ -311,7 +311,7 @@ public class EntityPlatypus extends Animal implements ISemiAquatic, ITargetsDrop
         this.entityData.set(FEDORA, Boolean.valueOf(sensing));
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("Fedora", this.hasFedora());
         compound.putBoolean("Sensing", this.isSensing());
@@ -320,7 +320,7 @@ public class EntityPlatypus extends Animal implements ISemiAquatic, ITargetsDrop
         compound.putBoolean("SuperCharged", this.superCharged);
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setFedora(compound.getBooleanOr("Fedora", false));
         this.setSensing(compound.getBooleanOr("Sensing", false));

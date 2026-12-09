@@ -112,7 +112,7 @@ public class EntitySeagull extends Animal implements ITargetsDroppedItems {
         return AMSoundRegistry.SEAGULL_HURT.get();
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("Flying", this.isFlying());
         compound.putBoolean("Sitting", this.isSitting());
@@ -128,7 +128,7 @@ public class EntitySeagull extends Animal implements ITargetsDroppedItems {
         }
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setFlying(compound.getBooleanOr("Flying", false));
         this.setSitting(compound.getBooleanOr("Sitting", false));

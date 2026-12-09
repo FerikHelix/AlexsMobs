@@ -367,7 +367,7 @@ public class EntityCatfish extends WaterAnimal implements FlyingAnimal, Bucketab
         return Bucketable.bucketMobPickup(player, hand, this).orElse(super.mobInteract(player, hand));
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("FromBucket", this.fromBucket());
         compound.putFloat("CatfishSize", this.getCatfishSize());
@@ -389,7 +389,7 @@ public class EntityCatfish extends WaterAnimal implements FlyingAnimal, Bucketab
         compound.putBoolean("HasSwallowedEntity", this.hasSwallowedEntity());
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
         this.setFromBucket(compound.getBooleanOr("FromBucket", false));
         this.setCatfishSize(compound.getIntOr("CatfishSize", 0));
