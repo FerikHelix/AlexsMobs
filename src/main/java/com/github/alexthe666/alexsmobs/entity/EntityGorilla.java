@@ -465,7 +465,7 @@ public class EntityGorilla extends TamableAnimal implements IAnimatedEntity, ITa
         if (!this.level().isClientSide() && this.getTarget() != null && this.getAnimation() == ANIMATION_ATTACK && this.getAnimationTick() == 10) {
             float f1 = this.getYRot() * Mth.DEG_TO_RAD;
             this.setDeltaMovement(this.getDeltaMovement().add(-Mth.sin(f1) * 0.02F, 0.0D, Mth.cos(f1) * 0.02F));
-            getTarget().knockback(1F, getTarget().getX() - this.getX(), getTarget().getZ() - this.getZ());
+            getTarget().knockback(1F, getTarget().getX() - this.getX(), getTarget().getZ() - this.getZ(), this.damageSources().generic(), 0.0F);
             this.getTarget().hurt(this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
         }
         if (!hasSilverbackAttributes && isSilverback() && !isBaby()) {
@@ -538,7 +538,7 @@ public class EntityGorilla extends TamableAnimal implements IAnimatedEntity, ITa
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel p_241840_1_, AgeableMob p_241840_2_) {
-        return AMEntityRegistry.GORILLA.get().create(p_241840_1_);
+        return AMEntityRegistry.GORILLA.get().create(p_241840_1_, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
     }
 
     public void leaveCaravan() {

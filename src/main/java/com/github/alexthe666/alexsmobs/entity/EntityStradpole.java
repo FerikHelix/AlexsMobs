@@ -32,7 +32,7 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.util.LandRandomPos;
-import net.minecraft.world.entity.animal.Bucketable;
+import net.minecraft.world.entity.Bucketable;
 import net.minecraft.world.entity.animal.fish.WaterAnimal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
@@ -328,7 +328,7 @@ public class EntityStradpole extends WaterAnimal implements Bucketable {
         if (entity instanceof LivingEntity && !this.level().isClientSide() && raytraceresult.getEntity() instanceof LivingEntity target) {
             if(!target.isBlocking()){
                 target.hurt(damageSources().mobProjectile(this, (LivingEntity)entity), 3.0F);
-                target.knockback(0.7F, entity.getX() - this.getX(), entity.getZ() - this.getZ());
+                target.knockback(0.7F, entity.getX() - this.getX(), entity.getZ() - this.getZ(), this.damageSources().generic(), 0.0F);
             }else{
                 if (this.getTarget() instanceof Player) {
                     this.damageShieldFor(((Player) this.getTarget()), 3.0F);

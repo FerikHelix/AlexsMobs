@@ -34,8 +34,8 @@ import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.ai.goal.TryFindLiquidGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
-import net.minecraft.world.entity.animal.Bucketable;
-import net.minecraft.world.entity.animal.FlyingAnimal;
+import net.minecraft.world.entity.Bucketable;
+
 import net.minecraft.world.entity.animal.fish.WaterAnimal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Monster;
@@ -63,7 +63,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 
-public class EntityDevilsHolePupfish extends WaterAnimal implements FlyingAnimal, Bucketable {
+public class EntityDevilsHolePupfish extends WaterAnimal implements Bucketable {
 
     public static final ResourceKey<LootTable> PUPFISH_REWARD = ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath("alexsmobs", "gameplay/pupfish_reward"));
     private static final EntityDataAccessor<Boolean> FROM_BUCKET = SynchedEntityData.defineId(EntityDevilsHolePupfish.class, EntityDataSerializers.BOOLEAN);

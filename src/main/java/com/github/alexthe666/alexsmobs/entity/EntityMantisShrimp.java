@@ -436,7 +436,7 @@ public class EntityMantisShrimp extends TamableAnimal implements ISemiAquatic, I
                     fishNbt.putString("DeathLootTable", BuiltInLootTables.EMPTY.location().toString());
                     fish.readAdditionalSaveData(fishNbt);
                 }
-                this.getTarget().knockback(1.7F, this.getX() - this.getTarget().getX(), this.getZ() - this.getTarget().getZ());
+                this.getTarget().knockback(1.7F, this.getX() - this.getTarget().getX(), this.getZ() - this.getTarget().getZ(), this.damageSources().generic(), 0.0F);
                 float knockbackResist = (float) Math.clamp((1.0D - this.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)), 0, 1);
                 this.getTarget().setDeltaMovement(this.getTarget().getDeltaMovement().add(0, knockbackResist * 0.8F, 0));
                 if (!this.getTarget().isInWater()) {

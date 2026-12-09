@@ -290,3 +290,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Entity and block-entity save/load overrides now use ValueOutput/ValueInput.- Entity renderer registration goes through BuiltInClientRegistries.ENTITY_RENDERER with a helper in ClientProxy.- Compiler errors: **9,592** (from 10,014). Remaining method-reference errors are downstream of the renderer generic rewrite.
 
+
+## Update: seventh Alex's Mobs pass
+
+- Removed the deleted FlyingAnimal interface, fixed Bucketable's package, updated knockback calls for the new damage-source signature, and added spawn reasons to more EntityType#create calls.- Compiler errors: **9,392** (from 9,592).
+

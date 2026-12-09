@@ -227,7 +227,7 @@ public class EntityMoose extends Animal implements IAnimatedEntity {
                     dmg = 2;
                 }
                 this.getTarget().hurt(this.damageSources().mobAttack(this), dmg);
-                getTarget().knockback(1F, getTarget().getX() - this.getX(), getTarget().getZ() - this.getZ());
+                getTarget().knockback(1F, getTarget().getX() - this.getX(), getTarget().getZ() - this.getZ(), this.damageSources().generic(), 0.0F);
             }
         }
         if(snowTimer > 0){

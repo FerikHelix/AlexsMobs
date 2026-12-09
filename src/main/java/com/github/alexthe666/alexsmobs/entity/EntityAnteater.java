@@ -331,11 +331,11 @@ public class EntityAnteater extends Animal implements NeutralMob, IAnimatedEntit
                         if (this.getAnimation() == ANIMATION_SLASH_L) {
                             doHurtTarget(attackTarget);
                             final float rot = getYRot() + 90;
-                            attackTarget.knockback(0.5F, Mth.sin(rot * Mth.DEG_TO_RAD), -Mth.cos(rot * Mth.DEG_TO_RAD));
+                            attackTarget.knockback(0.5F, Mth.sin(rot * Mth.DEG_TO_RAD), -Mth.cos(rot * Mth.DEG_TO_RAD), this.damageSources().generic(), 0.0F);
                         } else if (this.getAnimation() == ANIMATION_SLASH_R) {
                             doHurtTarget(attackTarget);
                             final float rot = getYRot() - 90;
-                            attackTarget.knockback(0.5F, Mth.sin(rot * Mth.DEG_TO_RAD), -Mth.cos(rot * Mth.DEG_TO_RAD));
+                            attackTarget.knockback(0.5F, Mth.sin(rot * Mth.DEG_TO_RAD), -Mth.cos(rot * Mth.DEG_TO_RAD), this.damageSources().generic(), 0.0F);
                         }
                     }
                 }
