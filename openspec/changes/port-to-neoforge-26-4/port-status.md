@@ -370,3 +370,16 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Collision, day-time, owner, loot and path-navigation helpers moved to 26.4; dropped villager trade handlers.- Compiler errors: **2,462** (from 2,512).
 
+
+## Remaining compile clusters (after twenty-second pass, 2,462 errors)
+
+- Block `codec()` overrides and `simpleCodec`/`propertiesCodec` helpers: `Block` no longer has block codecs; delete CODEC fields and `codec()` overrides in custom blocks (also `AMBlockRegistry` inner classes).
+- `Entity.is(TagKey<EntityType<?>>)`: use `getType().builtInRegistryHolder().is(tag)` for the remaining entity receivers.
+- Item item-side rendering: `getItemRenderer()`, `ItemRenderer`, `BakedModel`, `AMItemstackRenderer`/BEWLR, plus `GhostlyPickaxeBakedModel` (already accepted debt) need the 26.4 `ItemModel`/`ItemStackRenderState` path.
+- `ArmorItem`/`ShovelItem`: finish data-driven equipment/tool items (`DataComponents.EQUIPPABLE`, tool components).
+- `GuiGraphics`: 26.4 GUI is render-state driven (`GuiGraphicsExtractor`); the transmutation table screen, `ButtonTransmute` and HUD overlays need a dedicated pass.
+- `IItemHandler`/`ItemHandlerHelper`: port crow/capsid insert logic to `ResourceHandler<ItemResource>` + `ResourceHandlerUtil.insertStacking`.
+- `AMRenderState` import gaps in about a dozen models (add `import ...client.render.AMRenderState;`).
+- `CompoundTag.getUUID`: remaining call sites must go through `AMValueIO.getUuid`.
+- `RULE_DOMOBLOOT`/`GameRules` constants renamed; `ItemStack.save/saveOptional(RegistryAccess)` replaced by codecs; `Entity.interact`, `Player`->`ServerPlayer`, `Feature<...>` type parameters, `ModelFarseer#setupAnim` and `ModelAnaconda` generics still need fixes.
+- Villager trades are datapack-driven in 26.4 - needs trade JSON.
