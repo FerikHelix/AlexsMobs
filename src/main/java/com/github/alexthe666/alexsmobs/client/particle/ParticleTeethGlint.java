@@ -6,7 +6,7 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
-public class ParticleTeethGlint extends TextureSheetParticle {
+public class ParticleTeethGlint extends AMSingleQuadParticle {
 
     private float initScale = 0.25F;
 
@@ -31,8 +31,8 @@ public class ParticleTeethGlint extends TextureSheetParticle {
         return 240 | lvt_4_1_ << 16;
     }
 
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+    public SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.TRANSLUCENT;
     }
 
     public void move(double p_187110_1_, double p_187110_3_, double p_187110_5_) {
@@ -66,9 +66,9 @@ public class ParticleTeethGlint extends TextureSheetParticle {
             this.spriteSet = p_i50522_1_;
         }
 
-        public Particle createParticle(SimpleParticleType p_199234_1_, ClientLevel p_199234_2_, double p_199234_3_, double p_199234_5_, double p_199234_7_, double p_199234_9_, double p_199234_11_, double p_199234_13_) {
+        public Particle createParticle(SimpleParticleType p_199234_1_, ClientLevel p_199234_2_, double p_199234_3_, double p_199234_5_, double p_199234_7_, double p_199234_9_, double p_199234_11_, double p_199234_13_, net.minecraft.util.RandomSource random) {
             ParticleTeethGlint lvt_15_1_ = new ParticleTeethGlint(p_199234_2_, p_199234_3_, p_199234_5_, p_199234_7_, p_199234_9_, p_199234_11_, p_199234_13_);
-            lvt_15_1_.pickSprite(this.spriteSet);
+            lvt_15_1_.setSpriteFromAge(this.spriteSet);
             lvt_15_1_.setColor(1.0F, 1.0F, 1.0F);
             return lvt_15_1_;
         }

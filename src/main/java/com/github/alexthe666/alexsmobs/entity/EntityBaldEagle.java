@@ -197,14 +197,14 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
         }
     }
 
-    public boolean save(CompoundTag compound) {
+    public boolean save(net.minecraft.world.level.storage.ValueOutput compound) {
         String s = this.getEncodeId();
         compound.putString("id", s);
         super.save(compound);
         return true;
     }
 
-    public boolean saveAsPassenger(CompoundTag compound) {
+    public boolean saveAsPassenger(net.minecraft.world.level.storage.ValueOutput compound) {
         if (!this.isTame()) {
             return super.saveAsPassenger(compound);
         } else {

@@ -30,7 +30,7 @@ public class ParticleBearFreddy extends Particle {
         this.lifetime = 15;
     }
 
-    public ParticleRenderType getRenderType() {
+    public SingleQuadParticle.Layer getLayer() {
         return ParticleRenderType.CUSTOM;
     }
 
@@ -64,7 +64,7 @@ public class ParticleBearFreddy extends Particle {
 
     @OnlyIn(Dist.CLIENT)
     public static class Factory implements ParticleProvider<SimpleParticleType> {
-        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, net.minecraft.util.RandomSource random) {
             return new ParticleBearFreddy(worldIn, x, y, z);
         }
     }

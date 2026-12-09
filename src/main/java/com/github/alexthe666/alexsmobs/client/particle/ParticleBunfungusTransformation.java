@@ -8,7 +8,7 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
-public class ParticleBunfungusTransformation  extends TextureSheetParticle {
+public class ParticleBunfungusTransformation  extends AMSingleQuadParticle {
     private final SpriteSet sprites;
 
     public ParticleBunfungusTransformation(ClientLevel p_107483_, double p_107484_, double p_107485_, double p_107486_, double p_107487_, double p_107488_, double p_107489_, SpriteSet p_107490_) {
@@ -29,8 +29,8 @@ public class ParticleBunfungusTransformation  extends TextureSheetParticle {
         this.setAlpha((float) (Math.random() * 0.3F + 0.7F));
     }
 
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+    public SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.TRANSLUCENT;
     }
 
     public float getQuadSize(float p_107504_) {
@@ -62,7 +62,7 @@ public class ParticleBunfungusTransformation  extends TextureSheetParticle {
             this.sprites = p_107528_;
         }
 
-        public Particle createParticle(SimpleParticleType p_107539_, ClientLevel p_107540_, double p_107541_, double p_107542_, double p_107543_, double p_107544_, double p_107545_, double p_107546_) {
+        public Particle createParticle(SimpleParticleType p_107539_, ClientLevel p_107540_, double p_107541_, double p_107542_, double p_107543_, double p_107544_, double p_107545_, double p_107546_, net.minecraft.util.RandomSource random) {
             ParticleBunfungusTransformation particle = new ParticleBunfungusTransformation(p_107540_, p_107541_, p_107542_, p_107543_, p_107544_, p_107545_, p_107546_, this.sprites);
             particle.setColor(0.427451F, 0.4470588F, 0.5764706F);
             return particle;

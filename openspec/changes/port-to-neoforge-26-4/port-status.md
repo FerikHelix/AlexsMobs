@@ -305,3 +305,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Armor materials are plain ArmorMaterial records consumed by Item.Properties#humanoidArmor; ArmorItem.Type became ArmorType; armor items now extend Item.- Compiler errors: **9,184** (from 9,324).
 
+
+## Update: tenth Alex's Mobs pass
+
+- Particle classes moved to SingleQuadParticle/SingleQuadParticle.Layer with a no-sprite AMSingleQuadParticle bridge and RandomSource provider arguments.- Potions carry their registration name; entity save/saveAsPassenger/saveWithoutId overrides use ValueOutput.- Compiler errors: **8,634** (from 9,184).
+

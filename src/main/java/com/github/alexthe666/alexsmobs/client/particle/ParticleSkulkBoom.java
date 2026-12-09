@@ -113,14 +113,14 @@ public class ParticleSkulkBoom extends Particle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
+    public SingleQuadParticle.Layer getLayer() {
         return ParticleRenderType.CUSTOM;
     }
 
     @OnlyIn(Dist.CLIENT)
     public static class Factory implements ParticleProvider<SimpleParticleType> {
         public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z,
-                double xSpeed, double ySpeed, double zSpeed) {
+                double xSpeed, double ySpeed, double zSpeed, net.minecraft.util.RandomSource random) {
             return new ParticleSkulkBoom(worldIn, x, y, z, xSpeed, ySpeed, zSpeed);
         }
     }

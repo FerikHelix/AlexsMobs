@@ -7,7 +7,7 @@ import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
-public class ParticleSimpleHeart extends TextureSheetParticle {
+public class ParticleSimpleHeart extends AMSingleQuadParticle {
 
     protected ParticleSimpleHeart(ClientLevel world, double x, double y, double z) {
         super(world, x, y, z);
@@ -49,8 +49,8 @@ public class ParticleSimpleHeart extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
+    public SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.OPAQUE;
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -61,9 +61,9 @@ public class ParticleSimpleHeart extends TextureSheetParticle {
             this.spriteSet = spriteSet;
         }
 
-        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, net.minecraft.util.RandomSource random) {
             ParticleSimpleHeart heartparticle = new ParticleSimpleHeart(worldIn, x, y, z);
-            heartparticle.pickSprite(this.spriteSet);
+            heartparticle.setSpriteFromAge(this.spriteSet);
             return heartparticle;
         }
     }
