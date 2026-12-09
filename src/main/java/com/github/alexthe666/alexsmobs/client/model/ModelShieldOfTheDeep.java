@@ -8,7 +8,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.world.entity.Entity;
 
-public class ModelShieldOfTheDeep extends AdvancedEntityModel<Entity> {
+public class ModelShieldOfTheDeep extends AdvancedEntityModel<net.minecraft.client.renderer.entity.state.EntityRenderState> {
 	private final AdvancedModelBox shield;
 	private final AdvancedModelBox handle;
 

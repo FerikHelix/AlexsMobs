@@ -315,3 +315,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Remaining mulPose calls became otate; InteractionResult.sidedSuccess became SUCCESS; fluid-height checks use getFluidHeight(Fluids...).- Compiler errors: **8,558** (from 8,634).
 
+
+## Update: twelfth Alex's Mobs pass
+
+- Custom advancement criteria use the 26.4 SimpleCriterionTrigger + LootItemCondition player predicate; nested compounds use getCompoundOrEmpty; models use EntityRenderState generics.- Compiler errors: **8,432** (from 8,558).
+

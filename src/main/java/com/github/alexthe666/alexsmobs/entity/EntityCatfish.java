@@ -397,7 +397,7 @@ public class EntityCatfish extends WaterAnimal implements Bucketable, ContainerL
             final ListTag nbttaglist = compound.getListOrEmpty("Items");
             this.initCatfishInventory();
             for (int i = 0; i < nbttaglist.size(); ++i) {
-                final CompoundTag CompoundNBT = nbttaglist.getCompound(i);
+                final CompoundTag CompoundNBT = nbttaglist.getCompoundOrEmpty(i);
                 final int j = CompoundNBT.getByte("Slot") & 255;
                 this.catfishInventory.setItem(j, ItemStack.parseOptional(this.registryAccess(), CompoundNBT));
             }

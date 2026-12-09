@@ -70,7 +70,7 @@ public class TileEntityTransmutationTable  extends BlockEntity {
         ListTag list = tag.getListOrEmpty("PlayerTransmutationData");
         if(!list.isEmpty()){
             for(int i = 0; i < list.size(); ++i) {
-                CompoundTag compoundtag = list.getCompound(i);
+                CompoundTag compoundtag = list.getCompoundOrEmpty(i);
                 UUID uuid = compoundtag.getIntArray("UUID").map(net.minecraft.core.UUIDUtil::uuidFromIntArray).orElse(null);
                 if(uuid != null){
                     playerToData.put(uuid, TransmutationData.fromNBT(compoundtag.getCompoundOrEmpty("TransmutationData"), registries));

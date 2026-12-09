@@ -7,7 +7,7 @@ import com.github.alexthe666.citadel.client.model.basic.BasicModelPart;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.world.entity.Entity;
 
-public class ModelTransmutationTable extends AdvancedEntityModel<Entity> {
+public class ModelTransmutationTable extends AdvancedEntityModel<net.minecraft.client.renderer.entity.state.EntityRenderState> {
     private final AdvancedModelBox base;
     private final AdvancedModelBox star;
     private final AdvancedModelBox portal;

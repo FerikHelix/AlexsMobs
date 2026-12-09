@@ -7,7 +7,7 @@ import com.github.alexthe666.citadel.client.model.basic.BasicModelPart;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.world.entity.Entity;
 
-public class ModelEndPirateAnchorChain  extends AdvancedEntityModel<Entity> {
+public class ModelEndPirateAnchorChain  extends AdvancedEntityModel<net.minecraft.client.renderer.entity.state.EntityRenderState> {
     private final AdvancedModelBox root;
     private final AdvancedModelBox chain;
 

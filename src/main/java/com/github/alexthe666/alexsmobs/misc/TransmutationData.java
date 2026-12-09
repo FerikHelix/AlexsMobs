@@ -89,7 +89,7 @@ public class TransmutationData {
         if (compound.contains("TransmutationData")) {
             ListTag listtag = compound.getListOrEmpty("TransmutationData");
             for (int i = 0; i < listtag.size(); ++i) {
-                CompoundTag innerTag = listtag.getCompound(i);
+                CompoundTag innerTag = listtag.getCompoundOrEmpty(i);
                 try{
                     ItemStack from = ItemStack.parseOptional(registries, innerTag.getCompoundOrEmpty("Item"));
                     if(!from.isEmpty()){

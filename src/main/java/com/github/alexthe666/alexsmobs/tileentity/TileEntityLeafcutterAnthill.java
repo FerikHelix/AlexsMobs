@@ -50,7 +50,7 @@ public class TileEntityLeafcutterAnthill extends BlockEntity {
                 ListTag listnbt = compound.getListOrEmpty("Passengers");
 
                 for (int i = 0; i < listnbt.size(); ++i) {
-                    Entity entity = loadEntityAndExecute(listnbt.getCompound(i), worldIn, p_220335_2_);
+                    Entity entity = loadEntityAndExecute(listnbt.getCompoundOrEmpty(i), worldIn, p_220335_2_);
                     if (entity != null) {
                         entity.startRiding(p_220346_3_, true);
                     }
@@ -379,7 +379,7 @@ public class TileEntityLeafcutterAnthill extends BlockEntity {
         ListTag listnbt = nbt.getListOrEmpty("Ants");
 
         for (int i = 0; i < listnbt.size(); ++i) {
-            CompoundTag compoundnbt = listnbt.getCompound(i);
+            CompoundTag compoundnbt = listnbt.getCompoundOrEmpty(i);
             Ant beehiveTileEntity$ant = new Ant(compoundnbt.getCompoundOrEmpty("EntityData"), compoundnbt.getIntOr("TicksInHive", 0), compoundnbt.getIntOr("MinOccupationTicks", 0), compoundnbt.getBooleanOr("Queen", false));
             this.ants.add(beehiveTileEntity$ant);
         }

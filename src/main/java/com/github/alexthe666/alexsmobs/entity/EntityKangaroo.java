@@ -306,7 +306,7 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
             ListTag nbttaglist = compound.getListOrEmpty("Items");
             this.initKangarooInventory();
             for (int i = 0; i < nbttaglist.size(); ++i) {
-                CompoundTag CompoundNBT = nbttaglist.getCompound(i);
+                CompoundTag CompoundNBT = nbttaglist.getCompoundOrEmpty(i);
                 int j = CompoundNBT.getByte("Slot") & 255;
                 this.kangarooInventory.setItem(j, ItemStack.parseOptional(this.registryAccess(), CompoundNBT));
             }
@@ -314,7 +314,7 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
             ListTag nbttaglist = compound.getListOrEmpty("Items");
             this.initKangarooInventory();
             for (int i = 0; i < nbttaglist.size(); ++i) {
-                CompoundTag CompoundNBT = nbttaglist.getCompound(i);
+                CompoundTag CompoundNBT = nbttaglist.getCompoundOrEmpty(i);
                 int j = CompoundNBT.getByte("Slot") & 255;
                 this.initKangarooInventory();
                 this.kangarooInventory.setItem(j, ItemStack.parseOptional(this.registryAccess(), CompoundNBT));

@@ -8,7 +8,7 @@ import com.google.common.collect.ImmutableList;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 
-public class ModelVoidWormBeak extends AdvancedEntityModel<Entity> {
+public class ModelVoidWormBeak extends AdvancedEntityModel<net.minecraft.client.renderer.entity.state.EntityRenderState> {
     private final AdvancedModelBox root;
     private final AdvancedModelBox left;
     private final AdvancedModelBox right;

@@ -697,7 +697,7 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
             ListTag nbttaglist = compound.getListOrEmpty("Items");
             this.initElephantInventory();
             for (int i = 0; i < nbttaglist.size(); ++i) {
-                CompoundTag CompoundNBT = nbttaglist.getCompound(i);
+                CompoundTag CompoundNBT = nbttaglist.getCompoundOrEmpty(i);
                 int j = CompoundNBT.getByte("Slot") & 255;
                 this.elephantInventory.setItem(j, ItemStack.parseOptional(this.registryAccess(), CompoundNBT));
             }
@@ -705,7 +705,7 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
             ListTag nbttaglist = compound.getListOrEmpty("Items");
             this.initElephantInventory();
             for (int i = 0; i < nbttaglist.size(); ++i) {
-                CompoundTag CompoundNBT = nbttaglist.getCompound(i);
+                CompoundTag CompoundNBT = nbttaglist.getCompoundOrEmpty(i);
                 int j = CompoundNBT.getByte("Slot") & 255;
                 this.initElephantInventory();
                 this.elephantInventory.setItem(j, ItemStack.parseOptional(this.registryAccess(), CompoundNBT));
