@@ -53,9 +53,5 @@ public class AncientDartLootModifier implements IGlobalLootModifier {
     }
 
 
-    @Override
-    public MapCodec<? extends IGlobalLootModifier> codec() {
-        return CODEC;
-    }
 
 }

@@ -46,10 +46,6 @@ import java.util.List;
 
 public class BlockTerrapinEgg extends BaseEntityBlock {
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     public static final IntegerProperty HATCH = BlockStateProperties.HATCH;
     public static final IntegerProperty EGGS = BlockStateProperties.EGGS;

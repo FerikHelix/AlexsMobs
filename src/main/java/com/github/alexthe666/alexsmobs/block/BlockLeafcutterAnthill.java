@@ -43,10 +43,6 @@ import java.util.List;
 
 public class BlockLeafcutterAnthill extends BaseEntityBlock {
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     public BlockLeafcutterAnthill() {
         super(BlockBehaviour.Properties.of().sound(BlockSoundSets.GRAVEL).strength(0.75F));

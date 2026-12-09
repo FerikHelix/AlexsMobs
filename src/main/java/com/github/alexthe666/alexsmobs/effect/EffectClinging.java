@@ -20,7 +20,7 @@ public class EffectClinging extends MobEffect {
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity entity, int amplifier) {
+    public boolean applyEffectTick(net.minecraft.server.level.ServerLevel level, LivingEntity entity, int amplifier) {
         entity.refreshDimensions();
         entity.setNoGravity(false);
 
@@ -28,7 +28,7 @@ public class EffectClinging extends MobEffect {
             entity.fallDistance = 0;
             if (!entity.isShiftKeyDown()) {
                 if (!entity.horizontalCollision) {
-                    entity.setDeltaMovement(entity.getDeltaMovement().add(0, 0.3F, 0));
+                    entity.setDeltaMovement(entity.getDeltaMovement().add(0, 0.3F, 0));
                 }
                 entity.setDeltaMovement(entity.getDeltaMovement().multiply(0.998F, 1F, 0.998F));
             }
@@ -43,8 +43,8 @@ public class EffectClinging extends MobEffect {
     }
 
     @Override
-    public void onMobRemoved(LivingEntity entity, int amplifier, Entity.RemovalReason reason) {
-        super.onMobRemoved(entity, amplifier, reason);
+    public void onMobRemoved(net.minecraft.server.level.ServerLevel level, LivingEntity entity, int amplifier, Entity.RemovalReason reason) {
+        super.onMobRemoved(level, entity, amplifier, reason);
         entity.refreshDimensions();
     }
 

@@ -39,10 +39,6 @@ public class BlockEndPirateAnchorWinch extends BaseEntityBlock implements AMSpec
         this.registerDefaultState(this.stateDefinition.any().setValue(EASTORWEST, Boolean.valueOf(false)).setValue(POWERED, Boolean.valueOf(false)));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;

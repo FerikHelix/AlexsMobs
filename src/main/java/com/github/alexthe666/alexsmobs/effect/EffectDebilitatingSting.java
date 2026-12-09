@@ -38,10 +38,10 @@ public class EffectDebilitatingSting extends MobEffect {
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity entity, int amplifier) {
+    public boolean applyEffectTick(net.minecraft.server.level.ServerLevel level, LivingEntity entity, int amplifier) {
         if (!entity.getType().builtInRegistryHolder().is(net.minecraft.tags.EntityTypeTags.ARTHROPOD)) {
             if (entity.getHealth() > entity.getMaxHealth() * 0.5F) {
-                entity.hurt(entity.damageSources().magic(), 1.0F);
+                entity.hurt(entity.damageSources().magic(), 1.0F);
             }
         } else {
             boolean suf = isEntityInsideOpaqueBlock(entity);

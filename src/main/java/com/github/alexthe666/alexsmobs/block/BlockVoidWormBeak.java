@@ -29,10 +29,6 @@ import javax.annotation.Nullable;
 
 public class BlockVoidWormBeak extends BaseEntityBlock {
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     public static final EnumProperty<Direction> FACING = DirectionalBlock.FACING;
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;

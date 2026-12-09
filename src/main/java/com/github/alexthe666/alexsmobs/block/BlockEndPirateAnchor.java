@@ -48,10 +48,6 @@ public class BlockEndPirateAnchor extends BaseEntityBlock implements AMSpecialRe
         this.registerDefaultState(this.stateDefinition.any().setValue(EASTORWEST, Boolean.valueOf(false)).setValue(PIECE, PieceType.ANCHOR));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     public static boolean isClearForPlacement(LevelReader reader, BlockPos center, boolean eastOrWest) {
         List<BlockPos> offsets = TileEntityEndPirateAnchor.getValidBBPositions(eastOrWest);

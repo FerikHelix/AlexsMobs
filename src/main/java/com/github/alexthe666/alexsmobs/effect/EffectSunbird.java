@@ -15,11 +15,11 @@ public class EffectSunbird extends MobEffect {
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity entity, int amplifier) {
+    public boolean applyEffectTick(net.minecraft.server.level.ServerLevel level, LivingEntity entity, int amplifier) {
         if (curse) {
             if (entity.isFallFlying()) {
                 if (entity instanceof Player) {
-                    ((Player) entity).stopFallFlying();
+                    ((Player) entity).stopFallFlying();
                 }
             }
             boolean forceFall = false;

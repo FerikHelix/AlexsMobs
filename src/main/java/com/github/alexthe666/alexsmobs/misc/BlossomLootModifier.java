@@ -68,8 +68,4 @@ public class BlossomLootModifier implements IGlobalLootModifier {
         return generatedLoot;
     }
 
-    @Override
-    public MapCodec<? extends IGlobalLootModifier> codec() {
-        return CODEC;
-    }
 }

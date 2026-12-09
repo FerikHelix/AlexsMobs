@@ -13,9 +13,9 @@ public class EffectPoisonResistance extends MobEffect {
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity entity, int amplifier) {
+    public boolean applyEffectTick(net.minecraft.server.level.ServerLevel level, LivingEntity entity, int amplifier) {
         if(entity.hasEffect(MobEffects.POISON)){
-            entity.removeEffect(MobEffects.POISON);
+            entity.removeEffect(MobEffects.POISON);
         }
         return true;
     }

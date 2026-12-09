@@ -12,10 +12,10 @@ public class EffectOiled extends MobEffect {
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity entity, int amplifier) {
+    public boolean applyEffectTick(net.minecraft.server.level.ServerLevel level, LivingEntity entity, int amplifier) {
        if(entity.isInWaterOrRain()){
            if(!entity.isShiftKeyDown()){
-               entity.setDeltaMovement(entity.getDeltaMovement().add(0, 0.1D, 0));
+               entity.setDeltaMovement(entity.getDeltaMovement().add(0, 0.1D, 0));
            }else{
                entity.fallDistance = 0;
            }

@@ -68,8 +68,4 @@ public class BananaLootModifier implements IGlobalLootModifier {
         return generatedLoot;
     }
 
-    @Override
-    public MapCodec<? extends IGlobalLootModifier> codec() {
-        return CODEC;
-    }
 }

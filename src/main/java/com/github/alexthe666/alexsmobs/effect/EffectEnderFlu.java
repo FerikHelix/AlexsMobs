@@ -15,7 +15,7 @@ public class EffectEnderFlu extends MobEffect {
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity entity, int amplifier) {
+    public boolean applyEffectTick(net.minecraft.server.level.ServerLevel level, LivingEntity entity, int amplifier) {
         if (lastDuration == 1) {
             int phages = amplifier + 1;
             entity.hurt(entity.damageSources().magic(), phages * 10);
@@ -26,7 +26,7 @@ public class EffectEnderFlu extends MobEffect {
                 phage.setSkinForDimension();
                 if (!entity.level().isClientSide()) {
                     phage.setStandardFleeTime();
-                    entity.level().addFreshEntity(phage);
+                    entity.level().addFreshEntity(phage);
                 }
             }
         }

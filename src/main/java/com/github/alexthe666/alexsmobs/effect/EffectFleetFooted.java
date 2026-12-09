@@ -21,11 +21,11 @@ public class EffectFleetFooted extends MobEffect {
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity entity, int amplifier) {
+    public boolean applyEffectTick(net.minecraft.server.level.ServerLevel level, LivingEntity entity, int amplifier) {
         AttributeInstance modifiableattributeinstance = entity.getAttribute(Attributes.MOVEMENT_SPEED);
         boolean applyEffect = entity.isSprinting() && !entity.onGround() && lastDuration > 2;
         if(removeEffectAfter > 0){
-            removeEffectAfter--;
+            removeEffectAfter--;
         }
         if (applyEffect) {
             if(!modifiableattributeinstance.hasModifier(SPRINT_JUMP_SPEED_MODIFIER)){

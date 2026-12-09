@@ -388,3 +388,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Removed block `codec()`/`CODEC` fields (26.4 has no block codecs), replaced game rule constants, entity type tag checks and UUID tag reads.- Compiler errors: **2,342** (from 2,462).
 
+
+## Update: twenty-fourth Alex's Mobs pass
+
+- Mob effect hooks now take a `ServerLevel` (`applyEffectTick`, `onMobRemoved`, `onMobHurt`).- Compiler errors: **2,256** (from 2,342).
+
