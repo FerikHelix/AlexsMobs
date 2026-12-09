@@ -132,22 +132,22 @@ public class LayerMimicubeHelmet extends AMRenderLayer<EntityMimicube, ModelMimi
         this.setModelVisible(p_188359_1_);
         switch (slotIn) {
             case HEAD:
-                p_188359_1_.head.setVisible(true);
-                p_188359_1_.hat.setVisible(true);
+                p_188359_1_.head.visible = true;
+                p_188359_1_.hat.visible = true;
                 break;
             case CHEST:
-                p_188359_1_.body.setVisible(true);
-                p_188359_1_.rightArm.setVisible(true);
-                p_188359_1_.leftArm.setVisible(true);
+                p_188359_1_.body.visible = true;
+                p_188359_1_.rightArm.visible = true;
+                p_188359_1_.leftArm.visible = true;
                 break;
             case LEGS:
-                p_188359_1_.body.setVisible(true);
-                p_188359_1_.rightLeg.setVisible(true);
-                p_188359_1_.leftLeg.setVisible(true);
+                p_188359_1_.body.visible = true;
+                p_188359_1_.rightLeg.visible = true;
+                p_188359_1_.leftLeg.visible = true;
                 break;
             case FEET:
-                p_188359_1_.rightLeg.setVisible(true);
-                p_188359_1_.leftLeg.setVisible(true);
+                p_188359_1_.rightLeg.visible = true;
+                p_188359_1_.leftLeg.visible = true;
         }
     }
 

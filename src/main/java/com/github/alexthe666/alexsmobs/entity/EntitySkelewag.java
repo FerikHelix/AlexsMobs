@@ -240,7 +240,7 @@ public class EntitySkelewag extends Monster implements IAnimatedEntity {
             worldIn.addFreshEntityWithPassengers(drowned);
         }
         if(reason == EntitySpawnReason.STRUCTURE){
-            this.restrictTo(this.blockPosition(), 15);
+            this.setHomeTo(this.blockPosition(), 15);
         }
         return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
     }

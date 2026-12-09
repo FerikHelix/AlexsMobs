@@ -303,7 +303,7 @@ public class EntityTusklin extends Animal implements IAnimatedEntity {
         this.setPassiveTicks(compound.getIntOr("PassiveTicks", 0));
         CompoundTag compoundtag = compound.getCompoundOrEmpty("ShoeItem");
         if (compoundtag != null && !compoundtag.isEmpty()) {
-            ItemStack itemstack = ItemStack.parseOptional(this.registryAccess(), compoundtag);
+            ItemStack itemstack = AMValueIO.parseItem(this.registryAccess(), compoundtag);
             if (itemstack.isEmpty()) {
                 AlexsMobs.LOGGER.warn("Unable to load item from: {}", compoundtag);
             }

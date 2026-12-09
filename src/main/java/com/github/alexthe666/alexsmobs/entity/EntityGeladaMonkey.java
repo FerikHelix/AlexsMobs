@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.misc.AMIngredients;
+
 import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
 
 import net.minecraft.world.level.storage.ValueOutput;
@@ -124,7 +126,7 @@ public class EntityGeladaMonkey extends Animal implements IAnimatedEntity, IHerd
         this.goalSelector.addGoal(3, new AnimalAIHerdPanic(this, 1.5D));
         this.goalSelector.addGoal(4, new FollowParentGoal(this, 1.1D));
         this.goalSelector.addGoal(5, new BreedGoal(this, 1.0D));
-        this.goalSelector.addGoal(6, new TemptGoal(this, 1.0D, Ingredient.fromValues(Stream.of(new Ingredient.TagValue(AMTagRegistry.GELADA_MONKEY_BREEDABLES), new Ingredient.TagValue(AMTagRegistry.GELADA_MONKEY_LAND_CLEARING_FOODS))), false));
+        this.goalSelector.addGoal(6, new TemptGoal(this, 1.0D, AMIngredients.ofTags(AMTagRegistry.GELADA_MONKEY_BREEDABLES, AMTagRegistry.GELADA_MONKEY_LAND_CLEARING_FOODS), false));
         this.goalSelector.addGoal(7, new GeladaAIGroom(this));
         this.goalSelector.addGoal(8, new RandomStrollGoal(this, 1D, 120));
         this.goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 6.0F));

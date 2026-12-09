@@ -355,3 +355,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Entity save/load overrides now round-trip a plain `CompoundTag` through `AMValueIO` so the 1.20.1 bodies keep working.- Compiler errors: **3,072** (from 3,250).
 
+
+## Update: twentieth Alex's Mobs pass
+
+- Rebuilt the optional-UUID entity serializer, flattened tag ingredients into holder sets, and moved home/restriction, game-rule and item-parsing call sites to 26.4 APIs.- Compiler errors: **2,790** (from 3,072).
+

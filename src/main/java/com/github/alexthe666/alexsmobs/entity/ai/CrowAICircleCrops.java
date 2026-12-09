@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity.ai;
 
+import net.minecraft.server.level.ServerLevel;
+
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.EntityCrow;
 import com.github.alexthe666.alexsmobs.entity.util.Maths;
@@ -130,7 +132,7 @@ public class CrowAICircleCrops extends MoveToBlockGoal {
             return;
         }
         if(crow.level().getBlockState(blockPos).getBlock() instanceof CropBlock){
-            if(crow.level().getGameRules().getBooleanOr(GameRules.RULE_MOBGRIEFING, false)){
+            if (((net.minecraft.server.level.ServerLevel) crow.level()).getGameRules().getBooleanOr(GameRules.RULE_MOBGRIEFING, false)){
                 CropBlock block = (CropBlock)crow.level().getBlockState(blockPos).getBlock();
                 int cropAge = block.getAge(crow.level().getBlockState(blockPos));
                 if(cropAge > 0){
@@ -140,7 +142,7 @@ public class CrowAICircleCrops extends MoveToBlockGoal {
                 }
             }
         }else{
-            if(crow.level().getGameRules().getBooleanOr(GameRules.RULE_MOBGRIEFING, false)) {
+            if (((net.minecraft.server.level.ServerLevel) crow.level()).getGameRules().getBooleanOr(GameRules.RULE_MOBGRIEFING, false)) {
                 crow.level().destroyBlock(blockPos, true);
             }
         }

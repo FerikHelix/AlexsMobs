@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.InteractionResult;
+
 import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
 
 import net.minecraft.world.level.storage.ValueOutput;
@@ -130,7 +132,7 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
         // tickLeash() removed in 1.21 - Restored manually
         Entity lvt_1_1_ = this.getLeashHolder();
         if (lvt_1_1_ != null && lvt_1_1_.level() == this.level()) {
-            this.restrictTo(lvt_1_1_.blockPosition(), 5);
+            this.setHomeTo(lvt_1_1_.blockPosition(), 5);
             float lvt_2_1_ = this.distanceTo(lvt_1_1_);
             if (this.isSitting()) {
                 if (lvt_2_1_ > 10.0F) {
@@ -318,7 +320,7 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
             for (int i = 0; i < nbttaglist.size(); ++i) {
                 CompoundTag CompoundNBT = nbttaglist.getCompoundOrEmpty(i);
                 int j = CompoundNBT.getByteOr("Slot", (byte)0) & 255;
-                this.kangarooInventory.setItem(j, ItemStack.parseOptional(this.registryAccess(), CompoundNBT));
+                this.kangarooInventory.setItem(j, AMValueIO.parseItem(this.registryAccess(), CompoundNBT));
             }
         } else {
             ListTag nbttaglist = compound.getListOrEmpty("Items");
@@ -327,7 +329,7 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
                 CompoundTag CompoundNBT = nbttaglist.getCompoundOrEmpty(i);
                 int j = CompoundNBT.getByteOr("Slot", (byte)0) & 255;
                 this.initKangarooInventory();
-                this.kangarooInventory.setItem(j, ItemStack.parseOptional(this.registryAccess(), CompoundNBT));
+                this.kangarooInventory.setItem(j, AMValueIO.parseItem(this.registryAccess(), CompoundNBT));
             }
         }
         resetKangarooSlots();

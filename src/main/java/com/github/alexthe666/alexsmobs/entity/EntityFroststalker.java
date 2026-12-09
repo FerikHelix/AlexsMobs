@@ -232,7 +232,7 @@ public class EntityFroststalker extends Animal implements IAnimatedEntity, ISemi
     }
 
     public BlockPos getRestrictCenter() {
-        return this.leader == null ? super.getRestrictCenter() : this.leader.getOnPos();
+        return this.leader == null ? super.getHomePosition() : this.leader.getOnPos();
     }
 
     public boolean hasRestriction() {

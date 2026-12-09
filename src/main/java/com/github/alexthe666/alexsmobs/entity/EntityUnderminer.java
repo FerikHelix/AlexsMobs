@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.server.level.ServerLevel;
+
 import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
 
 import net.minecraft.world.level.storage.ValueOutput;
@@ -159,7 +161,7 @@ public class EntityUnderminer extends PathfinderMob {
         this.resetStackTime = compound.getIntOr("ResetItemTime", 0);
         this.mineCooldown = compound.getIntOr("MineCooldown", 0);
         if(compound.contains("MineStack")){
-            this.lastGivenStack = ItemStack.parseOptional(this.registryAccess(), compound.getCompoundOrEmpty("MineStack"));
+            this.lastGivenStack = AMValueIO.parseItem(this.registryAccess(), compound.getCompoundOrEmpty("MineStack"));
         }
     }
 

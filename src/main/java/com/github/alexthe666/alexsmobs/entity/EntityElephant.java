@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.InteractionResult;
+
 import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
 
 import net.minecraft.world.level.storage.ValueOutput;
@@ -709,7 +711,7 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
             for (int i = 0; i < nbttaglist.size(); ++i) {
                 CompoundTag CompoundNBT = nbttaglist.getCompoundOrEmpty(i);
                 int j = CompoundNBT.getByteOr("Slot", (byte)0) & 255;
-                this.elephantInventory.setItem(j, ItemStack.parseOptional(this.registryAccess(), CompoundNBT));
+                this.elephantInventory.setItem(j, AMValueIO.parseItem(this.registryAccess(), CompoundNBT));
             }
         } else {
             ListTag nbttaglist = compound.getListOrEmpty("Items");
@@ -718,7 +720,7 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
                 CompoundTag CompoundNBT = nbttaglist.getCompoundOrEmpty(i);
                 int j = CompoundNBT.getByteOr("Slot", (byte)0) & 255;
                 this.initElephantInventory();
-                this.elephantInventory.setItem(j, ItemStack.parseOptional(this.registryAccess(), CompoundNBT));
+                this.elephantInventory.setItem(j, AMValueIO.parseItem(this.registryAccess(), CompoundNBT));
             }
         }
         if (compound.contains("DespawnDelay")) {

@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.item;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -51,7 +53,7 @@ public class ItemGhostlyPickaxe extends Item {
                 CompoundTag compoundtag1 = listtag.getCompoundOrEmpty(i);
                 int j = compoundtag1.getByteOr("Slot", (byte)0) & 255;
                 if (j >= 0 && j < container.getContainerSize()) {
-                    container.setItem(j, ItemStack.parseOptional(user.registryAccess(), compoundtag1));
+                    container.setItem(j, AMValueIO.parseItem(user.registryAccess(), compoundtag1));
                 }
             }
         }
@@ -96,7 +98,7 @@ public class ItemGhostlyPickaxe extends Item {
                         CompoundTag compoundtag1 = listtag.getCompoundOrEmpty(k);
                         int j = compoundtag1.getByteOr("Slot", (byte)0) & 255;
                         if (j >= 0 && j < container.getContainerSize()) {
-                            container.setItem(j, ItemStack.parseOptional(entity.registryAccess(), compoundtag1));
+                            container.setItem(j, AMValueIO.parseItem(entity.registryAccess(), compoundtag1));
                         }
                     }
                 }
@@ -141,7 +143,7 @@ public class ItemGhostlyPickaxe extends Item {
                 CompoundTag compoundtag1 = listtag.getCompoundOrEmpty(k);
                 int j = compoundtag1.getByteOr("Slot", (byte)0) & 255;
                 if (j >= 0 && j < container.getContainerSize()) {
-                    container.setItem(j, ItemStack.parseOptional(context.registries(), compoundtag1));
+                    container.setItem(j, AMValueIO.parseItem(context.registries(), compoundtag1));
                 }
             }
             int i = 0;
@@ -176,7 +178,7 @@ public class ItemGhostlyPickaxe extends Item {
                 CompoundTag compoundtag1 = listtag.getCompoundOrEmpty(k);
                 int j = compoundtag1.getByteOr("Slot", (byte)0) & 255;
                 if (j >= 0 && j < container.getContainerSize()) {
-                    container.setItem(j, ItemStack.parseOptional(level.registryAccess(), compoundtag1));
+                    container.setItem(j, AMValueIO.parseItem(level.registryAccess(), compoundtag1));
                 }
             }
             for (int slot = 0; slot < container.getContainerSize(); slot++) {

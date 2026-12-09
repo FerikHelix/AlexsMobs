@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.item;
 
+import net.minecraft.world.InteractionResult;
+
 import com.github.alexthe666.alexsmobs.client.particle.AMParticleRegistry;
 import com.github.alexthe666.alexsmobs.entity.EntityVoidPortal;
 import net.minecraft.core.BlockPos;
@@ -75,9 +77,9 @@ public class ItemDimensionalCarver extends Item {
             HitResult raytraceresult = rayTracePortal(worldIn, playerIn, ClipContext.Fluid.ANY);
             Direction dir = Direction.orderedByNearest(playerIn)[0];
 
-            double x = raytraceresult.getLocation().x - dir.getNormal().getX() * 0.1F;
-            double y = raytraceresult.getLocation().y - dir.getNormal().getY() * 0.1F;
-            double z = raytraceresult.getLocation().z - dir.getNormal().getZ() * 0.1F;
+            double x = raytraceresult.getLocation().x - dir.getUnitVec3i().getX() * 0.1F;
+            double y = raytraceresult.getLocation().y - dir.getUnitVec3i().getY() * 0.1F;
+            double z = raytraceresult.getLocation().z - dir.getUnitVec3i().getZ() * 0.1F;
             CompoundTag tag = getCustomData(itemstack);
             if (tag.getBooleanOr("HASBLOCK", false)) {
                 x = tag.getDoubleOr("BLOCKX", 0D);

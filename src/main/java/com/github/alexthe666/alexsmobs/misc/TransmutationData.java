@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.misc;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import it.unimi.dsi.fastutil.objects.Object2DoubleMap;
 import it.unimi.dsi.fastutil.objects.Object2DoubleOpenHashMap;
@@ -91,7 +93,7 @@ public class TransmutationData {
             for (int i = 0; i < listtag.size(); ++i) {
                 CompoundTag innerTag = listtag.getCompoundOrEmpty(i);
                 try{
-                    ItemStack from = ItemStack.parseOptional(registries, innerTag.getCompoundOrEmpty("Item"));
+                    ItemStack from = AMValueIO.parseItem(registries, innerTag.getCompoundOrEmpty("Item"));
                     if(!from.isEmpty()){
                         data.putWeight(from, innerTag.getDoubleOr("Weight", 0D));
                     }

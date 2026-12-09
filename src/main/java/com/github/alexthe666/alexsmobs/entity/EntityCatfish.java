@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.server.level.ServerLevel;
+
+import net.minecraft.world.InteractionResult;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -409,7 +413,7 @@ public class EntityCatfish extends WaterAnimal implements Bucketable, ContainerL
             for (int i = 0; i < nbttaglist.size(); ++i) {
                 final CompoundTag CompoundNBT = nbttaglist.getCompoundOrEmpty(i);
                 final int j = CompoundNBT.getByteOr("Slot", (byte)0) & 255;
-                this.catfishInventory.setItem(j, ItemStack.parseOptional(this.registryAccess(), CompoundNBT));
+                this.catfishInventory.setItem(j, AMValueIO.parseItem(this.registryAccess(), CompoundNBT));
             }
         }
         this.setSwallowedEntityType(compound.getStringOr("ContainedEntityType", ""));

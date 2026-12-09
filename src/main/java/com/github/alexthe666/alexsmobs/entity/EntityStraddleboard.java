@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.server.level.ServerLevel;
+
 import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
 
 import net.minecraft.world.level.storage.ValueOutput;
@@ -428,7 +430,7 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
         CompoundTag compound = AMValueIO.toCompound(input);
         this.setDefaultColor(compound.getBooleanOr("IsDefColor", false));
         if (compound.contains("BoardStack")) {
-            this.setItemStack(ItemStack.parseOptional(this.registryAccess(), compound.getCompoundOrEmpty("BoardStack")));
+            this.setItemStack(AMValueIO.parseItem(this.registryAccess(), compound.getCompoundOrEmpty("BoardStack")));
         }
         this.setColor(compound.getIntOr("Color", 0));
     }

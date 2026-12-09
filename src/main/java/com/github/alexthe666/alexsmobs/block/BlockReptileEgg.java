@@ -122,7 +122,7 @@ public class BlockReptileEgg extends Block {
                     Entity fromType = births.get().create(worldIn, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
                     if(fromType instanceof Animal animal){
                         animal.setAge(-24000);
-                        animal.restrictTo(pos, 20);
+                        animal.setHomeTo(pos, 20);
                     }
                     Holder<Biome> biome = worldIn.getBiome(pos);
                     fromType.snapTo((double) pos.getX() + 0.3D + (double) j * 0.2D, pos.getY(), (double) pos.getZ() + 0.3D, 0.0F, 0.0F);

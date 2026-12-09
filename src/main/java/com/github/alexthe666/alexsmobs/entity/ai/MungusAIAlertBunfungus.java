@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity.ai;
 
+import net.minecraft.server.level.ServerLevel;
+
 import com.github.alexthe666.alexsmobs.entity.EntityBunfungus;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -32,7 +34,7 @@ public class MungusAIAlertBunfungus  extends TargetGoal {
         int i = this.mob.getLastHurtByMobTimestamp();
         LivingEntity livingentity = this.mob.getLastHurtByMob();
         if (i != this.timestamp && livingentity != null) {
-            if (livingentity.getType() == EntityTypes.PLAYER && this.mob.level().getGameRules().getBooleanOr(GameRules.RULE_UNIVERSAL_ANGER, false)) {
+            if (livingentity.getType() == EntityTypes.PLAYER && ((net.minecraft.server.level.ServerLevel) mob.level()).getGameRules().getBooleanOr(GameRules.RULE_UNIVERSAL_ANGER, false)) {
                 return false;
             } else {
                 for(Class<?> oclass : this.toIgnoreDamage) {

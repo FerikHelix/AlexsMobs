@@ -232,7 +232,7 @@ public class EntityBananaSlug extends Animal {
                 this.setDeltaMovement(this.getDeltaMovement().add(0, 1, 0));
             }else{
                 if (!this.horizontalCollision && this.getAttachmentFacing() != Direction.UP) {
-                    Vec3 vec = Vec3.atLowerCornerOf(this.getAttachmentFacing().getNormal());
+                    Vec3 vec = Vec3.atLowerCornerOf(this.getAttachmentFacing().getUnitVec3i());
                     this.setDeltaMovement(this.getDeltaMovement().add(vec.normalize().multiply(0.1F, 0.1F, 0.1F)));
                 }
                 if (!this.onGround() && vector3d.y < 0.0D) {

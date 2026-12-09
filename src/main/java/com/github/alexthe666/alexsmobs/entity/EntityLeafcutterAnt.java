@@ -304,7 +304,7 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
                 this.setDeltaMovement(this.getDeltaMovement().add(0, 1, 0));
             }else{
                 if (!this.horizontalCollision && attachmentFacing != Direction.UP) {
-                    Vec3 vec = Vec3.atLowerCornerOf(attachmentFacing.getNormal());
+                    Vec3 vec = Vec3.atLowerCornerOf(attachmentFacing.getUnitVec3i());
                     this.setDeltaMovement(this.getDeltaMovement().add(vec.normalize().multiply(0.1F, 0.1F, 0.1F)));
                 }
                 if (!this.onGround() && vector3d.y < 0.0D) {

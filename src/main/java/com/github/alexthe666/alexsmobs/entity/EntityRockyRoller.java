@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.server.level.ServerLevel;
+
+import net.minecraft.world.level.gamerules.GameRules;
+
 import com.github.alexthe666.alexsmobs.entity.ai.AMNearestAttackableTargetGoal;
 
 import com.github.alexthe666.alexsmobs.config.AMConfig;
@@ -173,7 +177,7 @@ public class EntityRockyRoller extends Monster implements ICustomCollisions {
                 flag = true;
             }
         }
-        if (!this.level().canSeeSky(this.blockPosition()) && this.level().getGameRules().getBooleanOr(GameRules.RULE_MOBGRIEFING, false)) {
+        if (!this.level().canSeeSky(this.blockPosition()) && ((net.minecraft.server.level.ServerLevel) this.level()).getGameRules().getBooleanOr(GameRules.RULE_MOBGRIEFING, false)) {
             BlockPos ceil = this.blockPosition().offset(0, 2, 0);
             while ((!level().getBlockState(ceil).isSolid() || level().getBlockState(ceil).getBlock() == Blocks.POINTED_DRIPSTONE) && ceil.getY() < level().getMaxY() + 1) {
                 ceil = ceil.above();

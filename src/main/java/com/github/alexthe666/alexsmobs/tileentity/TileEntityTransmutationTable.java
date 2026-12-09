@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.tileentity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.level.storage.ValueOutput;
 
 import net.minecraft.world.level.storage.ValueInput;
@@ -83,7 +85,7 @@ public class TileEntityTransmutationTable  extends BlockEntity {
         }
         for(int i = 0; i < 3; i++){
             if(tag.contains("Possibility" + i)){
-                possiblities[i] = ItemStack.parseOptional(registries, tag.getCompound("Possibility" + i));
+                possiblities[i] = AMValueIO.parseItem(registries, tag.getCompound("Possibility" + i));
             }
         }
 

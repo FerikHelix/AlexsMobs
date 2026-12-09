@@ -50,7 +50,7 @@ public class BlockGustmaker extends Block {
         if (flag && !flag1) {
             if(worldIn.isLoaded(pos)){
                 Vec3 dispensePosition = getDispensePosition(pos, state.getValue(FACING));
-                Vec3 gustDir = Vec3.atLowerCornerOf(state.getValue(FACING).getNormal()).multiply(0.1, 0.1, 0.1);
+                Vec3 gustDir = Vec3.atLowerCornerOf(state.getValue(FACING).getUnitVec3i()).multiply(0.1, 0.1, 0.1);
                 EntityGust gust = new EntityGust(worldIn);
                 gust.setGustDir((float) gustDir.x, (float) gustDir.y, (float) gustDir.z);
                 gust.setPos(dispensePosition.x, dispensePosition.y, dispensePosition.z);

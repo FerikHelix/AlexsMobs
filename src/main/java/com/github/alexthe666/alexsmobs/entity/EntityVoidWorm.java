@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.misc.AMEntityDataSerializers;
+
+import net.minecraft.world.level.gamerules.GameRules;
+
 import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
 
 import net.minecraft.world.level.storage.ValueOutput;
@@ -71,8 +75,8 @@ import java.util.*;
 public class EntityVoidWorm extends Monster {
 
     public static final ResourceKey<LootTable> SPLITTER_LOOT = ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath("alexsmobs", "entities/void_worm_splitter"));
-    private static final EntityDataAccessor<Optional<UUID>> CHILD_UUID = SynchedEntityData.defineId(EntityVoidWorm.class, EntityDataSerializers.OPTIONAL_UUID);
-    private static final EntityDataAccessor<Optional<UUID>> SPLIT_FROM_UUID = SynchedEntityData.defineId(EntityVoidWorm.class, EntityDataSerializers.OPTIONAL_UUID);
+    private static final EntityDataAccessor<Optional<UUID>> CHILD_UUID = SynchedEntityData.defineId(EntityVoidWorm.class, AMEntityDataSerializers.OPTIONAL_UUID);
+    private static final EntityDataAccessor<Optional<UUID>> SPLIT_FROM_UUID = SynchedEntityData.defineId(EntityVoidWorm.class, AMEntityDataSerializers.OPTIONAL_UUID);
     private static final EntityDataAccessor<Integer> SEGMENT_COUNT = SynchedEntityData.defineId(EntityVoidWorm.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> JAW_TICKS = SynchedEntityData.defineId(EntityVoidWorm.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> WORM_ANGLE = SynchedEntityData.defineId(EntityVoidWorm.class, EntityDataSerializers.FLOAT);
@@ -415,7 +419,7 @@ public class EntityVoidWorm extends Monster {
             this.captureDrops(new java.util.ArrayList<>());
 
             final boolean flag = this.lastHurtByPlayerTime > 0;
-            if (this.shouldDropLoot() && this.level().getGameRules().getBooleanOr(GameRules.RULE_DOMOBLOOT, false)) {
+            if (this.shouldDropLoot() && ((net.minecraft.server.level.ServerLevel) this.level()).getGameRules().getBooleanOr(GameRules.RULE_DOMOBLOOT, false)) {
                 this.dropFromLootTable(source, flag);
                 // dropCustomDeathLoot takes ServerLevel in 1.21
                 if (this.level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
@@ -635,7 +639,7 @@ public class EntityVoidWorm extends Monster {
             Vec3 vec = result.getLocation() != null ? result.getLocation() : this.position();
             if (result instanceof BlockHitResult) {
                 BlockHitResult result1 = (BlockHitResult) result;
-                vec = vec.add(net.minecraft.world.phys.Vec3.atLowerCornerOf(result1.getDirection().getNormal()));
+                vec = vec.add(net.minecraft.world.phys.Vec3.atLowerCornerOf(result1.getDirection().getUnitVec3i()));
             }
             EntityVoidPortal portal = AMEntityRegistry.VOID_PORTAL.get().create(level(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
             portal.setPos(vec.x, vec.y, vec.z);

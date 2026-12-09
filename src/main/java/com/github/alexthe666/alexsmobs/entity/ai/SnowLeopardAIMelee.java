@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity.ai;
 
+import net.minecraft.server.level.ServerLevel;
+
 import com.github.alexthe666.alexsmobs.entity.EntitySnowLeopard;
 import com.github.alexthe666.alexsmobs.misc.AMBlockPos;
 import com.github.alexthe666.citadel.animation.IAnimatedEntity;
@@ -174,8 +176,8 @@ public class SnowLeopardAIMelee extends Goal {
         PathNavigation lvt_13_1_ = leopard.getNavigation();
         RandomSource lvt_14_1_ = creature.getRandom();
         boolean lvt_15_2_;
-        if (leopard.hasRestriction()) {
-            lvt_15_2_ = leopard.getRestrictCenter().closerToCenterThan(creature.position(), (double) (leopard.getRestrictRadius() + (float) xz) + 1.0D);
+        if (leopard.hasHome()) {
+            lvt_15_2_ = leopard.getHomePosition().closerToCenterThan(creature.position(), (double) (leopard.getHomeRadius() + (float) xz) + 1.0D);
         } else {
             lvt_15_2_ = false;
         }
@@ -191,8 +193,8 @@ public class SnowLeopardAIMelee extends Goal {
                 int lvt_23_1_ = lvt_21_1_.getY();
                 int lvt_24_1_ = lvt_21_1_.getZ();
                 BlockPos lvt_25_2_;
-                if (leopard.hasRestriction() && xz > 1) {
-                    lvt_25_2_ = leopard.getRestrictCenter();
+                if (leopard.hasHome() && xz > 1) {
+                    lvt_25_2_ = leopard.getHomePosition();
                     if (creature.getX() > (double) lvt_25_2_.getX()) {
                         lvt_22_1_ -= lvt_14_1_.nextInt(xz / 2);
                     } else {

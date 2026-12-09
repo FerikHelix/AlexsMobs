@@ -34,6 +34,16 @@ public final class AMValueIO {
     }
 
     /**
+     * 26.4 removed {@code ItemStack.parseOptional}; this keeps the old call shape for stored stacks.
+     */
+    public static net.minecraft.world.item.ItemStack parseItem(net.minecraft.core.HolderLookup.Provider registries, CompoundTag tag) {
+        return net.minecraft.world.item.ItemStack.CODEC
+                .parse(registries.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE), tag)
+                .result()
+                .orElse(net.minecraft.world.item.ItemStack.EMPTY);
+    }
+
+    /**
      * Reads the whole backing tag so legacy compound-based entity code can keep working unchanged.
      */
     public static CompoundTag toCompound(ValueInput input) {
