@@ -110,7 +110,7 @@ public class BlockLeafcutterAnthill extends BaseEntityBlock {
     }
 
     public void playerDestroy(Level worldIn, Player player, BlockPos pos, BlockState state, @Nullable BlockEntity te, ItemStack stack) {
-        super.playerDestroy(worldIn, player, pos, state, te, stack);
+        super.playerDestroy((net.minecraft.server.level.ServerLevel) worldIn, player, pos, state, te, stack);
         if (!worldIn.isClientSide() && te instanceof TileEntityLeafcutterAnthill) {
             TileEntityLeafcutterAnthill beehivetileentity = (TileEntityLeafcutterAnthill) te;
             if (stack.getEnchantmentLevel(worldIn.holderLookup(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH)) == 0) {
