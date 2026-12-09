@@ -306,7 +306,7 @@ public class EntityEndergrade extends Animal {
     }
 
     protected void dropEquipment() {
-        super.dropEquipment();
+        super.dropEquipment((net.minecraft.server.level.ServerLevel) this.level());
         if (this.isSaddled()) {
             if (!this.level().isClientSide()) {
                 this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), Items.SADDLE);

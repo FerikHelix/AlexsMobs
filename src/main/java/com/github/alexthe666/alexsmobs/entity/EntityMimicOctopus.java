@@ -879,7 +879,7 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
     }
 
     private void creeperExplode() {
-        boolean flag = this.level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
+        boolean flag = this.level().getGameRules().getBooleanOr(GameRules.RULE_MOBGRIEFING, false);
         Level.ExplosionInteraction interaction = flag ? Level.ExplosionInteraction.MOB : Level.ExplosionInteraction.NONE;
         level().explode(this, this.getX(), this.getY(), this.getZ(), 1 + random.nextFloat(), false, interaction);
     }

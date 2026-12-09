@@ -211,7 +211,7 @@ public class EntityWarpedToad extends TamableAnimal implements ITargetsDroppedIt
     }
 
     public void customServerAiStep() {
-        super.customServerAiStep();
+        super.customServerAiStep((net.minecraft.server.level.ServerLevel) this.level());
     }
 
     public boolean isFood(ItemStack stack) {

@@ -33,7 +33,7 @@ public class RenderCombJelly extends AMMobRenderer<EntityCombJelly, ModelCombJel
         matrixStackIn.scale(jelly.getJellyScale(), jelly.getJellyScale(), jelly.getJellyScale());
     }
 
-    protected float getFlipDegrees(EntityCombJelly jelly) {
+    protected float getFlipDegrees() {
         return 0.0F;
     }
 

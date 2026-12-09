@@ -406,7 +406,7 @@ public class EntityVoidWorm extends Monster {
             this.captureDrops(new java.util.ArrayList<>());
 
             final boolean flag = this.lastHurtByPlayerTime > 0;
-            if (this.shouldDropLoot() && this.level().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
+            if (this.shouldDropLoot() && this.level().getGameRules().getBooleanOr(GameRules.RULE_DOMOBLOOT, false)) {
                 this.dropFromLootTable(source, flag);
                 // dropCustomDeathLoot takes ServerLevel in 1.21
                 if (this.level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
@@ -769,7 +769,7 @@ public class EntityVoidWorm extends Monster {
     private boolean wormAttack(Entity entity, DamageSource source, float dmg) {
         dmg *= AMConfig.voidWormDamageModifier;
         // In 1.21, EnderDragon.reallyHurt is protected - use hurt() for both
-        return entity.hurt(source, entity instanceof EnderDragon ? dmg * 0.5F : dmg);
+        return entity.hurtServer((net.minecraft.server.level.ServerLevel) entity.level(), source, entity instanceof EnderDragon ? dmg * 0.5F : dmg);
     }
 
     public void playHurtSoundWorm(DamageSource source) {

@@ -123,6 +123,6 @@ public class EntityGiantSquidPart extends PartEntity<EntityGiantSquid> implement
 
     @Override
     public void onAttackedFromServer(LivingEntity parent, float damage, DamageSource damageSource) {
-        parent.hurt(damageSource, damage);
+        parent.hurtServer((net.minecraft.server.level.ServerLevel) parent.level(), damageSource, damage);
     }
 }

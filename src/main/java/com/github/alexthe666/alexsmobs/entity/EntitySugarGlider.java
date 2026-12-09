@@ -387,7 +387,7 @@ public class EntitySugarGlider extends TamableAnimal implements IFollower {
 
     public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
-        this.entityData.set(ATTACHED_FACE, Direction.from3DDataValue(compound.getByte("AttachFace")));
+        this.entityData.set(ATTACHED_FACE, Direction.from3DDataValue(compound.getByteOr("AttachFace", (byte)0)));
         this.setCommand(compound.getIntOr("SugarGliderCommand", 0));
         this.setOrderedToSit(compound.getBooleanOr("SugarGliderSitting", false));
     }

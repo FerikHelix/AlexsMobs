@@ -71,7 +71,7 @@ public class MessageHurtMultipart implements CustomPacketPayload {
                             ((IHurtableMultipart) part).onAttackedFromServer((LivingEntity) parent, message.damage, source);
                         }
                         if (part == null && parent != null && parent.isMultipartEntity()) {
-                            parent.hurt(source, message.damage);
+                            parent.hurtServer((net.minecraft.server.level.ServerLevel) parent.level(), source, message.damage);
                         }
                     }
                 }

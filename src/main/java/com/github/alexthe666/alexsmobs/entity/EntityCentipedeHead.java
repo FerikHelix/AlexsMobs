@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.ai.AMNearestAttackableTargetGoal;
+
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.ai.AnimalAIFleeLight;
 import com.github.alexthe666.alexsmobs.misc.AMSoundRegistry;
@@ -74,9 +76,9 @@ public class EntityCentipedeHead extends Monster {
         this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
         this.goalSelector.addGoal(5, new AnimalAIFleeLight(this, 1.0D, 75, 5));
         this.targetSelector.addGoal(1, (new HurtByTargetGoal(this)));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 20, true, true, null));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, AbstractVillager.class, 20, true, true, null));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, EntityCockroach.class, 45, true, true, null));
+        this.targetSelector.addGoal(2, new AMNearestAttackableTargetGoal(this, Player.class, 20, true, true, null));
+        this.targetSelector.addGoal(2, new AMNearestAttackableTargetGoal(this, AbstractVillager.class, 20, true, true, null));
+        this.targetSelector.addGoal(2, new AMNearestAttackableTargetGoal(this, EntityCockroach.class, 45, true, true, null));
     }
 
     protected SoundEvent getHurtSound(DamageSource damageSourceIn) {

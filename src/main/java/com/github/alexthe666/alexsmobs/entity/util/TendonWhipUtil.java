@@ -49,7 +49,7 @@ public class TendonWhipUtil {
     public static int getLastTendonId(LivingEntity entity) {
         CompoundTag tag = CitadelEntityData.getOrCreateCitadelTag(entity);
         if (tag.contains(LAST_TENDON_ID)) {
-            return tag.getInt(LAST_TENDON_ID);
+            return tag.getIntOr(LAST_TENDON_ID, 0);
         } else {
             return -1;
         }

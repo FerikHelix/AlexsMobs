@@ -72,7 +72,7 @@ public abstract class LayerVoidWormGlow<T extends LivingEntity> extends AMRender
 
     private boolean isSpecialRenderer(Identifier resourceLocation) {
         if (mcmetaData.containsKey(resourceLocation)) {
-            return mcmetaData.getBoolean(resourceLocation);
+            return mcmetaData.getBooleanOr(resourceLocation, false);
         }
         if (this.resourceManager.getResource(resourceLocation).isPresent()) {
             Resource resource = this.resourceManager.getResource(resourceLocation).get();

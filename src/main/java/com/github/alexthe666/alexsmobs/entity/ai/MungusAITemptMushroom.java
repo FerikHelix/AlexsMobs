@@ -35,7 +35,7 @@ public class MungusAITemptMushroom extends Goal {
             --this.calmDown;
             return false;
         } else {
-            this.player = this.mob.level().getNearestPlayer(this.targetingConditions, this.mob);
+            this.player = ((net.minecraft.server.level.ServerLevel) this.mob.level()).getNearestPlayer(this.targetingConditions, this.mob.getX(), this.mob.getY(), this.mob.getZ());
             if(this.player != null){
                 return shouldFollow(this.player.getMainHandItem()) || shouldFollow(this.player.getOffhandItem());
             }

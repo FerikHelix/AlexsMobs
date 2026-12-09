@@ -167,7 +167,7 @@ public class EntityCentipedeBody extends Mob implements IHurtableMultipart {
     @Override
     public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float damage) {
         final Entity parent = getParent();
-        final boolean prev = parent != null && parent.hurt(source, damage * this.damageMultiplier);
+        final boolean prev = parent != null && parent.hurtServer((net.minecraft.server.level.ServerLevel) parent.level(), source, damage * this.damageMultiplier);
         if (prev && !this.level().isClientSide()) {
             AlexsMobs.sendMSGToAll(new MessageHurtMultipart(this.getId(), parent.getId(), damage * this.damageMultiplier));
         }

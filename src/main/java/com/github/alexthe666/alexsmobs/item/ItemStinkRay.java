@@ -95,7 +95,7 @@ public class ItemStinkRay extends Item {
                 ammo.shrink(1);
                 ItemStack bottle = new ItemStack(Items.GLASS_BOTTLE);
                 if (!playerIn.addItem(bottle)) {
-                    playerIn.drop(bottle, false);
+                    playerIn.drop(bottle, false, net.minecraft.util.Prediction.SERVER_ONLY);
                 }
                 flag = true;
             }

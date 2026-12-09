@@ -296,7 +296,7 @@ public class EntityUnderminer extends PathfinderMob {
                     this.playSound(SoundEvents.AMBIENT_CAVE.value(), 3F, 0.75F + random.nextFloat() * 0.25F);
                 }
             }
-            Player player = this.level().getNearestPlayer(this.getX(), this.getY(), this.getZ(), AMConfig.underminerDisappearDistance, true);
+            Player player = ((net.minecraft.server.level.ServerLevel) this.level()).getNearestPlayer(this.getX(), this.getY(), this.getZ(), AMConfig.underminerDisappearDistance, true);
             if(player != null && lastGivenStack == null && (this.getTarget() == null || !this.getTarget().isAlive())){
                 this.setHiding(true);
                 this.lookAt(player, 360F, 360F);

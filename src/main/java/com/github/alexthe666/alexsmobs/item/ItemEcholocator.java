@@ -103,7 +103,7 @@ public class ItemEcholocator extends Item {
             }else{
                 CompoundTag nbt = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
                 if(nbt.contains("CavePos") && nbt.getBooleanOr("ValidCavePos", false)){
-                    pos = BlockPos.of(nbt.getLong("CavePos"));
+                    pos = BlockPos.of(nbt.getLongOr("CavePos", 0L));
                     if(isCaveAir(worldIn, pos) || 1000000 < pos.distSqr(playerPos)){
                         nbt.putBoolean("ValidCavePos", false);
                         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(nbt));

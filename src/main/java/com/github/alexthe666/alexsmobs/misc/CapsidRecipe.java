@@ -58,7 +58,7 @@ public class CapsidRecipe {
                         continue;
                     } else if (obj.has("item")) {
                         Identifier itemLoc = Identifier.parse(obj.get("item").getAsString());
-                        Item item = BuiltInRegistries.ITEM.get(itemLoc);
+                        Item item = BuiltInRegistries.ITEM.getValue(itemLoc);
                         result.items.add(item);
                         result.ingredients.add(Ingredient.of(item));
                         continue;
@@ -138,7 +138,7 @@ public class CapsidRecipe {
         @Override
         public CapsidRecipe deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
             JsonObject jsonobject = json.getAsJsonObject();
-            int time = JsonUtils.getInt(jsonobject, "time");
+            int time = JsonUtils.getIntOr(jsonobject, "time", 0);
             ItemStack result = ItemStack.EMPTY;
             if (jsonobject.has("result")) {
                 // In 1.21, use ItemStack.CODEC for parsing

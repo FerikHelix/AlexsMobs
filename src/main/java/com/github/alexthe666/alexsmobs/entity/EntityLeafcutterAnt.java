@@ -480,7 +480,7 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
 
     public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
         super.readAdditionalSaveData(compound);
-        this.entityData.set(ATTACHED_FACE, Direction.from3DDataValue(compound.getByte("AttachFace")));
+        this.entityData.set(ATTACHED_FACE, Direction.from3DDataValue(compound.getByteOr("AttachFace", (byte)0)));
         this.setLeaf(compound.getBooleanOr("Leaf", false));
         this.setQueen(compound.getBooleanOr("Queen", false));
         this.setAntScale(compound.getFloatOr("AntScale", 0F));

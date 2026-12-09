@@ -45,7 +45,7 @@ public class RenderMurmurHead extends AMMobRenderer<EntityMurmurHead, ModelMurmu
         }
     }
 
-    protected float getFlipDegrees(EntityMurmurHead head) {
+    protected float getFlipDegrees() {
         return 0.0F;
     }
 

@@ -235,7 +235,7 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
             if (this.getMushroomState() != null) {
                 String mushroomKey = BuiltInRegistries.BLOCK.getKey(this.getMushroomState().getBlock()).toString();
                 if (MUSHROOM_TO_BLOCK.containsKey(mushroomKey)) {
-                    Block block = BuiltInRegistries.BLOCK.get(Identifier.parse(MUSHROOM_TO_BLOCK.get(mushroomKey)));
+                    Block block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(MUSHROOM_TO_BLOCK.get(mushroomKey)));
                     if (block != null) {
                         transformState = block.defaultBlockState();
                         if (block == Blocks.WARPED_NYLIUM) {

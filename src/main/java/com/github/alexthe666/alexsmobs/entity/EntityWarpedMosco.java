@@ -220,7 +220,7 @@ public class EntityWarpedMosco extends Monster implements IAnimatedEntity {
         LivingEntity target = this.getTarget();
         if (target != null && this.isAlive()) {
             if (this.getAnimation() == ANIMATION_SUCK && this.getAnimationTick() == 3 && this.distanceTo(target) < 4.7F) {
-                target.startRiding(this, true);
+                target.startRiding(this, true, true);
             }
             if (this.getAnimation() == ANIMATION_SLAM) {
                 if (this.getAnimationTick() == 19) {

@@ -31,7 +31,7 @@ public class JerboaAIBeg extends Goal {
             if(this.jerboa.isInLove()){
                 return false;
             }
-            this.closestPlayer = this.jerboa.level().getNearestPlayer(ENTITY_PREDICATE, this.jerboa);
+            this.closestPlayer = ((net.minecraft.server.level.ServerLevel) this.jerboa.level()).getNearestPlayer(ENTITY_PREDICATE, this.jerboa.getX(), this.jerboa.getY(), this.jerboa.getZ());
             if (this.closestPlayer == null) {
                 return false;
             } else {

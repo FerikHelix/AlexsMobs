@@ -93,7 +93,7 @@ public class EntitySkelewag extends Monster implements IAnimatedEntity {
     }
 
     protected void registerGoals() {
-        this.goalSelector.addGoal(1, new TryFindLiquidGoal(this));
+        this.goalSelector.addGoal(1, new TryFindLiquidGoal(this, net.minecraft.tags.FluidTags.WATER));
         this.goalSelector.addGoal(2, new AttackGoal(this));
         this.goalSelector.addGoal(3, new AnimalAIRandomSwimming(this, 1F, 12, 5));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this, Drowned.class, EntitySkelewag.class));

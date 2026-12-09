@@ -28,7 +28,7 @@ public class BunfungusAIBeg extends Goal {
             --this.delayTemptCounter;
             return false;
         } else {
-            this.closestPlayer = this.jerboa.level().getNearestPlayer(ENTITY_PREDICATE, this.jerboa);
+            this.closestPlayer = ((net.minecraft.server.level.ServerLevel) this.jerboa.level()).getNearestPlayer(ENTITY_PREDICATE, this.jerboa.getX(), this.jerboa.getY(), this.jerboa.getZ());
             if (this.closestPlayer == null) {
                 return false;
             } else {

@@ -275,7 +275,7 @@ public class EntityMurmurHead extends Monster {
         if(isInvulnerableTo(source)){
             return false;
         }
-        if(body != null && body.hurt(source, 0.5F * damage)){
+        if(body != null && body.hurtServer((net.minecraft.server.level.ServerLevel) body.level(), source, 0.5F * damage)){
             return true;
         }
         return super.hurtServer(level, source, damage);

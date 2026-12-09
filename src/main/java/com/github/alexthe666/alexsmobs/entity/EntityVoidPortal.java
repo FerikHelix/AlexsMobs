@@ -172,7 +172,7 @@ public class EntityVoidPortal extends Entity {
         } else {
             entity.unRide();
             // entity.setLevel is protected in 1.21 - need to use changeDimension or respawn entity
-            Entity teleportedEntity = entity.getType().create(endpointWorld);
+            Entity teleportedEntity = entity.getType().create(endpointWorld, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
             if (teleportedEntity != null) {
                 teleportedEntity.restoreFrom(entity);
                 teleportedEntity.snapTo(endpoint.getX() + 0.5D, endpoint.getY() + 0.5D, endpoint.getZ() + 0.5D, entity.getYRot(), entity.getXRot());
@@ -246,7 +246,7 @@ public class EntityVoidPortal extends Entity {
     }
 
     public void createAndSetSister(Level world, Direction dir){
-        EntityVoidPortal portal = AMEntityRegistry.VOID_PORTAL.get().create(world);
+        EntityVoidPortal portal = AMEntityRegistry.VOID_PORTAL.get().create(world, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
         portal.setAttachmentFacing(dir != null ? dir : this.getAttachmentFacing().getOpposite());
         BlockPos safeDestination = this.getDestination();
         // teleportToWithTicket removed in 1.21, use teleportTo
@@ -283,7 +283,7 @@ public class EntityVoidPortal extends Entity {
 
     @Override
     protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
-        this.entityData.set(ATTACHED_FACE, Direction.from3DDataValue(compound.getByte("AttachFace")));
+        this.entityData.set(ATTACHED_FACE, Direction.from3DDataValue(compound.getByteOr("AttachFace", (byte)0)));
         this.setLifespan(compound.getIntOr("Lifespan", 0));
         if(compound.contains("Shattered")){
             this.setShattered(compound.getBooleanOr("Shattered", false));

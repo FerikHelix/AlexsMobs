@@ -428,7 +428,7 @@ public class EntityFlutter extends TamableAnimal implements IFollower {
             } else if(this.isPotted() && player.isShiftKeyDown()){
                 ItemStack fish = getFishBucket();
                 if (!player.addItem(fish)) {
-                    player.drop(fish, false);
+                    player.drop(fish, false, net.minecraft.util.Prediction.SERVER_ONLY);
                 }
                 this.remove(RemovalReason.DISCARDED);
                 return InteractionResult.SUCCESS;
@@ -476,7 +476,7 @@ public class EntityFlutter extends TamableAnimal implements IFollower {
     }
 
     protected void dropEquipment() {
-        super.dropEquipment();
+        super.dropEquipment((net.minecraft.server.level.ServerLevel) this.level());
         if (this.isPotted()) {
             if (!this.level().isClientSide()) {
                 this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), Items.FLOWER_POT);
@@ -519,7 +519,7 @@ public class EntityFlutter extends TamableAnimal implements IFollower {
         int flowerCount = compound.getIntOr("FlowersEaten", 0);
         this.flowersEaten = new ArrayList<>();
         for (int i = 0; i < flowerCount; i++) {
-            String s = compound.getString("FlowerEaten" + i);
+            String s = compound.getStringOr("FlowerEaten" + i, "");
             if (s != null) {
                 flowersEaten.add(s);
             }

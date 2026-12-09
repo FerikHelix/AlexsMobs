@@ -190,7 +190,7 @@ public class EntityBlobfish extends WaterAnimal implements Bucketable {
 
     protected void registerGoals() {
         super.registerGoals();
-        this.goalSelector.addGoal(1, new TryFindLiquidGoal(this));
+        this.goalSelector.addGoal(1, new TryFindLiquidGoal(this, net.minecraft.tags.FluidTags.WATER));
         this.goalSelector.addGoal(2, new PanicGoal(this, 1D));
         this.goalSelector.addGoal(3, new AnimalAISwimBottom(this, 1F, 7));
     }

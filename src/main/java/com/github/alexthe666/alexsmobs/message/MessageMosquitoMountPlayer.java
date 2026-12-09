@@ -45,7 +45,7 @@ public class MessageMosquitoMountPlayer implements CustomPacketPayload {
                 Entity entity = player.level().getEntity(message.rider);
                 Entity mountEntity = player.level().getEntity(message.mount);
                 if ((entity instanceof EntityCrimsonMosquito || entity instanceof EntityEnderiophage || entity instanceof EntityBaldEagle) && mountEntity instanceof Player && entity.distanceTo(mountEntity) < 16D) {
-                    entity.startRiding(mountEntity, true);
+                    entity.startRiding(mountEntity, true, true);
                 }
             }
         });

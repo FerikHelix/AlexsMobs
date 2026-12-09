@@ -80,7 +80,7 @@ public class RenderUnderminer extends AMMobRenderer<EntityUnderminer, EntityMode
         }
     }
 
-    protected float getFlipDegrees(EntityUnderminer entityUnderminer) {
+    protected float getFlipDegrees() {
         return 0.0F;
     }
 

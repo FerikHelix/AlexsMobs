@@ -464,7 +464,7 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
             }
             this.despawnDelay = this.despawnDelay - 1;
             if (this.despawnDelay <= 0) {
-                this.dropLeash(true, false);
+                this.dropLeash();
                 this.elephantInventory.clearContent();
                 if(this.getControllingVillager() != null){
                     this.getControllingVillager().remove(RemovalReason.DISCARDED);
@@ -620,7 +620,7 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
     }
 
     protected void dropEquipment() {
-        super.dropEquipment();
+        super.dropEquipment((net.minecraft.server.level.ServerLevel) this.level());
         if (this.isChested()) {
             if (!this.level().isClientSide()) {
                 this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), Blocks.CHEST);
@@ -698,7 +698,7 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
             this.initElephantInventory();
             for (int i = 0; i < nbttaglist.size(); ++i) {
                 CompoundTag CompoundNBT = nbttaglist.getCompoundOrEmpty(i);
-                int j = CompoundNBT.getByte("Slot") & 255;
+                int j = CompoundNBT.getByteOr("Slot", (byte)0) & 255;
                 this.elephantInventory.setItem(j, ItemStack.parseOptional(this.registryAccess(), CompoundNBT));
             }
         } else {
@@ -706,7 +706,7 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
             this.initElephantInventory();
             for (int i = 0; i < nbttaglist.size(); ++i) {
                 CompoundTag CompoundNBT = nbttaglist.getCompoundOrEmpty(i);
-                int j = CompoundNBT.getByte("Slot") & 255;
+                int j = CompoundNBT.getByteOr("Slot", (byte)0) & 255;
                 this.initElephantInventory();
                 this.elephantInventory.setItem(j, ItemStack.parseOptional(this.registryAccess(), CompoundNBT));
             }

@@ -145,7 +145,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
 
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new BreathAirGoal(this));
-        this.goalSelector.addGoal(1, new TryFindLiquidGoal(this));
+        this.goalSelector.addGoal(1, new TryFindLiquidGoal(this, net.minecraft.tags.FluidTags.WATER));
         this.goalSelector.addGoal(2, new EntityOrca.SwimWithPlayerGoal(this, 4.0D));
         this.goalSelector.addGoal(4, new RandomSwimmingGoal(this, 1.0D, 10));
         this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
@@ -189,7 +189,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
     }
 
     public void customServerAiStep() {
-        super.customServerAiStep();
+        super.customServerAiStep((net.minecraft.server.level.ServerLevel) this.level());
         breakBlock();
     }
 
@@ -432,7 +432,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
         }
 
         public boolean canUse() {
-            this.targetPlayer = this.dolphin.level().getNearestPlayer(EntityOrca.PLAYER_PREDICATE, this.dolphin);
+            this.targetPlayer = ((net.minecraft.server.level.ServerLevel) this.dolphin.level()).getNearestPlayer(EntityOrca.PLAYER_PREDICATE, this.dolphin.getX(), this.dolphin.getY(), this.dolphin.getZ());
             if (this.targetPlayer == null) {
                 return false;
             } else {

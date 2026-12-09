@@ -145,7 +145,7 @@ public class EntityCachalotWhale extends Animal {
         if (this.canDespawn()) {
             this.despawnDelay = this.despawnDelay - 1;
             if (this.despawnDelay <= 0) {
-                this.dropLeash(true, false);
+                this.dropLeash();
                 this.remove(RemovalReason.DISCARDED);
             }
         }
@@ -237,7 +237,7 @@ public class EntityCachalotWhale extends Animal {
 
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new AIBreathe());
-        this.goalSelector.addGoal(1, new TryFindLiquidGoal(this));
+        this.goalSelector.addGoal(1, new TryFindLiquidGoal(this, net.minecraft.tags.FluidTags.WATER));
         this.goalSelector.addGoal(2, new BreedGoal(this, 1.0D));
         this.goalSelector.addGoal(3, new AnimalAIFollowParentRanged(this, 1.1F, 32, 10));
         this.goalSelector.addGoal(4, new AnimalAIRandomSwimming(this, 0.6D, 10, 24, true) {
@@ -261,7 +261,7 @@ public class EntityCachalotWhale extends Animal {
     }
 
     public void customServerAiStep() {
-        super.customServerAiStep();
+        super.customServerAiStep((net.minecraft.server.level.ServerLevel) this.level());
         breakBlock();
     }
 
@@ -438,7 +438,7 @@ public class EntityCachalotWhale extends Animal {
             this.whaleSpeedMod = 0;
             this.setDeltaMovement(this.getDeltaMovement().multiply(0.5, 1F, 0.5));
             if (this.isInWater()) {
-                Player entity = this.level().getNearestPlayer(REWARD_PLAYER_PREDICATE, this);
+                Player entity = ((net.minecraft.server.level.ServerLevel) this.level()).getNearestPlayer(REWARD_PLAYER_PREDICATE, this.getX(), this.getY(), this.getZ());
                 if (this.getLastHurtByMob() != entity) {
                     rewardPlayer = entity;
                 }
@@ -618,7 +618,7 @@ public class EntityCachalotWhale extends Animal {
                 } else {
                     this.setCaughtSquidId(-1);
                     this.lookAt(target, 360, 360);
-                    waitForEchoFlag = this.getLastHurtByMob() == null || !this.getLastHurtByMob().is(target);
+                    waitForEchoFlag = this.getLastHurtByMob() == null || this.getLastHurtByMob() != target;
                     if (target instanceof Player || !target.isInWater()) {
                         waitForEchoFlag = false;
                     }
@@ -836,7 +836,7 @@ public class EntityCachalotWhale extends Animal {
     }
 
     public boolean attackEntityPartFrom(EntityCachalotPart entityCachalotPart, DamageSource source, float amount) {
-        return this.hurt(source, amount);
+        return this.hurtServer((net.minecraft.server.level.ServerLevel) this.level(), source, amount);
     }
 
     @Nullable

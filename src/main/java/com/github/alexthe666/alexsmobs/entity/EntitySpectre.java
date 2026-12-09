@@ -162,7 +162,7 @@ public class EntitySpectre extends Animal {
                 entity.setDeltaMovement(entity.getDeltaMovement().multiply(1, 0.7F, 1));
             }
             if (entity.isShiftKeyDown()) {
-                this.dropLeash(true, true);
+                this.dropLeash();
             }
             // Custom leash handling for spectre (from tickLeash replacement)
             if (!this.level().isClientSide()) {
@@ -173,7 +173,7 @@ public class EntitySpectre extends Animal {
                     this.setDeltaMovement(this.getDeltaMovement().add(Math.copySign(dx * dx * 0.4D, dx), Math.copySign(dy * dy * 0.4D, dy), Math.copySign(dz * dz * 0.4D, dz)));
                 }
                 if (!this.isAlive() || !this.getLeashHolder().isAlive()) {
-                    this.dropLeash(true, true);
+                    this.dropLeash();
                 }
             }
         }
@@ -364,7 +364,7 @@ public class EntitySpectre extends Animal {
                 --this.delayTemptCounter;
                 return false;
             } else {
-                this.closestPlayer = this.creature.level().getNearestPlayer(ENTITY_PREDICATE, this.creature);
+                this.closestPlayer = ((net.minecraft.server.level.ServerLevel) this.creature.level()).getNearestPlayer(ENTITY_PREDICATE, this.creature.getX(), this.creature.getY(), this.creature.getZ());
                 if (this.closestPlayer == null || this.creature.getLeashHolder() == closestPlayer) {
                     return false;
                 } else {

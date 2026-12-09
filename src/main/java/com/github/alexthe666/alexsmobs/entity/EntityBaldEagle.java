@@ -390,7 +390,7 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
                 boardingCooldown = 30;
                 this.setLaunched(false);
                 this.ejectPassengers();
-                this.startRiding(player, true);
+                this.startRiding(player, true, true);
                 if (!this.level().isClientSide()) {
                     AlexsMobs.sendMSGToAll(new MessageMosquitoMountPlayer(this.getId(), player.getId()));
                 }
@@ -1154,7 +1154,7 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
                                 living.yBodyRot = eagle.yBodyRot + 90F;
                             }
                             target.setPos(eagle.getX() + extraX, eagle.getY() - 0.4F + target.getBbHeight() * 0.45F, eagle.getZ() + extraZ);
-                            target.startRiding(eagle, true);
+                            target.startRiding(eagle, true, true);
                         } else {
                             target.hurt(eagle.damageSources().mobAttack(eagle), 5);
                             eagle.setFlying(false);

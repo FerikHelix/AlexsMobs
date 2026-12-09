@@ -188,7 +188,7 @@ public class EntityGiantSquid extends WaterAnimal {
 
 
     protected void registerGoals() {
-        this.goalSelector.addGoal(1, new TryFindLiquidGoal(this));
+        this.goalSelector.addGoal(1, new TryFindLiquidGoal(this, net.minecraft.tags.FluidTags.WATER));
         this.goalSelector.addGoal(1, new AIAvoidWhales());
         this.goalSelector.addGoal(2, new AIMelee());
         this.goalSelector.addGoal(3, new AIDeepwaterSwimming());
@@ -553,7 +553,7 @@ public class EntityGiantSquid extends WaterAnimal {
     }
 
     public boolean attackEntityPartFrom(EntityGiantSquidPart part, DamageSource source, float amount) {
-        return this.hurt(source, amount);
+        return this.hurtServer((net.minecraft.server.level.ServerLevel) this.level(), source, amount);
     }
 
     public boolean isInvulnerableTo(DamageSource source) {

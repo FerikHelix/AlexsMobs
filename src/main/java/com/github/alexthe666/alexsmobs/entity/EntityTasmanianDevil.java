@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.ai.AMNearestAttackableTargetGoal;
+
 import com.github.alexthe666.alexsmobs.entity.ai.CreatureAITargetItems;
 import com.github.alexthe666.alexsmobs.misc.AMSoundRegistry;
 import com.github.alexthe666.alexsmobs.misc.AMTagRegistry;
@@ -98,7 +100,7 @@ public class EntityTasmanianDevil extends Animal implements IAnimatedEntity, ITa
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 6.0F));
         this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, (new HurtByTargetGoal(this, EntityTasmanianDevil.class)).setAlertOthers());
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Animal.class, 120, false, false, (p_213487_0_) -> {
+        this.targetSelector.addGoal(2, new AMNearestAttackableTargetGoal(this, Animal.class, 120, false, false, (p_213487_0_) -> {
             return p_213487_0_ instanceof Chicken || p_213487_0_ instanceof Rabbit;
         }));
         this.targetSelector.addGoal(3, new CreatureAITargetItems(this, false, 30));

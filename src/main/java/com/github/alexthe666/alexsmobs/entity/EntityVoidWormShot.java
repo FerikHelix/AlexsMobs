@@ -142,7 +142,7 @@ public class EntityVoidWormShot extends Entity {
     }
 
     private boolean wormAttack(Entity entity, DamageSource source, float dmg){
-        return entity.hurt(source, dmg);
+        return entity.hurtServer((net.minecraft.server.level.ServerLevel) entity.level(), source, dmg);
     }
 
 

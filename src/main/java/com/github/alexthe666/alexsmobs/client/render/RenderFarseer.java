@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
 
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -361,11 +363,14 @@ public class RenderFarseer extends AMMobRenderer<EntityFarseer, ModelFarseer> {
     }
 
     @Override
-    protected void setupRotations(EntityFarseer farseer, PoseStack matrixStackIn, float f1, float f2, float f3, float f4) {
+    protected void setupRotations(AMRenderState state, PoseStack matrixStackIn, float f2, float f4) {
+        EntityFarseer farseer = (EntityFarseer) state.entity;
+        float f1 = state.ageInTicks;
+        float f3 = state.partialTick;
         float invCameraAmount = 1F
                 - farseer.getFacingCameraAmount(Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false));
 
-        if (this.isShaking(farseer)) {
+        if (farseer.isFullyFrozen()) {
             f2 += (float) (Math.cos((double) farseer.tickCount * 3.25D) * Math.PI * (double) 0.4F);
         }
 
@@ -380,7 +385,7 @@ public class RenderFarseer extends AMMobRenderer<EntityFarseer, ModelFarseer> {
                 f = 1.0F;
             }
 
-            matrixStackIn.rotate(Axis.YP.rotationDegrees(f * this.getFlipDegrees(farseer) * invCameraAmount));
+            matrixStackIn.rotate(Axis.YP.rotationDegrees(f * this.getFlipDegrees() * invCameraAmount));
         } else if (isEntityUpsideDown(farseer)) {
             matrixStackIn.translate(0.0D, (double) (farseer.getBbHeight() + 0.1F), 0.0D);
             matrixStackIn.rotate(Axis.ZP.rotationDegrees(180.0F));

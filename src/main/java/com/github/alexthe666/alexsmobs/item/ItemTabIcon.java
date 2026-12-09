@@ -37,7 +37,7 @@ public class ItemTabIcon extends ItemInventoryOnly {
     public static EntityType getEntityType(@Nullable CompoundTag tag) {
         if (tag != null && tag.contains("DisplayEntityType")) {
             String entityType = tag.getStringOr("DisplayEntityType", "");
-            return BuiltInRegistries.ENTITY_TYPE.get(Identifier.tryParse(entityType));
+            return BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.tryParse(entityType));
         }
         return null;
     }

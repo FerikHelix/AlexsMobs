@@ -98,7 +98,7 @@ public class EntityCatfish extends WaterAnimal implements Bucketable, ContainerL
 
     protected void registerGoals() {
         super.registerGoals();
-        this.goalSelector.addGoal(1, new TryFindLiquidGoal(this));
+        this.goalSelector.addGoal(1, new TryFindLiquidGoal(this, net.minecraft.tags.FluidTags.WATER));
         this.goalSelector.addGoal(2, new PanicGoal(this, 1D));
         this.goalSelector.addGoal(3, new TargetFoodGoal(this));
         this.goalSelector.addGoal(4, new TemptGoal(this, 1.0D, com.github.alexthe666.alexsmobs.misc.AMIngredientUtil.of(AMTagRegistry.CATFISH_ITEM_FASCINATIONS), false));
@@ -132,7 +132,7 @@ public class EntityCatfish extends WaterAnimal implements Bucketable, ContainerL
     }
 
     protected void dropEquipment() {
-        super.dropEquipment();
+        super.dropEquipment((net.minecraft.server.level.ServerLevel) this.level());
         if (this.catfishInventory != null) {
             for (int i = 0; i < catfishInventory.getContainerSize(); i++) {
                 this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), catfishInventory.getItem(i));
@@ -398,7 +398,7 @@ public class EntityCatfish extends WaterAnimal implements Bucketable, ContainerL
             this.initCatfishInventory();
             for (int i = 0; i < nbttaglist.size(); ++i) {
                 final CompoundTag CompoundNBT = nbttaglist.getCompoundOrEmpty(i);
-                final int j = CompoundNBT.getByte("Slot") & 255;
+                final int j = CompoundNBT.getByteOr("Slot", (byte)0) & 255;
                 this.catfishInventory.setItem(j, ItemStack.parseOptional(this.registryAccess(), CompoundNBT));
             }
         }
@@ -509,7 +509,7 @@ public class EntityCatfish extends WaterAnimal implements Bucketable, ContainerL
         this.eatCooldown = 60 + random.nextInt(60);
         if (this.getCatfishSize() == 2) {
             if (this.hasSwallowedEntity()) {
-                EntityType type = BuiltInRegistries.ENTITY_TYPE.get(Identifier.parse(this.getSwallowedEntityType()));
+                EntityType type = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(this.getSwallowedEntityType()));
                 if (type != null) {
                     Entity entity = type.create(level(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
                     if (entity instanceof final LivingEntity alive) {

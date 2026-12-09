@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.ai.AMNearestAttackableTargetGoal;
+
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.ai.AnimalAIWanderRanged;
 import com.github.alexthe666.alexsmobs.misc.AMSoundRegistry;
@@ -69,8 +71,8 @@ public class EntityRattlesnake extends Animal implements IAnimatedEntity {
         this.goalSelector.addGoal(5, new AnimalAIWanderRanged(this, 60, 1.0D, 7, 7));
         this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 15.0F));
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
-        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Rabbit.class, 15, true, true, null));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, EntityJerboa.class, 15, true, true, null));
+        this.targetSelector.addGoal(1, new AMNearestAttackableTargetGoal(this, Rabbit.class, 15, true, true, null));
+        this.targetSelector.addGoal(2, new AMNearestAttackableTargetGoal(this, EntityJerboa.class, 15, true, true, null));
         this.targetSelector.addGoal(3, (new HurtByTargetGoal(this)));
         this.targetSelector.addGoal(4, new ShortDistanceTarget());
     }

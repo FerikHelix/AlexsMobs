@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.ai.AMNearestAttackableTargetGoal;
+
 import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.ai.*;
@@ -122,7 +124,7 @@ public class EntityTusklin extends Animal implements IAnimatedEntity {
         this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 15.0F));
         this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, (new AnimalAIHurtByTargetNotBaby(this)).setAlertOthers());
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<Player>(this, Player.class, 100, true, false, this::isAngryAt));
+        this.targetSelector.addGoal(2, new AMNearestAttackableTargetGoal<Player>(this, Player.class, 100, true, false, this::isAngryAt));
     }
 
     public boolean isAngryAt(LivingEntity p_21675_) {
@@ -320,7 +322,7 @@ public class EntityTusklin extends Animal implements IAnimatedEntity {
     }
 
     protected void dropEquipment() {
-        super.dropEquipment();
+        super.dropEquipment((net.minecraft.server.level.ServerLevel) this.level());
         if (this.isSaddled()) {
             if (!this.level().isClientSide()) {
                 this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), Items.SADDLE);

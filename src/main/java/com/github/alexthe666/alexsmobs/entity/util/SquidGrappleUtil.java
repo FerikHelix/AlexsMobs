@@ -43,7 +43,7 @@ public class SquidGrappleUtil {
             return i;
         }else{
             CompoundTag tag = CitadelEntityData.getOrCreateCitadelTag(entity);
-            int j = tag.getInt(LAST_REPLACED_HOOK);
+            int j = tag.getIntOr(LAST_REPLACED_HOOK, 0);
             tag.putInt(LAST_REPLACED_HOOK, (j + 1) % 4);
             CitadelEntityData.setCitadelTag(entity, tag);
             return j;

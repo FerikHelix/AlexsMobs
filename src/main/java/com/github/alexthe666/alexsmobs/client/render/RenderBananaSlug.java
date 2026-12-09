@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
 
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -71,13 +73,15 @@ public class RenderBananaSlug extends AMMobRenderer<EntityBananaSlug, ModelBanan
     }
 
     @Override
-    protected void setupRotations(EntityBananaSlug entityLiving, PoseStack matrixStackIn, float ageInTicks,
-            float rotationYaw, float partialTicks, float tickDelta) {
+    protected void setupRotations(AMRenderState state, PoseStack matrixStackIn, float rotationYaw, float tickDelta) {
+        EntityBananaSlug entityLiving = (EntityBananaSlug) state.entity;
+        float ageInTicks = state.ageInTicks;
+        float partialTicks = state.partialTick;
         if (entityLiving.isPassenger()) {
-            super.setupRotations(entityLiving, matrixStackIn, ageInTicks, rotationYaw, partialTicks, tickDelta);
+            super.setupRotations(state, matrixStackIn, rotationYaw, tickDelta);
             return;
         }
-        if (this.isShaking(entityLiving)) {
+        if (entityLiving.isFullyFrozen()) {
             rotationYaw += (float) (Math.cos((double) entityLiving.tickCount * 3.25D) * Math.PI * (double) 0.4F);
         }
         float trans = entityLiving.isBaby() ? 0.2F : 0.4F;
@@ -113,7 +117,7 @@ public class RenderBananaSlug extends AMMobRenderer<EntityBananaSlug, ModelBanan
                 f = 1.0F;
             }
 
-            matrixStackIn.rotate(Axis.ZP.rotationDegrees(f * this.getFlipDegrees(entityLiving)));
+            matrixStackIn.rotate(Axis.ZP.rotationDegrees(f * this.getFlipDegrees()));
         } else if (entityLiving.isAutoSpinAttack()) {
             matrixStackIn.rotate(Axis.XP.rotationDegrees(-90.0F - entityLiving.getXRot()));
             matrixStackIn.rotate(Axis.YP.rotationDegrees(((float) entityLiving.tickCount + partialTicks) * -75.0F));

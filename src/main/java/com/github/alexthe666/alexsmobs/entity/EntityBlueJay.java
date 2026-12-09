@@ -929,7 +929,7 @@ public class EntityBlueJay extends Animal implements ITargetsDroppedItems{
                     EntityBlueJay.this.getMoveControl().setWantedPosition(this.following.getX(), this.following.getY(), this.following.getZ(), 1);
                 }
                 if(dist < 1F && raccoon.getPassengers().isEmpty()){
-                    EntityBlueJay.this.startRiding(raccoon, false);
+                    EntityBlueJay.this.startRiding(raccoon, false, true);
                 }
             }
         }

@@ -72,7 +72,7 @@ public class BlockLeafcutterAnthill extends BaseEntityBlock {
     }
 
     public BlockState playerWillDestroy(Level worldIn, BlockPos pos, BlockState state, Player player) {
-        if (!worldIn.isClientSide() && player.isCreative() && worldIn.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS)) {
+        if (!worldIn.isClientSide() && player.isCreative() && worldIn.getGameRules().getBooleanOr(GameRules.RULE_DOBLOCKDROPS, false)) {
             BlockEntity tileentity = worldIn.getBlockEntity(pos);
             if (tileentity instanceof TileEntityLeafcutterAnthill) {
                 TileEntityLeafcutterAnthill anthivetileentity = (TileEntityLeafcutterAnthill) tileentity;

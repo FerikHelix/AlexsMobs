@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelFly;
 import com.github.alexthe666.alexsmobs.entity.EntityFly;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -21,13 +23,16 @@ public class RenderFly extends AMMobRenderer<EntityFly, ModelFly> {
         return fly.isInNether();
     }
 
-    protected void setupRotations(EntityFly entityLiving, PoseStack matrixStackIn, float ageInTicks, float rotationYaw, float partialTicks, float tickDelta) {
-        if (this.isShaking(entityLiving)) {
+    protected void setupRotations(AMRenderState state, PoseStack matrixStackIn, float rotationYaw, float tickDelta) {
+        EntityFly entityLiving = (EntityFly) state.entity;
+        float ageInTicks = state.ageInTicks;
+        float partialTicks = state.partialTick;
+        if (entityLiving.isFullyFrozen()) {
             rotationYaw += (float)(Math.cos((double)entityLiving.tickCount * 7F) * Math.PI * (double)0.9F);
             float vibrate = 0.05F;
             matrixStackIn.translate((entityLiving.getRandom().nextFloat() - 0.5F)* vibrate, (entityLiving.getRandom().nextFloat() - 0.5F) * vibrate, (entityLiving.getRandom().nextFloat() - 0.5F)* vibrate);
         }
-        super.setupRotations(entityLiving, matrixStackIn, ageInTicks, rotationYaw, partialTicks, tickDelta);
+        super.setupRotations(state, matrixStackIn, rotationYaw, tickDelta);
     }
 
     public Identifier getTextureLocation(EntityFly entity) {

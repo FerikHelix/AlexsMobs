@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelCaveCentipede;
 import com.github.alexthe666.alexsmobs.client.render.layer.LayerCentipedeHeadEyes;
 import com.github.alexthe666.alexsmobs.entity.EntityCentipedeHead;
@@ -22,8 +24,11 @@ public class RenderCentipedeHead extends AMMobRenderer<EntityCentipedeHead, Adva
     }
 
     @Override
-    protected void setupRotations(EntityCentipedeHead entity, PoseStack stack, float pitchIn, float yawIn, float partialTickTime, float tickDelta) {
-        if (this.isShaking(entity)) {
+    protected void setupRotations(AMRenderState state, PoseStack stack, float yawIn, float tickDelta) {
+        EntityCentipedeHead entity = (EntityCentipedeHead) state.entity;
+        float pitchIn = state.ageInTicks;
+        float partialTickTime = state.partialTick;
+        if (entity.isFullyFrozen()) {
             yawIn += (float) (Math.cos((double) entity.tickCount * 3.25D) * Math.PI * (double) 0.4F);
         }
 
@@ -39,7 +44,7 @@ public class RenderCentipedeHead extends AMMobRenderer<EntityCentipedeHead, Adva
                 f = 1.0F;
             }
             stack.translate(0, f * 1F, 0);
-            stack.rotate(Axis.ZP.rotationDegrees(f * this.getFlipDegrees(entity)));
+            stack.rotate(Axis.ZP.rotationDegrees(f * this.getFlipDegrees()));
         } else if (entity.hasCustomName()) {
             String s = ChatFormatting.stripFormatting(entity.getName().getString());
             if (("Dinnerbone".equals(s) || "Grumm".equals(s))) {
@@ -49,7 +54,7 @@ public class RenderCentipedeHead extends AMMobRenderer<EntityCentipedeHead, Adva
         }
     }
 
-    protected float getFlipDegrees(EntityCentipedeHead centipede) {
+    protected float getFlipDegrees() {
         return 180.0F;
     }
 

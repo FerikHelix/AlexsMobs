@@ -33,7 +33,7 @@ public class GrizzlyBearAIAprilFools extends Goal {
     public boolean canUse() {
         if(!bear.isBaby() && AlexsMobs.isAprilFools() && runDelay-- <= 0 && bear.getRandom().nextInt(30) == 0){
             runDelay = 400 + bear.getRandom().nextInt(350);
-            Player nearestPlayer = bear.level().getNearestPlayer(bear.getX(), bear.getY(), bear.getZ(), maxDistance, entity -> {
+            Player nearestPlayer = ((net.minecraft.server.level.ServerLevel) bear.level()).getNearestPlayer(bear.getX(), bear.getY(), bear.getZ(), maxDistance, entity -> {
                 return bear.hasLineOfSight(entity) &&(!(entity instanceof Player) || !((Player) entity).hasEffect(AMEffectRegistry.POWER_DOWN));
             });
             if(nearestPlayer != null){

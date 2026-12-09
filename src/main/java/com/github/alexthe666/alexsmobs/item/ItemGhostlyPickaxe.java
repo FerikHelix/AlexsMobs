@@ -49,7 +49,7 @@ public class ItemGhostlyPickaxe extends Item {
             net.minecraft.nbt.ListTag listtag = compoundtag.getListOrEmpty("Items");
             for(int i = 0; i < listtag.size(); ++i) {
                 CompoundTag compoundtag1 = listtag.getCompoundOrEmpty(i);
-                int j = compoundtag1.getByte("Slot") & 255;
+                int j = compoundtag1.getByteOr("Slot", (byte)0) & 255;
                 if (j >= 0 && j < container.getContainerSize()) {
                     container.setItem(j, ItemStack.parseOptional(user.registryAccess(), compoundtag1));
                 }
@@ -94,7 +94,7 @@ public class ItemGhostlyPickaxe extends Item {
                     net.minecraft.nbt.ListTag listtag = compoundtag.getListOrEmpty("Items");
                     for(int k = 0; k < listtag.size(); ++k) {
                         CompoundTag compoundtag1 = listtag.getCompoundOrEmpty(k);
-                        int j = compoundtag1.getByte("Slot") & 255;
+                        int j = compoundtag1.getByteOr("Slot", (byte)0) & 255;
                         if (j >= 0 && j < container.getContainerSize()) {
                             container.setItem(j, ItemStack.parseOptional(entity.registryAccess(), compoundtag1));
                         }
@@ -139,7 +139,7 @@ public class ItemGhostlyPickaxe extends Item {
             net.minecraft.nbt.ListTag listtag = compoundtag.getListOrEmpty("Items");
             for(int k = 0; k < listtag.size(); ++k) {
                 CompoundTag compoundtag1 = listtag.getCompoundOrEmpty(k);
-                int j = compoundtag1.getByte("Slot") & 255;
+                int j = compoundtag1.getByteOr("Slot", (byte)0) & 255;
                 if (j >= 0 && j < container.getContainerSize()) {
                     container.setItem(j, ItemStack.parseOptional(context.registries(), compoundtag1));
                 }
@@ -174,7 +174,7 @@ public class ItemGhostlyPickaxe extends Item {
             net.minecraft.nbt.ListTag listtag = compoundtag.getListOrEmpty("Items");
             for(int k = 0; k < listtag.size(); ++k) {
                 CompoundTag compoundtag1 = listtag.getCompoundOrEmpty(k);
-                int j = compoundtag1.getByte("Slot") & 255;
+                int j = compoundtag1.getByteOr("Slot", (byte)0) & 255;
                 if (j >= 0 && j < container.getContainerSize()) {
                     container.setItem(j, ItemStack.parseOptional(level.registryAccess(), compoundtag1));
                 }

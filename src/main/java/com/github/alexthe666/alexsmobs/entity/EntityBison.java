@@ -338,7 +338,7 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
     }
 
     public void customServerAiStep() {
-        super.customServerAiStep();
+        super.customServerAiStep((net.minecraft.server.level.ServerLevel) this.level());
         breakBlock();
     }
 

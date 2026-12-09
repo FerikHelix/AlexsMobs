@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.ai.AMNearestAttackableTargetGoal;
+
 import com.github.alexthe666.alexsmobs.client.particle.AMParticleRegistry;
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.ai.*;
@@ -135,7 +137,7 @@ public class EntityBunfungus extends PathfinderMob implements IAnimatedEntity {
             }
         });
         this.targetSelector.addGoal(2, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Mob.class, 5, false, false, (mob) -> {
+        this.targetSelector.addGoal(3, new AMNearestAttackableTargetGoal(this, Mob.class, 5, false, false, (mob) -> {
             return mob instanceof Enemy && !(mob instanceof Creeper) && !(mob.getType().is(net.minecraft.tags.EntityTypeTags.AQUATIC) && mob.isInWater()) && !mob.getType().is(AMTagRegistry.BUNFUNGUS_IGNORES);
         }));
     }

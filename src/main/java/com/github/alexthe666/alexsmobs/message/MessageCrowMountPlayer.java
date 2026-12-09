@@ -43,7 +43,7 @@ public class MessageCrowMountPlayer implements CustomPacketPayload {
                 Entity entity = player.level().getEntity(message.rider);
                 Entity mountEntity = player.level().getEntity(message.mount);
                 if (entity instanceof EntityCrow && mountEntity instanceof Player && entity.distanceTo(mountEntity) < 16D) {
-                    entity.startRiding(mountEntity, true);
+                    entity.startRiding(mountEntity, true, true);
                 }
             }
         });

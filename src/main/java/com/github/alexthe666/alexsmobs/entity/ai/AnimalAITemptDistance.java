@@ -38,7 +38,7 @@ public class AnimalAITemptDistance extends Goal {
             --this.calmDown;
             return false;
         } else {
-            this.player = this.mob.level().getNearestPlayer(this.targetingConditions, this.mob);
+            this.player = ((net.minecraft.server.level.ServerLevel) this.mob.level()).getNearestPlayer(this.targetingConditions, this.mob.getX(), this.mob.getY(), this.mob.getZ());
             return this.player != null;
         }
     }

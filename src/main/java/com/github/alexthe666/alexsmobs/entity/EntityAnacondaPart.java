@@ -242,7 +242,7 @@ public class EntityAnacondaPart extends LivingEntity implements IHurtableMultipa
         if (headEntityId != -1) {
             Entity e = level().getEntity(headEntityId);
             if (e instanceof EntityAnaconda) {
-               return e.hurt(source, f);
+               return e.hurtServer((net.minecraft.server.level.ServerLevel) e.level(), source, f);
             }
         }
         return false;

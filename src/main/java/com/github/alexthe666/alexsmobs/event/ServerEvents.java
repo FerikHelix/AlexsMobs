@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.event;
 
+import com.github.alexthe666.alexsmobs.entity.ai.AMNearestAttackableTargetGoal;
+
 import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.github.alexthe666.alexsmobs.block.AMBlockRegistry;
 import com.github.alexthe666.alexsmobs.client.particle.AMParticleRegistry;
@@ -389,7 +391,7 @@ public class ServerEvents {
         if (event.getTarget() instanceof LivingEntity living) {
             if (!event.getEntity().isShiftKeyDown() && VineLassoUtil.hasLassoData(living)) {
                 if (!event.getEntity().level().isClientSide()) {
-                    event.getTarget().spawnAtLocation(new ItemStack(AMItemRegistry.VINE_LASSO.get()));
+                    event.getTarget().spawnAtLocation((net.minecraft.server.level.ServerLevel) event.getTarget().level(), new ItemStack(AMItemRegistry.VINE_LASSO.get()));
                 }
                 VineLassoUtil.lassoTo(null, living);
                 event.setCanceled(true);
@@ -422,7 +424,7 @@ public class ServerEvents {
                 }
                 ItemStack wetSponge = new ItemStack(Items.WET_SPONGE);
                 if (!event.getEntity().addItem(wetSponge)) {
-                    event.getEntity().drop(wetSponge, true);
+                    event.getEntity().drop(wetSponge, true, net.minecraft.util.Prediction.SERVER_ONLY);
                 }
             }
             if (living instanceof Rabbit rabbit && event.getItemStack().getItem() == AMItemRegistry.MUNGAL_SPORES.get()
@@ -467,7 +469,7 @@ public class ServerEvents {
             }
             ItemStack wetSponge = new ItemStack(Items.WET_SPONGE);
             if (!event.getEntity().addItem(wetSponge)) {
-                event.getEntity().drop(wetSponge, true);
+                event.getEntity().drop(wetSponge, true, net.minecraft.util.Prediction.SERVER_ONLY);
             }
         }
     }
@@ -539,7 +541,7 @@ public class ServerEvents {
                         elephant.setChested(true);
                         if (!event.getLevel().isClientSide()) {
                             trader.level().addFreshEntity(elephant);
-                            trader.startRiding(elephant, true);
+                            trader.startRiding(elephant, true, true);
                         }
                         elephant.addElephantLoot(null, RAND.nextInt());
                     }
@@ -549,12 +551,12 @@ public class ServerEvents {
         try {
             if (AMConfig.spidersAttackFlies && entity instanceof final Spider spider) {
                 spider.targetSelector.addGoal(4,
-                        new NearestAttackableTargetGoal<>(spider, EntityFly.class, 1, true, false, null));
+                        new AMNearestAttackableTargetGoal(spider, EntityFly.class, 1, true, false, null));
             } else if (AMConfig.wolvesAttackMoose && entity instanceof final Wolf wolf) {
                 wolf.targetSelector.addGoal(6, new NonTameRandomTargetGoal<>(wolf, EntityMoose.class, false, null));
             } else if (AMConfig.polarBearsAttackSeals && entity instanceof final PolarBear bear) {
                 bear.targetSelector.addGoal(6,
-                        new NearestAttackableTargetGoal<>(bear, EntitySeal.class, 15, true, true, null));
+                        new AMNearestAttackableTargetGoal(bear, EntitySeal.class, 15, true, true, null));
             } else if (entity instanceof final Creeper creeper) {
                 creeper.targetSelector.addGoal(3,
                         new AvoidEntityGoal<>(creeper, EntitySnowLeopard.class, 6.0F, 1.0D, 1.2D));
@@ -563,13 +565,13 @@ public class ServerEvents {
                     && (entity instanceof Fox || entity instanceof Cat || entity instanceof Ocelot)) {
                 Mob mb = (Mob) entity;
                 mb.targetSelector.addGoal(6,
-                        new NearestAttackableTargetGoal<>(mb, EntityJerboa.class, 45, true, true, null));
+                        new AMNearestAttackableTargetGoal(mb, EntityJerboa.class, 45, true, true, null));
             } else if (AMConfig.bunfungusTransformation && entity instanceof final Rabbit rabbit) {
                 rabbit.goalSelector.addGoal(3,
                         new TemptGoal(rabbit, 1.0D, Ingredient.of(AMItemRegistry.MUNGAL_SPORES.get()), false));
             } else if (AMConfig.dolphinsAttackFlyingFish && entity instanceof final Dolphin dolphin) {
                 dolphin.targetSelector.addGoal(2,
-                        new NearestAttackableTargetGoal<>(dolphin, EntityFlyingFish.class, 70, true, true, null));
+                        new AMNearestAttackableTargetGoal(dolphin, EntityFlyingFish.class, 70, true, true, null));
             }
         } catch (Exception e) {
             AlexsMobs.LOGGER.warn("Tried to add unique behaviors to vanilla mobs and encountered an error");

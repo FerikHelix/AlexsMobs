@@ -30,7 +30,7 @@ public class RenderGiantSquid extends AMMobRenderer<EntityGiantSquid, ModelGiant
         this.addLayer(new LayerDepressurization(this));
     }
 
-    protected float getFlipDegrees(EntityGiantSquid squid) {
+    protected float getFlipDegrees() {
         return 0.0F;
     }
 

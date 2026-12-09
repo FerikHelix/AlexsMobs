@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.ai.AMNearestAttackableTargetGoal;
+
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.effect.AMEffectRegistry;
 import com.github.alexthe666.alexsmobs.entity.ai.AdvancedPathNavigateNoTeleport;
@@ -92,8 +94,8 @@ public class EntityRockyRoller extends Monster implements ICustomCollisions {
         this.goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(this, 0.8D));
         this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
-        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, AbstractVillager.class, false, true));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false, true));
+        this.targetSelector.addGoal(1, new AMNearestAttackableTargetGoal(this, AbstractVillager.class, false, true));
+        this.targetSelector.addGoal(2, new AMNearestAttackableTargetGoal(this, Player.class, false, true));
         this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
     }
 
@@ -171,7 +173,7 @@ public class EntityRockyRoller extends Monster implements ICustomCollisions {
                 flag = true;
             }
         }
-        if (!this.level().canSeeSky(this.blockPosition()) && this.level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
+        if (!this.level().canSeeSky(this.blockPosition()) && this.level().getGameRules().getBooleanOr(GameRules.RULE_MOBGRIEFING, false)) {
             BlockPos ceil = this.blockPosition().offset(0, 2, 0);
             while ((!level().getBlockState(ceil).isSolid() || level().getBlockState(ceil).getBlock() == Blocks.POINTED_DRIPSTONE) && ceil.getY() < level().getMaxY() + 1) {
                 ceil = ceil.above();

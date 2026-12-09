@@ -358,7 +358,7 @@ public class EntityLaviathan extends Animal implements ISemiAquatic, IHerdPanic 
     }
 
     protected void dropEquipment() {
-        super.dropEquipment();
+        super.dropEquipment((net.minecraft.server.level.ServerLevel) this.level());
         if (this.hasBodyGear()) {
             if (!this.level().isClientSide()) {
                 this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemRegistry.STRADDLE_SADDLE.get());
@@ -729,7 +729,7 @@ public class EntityLaviathan extends Animal implements ISemiAquatic, IHerdPanic 
 
 
     public void customServerAiStep() {
-        super.customServerAiStep();
+        super.customServerAiStep((net.minecraft.server.level.ServerLevel) this.level());
         breakBlock();
     }
 
@@ -983,7 +983,7 @@ public class EntityLaviathan extends Animal implements ISemiAquatic, IHerdPanic 
     }
 
     public boolean attackEntityPartFrom(EntityLaviathanPart part, DamageSource source, float amount) {
-        return this.hurt(source, amount);
+        return this.hurtServer((net.minecraft.server.level.ServerLevel) this.level(), source, amount);
     }
 
     @Override

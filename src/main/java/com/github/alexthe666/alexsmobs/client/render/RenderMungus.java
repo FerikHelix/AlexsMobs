@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
 
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -64,8 +66,10 @@ public class RenderMungus extends AMMobRenderer<EntityMungus, ModelMungus> {
                 .setColor(p_229108_6_, p_229108_7_, p_229108_8_, 255);
     }
 
-    protected void setupRotations(EntityMungus entityLiving, PoseStack matrixStackIn, float ageInTicks,
-            float rotationYaw, float partialTicks, float tickDelta) {
+    protected void setupRotations(AMRenderState state, PoseStack matrixStackIn, float rotationYaw, float tickDelta) {
+        EntityMungus entityLiving = (EntityMungus) state.entity;
+        float ageInTicks = state.ageInTicks;
+        float partialTicks = state.partialTick;
         if (entityLiving.deathTime > 0) {
             matrixStackIn.rotate(Axis.YP.rotationDegrees(180.0F - rotationYaw));
             float f = ((float) entityLiving.deathTime + partialTicks - 1.0F) / 20.0F * 1.6F;
@@ -75,11 +79,11 @@ public class RenderMungus extends AMMobRenderer<EntityMungus, ModelMungus> {
             }
             matrixStackIn.rotate(Axis.XP.rotationDegrees(f * -90));
         } else {
-            super.setupRotations(entityLiving, matrixStackIn, ageInTicks, rotationYaw, partialTicks, tickDelta);
+            super.setupRotations(state, matrixStackIn, rotationYaw, tickDelta);
         }
     }
 
-    protected float getFlipDegrees(EntityMungus p_77037_1_) {
+    protected float getFlipDegrees() {
         return 0F;
     }
 

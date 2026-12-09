@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelVoidWormBody;
 import com.github.alexthe666.alexsmobs.client.model.ModelVoidWormTail;
 import com.github.alexthe666.alexsmobs.client.render.layer.LayerVoidWormGlow;
@@ -53,7 +55,10 @@ public class RenderVoidWormBody extends AMLivingEntityRenderer<EntityVoidWormPar
         }
     }
 
-    protected void setupRotations(EntityVoidWormPart entityLiving, PoseStack matrixStackIn, float ageInTicks, float rotationYaw, float partialTicks, float tickDelta) {
+    protected void setupRotations(AMRenderState state, PoseStack matrixStackIn, float rotationYaw, float tickDelta) {
+        EntityVoidWormPart entityLiving = (EntityVoidWormPart) state.entity;
+        float ageInTicks = state.ageInTicks;
+        float partialTicks = state.partialTick;
         Pose pose = entityLiving.getPose();
         if (pose != Pose.SLEEPING) {
             matrixStackIn.rotate(Axis.YP.rotationDegrees(180.0F - entityLiving.getWormYaw(partialTicks)));
@@ -64,7 +69,7 @@ public class RenderVoidWormBody extends AMLivingEntityRenderer<EntityVoidWormPar
             if (f > 1.0F) {
                 f = 1.0F;
             }
-            matrixStackIn.rotate(Axis.ZP.rotationDegrees(f * this.getFlipDegrees(entityLiving)));
+            matrixStackIn.rotate(Axis.ZP.rotationDegrees(f * this.getFlipDegrees()));
         }
 
     }

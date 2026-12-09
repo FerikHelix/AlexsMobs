@@ -89,7 +89,7 @@ public class BlockSkunkSpray extends MultifaceBlock implements SimpleWaterlogged
                worldIn.setBlockAndUpdate(pos, removeStinkFace(state, dir));
                ItemStack bottle = new ItemStack(AMItemRegistry.STINK_BOTTLE.get());
                if(!player.addItem(bottle)){
-                   player.drop(bottle, false);
+                   player.drop(bottle, false, net.minecraft.util.Prediction.SERVER_ONLY);
                }
                if(!player.isCreative()){
                    itemStack.shrink(1);

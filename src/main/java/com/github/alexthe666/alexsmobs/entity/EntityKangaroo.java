@@ -128,7 +128,7 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
             float lvt_2_1_ = this.distanceTo(lvt_1_1_);
             if (this.isSitting()) {
                 if (lvt_2_1_ > 10.0F) {
-                    this.dropLeash(true, true);
+                    this.dropLeash();
                 }
 
                 return;
@@ -136,7 +136,7 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
 
             // onLeashDistance() removed in 1.21
             if (lvt_2_1_ > 10.0F) {
-                this.dropLeash(true, true);
+                this.dropLeash();
                 this.goalSelector.disableControlFlag(Goal.Flag.MOVE);
             } else if (lvt_2_1_ > 6.0F) {
                 double lvt_3_1_ = (lvt_1_1_.getX() - this.getX()) / (double) lvt_2_1_;
@@ -206,7 +206,7 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
 
 
     protected void dropEquipment() {
-        super.dropEquipment();
+        super.dropEquipment((net.minecraft.server.level.ServerLevel) this.level());
         for (int i = 0; i < kangarooInventory.getContainerSize(); i++) {
             this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), kangarooInventory.getItem(i));
         }
@@ -307,7 +307,7 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
             this.initKangarooInventory();
             for (int i = 0; i < nbttaglist.size(); ++i) {
                 CompoundTag CompoundNBT = nbttaglist.getCompoundOrEmpty(i);
-                int j = CompoundNBT.getByte("Slot") & 255;
+                int j = CompoundNBT.getByteOr("Slot", (byte)0) & 255;
                 this.kangarooInventory.setItem(j, ItemStack.parseOptional(this.registryAccess(), CompoundNBT));
             }
         } else {
@@ -315,7 +315,7 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
             this.initKangarooInventory();
             for (int i = 0; i < nbttaglist.size(); ++i) {
                 CompoundTag CompoundNBT = nbttaglist.getCompoundOrEmpty(i);
-                int j = CompoundNBT.getByte("Slot") & 255;
+                int j = CompoundNBT.getByteOr("Slot", (byte)0) & 255;
                 this.initKangarooInventory();
                 this.kangarooInventory.setItem(j, ItemStack.parseOptional(this.registryAccess(), CompoundNBT));
             }
@@ -696,7 +696,7 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
     }
 
     public void customServerAiStep() {
-        super.customServerAiStep();
+        super.customServerAiStep((net.minecraft.server.level.ServerLevel) this.level());
         tickLeash();
 
         if (this.currentMoveTypeDuration > 0) {

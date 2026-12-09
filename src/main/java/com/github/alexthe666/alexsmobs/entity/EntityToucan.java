@@ -102,7 +102,7 @@ public class EntityToucan extends Animal implements ITargetsDroppedItems {
                 String[] split = str.split("\\|");
                 if (split.length >= 2) {
                     FEEDING_DATA.put(split[0], split[1]);
-                    FEEDING_STACKS.add(new ItemStack(BuiltInRegistries.ITEM.get(Identifier.parse(split[0]))));
+                    FEEDING_STACKS.add(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(split[0]))));
                 }
             }
         }
@@ -145,7 +145,7 @@ public class EntityToucan extends Animal implements ITargetsDroppedItems {
         Identifier name = BuiltInRegistries.ITEM.getKey(stack.getItem());
         if (!stack.isEmpty() && name != null && FEEDING_DATA.containsKey(name.toString())) {
             String str = FEEDING_DATA.get(name.toString());
-            Block block = BuiltInRegistries.BLOCK.get(Identifier.parse(str));
+            Block block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(str));
             if (block != null) {
                 return block.defaultBlockState();
             }

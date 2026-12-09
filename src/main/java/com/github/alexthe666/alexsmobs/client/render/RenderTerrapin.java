@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
 
 import com.github.alexthe666.alexsmobs.client.model.ModelTerrapin;
@@ -50,8 +52,11 @@ public class RenderTerrapin extends AMMobRenderer<EntityTerrapin, ModelTerrapin>
         return entity.getTurtleType().getTexture();
     }
 
-    protected void setupRotations(EntityTerrapin entity, PoseStack stack, float pitchIn, float yawIn, float partialTickTime, float tickDelta) {
-        if (this.isShaking(entity)) {
+    protected void setupRotations(AMRenderState state, PoseStack stack, float yawIn, float tickDelta) {
+        EntityTerrapin entity = (EntityTerrapin) state.entity;
+        float pitchIn = state.ageInTicks;
+        float partialTickTime = state.partialTick;
+        if (entity.isFullyFrozen()) {
             yawIn += (float)(Math.cos((double)entity.tickCount * 3.25D) * Math.PI * (double)0.4F);
         }
         Pose pose = entity.getPose();
@@ -66,7 +71,7 @@ public class RenderTerrapin extends AMMobRenderer<EntityTerrapin, ModelTerrapin>
                 f = 1.0F;
             }
 
-            stack.rotate(Axis.ZP.rotationDegrees(f * this.getFlipDegrees(entity)));
+            stack.rotate(Axis.ZP.rotationDegrees(f * this.getFlipDegrees()));
         } else if (entity.isAutoSpinAttack()) {
             stack.rotate(Axis.XP.rotationDegrees(-90.0F - entity.getXRot()));
             stack.rotate(Axis.YP.rotationDegrees(((float)entity.tickCount + partialTickTime) * -75.0F));

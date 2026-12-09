@@ -32,7 +32,7 @@ public class RainbowUtil {
     public static int getRainbowType(LivingEntity entity) {
         CompoundTag lassoedTag = CitadelEntityData.getOrCreateCitadelTag(entity);
         if (lassoedTag.contains(RAINBOW_TYPE)) {
-            return lassoedTag.getInt(RAINBOW_TYPE);
+            return lassoedTag.getIntOr(RAINBOW_TYPE, 0);
         }
         return 0;
     }

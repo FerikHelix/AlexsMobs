@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.ai.AMNearestAttackableTargetGoal;
+
 import com.github.alexthe666.alexsmobs.block.AMBlockRegistry;
 import com.github.alexthe666.alexsmobs.entity.ai.AnimalAISwimBottom;
 import com.github.alexthe666.alexsmobs.entity.ai.AquaticMoveController;
@@ -86,7 +88,7 @@ public class EntitySeaBear extends WaterAnimal implements IAnimatedEntity {
 
     protected void registerGoals() {
         super.registerGoals();
-        this.goalSelector.addGoal(1, new TryFindLiquidGoal(this));
+        this.goalSelector.addGoal(1, new TryFindLiquidGoal(this, net.minecraft.tags.FluidTags.WATER));
         this.goalSelector.addGoal(2, new AttackAI());
         this.goalSelector.addGoal(3, new AvoidCircleAI());
         this.goalSelector.addGoal(4, new AnimalAISwimBottom(this, 1F, 7){
@@ -99,7 +101,7 @@ public class EntitySeaBear extends WaterAnimal implements IAnimatedEntity {
                 return super.canContinueToUse() && EntitySeaBear.this.getAnimation() == NO_ANIMATION;
             }
         });
-        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal(this, LivingEntity.class, false, SOMBRERO));
+        this.targetSelector.addGoal(1, new AMNearestAttackableTargetGoal(this, LivingEntity.class, false, SOMBRERO));
     }
 
     public void tick() {

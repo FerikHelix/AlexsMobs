@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.ai.AMNearestAttackableTargetGoal;
+
 import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.ai.AdvancedPathNavigateNoTeleport;
@@ -92,7 +94,7 @@ public class EntityPotoo extends Animal implements IFalconry {
         this.goalSelector.addGoal(4, new AIPerch());
         this.goalSelector.addGoal(5, new AIMelee());
         this.goalSelector.addGoal(6, new AIFlyIdle());
-        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, EntityFly.class, 100, true, true, null));
+        this.targetSelector.addGoal(1, new AMNearestAttackableTargetGoal(this, EntityFly.class, 100, true, true, null));
     }
 
     private void switchNavigator(boolean onLand) {
@@ -453,7 +455,7 @@ public class EntityPotoo extends Animal implements IFalconry {
         if (!this.isBaby() && getRidingFalcons(player) <= 0 && (player.getItemInHand(InteractionHand.MAIN_HAND).getItem() == AMItemRegistry.FALCONRY_GLOVE.get() || player.getItemInHand(InteractionHand.OFF_HAND).getItem() == AMItemRegistry.FALCONRY_GLOVE.get())) {
             boardingCooldown = 30;
             this.ejectPassengers();
-            this.startRiding(player, true);
+            this.startRiding(player, true, true);
             if (!this.level().isClientSide()) {
                 AlexsMobs.sendMSGToAll(new MessageMosquitoMountPlayer(this.getId(), player.getId()));
             }

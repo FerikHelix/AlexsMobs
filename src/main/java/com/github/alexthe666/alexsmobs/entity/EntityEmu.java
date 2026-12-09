@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.ai.AMNearestAttackableTargetGoal;
+
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.ai.AnimalAIHerdPanic;
 import com.github.alexthe666.alexsmobs.entity.ai.AnimalAIWanderRanged;
@@ -126,8 +128,8 @@ public class EntityEmu extends Animal implements IAnimatedEntity, IHerdPanic {
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, new EntityEmu.HurtByTargetGoal());
         if(AMConfig.emuTargetSkeletons){
-            this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, AbstractSkeleton.class, false));
-            this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Pillager.class, false));
+            this.targetSelector.addGoal(2, new AMNearestAttackableTargetGoal(this, AbstractSkeleton.class, false));
+            this.targetSelector.addGoal(3, new AMNearestAttackableTargetGoal(this, Pillager.class, false));
         }
     }
 

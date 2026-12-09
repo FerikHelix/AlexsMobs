@@ -340,3 +340,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Ported the item API changes: ArmorType package, FoodProperties + Consumable effects, usingConvertsTo on item properties, data-driven tool items, colour collections (Items.CARPET.pick(...)) and banner patterns.- Converted the three custom-render particles to atlas sprite particles; added sprite definitions for skulk_boom, static_spark and ear_freddy.- Compiler errors: **3,758** (from 4,086).
 
+
+## Update: seventeenth Alex's Mobs pass
+
+- Migrated target-selection goals (Predicate to TargetingConditions.Selector), nearest-player lookups, hurt to hurtServer, equipment/drop/leash helpers, spawn reasons, entity create, and compound-tag optional getters.- Compiler errors: **3,452** (from 3,758).
+

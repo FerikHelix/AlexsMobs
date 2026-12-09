@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelAnaconda;
 import com.github.alexthe666.alexsmobs.entity.EntityAnacondaPart;
 import com.github.alexthe666.alexsmobs.entity.util.AnacondaPartIndex;
@@ -22,9 +24,12 @@ public class RenderAnacondaPart extends AMLivingEntityRenderer<EntityAnacondaPar
         super(renderManagerIn, new ModelAnaconda<>(AnacondaPartIndex.NECK), 0.3F);
     }
 
-    protected void setupRotations(EntityAnacondaPart entity, PoseStack stack, float pitchIn, float yawIn, float partialTickTime, float tickDelta) {
+    protected void setupRotations(AMRenderState state, PoseStack stack, float yawIn, float tickDelta) {
+        EntityAnacondaPart entity = (EntityAnacondaPart) state.entity;
+        float pitchIn = state.ageInTicks;
+        float partialTickTime = state.partialTick;
         float newYaw = entity.yHeadRot;
-        if (this.isShaking(entity)) {
+        if (entity.isFullyFrozen()) {
             newYaw += (float)(Math.cos((double)entity.tickCount * 3.25D) * Math.PI * (double)0.4F);
         }
 
@@ -42,7 +47,7 @@ public class RenderAnacondaPart extends AMLivingEntityRenderer<EntityAnacondaPar
                 f = 1.0F;
             }
 
-            stack.rotate(Axis.ZP.rotationDegrees(f * this.getFlipDegrees(entity)));
+            stack.rotate(Axis.ZP.rotationDegrees(f * this.getFlipDegrees()));
          } else if (entity.hasCustomName()) {
             String s = ChatFormatting.stripFormatting(entity.getName().getString());
             if (("Dinnerbone".equals(s) || "Grumm".equals(s))) {

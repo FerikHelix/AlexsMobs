@@ -69,7 +69,7 @@ public class EntitySharkToothArrow extends Arrow {
             } else {
                 damagesource = damageSources().arrow(this, entity1);
             }
-            living.hurt(damagesource, 7);
+            living.hurtServer((net.minecraft.server.level.ServerLevel) living.level(), damagesource, 7);
         }
     }
 

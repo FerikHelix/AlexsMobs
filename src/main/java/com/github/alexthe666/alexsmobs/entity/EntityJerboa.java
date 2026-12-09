@@ -363,7 +363,7 @@ public class EntityJerboa extends Animal {
     }
 
     public void customServerAiStep() {
-        super.customServerAiStep();
+        super.customServerAiStep((net.minecraft.server.level.ServerLevel) this.level());
 
         if (this.currentMoveTypeDuration > 0) {
             --this.currentMoveTypeDuration;
@@ -435,7 +435,7 @@ public class EntityJerboa extends Animal {
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel p_146743_, AgeableMob p_146744_) {
-        EntityJerboa boa = AMEntityRegistry.JERBOA.get().create(p_146743_);
+        EntityJerboa boa = AMEntityRegistry.JERBOA.get().create(p_146743_, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
         boa.setBefriended(true);
         return boa;
     }

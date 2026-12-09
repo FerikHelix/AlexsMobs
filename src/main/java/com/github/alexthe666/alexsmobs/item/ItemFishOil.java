@@ -38,7 +38,7 @@ public class ItemFishOil extends Item {
                 ItemStack lvt_4_2_ = new ItemStack(Items.GLASS_BOTTLE);
                 Player lvt_5_1_ = (Player)p_77654_3_;
                 if (!lvt_5_1_.getInventory().add(lvt_4_2_)) {
-                    lvt_5_1_.drop(lvt_4_2_, false);
+                    lvt_5_1_.drop(lvt_4_2_, false, net.minecraft.util.Prediction.SERVER_ONLY);
                 }
             }
 

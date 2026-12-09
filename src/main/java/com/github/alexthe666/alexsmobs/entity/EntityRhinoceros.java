@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.ai.AMNearestAttackableTargetGoal;
+
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.ai.AdvancedPathNavigateNoTeleport;
 import com.github.alexthe666.alexsmobs.entity.ai.AnimalAIHurtByTargetNotBaby;
@@ -116,7 +118,7 @@ public class EntityRhinoceros extends Animal implements IAnimatedEntity {
         this.targetSelector.addGoal(1, new DefendTrustedTargetGoal(LivingEntity.class, false, false, (entity) -> {
             return !this.trusts(entity.getUUID());
         }));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Raider.class, 50, true, true, null){
+        this.targetSelector.addGoal(2, new AMNearestAttackableTargetGoal(this, Raider.class, 50, true, true, null){
             public boolean canUse(){
                 return super.canUse() && !EntityRhinoceros.this.isBaby();
             }
@@ -246,13 +248,13 @@ public class EntityRhinoceros extends Animal implements IAnimatedEntity {
                 }
                 return -1;
             } else {
-                return potionToColor.getInt(s);
+                return potionToColor.getIntOr(s, 0);
             }
         }
     }
 
     public Holder<MobEffect> getPotionEffectHolder() {
-        return BuiltInRegistries.MOB_EFFECT.wrapAsHolder(BuiltInRegistries.MOB_EFFECT.get(Identifier.parse(this.getAppliedPotionId())));
+        return BuiltInRegistries.MOB_EFFECT.wrapAsHolder(BuiltInRegistries.MOB_EFFECT.getValue(Identifier.parse(this.getAppliedPotionId())));
     }
 
     public int getPotionDuration() {
@@ -435,7 +437,7 @@ public class EntityRhinoceros extends Animal implements IAnimatedEntity {
                 this.usePlayerItem(player, hand, itemstack);
                 ItemStack bottle = new ItemStack(Items.GLASS_BOTTLE);
                 if(!player.addItem(bottle)){
-                    player.drop(bottle, false);
+                    player.drop(bottle, false, net.minecraft.util.Prediction.SERVER_ONLY);
                 }
                 return InteractionResult.SUCCESS;
             }

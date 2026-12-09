@@ -529,7 +529,7 @@ public class EntityTarantulaHawk extends TamableAnimal implements IFollower {
         animalEntity.resetLove();
         world.broadcastEntityEvent(this, (byte) 7);
         world.broadcastEntityEvent(this, (byte) 18);
-        if (world.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
+        if (world.getGameRules().getBooleanOr(GameRules.RULE_DOMOBLOOT, false)) {
             world.addFreshEntity(new ExperienceOrb(world, this.getX(), this.getY(), this.getZ(), this.getRandom().nextInt(7) + 1));
         }
 
@@ -763,7 +763,7 @@ public class EntityTarantulaHawk extends TamableAnimal implements IFollower {
                 if (hawk.distanceTo(target) < target.getBbWidth() + 1.5F && !target.isPassenger()) {
                     hawk.setDragging(true);
                     hawk.setFlying(false);
-                    target.startRiding(hawk, true);
+                    target.startRiding(hawk, true, true);
                 }
             } else {
                 if (target != null && !paralizedWithChild) {

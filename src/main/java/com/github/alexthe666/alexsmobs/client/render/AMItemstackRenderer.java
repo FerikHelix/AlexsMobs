@@ -96,27 +96,27 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
         if (DIMENSIONAL_CARVER_SHARDS == null || DIMENSIONAL_CARVER_SHARDS.isEmpty()) {
             DIMENSIONAL_CARVER_SHARDS = Util.make(Lists.newArrayList(), (list) -> {
                 list.add(new ItemStack(
-                        BuiltInRegistries.ITEM.get(Identifier.parse("alexsmobs:dimensional_carver_shard_0"))));
+                        BuiltInRegistries.ITEM.getValue(Identifier.parse("alexsmobs:dimensional_carver_shard_0"))));
                 list.add(new ItemStack(
-                        BuiltInRegistries.ITEM.get(Identifier.parse("alexsmobs:dimensional_carver_shard_1"))));
+                        BuiltInRegistries.ITEM.getValue(Identifier.parse("alexsmobs:dimensional_carver_shard_1"))));
                 list.add(new ItemStack(
-                        BuiltInRegistries.ITEM.get(Identifier.parse("alexsmobs:dimensional_carver_shard_2"))));
+                        BuiltInRegistries.ITEM.getValue(Identifier.parse("alexsmobs:dimensional_carver_shard_2"))));
                 list.add(new ItemStack(
-                        BuiltInRegistries.ITEM.get(Identifier.parse("alexsmobs:dimensional_carver_shard_3"))));
+                        BuiltInRegistries.ITEM.getValue(Identifier.parse("alexsmobs:dimensional_carver_shard_3"))));
                 list.add(new ItemStack(
-                        BuiltInRegistries.ITEM.get(Identifier.parse("alexsmobs:dimensional_carver_shard_4"))));
+                        BuiltInRegistries.ITEM.getValue(Identifier.parse("alexsmobs:dimensional_carver_shard_4"))));
                 list.add(new ItemStack(
-                        BuiltInRegistries.ITEM.get(Identifier.parse("alexsmobs:dimensional_carver_shard_5"))));
+                        BuiltInRegistries.ITEM.getValue(Identifier.parse("alexsmobs:dimensional_carver_shard_5"))));
                 list.add(new ItemStack(
-                        BuiltInRegistries.ITEM.get(Identifier.parse("alexsmobs:dimensional_carver_shard_6"))));
+                        BuiltInRegistries.ITEM.getValue(Identifier.parse("alexsmobs:dimensional_carver_shard_6"))));
                 list.add(new ItemStack(
-                        BuiltInRegistries.ITEM.get(Identifier.parse("alexsmobs:dimensional_carver_shard_7"))));
+                        BuiltInRegistries.ITEM.getValue(Identifier.parse("alexsmobs:dimensional_carver_shard_7"))));
                 list.add(new ItemStack(
-                        BuiltInRegistries.ITEM.get(Identifier.parse("alexsmobs:dimensional_carver_shard_8"))));
+                        BuiltInRegistries.ITEM.getValue(Identifier.parse("alexsmobs:dimensional_carver_shard_8"))));
                 list.add(new ItemStack(
-                        BuiltInRegistries.ITEM.get(Identifier.parse("alexsmobs:dimensional_carver_shard_9"))));
+                        BuiltInRegistries.ITEM.getValue(Identifier.parse("alexsmobs:dimensional_carver_shard_9"))));
                 list.add(new ItemStack(
-                        BuiltInRegistries.ITEM.get(Identifier.parse("alexsmobs:dimensional_carver_shard_10"))));
+                        BuiltInRegistries.ITEM.getValue(Identifier.parse("alexsmobs:dimensional_carver_shard_10"))));
             });
         }
         return DIMENSIONAL_CARVER_SHARDS;

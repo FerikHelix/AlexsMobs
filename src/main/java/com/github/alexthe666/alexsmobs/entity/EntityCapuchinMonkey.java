@@ -283,7 +283,7 @@ public class EntityCapuchinMonkey extends TamableAnimal implements IAnimatedEnti
     }
 
     protected void dropEquipment() {
-        super.dropEquipment();
+        super.dropEquipment((net.minecraft.server.level.ServerLevel) this.level());
         if (hasDart()) {
             this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemRegistry.ANCIENT_DART.get());
         }
