@@ -595,8 +595,8 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
         return prev;
     }
 
-    public boolean hurt(DamageSource src, float amount) {
-        boolean prev = super.hurt(src, amount);
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource src, float amount) {
+        boolean prev = super.hurtServer(level, src, amount);
         if (prev) {
             if (!this.getItemBySlot(EquipmentSlot.HEAD).isEmpty()) {
                 damageItem(this.getItemBySlot(EquipmentSlot.HEAD));

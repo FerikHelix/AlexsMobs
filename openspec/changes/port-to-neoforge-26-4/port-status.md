@@ -280,3 +280,8 @@ dominated by the entity/model/renderer render-state rewrite and block
 - hasImpulse -> 
 eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gained EntitySpawnReason.MOB_SUMMONED; item particles use ItemStackTemplate.fromNonEmptyStack.- Compiler errors: **10,398**. The remaining bulk is still the renderer/model render-state rewrite.
 
+
+## Update: fifth Alex's Mobs pass
+
+- Entity damage overrides moved to hurtServer(ServerLevel, DamageSource, float).- Structure/biome spawns use SpawnerData(type, IntProvider) plus the builder weight and UniformInt.- Single-argument ChunkPos construction uses ChunkPos.containing.- Compiler errors: **10,014**.
+

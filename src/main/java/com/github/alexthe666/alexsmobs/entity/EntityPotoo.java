@@ -259,8 +259,8 @@ public class EntityPotoo extends Animal implements IFalconry {
         return AMSoundRegistry.POTOO_HURT.get();
     }
 
-    public boolean hurt(DamageSource source, float amount) {
-        boolean prev = super.hurt(source, amount);
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float amount) {
+        boolean prev = super.hurtServer(level, source, amount);
         if (prev && source.getDirectEntity() instanceof LivingEntity) {
             this.setPerching(false);
         }

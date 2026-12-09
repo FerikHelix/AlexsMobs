@@ -218,14 +218,14 @@ public class EntityCrimsonMosquito extends Monster {
         return source.is(DamageTypes.FALL) || source.is(DamageTypes.DROWN) || source.is(DamageTypes.IN_WALL) || source.is(DamageTypes.LAVA) || source.is(DamageTypeTags.IS_FIRE) || super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source);
     }
 
-    public boolean hurt(DamageSource source, float amount) {
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float amount) {
         if (source.getEntity() != null && this.getRootVehicle() == source.getEntity().getRootVehicle()) {
-            return super.hurt(source, amount * 0.333F);
+            return super.hurtServer(level, source, amount * 0.333F);
         }
         if (flightTicks < 0) {
             flightTicks = 0;
         }
-        return super.hurt(source, amount);
+        return super.hurtServer(level, source, amount);
     }
 
     public void rideTick() {

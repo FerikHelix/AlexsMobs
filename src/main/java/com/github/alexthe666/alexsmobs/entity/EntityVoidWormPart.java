@@ -419,8 +419,8 @@ public class EntityVoidWormPart extends LivingEntity implements IHurtableMultipa
     }
 
     @Override
-    public boolean hurt(DamageSource source, float damage) {
-        if (super.hurt(source, damage)) {
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float damage) {
+        if (super.hurtServer(level, source, damage)) {
             EntityVoidWorm worm = this.getWorm();
             if (worm != null) {
                 worm.playHurtSoundWorm(source);

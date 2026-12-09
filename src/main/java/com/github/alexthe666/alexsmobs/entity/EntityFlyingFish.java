@@ -113,8 +113,8 @@ public class EntityFlyingFish extends WaterAnimal implements FlyingAnimal, Bucke
         return AMEntityRegistry.rollSpawn(AMConfig.flyingFishSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
-    public boolean hurt(DamageSource source, float amount) {
-        boolean prev = super.hurt(source, amount);
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float amount) {
+        boolean prev = super.hurtServer(level, source, amount);
         if(prev && source.getEntity() != null){
             double range = 15;
             this.glideIn = 0;

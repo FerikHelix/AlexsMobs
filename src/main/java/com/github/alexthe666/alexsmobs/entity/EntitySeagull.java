@@ -241,11 +241,11 @@ public class EntitySeagull extends Animal implements ITargetsDroppedItems {
         this.entityData.set(TREASURE_POS, Optional.ofNullable(pos));
     }
 
-    public boolean hurt(DamageSource source, float amount) {
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float amount) {
         if (this.isInvulnerableTo((net.minecraft.server.level.ServerLevel) this.level(), source)) {
             return false;
         } else {
-            final boolean prev = super.hurt(source, amount);
+            final boolean prev = super.hurtServer(level, source, amount);
             if (prev) {
                 this.setSitting(false);
                 if (!this.getMainHandItem().isEmpty()) {

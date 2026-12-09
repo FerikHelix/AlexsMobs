@@ -616,7 +616,7 @@ public class EntityEnderiophage extends Animal implements Enemy, FlyingAnimal {
         return this.level().clip(new ClipContext(Vector3d, target, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)).getType() != HitResult.Type.MISS;
     }
 
-    public boolean hurt(DamageSource source, float amount) {
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float amount) {
         if (this.isInvulnerableTo((net.minecraft.server.level.ServerLevel) this.level(), source)) {
             return false;
         } else {
@@ -625,7 +625,7 @@ public class EntityEnderiophage extends Animal implements Enemy, FlyingAnimal {
                 amount = (amount + 1.0F) * 0.35F;
                 angryEnderman = (EnderMan) entity;
             }
-            return super.hurt(source, amount);
+            return super.hurtServer(level, source, amount);
         }
     }
 

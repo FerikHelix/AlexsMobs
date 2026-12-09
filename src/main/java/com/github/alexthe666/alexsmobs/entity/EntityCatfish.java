@@ -347,8 +347,8 @@ public class EntityCatfish extends WaterAnimal implements FlyingAnimal, Bucketab
     }
 
     @Override
-    public boolean hurt(DamageSource source, float f) {
-        if(super.hurt(source, f)){
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float f) {
+        if(super.hurtServer(level, source, f)){
             this.spit();
             return true;
         }else{

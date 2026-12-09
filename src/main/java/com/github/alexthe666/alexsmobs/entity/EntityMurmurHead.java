@@ -270,7 +270,7 @@ public class EntityMurmurHead extends Monster implements FlyingAnimal {
     }
 
     @Override
-    public boolean hurt(DamageSource source, float damage) {
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float damage) {
         Entity body = this.getBody();
         if(isInvulnerableTo(source)){
             return false;
@@ -278,7 +278,7 @@ public class EntityMurmurHead extends Monster implements FlyingAnimal {
         if(body != null && body.hurt(source, 0.5F * damage)){
             return true;
         }
-        return super.hurt(source, damage);
+        return super.hurtServer(level, source, damage);
     }
 
     public boolean isInvulnerableTo(DamageSource damageSource) {

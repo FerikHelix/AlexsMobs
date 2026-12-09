@@ -134,8 +134,8 @@ public class EntitySunbird extends Animal implements FlyingAnimal {
     protected void checkFallDamage(double y, boolean onGroundIn, BlockState state, BlockPos pos) {
     }
 
-    public boolean hurt(DamageSource source, float amount) {
-        boolean prev = super.hurt(source, amount);
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float amount) {
+        boolean prev = super.hurtServer(level, source, amount);
         if (prev) {
             if (source.getEntity() != null) {
                 if (source.getEntity() instanceof LivingEntity) {

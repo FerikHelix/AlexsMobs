@@ -172,7 +172,7 @@ public class EntityCrow extends TamableAnimal implements ITargetsDroppedItems {
     protected void checkFallDamage(double y, boolean onGroundIn, BlockState state, BlockPos pos) {
     }
 
-    public boolean hurt(DamageSource source, float amount) {
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float amount) {
         if (this.isInvulnerableTo((net.minecraft.server.level.ServerLevel) this.level(), source)) {
             return false;
         } else {
@@ -185,7 +185,7 @@ public class EntityCrow extends TamableAnimal implements ITargetsDroppedItems {
             if(this.isPassenger()){
                 this.stopRiding();
             }
-            final boolean prev = super.hurt(source, amount);
+            final boolean prev = super.hurtServer(level, source, amount);
             if (prev) {
                 if (!this.getMainHandItem().isEmpty()) {
                     this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), this.getMainHandItem().copy());

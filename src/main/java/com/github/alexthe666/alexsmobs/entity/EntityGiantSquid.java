@@ -638,8 +638,8 @@ public class EntityGiantSquid extends WaterAnimal {
 
     }
 
-    public boolean hurt(DamageSource src, float f) {
-        if (super.hurt(src, f) && this.getLastHurtByMob() != null && !this.isCaptured() && random.nextBoolean()) {
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource src, float f) {
+        if (super.hurtServer(level, src, f) && this.getLastHurtByMob() != null && !this.isCaptured() && random.nextBoolean()) {
             this.spawnInk();
             return true;
         } else {

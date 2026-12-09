@@ -115,7 +115,7 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
         this.entityData.set(BOARD_ROT, f);
     }
 
-    public boolean hurt(DamageSource source, float amount) {
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float amount) {
         if (this.isInvulnerableTo((net.minecraft.server.level.ServerLevel) this.level(), source)) {
             return false;
         } else if (!this.level().isClientSide() && !this.isRemoved()) {

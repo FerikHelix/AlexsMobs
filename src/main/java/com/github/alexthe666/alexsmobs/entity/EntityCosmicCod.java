@@ -243,8 +243,8 @@ public class EntityCosmicCod extends Mob implements Bucketable {
         baitballCooldown = 120 + random.nextInt(100);
     }
 
-    public boolean hurt(DamageSource source, float amount) {
-        boolean prev = super.hurt(source, amount);
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float amount) {
+        boolean prev = super.hurtServer(level, source, amount);
         if(prev){
             teleportIn = 5;
 

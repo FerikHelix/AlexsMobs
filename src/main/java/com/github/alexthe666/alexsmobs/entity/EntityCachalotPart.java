@@ -69,7 +69,7 @@ public class EntityCachalotPart extends PartEntity<EntityCachalotWhale> {
         return parent != null ? parent.getPickResult() : ItemStack.EMPTY;
     }
 
-    public boolean hurt(DamageSource source, float amount) {
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float amount) {
         if(this.level().isClientSide() && this.getParent() != null && !this.getParent().isInvulnerableTo(source)){
             Identifier key = this.level().registryAccess().registry(Registries.DAMAGE_TYPE).get().getKey(source.type());
             if(key != null){

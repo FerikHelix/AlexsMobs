@@ -316,13 +316,13 @@ public class EntityRockyRoller extends Monster implements ICustomCollisions {
         return ICustomCollisions.getAllowedMovementForEntity(this, vec3);
     }
 
-    public boolean hurt(DamageSource dmg, float amount) {
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource dmg, float amount) {
         if (!this.isMoving() && !dmg.is(DamageTypes.MAGIC) && dmg.getDirectEntity() instanceof LivingEntity livingentity && !(livingentity instanceof EntityRockyRoller)) {
             if (!dmg.is(DamageTypes.EXPLOSION) && !livingentity.hurtMarked) {
                 livingentity.hurt(damageSources().thorns(this), 2.0F);
             }
         }
-        return super.hurt(dmg, amount);
+        return super.hurtServer(level, dmg, amount);
     }
 
     static class RockyRollerNodeEvaluator extends WalkNodeEvaluator {

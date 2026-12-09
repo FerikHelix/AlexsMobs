@@ -838,7 +838,7 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
     }
 
 
-    public boolean hurt(DamageSource source, float amount) {
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float amount) {
         if (this.isInvulnerableTo((net.minecraft.server.level.ServerLevel) this.level(), source)) {
             return false;
         } else {
@@ -846,7 +846,7 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
             if (entity != null && this.isTame() && !(entity instanceof Player) && !(entity instanceof AbstractArrow) && this.isLaunched()) {
                 amount = (amount + 1.0F) / 4.0F;
             }
-            return super.hurt(source, amount);
+            return super.hurtServer(level, source, amount);
         }
     }
 
@@ -855,7 +855,7 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
             ServerLevel serverWorld = (ServerLevel) level();
             for (int i = -1; i <= 1; i++) {
                 for (int j = -1; j <= 1; j++) {
-                    ChunkPos pos = new ChunkPos(this.blockPosition().offset(i * 16, 0, j * 16));
+                    ChunkPos pos = ChunkPos.containing(this.blockPosition().offset(i * 16, 0, j * 16));
                     serverWorld.setChunkForced(pos.x, pos.z, true);
 
                 }

@@ -131,11 +131,11 @@ public class EntityFroststalker extends Animal implements IAnimatedEntity, ISemi
     protected void checkFallDamage(double y, boolean onGroundIn, BlockState state, BlockPos pos) {
     }
 
-    public boolean hurt(DamageSource source, float amount) {
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float amount) {
         if(source.is(DamageTypeTags.IS_FIRE)){
             amount *= 2F;
         }
-        boolean prev = super.hurt(source, amount);
+        boolean prev = super.hurtServer(level, source, amount);
         if (prev && this.hasSpikes() && !this.isSpikeShaking() && source.getEntity() != null && source.getEntity().distanceTo(this) < 10) {
             this.setSpikeShaking(true);
             shakeTime = 20 + random.nextInt(60);

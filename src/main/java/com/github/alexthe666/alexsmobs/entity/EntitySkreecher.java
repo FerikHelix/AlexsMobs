@@ -142,7 +142,7 @@ public class EntitySkreecher extends Monster {
         this.setClinging(false);
         this.setClapping(false);
         clingCooldown = 200 + random.nextInt(200);
-        return super.hurt(source, value);
+        return super.hurtServer(level, source, value);
     }
 
     public void tick() {

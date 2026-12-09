@@ -134,8 +134,8 @@ public class EntitySeal extends Animal implements ISemiAquatic, IHerdPanic, ITar
         }
     }
 
-    public boolean hurt(DamageSource source, float amount) {
-        final boolean prev = super.hurt(source, amount);
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float amount) {
+        final boolean prev = super.hurtServer(level, source, amount);
         if (prev) {
             final double range = 15;
             final int fleeTime = 100 + getRandom().nextInt(150);

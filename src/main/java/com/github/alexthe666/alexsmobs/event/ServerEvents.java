@@ -133,7 +133,7 @@ public class ServerEvents {
                     endpoint = new BlockPos(endpoint.getX(), Math.max(heightFromMap, endpoint.getY()), endpoint.getZ());
                     player.teleportTo(endpointWorld, endpoint.getX() + 0.5D, endpoint.getY() + 0.5D,
                             endpoint.getZ() + 0.5D, player.getYRot(), player.getXRot());
-                    ChunkPos chunkpos = new ChunkPos(endpoint);
+                    ChunkPos chunkpos = ChunkPos.containing(endpoint);
                     endpointWorld.getChunkSource().addRegionTicket(TicketType.POST_TELEPORT, chunkpos, 1,
                             player.getId());
                     player.connection.send(new ClientboundSetExperiencePacket(player.experienceProgress,
@@ -530,7 +530,7 @@ public class ServerEvents {
             Biome biome = event.getLevel().getBiome(entity.blockPosition()).value();
             if (RAND.nextFloat() <= AMConfig.elephantTraderSpawnChance
                     && (!AMConfig.limitElephantTraderBiomes || biome.getBaseTemperature() >= 1.0F)) {
-                ChunkPos chunkPos = new ChunkPos(trader.blockPosition());
+                ChunkPos chunkPos = ChunkPos.containing(trader.blockPosition());
                 if (event.getLevel().getChunkSource().getChunkNow(chunkPos.x, chunkPos.z) != null) {
                     EntityElephant elephant = AMEntityRegistry.ELEPHANT.get().create(trader.level());
                     elephant.copyPosition(trader);
