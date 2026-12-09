@@ -58,14 +58,14 @@ public class VineLassoUtil {
                     if (found != null) {
                         return found;
                     } else {
-                        UUID uuid = lassoedTag.getUUID(LASSOED_TO_TAG);
+                        UUID uuid = AMValueIO.getUuid(lassoedTag, LASSOED_TO_TAG);
                         if (uuid != null) {
                             return lassoed.level().getPlayerByUUID(uuid);
                         }
                     }
                 }
             } else if (lassoed.level() instanceof ServerLevel) {
-                UUID uuid = lassoedTag.getUUID(LASSOED_TO_TAG);
+                UUID uuid = AMValueIO.getUuid(lassoedTag, LASSOED_TO_TAG);
                 if (uuid != null) {
                     Entity found = ((ServerLevel) lassoed.level()).getEntity(uuid);
                     if (found != null) {

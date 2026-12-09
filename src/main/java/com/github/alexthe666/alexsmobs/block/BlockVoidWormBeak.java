@@ -28,7 +28,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import javax.annotation.Nullable;
 
 public class BlockVoidWormBeak extends BaseEntityBlock {
-    public static final MapCodec<BlockVoidWormBeak> CODEC = simpleCodec(p -> new BlockVoidWormBeak());
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {

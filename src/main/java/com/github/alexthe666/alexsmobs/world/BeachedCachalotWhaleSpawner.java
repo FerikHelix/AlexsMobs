@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.world;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.config.BiomeConfig;
 import com.github.alexthe666.alexsmobs.entity.AMEntityRegistry;
@@ -52,7 +54,7 @@ public class BeachedCachalotWhaleSpawner {
             worldinfo.setBeachedCachalotSpawnDelay(this.delay);
             if (this.delay <= 0) {
                 this.delay = AMConfig.beachedCachalotWhaleSpawnDelay;
-                if (this.world.getGameRules().getBooleanOr(GameRules.RULE_DOMOBSPAWNING, false)) {
+                if (this.world.getGameRules().get(GameRules.SPAWN_MOBS)) {
                     int i = this.chance;
                     this.chance = Math.clamp(this.chance + AMConfig.beachedCachalotWhaleSpawnChance, 5, 100);
                     worldinfo.setBeachedCachalotSpawnChance(this.chance);

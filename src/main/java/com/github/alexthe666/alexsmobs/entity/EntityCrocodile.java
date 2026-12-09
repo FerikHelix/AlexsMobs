@@ -129,7 +129,7 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
 
     protected void ageBoundaryReached() {
         super.ageBoundaryReached();
-        if (!this.isBaby() && ((net.minecraft.server.level.ServerLevel) this.level()).getGameRules().getBooleanOr(GameRules.RULE_DOMOBLOOT, false)) {
+        if (!this.isBaby() && ((net.minecraft.server.level.ServerLevel) this.level()).getGameRules().get(GameRules.MOB_DROPS)) {
             this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), new ItemStack(AMItemRegistry.CROCODILE_SCUTE.get(), random.nextInt(1) + 1), 1);
         }
     }
@@ -716,7 +716,7 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
             this.animal.setAge(6000);
             this.partner.setAge(6000);
 
-            if (this.level.getGameRules().getBooleanOr(GameRules.RULE_DOMOBLOOT, false)) {
+            if (this.level.getGameRules().get(GameRules.MOB_DROPS)) {
                 final RandomSource random = this.animal.getRandom();
                 this.level.addFreshEntity(new ExperienceOrb(this.level, this.animal.getX(), this.animal.getY(), this.animal.getZ(), random.nextInt(7) + 1));
             }

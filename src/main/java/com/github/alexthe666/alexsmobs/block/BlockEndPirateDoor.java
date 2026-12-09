@@ -40,7 +40,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class BlockEndPirateDoor extends BaseEntityBlock {
-    public static final MapCodec<BlockEndPirateDoor> CODEC = simpleCodec(p -> new BlockEndPirateDoor());
 
     public static final EnumProperty<Direction> HORIZONTAL_FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty OPEN = BooleanProperty.create("open");

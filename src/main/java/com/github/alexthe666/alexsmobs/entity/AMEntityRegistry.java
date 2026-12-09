@@ -348,7 +348,7 @@ public class AMEntityRegistry {
         if(entityTag == null){
             return Predicates.alwaysFalse();
         }else{
-            return (com.google.common.base.Predicate<LivingEntity>) e -> e.isAlive() && e.getType().is(entityTag);
+            return (com.google.common.base.Predicate<LivingEntity>) e -> e.isAlive() && e.getType().builtInRegistryHolder().is(entityTag);
         }
     }
 
@@ -356,7 +356,7 @@ public class AMEntityRegistry {
         if(entityTag == null){
             return Predicates.alwaysFalse();
         }else{
-            return (com.google.common.base.Predicate<LivingEntity>) e -> e.isAlive() && e.getType().is(entityTag) && !owner.isAlliedTo(e);
+            return (com.google.common.base.Predicate<LivingEntity>) e -> e.isAlive() && e.getType().builtInRegistryHolder().is(entityTag) && !owner.isAlliedTo(e);
         }
     }
 

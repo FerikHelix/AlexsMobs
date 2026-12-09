@@ -64,7 +64,7 @@ public class EntitySunbird extends Animal {
     public static final Predicate<? super Entity> SCORCH_PRED = new com.google.common.base.Predicate<Entity>() {
         @Override
         public boolean apply(@Nullable Entity e) {
-            return e.isAlive() && e.getType().is(AMTagRegistry.SUNBIRD_SCORCH_TARGETS);
+            return e.isAlive() && e.getType().builtInRegistryHolder().is(AMTagRegistry.SUNBIRD_SCORCH_TARGETS);
         }
     };
     private static final EntityDataAccessor<Boolean> SCORCHING = SynchedEntityData.defineId(EntitySunbird.class, EntityDataSerializers.BOOLEAN);

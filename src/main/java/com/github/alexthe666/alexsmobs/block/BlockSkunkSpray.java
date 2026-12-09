@@ -39,12 +39,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import java.util.ArrayList;
 
 public class BlockSkunkSpray extends MultifaceBlock implements SimpleWaterloggedBlock {
-    public static final MapCodec<BlockSkunkSpray> CODEC = simpleCodec(p -> new BlockSkunkSpray());
 
-    @Override
-    public MapCodec<BlockSkunkSpray> codec() {
-        return CODEC;
-    }
 
     public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
     private static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;

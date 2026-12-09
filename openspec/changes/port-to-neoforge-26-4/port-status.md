@@ -383,3 +383,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 - `CompoundTag.getUUID`: remaining call sites must go through `AMValueIO.getUuid`.
 - `RULE_DOMOBLOOT`/`GameRules` constants renamed; `ItemStack.save/saveOptional(RegistryAccess)` replaced by codecs; `Entity.interact`, `Player`->`ServerPlayer`, `Feature<...>` type parameters, `ModelFarseer#setupAnim` and `ModelAnaconda` generics still need fixes.
 - Villager trades are datapack-driven in 26.4 - needs trade JSON.
+
+## Update: twenty-third Alex's Mobs pass
+
+- Removed block `codec()`/`CODEC` fields (26.4 has no block codecs), replaced game rule constants, entity type tag checks and UUID tag reads.- Compiler errors: **2,342** (from 2,462).
+

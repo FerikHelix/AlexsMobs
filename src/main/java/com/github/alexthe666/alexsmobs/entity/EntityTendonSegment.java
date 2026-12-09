@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import com.github.alexthe666.alexsmobs.misc.AMEntityDataSerializers;
 
 import net.minecraft.world.level.storage.ValueOutput;

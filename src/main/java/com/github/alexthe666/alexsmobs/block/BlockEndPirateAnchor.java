@@ -36,7 +36,6 @@ import java.util.List;
 import java.util.Locale;
 
 public class BlockEndPirateAnchor extends BaseEntityBlock implements AMSpecialRenderBlock {
-    public static final MapCodec<BlockEndPirateAnchor> CODEC = simpleCodec(p -> new BlockEndPirateAnchor());
 
     public static final BooleanProperty EASTORWEST = BooleanProperty.create("eastorwest");
     public static final EnumProperty<BlockEndPirateAnchor.PieceType> PIECE = EnumProperty.create("piece", BlockEndPirateAnchor.PieceType.class);

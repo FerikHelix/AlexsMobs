@@ -231,7 +231,7 @@ public class EntityRainFrog extends Animal implements ITargetsDroppedItems,IDanc
         if (this.getDanceTime() > 0) {
             this.setBurrowed(false);
             this.setDanceTime(this.getDanceTime() - 1);
-            if(this.getDanceTime() == 1 && weatherCooldown <= 0 && level().getGameRules().getBooleanOr(GameRules.RULE_WEATHER_CYCLE, false)){
+            if(this.getDanceTime() == 1 && weatherCooldown <= 0 && level().getGameRules().get(GameRules.WEATHER_CYCLE)){
                 changeWeather();
             }
         }

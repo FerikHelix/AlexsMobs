@@ -42,7 +42,6 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 public class BlockLeafcutterAnthill extends BaseEntityBlock {
-    public static final MapCodec<BlockLeafcutterAnthill> CODEC = simpleCodec(p -> new BlockLeafcutterAnthill());
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {
@@ -74,7 +73,7 @@ public class BlockLeafcutterAnthill extends BaseEntityBlock {
     }
 
     public BlockState playerWillDestroy(Level worldIn, BlockPos pos, BlockState state, Player player) {
-        if (!worldIn.isClientSide() && player.isCreative() && worldIn.getGameRules().getBooleanOr(GameRules.RULE_DOBLOCKDROPS, false)) {
+        if (!worldIn.isClientSide() && player.isCreative() && worldIn.getGameRules().get(GameRules.BLOCK_DROPS)) {
             BlockEntity tileentity = worldIn.getBlockEntity(pos);
             if (tileentity instanceof TileEntityLeafcutterAnthill) {
                 TileEntityLeafcutterAnthill anthivetileentity = (TileEntityLeafcutterAnthill) tileentity;

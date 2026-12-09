@@ -46,7 +46,7 @@ public class MessageTarantulaHawkSting implements CustomPacketPayload {
             if (player != null && player.level() != null) {
                 Entity entity = player.level().getEntity(message.hawk);
                 Entity spider = player.level().getEntity(message.spider);
-                if (entity instanceof EntityTarantulaHawk && spider instanceof LivingEntity livingSpider && livingSpider.getType().is(EntityTypeTags.ARTHROPOD)) {
+                if (entity instanceof EntityTarantulaHawk && spider instanceof LivingEntity livingSpider && livingSpider.getType().builtInRegistryHolder().is(EntityTypeTags.ARTHROPOD)) {
                     livingSpider.addEffect(new MobEffectInstance(AMEffectRegistry.DEBILITATING_STING, EntityTarantulaHawk.STING_DURATION));
                 }
             }

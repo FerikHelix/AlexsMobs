@@ -894,7 +894,7 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
     }
 
     private void creeperExplode() {
-        boolean flag = ((net.minecraft.server.level.ServerLevel) this.level()).getGameRules().getBooleanOr(GameRules.RULE_MOBGRIEFING, false);
+        boolean flag = ((net.minecraft.server.level.ServerLevel) this.level()).getGameRules().get(GameRules.MOB_GRIEFING);
         Level.ExplosionInteraction interaction = flag ? Level.ExplosionInteraction.MOB : Level.ExplosionInteraction.NONE;
         level().explode(this, this.getX(), this.getY(), this.getZ(), 1 + random.nextFloat(), false, interaction);
     }
@@ -945,7 +945,7 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
             this.targetEntitySelector = new Predicate<Entity>() {
                 @Override
                 public boolean apply(@Nullable Entity e) {
-                    return e.isAlive() && e.getType().is(AMTagRegistry.MIMIC_OCTOPUS_FEARS) || e instanceof Player && !((Player) e).isCreative();
+                    return e.isAlive() && e.getType().builtInRegistryHolder().is(AMTagRegistry.MIMIC_OCTOPUS_FEARS) || e instanceof Player && !((Player) e).isCreative();
                 }
             };
         }

@@ -621,15 +621,15 @@ public class ServerEvents {
     @SubscribeEvent
     public static void onLivingSetTargetEvent(LivingChangeTargetEvent event) {
         if (event.getNewAboutToBeSetTarget() != null && event.getEntity() instanceof Mob mob) {
-            if (mob.getType().is(net.minecraft.tags.EntityTypeTags.ARTHROPOD)) {
+            if (mob.getType().builtInRegistryHolder().is(net.minecraft.tags.EntityTypeTags.ARTHROPOD)) {
                 if (event.getNewAboutToBeSetTarget().hasEffect(AMEffectRegistry.BUG_PHEROMONES)
                         && event.getEntity().getLastHurtByMob() != event.getNewAboutToBeSetTarget()) {
                     event.setCanceled(true);
                     return;
                 }
             }
-            if (mob.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD)
-                    && !mob.getType().is(AMTagRegistry.IGNORES_KIMONO)) {
+            if (mob.getType().builtInRegistryHolder().is(net.minecraft.tags.EntityTypeTags.UNDEAD)
+                    && !mob.getType().builtInRegistryHolder().is(AMTagRegistry.IGNORES_KIMONO)) {
                 if (event.getNewAboutToBeSetTarget().getItemBySlot(EquipmentSlot.CHEST).is(AMItemRegistry.UNSETTLING_KIMONO.get())
                         && event.getEntity().getLastHurtByMob() != event.getNewAboutToBeSetTarget()) {
                     event.setCanceled(true);

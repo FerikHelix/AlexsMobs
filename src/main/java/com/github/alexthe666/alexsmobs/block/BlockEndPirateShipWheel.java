@@ -34,7 +34,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import javax.annotation.Nullable;
 
 public class BlockEndPirateShipWheel extends BaseEntityBlock implements AMSpecialRenderBlock{
-    public static final MapCodec<BlockEndPirateShipWheel> CODEC = simpleCodec(p -> new BlockEndPirateShipWheel());
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {

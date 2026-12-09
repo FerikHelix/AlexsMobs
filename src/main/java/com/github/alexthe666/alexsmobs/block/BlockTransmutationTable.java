@@ -40,7 +40,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import javax.annotation.Nullable;
 
 public class BlockTransmutationTable extends BaseEntityBlock implements AMSpecialRenderBlock {
-    public static final MapCodec<BlockTransmutationTable> CODEC = simpleCodec(p -> new BlockTransmutationTable());
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {

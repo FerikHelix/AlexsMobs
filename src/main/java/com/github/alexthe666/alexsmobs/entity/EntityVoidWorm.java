@@ -419,7 +419,7 @@ public class EntityVoidWorm extends Monster {
             this.captureDrops(new java.util.ArrayList<>());
 
             final boolean flag = this.lastHurtByPlayerTime > 0;
-            if (this.shouldDropLoot() && ((net.minecraft.server.level.ServerLevel) this.level()).getGameRules().getBooleanOr(GameRules.RULE_DOMOBLOOT, false)) {
+            if (this.shouldDropLoot((net.minecraft.server.level.ServerLevel) this.level()) && ((net.minecraft.server.level.ServerLevel) this.level()).getGameRules().get(GameRules.MOB_DROPS)) {
                 this.dropFromLootTable(source, flag);
                 // dropCustomDeathLoot takes ServerLevel in 1.21
                 if (this.level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {

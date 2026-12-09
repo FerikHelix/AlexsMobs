@@ -739,7 +739,7 @@ public class EntityBlueJay extends Animal implements ITargetsDroppedItems{
             this.targetEntitySelector = new Predicate<Entity>() {
                 @Override
                 public boolean apply(@javax.annotation.Nullable Entity e) {
-                    return e.isAlive() && e.getType().is(AMTagRegistry.SCATTERS_CROWS) || e instanceof Player && !((Player) e).isCreative();
+                    return e.isAlive() && e.getType().builtInRegistryHolder().is(AMTagRegistry.SCATTERS_CROWS) || e instanceof Player && !((Player) e).isCreative();
                 }
             };
         }

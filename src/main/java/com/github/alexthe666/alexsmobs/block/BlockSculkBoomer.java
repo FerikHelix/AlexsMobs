@@ -25,7 +25,6 @@ import net.minecraft.world.level.material.MapColor;
 import org.jetbrains.annotations.Nullable;
 
 public class BlockSculkBoomer extends BaseEntityBlock {
-    public static final MapCodec<BlockSculkBoomer> CODEC = simpleCodec(p -> new BlockSculkBoomer());
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {

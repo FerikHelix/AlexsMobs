@@ -40,7 +40,7 @@ public class TendonWhipUtil {
     private static UUID getLastTendonUUID(LivingEntity entity) {
         CompoundTag tag = CitadelEntityData.getOrCreateCitadelTag(entity);
         if (tag.contains(LAST_TENDON_UUID)) {
-            return tag.getUUID(LAST_TENDON_UUID);
+            return AMValueIO.getUuid(tag, LAST_TENDON_UUID);
         } else {
             return null;
         }

@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.render.layer;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
 
 import com.github.alexthe666.alexsmobs.ClientProxy;

@@ -130,11 +130,6 @@ public class AMBlockRegistry {
         }
 
         public static class SandCircleBlock extends FallingBlock {
-                public static final MapCodec<SandCircleBlock> CODEC = RecordCodecBuilder
-                                .mapCodec(instance -> instance.group(
-                                                Codec.INT.fieldOf("dust_color").forGetter(b -> b.dustColor),
-                                                propertiesCodec()).apply(instance, SandCircleBlock::new));
-
                 private final int dustColor;
 
                 public SandCircleBlock(int dustColor, Properties props) {
@@ -142,10 +137,6 @@ public class AMBlockRegistry {
                         this.dustColor = dustColor;
                 }
 
-                @Override
-                public MapCodec<SandCircleBlock> codec() {
-                        return CODEC;
-                }
 
                 @Override
                 public int getDustColor(BlockState state, BlockGetter level, BlockPos pos) {

@@ -25,7 +25,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.Locale;
 
 public class BlockEndPirateSail extends Block {
-    public static final MapCodec<BlockEndPirateSail> CODEC = simpleCodec(p -> new BlockEndPirateSail(false));
 
     public static final BooleanProperty EASTORWEST = BooleanProperty.create("eastorwest");
     public static final EnumProperty<SailType> SAIL = EnumProperty.create("sail", SailType.class);

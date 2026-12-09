@@ -32,7 +32,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 import javax.annotation.Nullable;
 
 public class BlockCapsid extends BaseEntityBlock {
-    public static final MapCodec<BlockCapsid> CODEC = simpleCodec(p -> new BlockCapsid());
 
     public static final EnumProperty<Direction> HORIZONTAL_FACING = HorizontalDirectionalBlock.FACING;
     public BlockCapsid() {

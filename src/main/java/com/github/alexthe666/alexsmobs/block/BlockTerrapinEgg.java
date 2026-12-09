@@ -45,7 +45,6 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 public class BlockTerrapinEgg extends BaseEntityBlock {
-    public static final MapCodec<BlockTerrapinEgg> CODEC = simpleCodec(p -> new BlockTerrapinEgg());
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {

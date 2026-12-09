@@ -177,7 +177,7 @@ public class EntityRockyRoller extends Monster implements ICustomCollisions {
                 flag = true;
             }
         }
-        if (!this.level().canSeeSky(this.blockPosition()) && ((net.minecraft.server.level.ServerLevel) this.level()).getGameRules().getBooleanOr(GameRules.RULE_MOBGRIEFING, false)) {
+        if (!this.level().canSeeSky(this.blockPosition()) && ((net.minecraft.server.level.ServerLevel) this.level()).getGameRules().get(GameRules.MOB_GRIEFING)) {
             BlockPos ceil = this.blockPosition().offset(0, 2, 0);
             while ((!level().getBlockState(ceil).isSolid() || level().getBlockState(ceil).getBlock() == Blocks.POINTED_DRIPSTONE) && ceil.getY() < level().getMaxY() + 1) {
                 ceil = ceil.above();

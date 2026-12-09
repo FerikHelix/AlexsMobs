@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.item;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import net.minecraft.world.InteractionResult;
 
 import com.github.alexthe666.alexsmobs.entity.EntitySquidGrapple;

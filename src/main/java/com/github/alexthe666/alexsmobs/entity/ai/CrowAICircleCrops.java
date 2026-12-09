@@ -132,7 +132,7 @@ public class CrowAICircleCrops extends MoveToBlockGoal {
             return;
         }
         if(crow.level().getBlockState(blockPos).getBlock() instanceof CropBlock){
-            if (((net.minecraft.server.level.ServerLevel) crow.level()).getGameRules().getBooleanOr(GameRules.RULE_MOBGRIEFING, false)){
+            if (((net.minecraft.server.level.ServerLevel) crow.level()).getGameRules().get(GameRules.MOB_GRIEFING)){
                 CropBlock block = (CropBlock)crow.level().getBlockState(blockPos).getBlock();
                 int cropAge = block.getAge(crow.level().getBlockState(blockPos));
                 if(cropAge > 0){
@@ -142,7 +142,7 @@ public class CrowAICircleCrops extends MoveToBlockGoal {
                 }
             }
         }else{
-            if (((net.minecraft.server.level.ServerLevel) crow.level()).getGameRules().getBooleanOr(GameRules.RULE_MOBGRIEFING, false)) {
+            if (((net.minecraft.server.level.ServerLevel) crow.level()).getGameRules().get(GameRules.MOB_GRIEFING)) {
                 crow.level().destroyBlock(blockPos, true);
             }
         }
