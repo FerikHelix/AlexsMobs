@@ -7,7 +7,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
+
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -71,12 +71,12 @@ public class AMBlockItem extends BlockItem implements CustomTabBehavior {
         return blockSupplier.equals(AMBlockRegistry.TRIOPS_EGGS) ? InteractionResult.PASS : super.useOn(context);
     }
 
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (blockSupplier.equals(AMBlockRegistry.TRIOPS_EGGS)) {
             BlockHitResult blockhitresult = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
             BlockHitResult blockhitresult1 = blockhitresult.withPosition(blockhitresult.getBlockPos().above());
             InteractionResult interactionresult = super.useOn(new UseOnContext(player, hand, blockhitresult1));
-            return new InteractionResultHolder<>(interactionresult, player.getItemInHand(hand));
+            return interactionresult;
         } else {
             return super.use(level, player, hand);
         }

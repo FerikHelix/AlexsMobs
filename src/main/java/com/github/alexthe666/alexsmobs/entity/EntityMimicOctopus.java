@@ -64,7 +64,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.fluids.FluidType;
+
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -461,8 +461,8 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
     }
 
     @Override
-    public boolean canDrownInFluidType(FluidType type) {
-        return false; // Mimic octopus can breathe underwater
+    public boolean canBreatheUnderFluid(net.minecraft.world.level.material.Fluid fluid) {
+        return true; // Mimic octopus can breathe underwater
     }
 
     private void switchNavigator(boolean onLand) {

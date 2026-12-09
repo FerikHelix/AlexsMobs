@@ -47,7 +47,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.FluidType;
+
 
 import javax.annotation.Nullable;
 import java.util.EnumSet;
@@ -110,8 +110,8 @@ public class EntityWarpedToad extends TamableAnimal implements ITargetsDroppedIt
     }
 
     @Override
-    public boolean canDrownInFluidType(FluidType type) {
-        return false; // Warped toad can breathe underwater
+    public boolean canBreatheUnderFluid(net.minecraft.world.level.material.Fluid fluid) {
+        return true; // Warped toad can breathe underwater
     }
 
     public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {

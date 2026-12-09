@@ -4,7 +4,7 @@ import com.github.alexthe666.alexsmobs.entity.EntityEnderiophageRocket;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
+
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.FireworkRocketEntity;
 import net.minecraft.world.item.Item;
@@ -34,7 +34,7 @@ public class ItemEnderiophageRocket extends Item {
         return InteractionResult.sidedSuccess(world.isClientSide());
     }
 
-    public InteractionResultHolder<ItemStack> use(Level worldIn, Player playerIn, InteractionHand handIn) {
+    public InteractionResult use(Level worldIn, Player playerIn, InteractionHand handIn) {
         if (playerIn.isFallFlying()) {
             ItemStack itemstack = playerIn.getItemInHand(handIn);
             if (!worldIn.isClientSide()) {
@@ -44,9 +44,9 @@ public class ItemEnderiophageRocket extends Item {
                 }
             }
 
-            return InteractionResultHolder.sidedSuccess(playerIn.getItemInHand(handIn), worldIn.isClientSide());
+            return InteractionResult.SUCCESS;
         } else {
-            return InteractionResultHolder.pass(playerIn.getItemInHand(handIn));
+            return InteractionResult.PASS;
         }
     }
 

@@ -38,7 +38,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.FluidType;
+
 
 import javax.annotation.Nullable;
 
@@ -236,8 +236,8 @@ public class EntitySkelewag extends Monster implements IAnimatedEntity {
     }
 
     @Override
-    public boolean canDrownInFluidType(FluidType type) {
-        return false; // Skelewag can breathe underwater
+    public boolean canBreatheUnderFluid(net.minecraft.world.level.material.Fluid fluid) {
+        return true; // Skelewag can breathe underwater
     }
 
     @Override

@@ -24,7 +24,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
-import net.neoforged.neoforge.fluids.FluidType;
+
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -296,8 +296,8 @@ public class EntityCentipedeBody extends Mob implements IHurtableMultipart {
     }
 
     @Override
-    public boolean canDrownInFluidType(FluidType type) {
-        return false; // Centipede body part can breathe in all fluids
+    public boolean canBreatheUnderFluid(net.minecraft.world.level.material.Fluid fluid) {
+        return true; // Centipede body part can breathe in all fluids
     }
 
     public float getBackOffset() {

@@ -250,3 +250,22 @@ Current `compileJava` state: **11,340 errors**. Top categories:
 7. Then data parity, audit, runtime verification, docs and final build.
 
 Reference mappings and the unchanged environment pins are in the sections above.
+
+## Update: second Alex's Mobs pass
+
+Applied after the first checkpoint commit:
+
+- Spawn eggs: `DeferredSpawnEggItem` → `SpawnEggItem` with
+  `Item.Properties#spawns(EntityType)`.
+- Fluids: `canDrownInFluidType(FluidType)` → `canBreatheUnderFluid(Fluid)`;
+  removed NeoForge `FluidType` imports.
+- Items: `InteractionResultHolder` → `InteractionResult` across item classes.
+- UUID NBT helpers now use `CompoundTag#getIntArray`/`putIntArray` +
+  `UUIDUtil`.
+- Additional package moves (`GameRules`, fish/villager/arrow entities,
+  `CriteriaTriggers`, `TryFindLiquidGoal`) and `isInWaterOrBubble` →
+  `isInWater`.
+
+Compiler errors: **11,006** (down from 11,340). The remaining set is still
+dominated by the entity/model/renderer render-state rewrite and block
+`SoundType`/`ArmorItem`/fluid API changes listed above.

@@ -41,7 +41,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.FluidType;
+
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -221,8 +221,8 @@ public class EntityLobster extends WaterAnimal implements ISemiAquatic, Bucketab
     }
 
     @Override
-    public boolean canDrownInFluidType(FluidType type) {
-        return false;
+    public boolean canBreatheUnderFluid(net.minecraft.world.level.material.Fluid fluid) {
+        return true;
     }
 
     public int getVariant() {

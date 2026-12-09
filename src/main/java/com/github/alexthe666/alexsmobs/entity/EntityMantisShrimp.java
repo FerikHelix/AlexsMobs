@@ -54,7 +54,7 @@ import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.FluidType;
+
 
 import javax.annotation.Nullable;
 import java.util.EnumSet;
@@ -215,8 +215,8 @@ public class EntityMantisShrimp extends TamableAnimal implements ISemiAquatic, I
     }
 
     @Override
-    public boolean canDrownInFluidType(FluidType type) {
-        return false; // Mantis shrimp can breathe underwater
+    public boolean canBreatheUnderFluid(net.minecraft.world.level.material.Fluid fluid) {
+        return true; // Mantis shrimp can breathe underwater
     }
 
     @Override

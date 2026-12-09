@@ -6,7 +6,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
@@ -42,7 +42,7 @@ public class ItemPocketSand extends Item {
         return ItemStack.EMPTY;
     }
 
-    public InteractionResultHolder<ItemStack> use(Level worldIn, Player livingEntityIn, InteractionHand handIn) {
+    public InteractionResult use(Level worldIn, Player livingEntityIn, InteractionHand handIn) {
         ItemStack itemstack = livingEntityIn.getItemInHand(handIn);
         ItemStack ammo = findAmmo(livingEntityIn);
         if(livingEntityIn.isCreative()){
@@ -66,7 +66,7 @@ public class ItemPocketSand extends Item {
             itemstack.hurtAndBreak(1, livingEntityIn, EquipmentSlot.MAINHAND);
         }
         livingEntityIn.awardStat(Stats.ITEM_USED.get(this));
-        return InteractionResultHolder.sidedSuccess(itemstack, worldIn.isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
 

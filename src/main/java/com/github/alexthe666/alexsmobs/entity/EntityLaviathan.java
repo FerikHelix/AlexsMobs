@@ -63,7 +63,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.neoforged.neoforge.common.NeoForgeMod;
-import net.neoforged.neoforge.fluids.FluidType;
+
 
 import javax.annotation.Nullable;
 import java.util.EnumSet;
@@ -535,8 +535,8 @@ public class EntityLaviathan extends Animal implements ISemiAquatic, IHerdPanic 
     }
 
     @Override
-    public boolean canDrownInFluidType(FluidType type) {
-        return false; // Laviathan can breathe in all fluids (lava creature)
+    public boolean canBreatheUnderFluid(net.minecraft.world.level.material.Fluid fluid) {
+        return true; // Laviathan can breathe in all fluids (lava creature)
     }
 
     public boolean isPushedByFluid() {

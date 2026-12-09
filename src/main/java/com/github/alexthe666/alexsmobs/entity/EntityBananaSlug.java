@@ -39,7 +39,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.fluids.FluidType;
+
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
@@ -112,8 +112,8 @@ public class EntityBananaSlug extends Animal {
     }
 
     @Override
-    public boolean canDrownInFluidType(FluidType type) {
-        return false; // Banana slug can breathe underwater
+    public boolean canBreatheUnderFluid(net.minecraft.world.level.material.Fluid fluid) {
+        return true; // Banana slug can breathe underwater
     }
 
     @javax.annotation.Nullable
