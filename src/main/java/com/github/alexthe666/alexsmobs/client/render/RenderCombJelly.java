@@ -1,11 +1,15 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelCombJelly;
 import com.github.alexthe666.alexsmobs.entity.EntityCombJelly;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
@@ -14,7 +18,7 @@ import net.minecraft.resources.Identifier;
 
 import javax.annotation.Nullable;
 
-public class RenderCombJelly extends MobRenderer<EntityCombJelly, ModelCombJelly> {
+public class RenderCombJelly extends AMMobRenderer<EntityCombJelly, ModelCombJelly> {
     private static final Identifier TEXTURE_0 = Identifier.parse("alexsmobs:textures/entity/comb_jelly_blue.png");
     private static final Identifier TEXTURE_1 = Identifier.parse("alexsmobs:textures/entity/comb_jelly_green.png");
     private static final Identifier TEXTURE_2 = Identifier.parse("alexsmobs:textures/entity/comb_jelly_red.png");
@@ -37,11 +41,11 @@ public class RenderCombJelly extends MobRenderer<EntityCombJelly, ModelCombJelly
     protected RenderType getRenderType(EntityCombJelly jelly, boolean normal, boolean invis, boolean outline) {
         Identifier resourcelocation = this.getTextureLocation(jelly);
         if (invis) {
-            return RenderType.itemEntityTranslucentCull(resourcelocation);
+            return RenderTypes.entityTranslucentCull(resourcelocation);
         } else if (normal) {
-            return RenderType.entityTranslucent(resourcelocation);
+            return RenderTypes.entityTranslucent(resourcelocation);
         } else {
-            return outline ? RenderType.outline(resourcelocation) : null;
+            return outline ? RenderTypes.outline(resourcelocation) : null;
         }
     }
 
@@ -50,16 +54,16 @@ public class RenderCombJelly extends MobRenderer<EntityCombJelly, ModelCombJelly
         return entity.getVariant() == 0 ? TEXTURE_0 : entity.getVariant() == 1 ? TEXTURE_1 : TEXTURE_2;
     }
 
-    static class RainbowLayer extends RenderLayer<EntityCombJelly, ModelCombJelly> {
+    static class RainbowLayer extends AMRenderLayer<EntityCombJelly, ModelCombJelly> {
 
         public RainbowLayer(RenderCombJelly render) {
             super(render);
         }
 
-        public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn, EntityCombJelly entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-            VertexConsumer rainbow = AMRenderTypes.createMergedVertexConsumer(bufferIn.getBuffer(AMRenderTypes.COMBJELLY_RAINBOW_GLINT), bufferIn.getBuffer(RenderType.entityCutoutNoCull(TEXTURE_OVERLAY)));
+        public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn, EntityCombJelly entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
+            VertexConsumer rainbow = AMRenderTypes.createMergedVertexConsumer(bufferIn.getBuffer(AMRenderTypes.COMBJELLY_RAINBOW_GLINT), bufferIn.getBuffer(RenderTypes.entityCutout(TEXTURE_OVERLAY)));
             STRIPES_MODEL.setupAnim(entitylivingbaseIn, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-            STRIPES_MODEL.renderToBuffer(matrixStackIn, rainbow, packedLightIn, OverlayTexture.NO_OVERLAY, -1);
+            STRIPES_MODEL.renderToBufferCustom(matrixStackIn, rainbow, packedLightIn, OverlayTexture.NO_OVERLAY, -1);
         }
     }
 }

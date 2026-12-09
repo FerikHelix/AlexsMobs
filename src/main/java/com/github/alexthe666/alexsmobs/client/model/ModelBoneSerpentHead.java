@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.model;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.alexsmobs.entity.EntityBoneSerpent;
 import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
 import com.github.alexthe666.citadel.client.model.AdvancedModelBox;
@@ -7,7 +9,7 @@ import com.github.alexthe666.citadel.client.model.basic.BasicModelPart;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.util.Mth;
 
-public class ModelBoneSerpentHead extends AdvancedEntityModel<EntityBoneSerpent> {
+public class ModelBoneSerpentHead extends AdvancedEntityModel<AMRenderState> {
     private final AdvancedModelBox head;
     private final AdvancedModelBox hornL;
     private final AdvancedModelBox hornR;
@@ -54,7 +56,13 @@ public class ModelBoneSerpentHead extends AdvancedEntityModel<EntityBoneSerpent>
     }
 
     @Override
-    public void setupAnim(EntityBoneSerpent entityIn, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+    public void setupAnim(AMRenderState state) {
+        EntityBoneSerpent entityIn = (EntityBoneSerpent) state.entity;
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        float netHeadYaw = state.yRot;
+        float headPitch = state.xRot;
         this.resetToDefaultPose();
         this.head.rotateAngleX = headPitch * Mth.DEG_TO_RAD;
         float walkSpeed = 0.35F;

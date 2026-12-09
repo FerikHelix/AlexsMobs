@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.model;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.alexsmobs.entity.EntityToucan;
 import com.github.alexthe666.alexsmobs.entity.util.Maths;
 import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
@@ -10,7 +12,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 
-public class ModelToucan extends AdvancedEntityModel<EntityToucan> {
+public class ModelToucan extends AdvancedEntityModel<AMRenderState> {
     public final AdvancedModelBox root;
     public final AdvancedModelBox body;
     public final AdvancedModelBox tail;
@@ -98,7 +100,7 @@ public class ModelToucan extends AdvancedEntityModel<EntityToucan> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer buffer, int packedLight, int packedOverlay, int color){
+    public void renderToBufferCustom(PoseStack matrixStackIn, VertexConsumer buffer, int packedLight, int packedOverlay, int color){
         if (this.young) {
             float f = 1.24F;
             head.setScale(f, f, f);
@@ -123,7 +125,13 @@ public class ModelToucan extends AdvancedEntityModel<EntityToucan> {
 
 
     @Override
-    public void setupAnim(EntityToucan entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+    public void setupAnim(AMRenderState state) {
+        EntityToucan entity = (EntityToucan) state.entity;
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        float netHeadYaw = state.yRot;
+        float headPitch = state.xRot;
         this.resetToDefaultPose();
         float flapSpeed = 1.0F;
         float flapDegree = 0.2F;

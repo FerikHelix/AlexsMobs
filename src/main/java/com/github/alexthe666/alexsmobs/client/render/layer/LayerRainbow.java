@@ -1,13 +1,15 @@
 package com.github.alexthe666.alexsmobs.client.render.layer;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.render.AMColorUtil;
 import com.github.alexthe666.alexsmobs.client.render.AMRenderTypes;
 import com.github.alexthe666.alexsmobs.entity.util.RainbowUtil;
 import com.github.alexthe666.alexsmobs.item.ItemRainbowJelly;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
@@ -25,7 +27,7 @@ public class LayerRainbow extends RenderLayer {
     }
 
     @Override
-    public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn, Entity entity,
+    public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn, Entity entity,
             float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw,
             float headPitch) {
         int i = RainbowUtil.getRainbowType((LivingEntity) entity);
@@ -35,7 +37,7 @@ public class LayerRainbow extends RenderLayer {
             VertexConsumer ivertexbuilder = bufferIn.getBuffer(getRenderType(rainbowType));
             float alpha = 0.5F;
             matrixStackIn.pushPose();
-            this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn,
+            this.getParentModel().renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn,
                     LivingEntityRenderer.getOverlayCoords((LivingEntity) entity, 0),
                     AMColorUtil.packColor(1, 1, 1, alpha));
             matrixStackIn.popPose();

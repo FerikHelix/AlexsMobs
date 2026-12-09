@@ -1,17 +1,21 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelKomodoDragon;
 import com.github.alexthe666.alexsmobs.entity.EntityKomodoDragon;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.renderer.MultiBufferSource;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.resources.Identifier;
 
-public class RenderKomodoDragon extends MobRenderer<EntityKomodoDragon, ModelKomodoDragon> {
+public class RenderKomodoDragon extends AMMobRenderer<EntityKomodoDragon, ModelKomodoDragon> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/komodo_dragon.png");
     private static final Identifier TEXTURE_SADDLE = Identifier.parse("alexsmobs:textures/entity/komodo_dragon_saddle.png");
     private static final Identifier TEXTURE_MAID = Identifier.parse("alexsmobs:textures/entity/komodo_dragon_maid.png");
@@ -28,7 +32,7 @@ public class RenderKomodoDragon extends MobRenderer<EntityKomodoDragon, ModelKom
         return TEXTURE;
     }
 
-    static class LayerSaddle extends RenderLayer<EntityKomodoDragon, ModelKomodoDragon> {
+    static class LayerSaddle extends AMRenderLayer<EntityKomodoDragon, ModelKomodoDragon> {
 
         private static final ModelKomodoDragon MAID_MODEL = new ModelKomodoDragon(0.3F);
         private static final ModelKomodoDragon SADDLE_MODEL = new ModelKomodoDragon(0.5F);
@@ -37,20 +41,20 @@ public class RenderKomodoDragon extends MobRenderer<EntityKomodoDragon, ModelKom
             super(render);
         }
 
-        public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn, EntityKomodoDragon entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
+        public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn, EntityKomodoDragon entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
             if(entitylivingbaseIn.isMaid()){
                 VertexConsumer maid = bufferIn.getBuffer(AMRenderTypes.entityCutoutNoCull(TEXTURE_MAID));
                 this.getParentModel().copyPropertiesTo(MAID_MODEL);
                 MAID_MODEL.prepareMobModel(entitylivingbaseIn, limbSwing, limbSwingAmount, partialTicks);
                 MAID_MODEL.setupAnim(entitylivingbaseIn, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-                MAID_MODEL.renderToBuffer(matrixStackIn, maid, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0), -1);
+                MAID_MODEL.renderToBufferCustom(matrixStackIn, maid, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0), -1);
             }
             if(entitylivingbaseIn.isSaddled()){
                 VertexConsumer saddle = bufferIn.getBuffer(AMRenderTypes.entityCutoutNoCull(TEXTURE_SADDLE));
                 this.getParentModel().copyPropertiesTo(SADDLE_MODEL);
                 SADDLE_MODEL.prepareMobModel(entitylivingbaseIn, limbSwing, limbSwingAmount, partialTicks);
                 SADDLE_MODEL.setupAnim(entitylivingbaseIn, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-                SADDLE_MODEL.renderToBuffer(matrixStackIn, saddle, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0), -1);
+                SADDLE_MODEL.renderToBufferCustom(matrixStackIn, saddle, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0), -1);
             }
         }
     }

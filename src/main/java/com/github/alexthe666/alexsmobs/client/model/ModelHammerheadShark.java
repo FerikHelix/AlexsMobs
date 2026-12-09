@@ -9,7 +9,7 @@ import com.github.alexthe666.citadel.client.model.AdvancedModelBox;
 import com.github.alexthe666.citadel.client.model.basic.BasicModelPart;
 import com.google.common.collect.ImmutableList;
 
-public class ModelHammerheadShark extends AdvancedEntityModel<EntityHammerheadShark> {
+public class ModelHammerheadShark extends AdvancedEntityModel<AMRenderState> {
 	private final AdvancedModelBox root;
 	private final AdvancedModelBox main_body;
 	private final AdvancedModelBox head;
@@ -115,7 +115,13 @@ public class ModelHammerheadShark extends AdvancedEntityModel<EntityHammerheadSh
 	}
 
 	@Override
-	public void setupAnim(EntityHammerheadShark entityIn, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+	public void setupAnim(AMRenderState state) {
+        EntityHammerheadShark entityIn = (EntityHammerheadShark) state.entity;
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        float netHeadYaw = state.yRot;
+        float headPitch = state.xRot;
 		this.resetToDefaultPose();
 		AdvancedModelBox[] tailBoxes = new AdvancedModelBox[]{main_body, tail1, tail2, tail3};
 		float swimSpeed = 0.4F;

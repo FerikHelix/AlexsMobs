@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelUnderminerDwarf;
 import com.github.alexthe666.alexsmobs.client.model.layered.AMModelLayers;
 import com.github.alexthe666.alexsmobs.client.render.layer.LayerUnderminerItem;
@@ -10,8 +12,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
@@ -32,7 +34,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-public class RenderUnderminer extends MobRenderer<EntityUnderminer, EntityModel<EntityUnderminer>> {
+public class RenderUnderminer extends AMMobRenderer<EntityUnderminer, EntityModel<EntityUnderminer>> {
     private static final Identifier TEXTURE_DWARF = Identifier
             .parse("alexsmobs:textures/entity/underminer_dwarf.png");
     private static final Identifier TEXTURE_0 = Identifier
@@ -83,7 +85,7 @@ public class RenderUnderminer extends MobRenderer<EntityUnderminer, EntityModel<
     }
 
     public void render(EntityUnderminer entityIn, float entityYaw, float partialTicks, PoseStack matrixStackIn,
-            MultiBufferSource bufferIn, int packedLightIn) {
+            AMBufferSource bufferIn, int packedLightIn) {
         if (net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(
                 new net.neoforged.neoforge.client.event.RenderLivingEvent.Pre<EntityUnderminer, EntityModel<EntityUnderminer>>(
                         entityIn, this, partialTicks, matrixStackIn, bufferIn, packedLightIn)).isCanceled())
@@ -215,10 +217,10 @@ public class RenderUnderminer extends MobRenderer<EntityUnderminer, EntityModel<
         }
     }
 
-    private void renderUnderminerModel(PoseStack matrixStackIn, MultiBufferSource source, RenderType defRenderType,
+    private void renderUnderminerModel(PoseStack matrixStackIn, AMBufferSource source, RenderType defRenderType,
             float partialTicks, int packedLightIn, int overlayColors, float alphaIn, EntityUnderminer entityIn) {
         boolean hurt = Math.max(entityIn.hurtTime, entityIn.deathTime) > 0;
-        this.model.renderToBuffer(matrixStackIn, source.getBuffer(defRenderType), packedLightIn,
+        this.model.renderToBufferCustom(matrixStackIn, source.getBuffer(defRenderType), packedLightIn,
                 LivingEntityRenderer.getOverlayCoords(entityIn, 0.0F),
                 AMColorUtil.packColor(hurt ? 0.4F : 1.0F, hurt ? 0.8F : 1.0F, hurt ? 0.7F : 1.0F, alphaIn));
     }
@@ -226,7 +228,7 @@ public class RenderUnderminer extends MobRenderer<EntityUnderminer, EntityModel<
     @Nullable
     protected RenderType getRenderType(EntityUnderminer farseer, boolean normal, boolean invis, boolean outline) {
         Identifier resourcelocation = this.getTextureLocation(farseer);
-        return outline ? RenderType.outline(resourcelocation) : AMRenderTypes.getUnderminer(resourcelocation);
+        return outline ? RenderTypes.outline(resourcelocation) : AMRenderTypes.getUnderminer(resourcelocation);
     }
 
     public Identifier getTextureLocation(EntityUnderminer entity) {

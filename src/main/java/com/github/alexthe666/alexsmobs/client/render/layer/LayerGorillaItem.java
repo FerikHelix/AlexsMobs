@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.render.layer;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelGorilla;
 import com.github.alexthe666.alexsmobs.client.render.RenderGorilla;
 import com.github.alexthe666.alexsmobs.entity.EntityGorilla;
@@ -7,24 +9,23 @@ import com.github.alexthe666.alexsmobs.item.AMItemRegistry;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ItemInHandRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-public class LayerGorillaItem extends RenderLayer<EntityGorilla, ModelGorilla> {
+public class LayerGorillaItem extends AMRenderLayer<EntityGorilla, ModelGorilla> {
 
     public LayerGorillaItem(RenderGorilla render) {
         super(render);
     }
 
-    public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn, EntityGorilla entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
+    public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn, EntityGorilla entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
         ItemStack itemstack = entitylivingbaseIn.getItemBySlot(EquipmentSlot.MAINHAND);
         String name = entitylivingbaseIn.getName().getString().toLowerCase();
-        ItemInHandRenderer renderer = Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer();
+        net.minecraft.client.renderer.item.ItemStackRenderState renderer = new net.minecraft.client.renderer.item.ItemStackRenderState();
         if(name.contains("harambe")){
             ItemStack haloStack = new ItemStack(AMItemRegistry.HALO.get());
             matrixStackIn.pushPose();
@@ -36,7 +37,8 @@ public class LayerGorillaItem extends RenderLayer<EntityGorilla, ModelGorilla> {
             matrixStackIn.translate(0.0F, -0.7F - f, -0.2F);
             matrixStackIn.rotate(Axis.XP.rotationDegrees(90F));
             matrixStackIn.scale(1.3F, 1.3F, 1.3F);
-            renderer.renderItem(entitylivingbaseIn, haloStack, ItemDisplayContext.GROUND, false, matrixStackIn, bufferIn, packedLightIn);
+            Minecraft.getInstance().getItemModelResolver().updateForLiving(renderer, haloStack, ItemDisplayContext.GROUND, entitylivingbaseIn);
+                renderer.submit(matrixStackIn, this.submitNodeCollector, packedLightIn, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0);
             matrixStackIn.popPose();
         }
         matrixStackIn.pushPose();
@@ -55,7 +57,8 @@ public class LayerGorillaItem extends RenderLayer<EntityGorilla, ModelGorilla> {
         if(itemstack.getItem() instanceof BlockItem){
             matrixStackIn.scale(2, 2, 2);
         }
-        renderer.renderItem(entitylivingbaseIn, itemstack, ItemDisplayContext.GROUND, false, matrixStackIn, bufferIn, packedLightIn);
+        Minecraft.getInstance().getItemModelResolver().updateForLiving(renderer, itemstack, ItemDisplayContext.GROUND, entitylivingbaseIn);
+                renderer.submit(matrixStackIn, this.submitNodeCollector, packedLightIn, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0);
         matrixStackIn.popPose();
     }
 

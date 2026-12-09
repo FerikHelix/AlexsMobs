@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class RenderFly extends MobRenderer<EntityFly, ModelFly> {
+public class RenderFly extends AMMobRenderer<EntityFly, ModelFly> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/fly.png");
 
     public RenderFly(EntityRendererProvider.Context renderManagerIn) {

@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class RenderFroststalker extends MobRenderer<EntityFroststalker, ModelFroststalker> {
+public class RenderFroststalker extends AMMobRenderer<EntityFroststalker, ModelFroststalker> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/froststalker.png");
     private static final Identifier TEXTURE_NOSPIKES = Identifier.parse("alexsmobs:textures/entity/froststalker_nospikes.png");
 

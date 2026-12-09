@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.particle;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.render.AMRenderTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -10,7 +12,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
-import net.minecraft.client.renderer.MultiBufferSource;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.resources.Identifier;
@@ -65,9 +67,9 @@ public class ParticleSkulkBoom extends Particle {
         float f1 = (float) (Mth.lerp((double) partialTick, this.yo, this.y) - vec3.y());
         float f2 = (float) (Mth.lerp((double) partialTick, this.zo, this.z) - vec3.z());
         Quaternionf quaternion = Axis.XP.rotationDegrees(90F);
-        MultiBufferSource.BufferSource multibuffersource$buffersource = Minecraft.getInstance().renderBuffers()
+        AMBufferSource.BufferSource AMBufferSource$buffersource = Minecraft.getInstance().renderBuffers()
                 .bufferSource();
-        VertexConsumer portalStatic = multibuffersource$buffersource.getBuffer(AMRenderTypes.getSkulkBoom());
+        VertexConsumer portalStatic = AMBufferSource$buffersource.getBuffer(AMRenderTypes.getSkulkBoom());
         PoseStack posestack = new PoseStack();
         PoseStack.Pose posestack$pose = posestack.last();
         Matrix4f matrix4f = posestack$pose.pose();
@@ -109,7 +111,7 @@ public class ParticleSkulkBoom extends Particle {
                 .setOverlay(OverlayTexture.NO_OVERLAY)
                 .setLight(j).setNormal(0.0F, -1.0F, 0.0F);
 
-        multibuffersource$buffersource.endBatch();
+        AMBufferSource$buffersource.endBatch();
     }
 
     @Override

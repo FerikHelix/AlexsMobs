@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class RenderHammerheadShark extends MobRenderer<EntityHammerheadShark, ModelHammerheadShark> {
+public class RenderHammerheadShark extends AMMobRenderer<EntityHammerheadShark, ModelHammerheadShark> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/hammerhead_shark.png");
 
     public RenderHammerheadShark(EntityRendererProvider.Context renderManagerIn) {

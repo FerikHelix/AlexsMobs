@@ -1,12 +1,14 @@
 package com.github.alexthe666.alexsmobs.client.model;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.alexsmobs.entity.EntityVoidWormPart;
 import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
 import com.github.alexthe666.citadel.client.model.AdvancedModelBox;
 import com.github.alexthe666.citadel.client.model.basic.BasicModelPart;
 import com.google.common.collect.ImmutableList;
 
-public class ModelVoidWormTail extends AdvancedEntityModel<EntityVoidWormPart> {
+public class ModelVoidWormTail extends AdvancedEntityModel<AMRenderState> {
 	private final AdvancedModelBox root;
 	private final AdvancedModelBox body;
 	private final AdvancedModelBox frillstop_left;
@@ -55,7 +57,13 @@ public class ModelVoidWormTail extends AdvancedEntityModel<EntityVoidWormPart> {
 
 
 	@Override
-	public void setupAnim(EntityVoidWormPart entityIn, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+	public void setupAnim(AMRenderState state) {
+        EntityVoidWormPart entityIn = (EntityVoidWormPart) state.entity;
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        float netHeadYaw = state.yRot;
+        float headPitch = state.xRot;
 		this.resetToDefaultPose();
 		float yawAmount = (entityIn.prevWormAngle + (entityIn.getWormAngle() - entityIn.prevWormAngle) * (ageInTicks - entityIn.tickCount)) / 57.295776F * 0.5F;
 		this.body.rotateAngleZ += yawAmount;

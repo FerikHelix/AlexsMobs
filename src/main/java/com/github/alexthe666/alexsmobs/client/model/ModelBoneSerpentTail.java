@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.model;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.alexsmobs.entity.EntityBoneSerpentPart;
 import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
 import com.github.alexthe666.citadel.client.model.AdvancedModelBox;
@@ -7,7 +9,7 @@ import com.github.alexthe666.citadel.client.model.basic.BasicModelPart;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.util.Mth;
 
-public class ModelBoneSerpentTail extends AdvancedEntityModel<EntityBoneSerpentPart> {
+public class ModelBoneSerpentTail extends AdvancedEntityModel<AMRenderState> {
     private final AdvancedModelBox root;
     private final AdvancedModelBox tail;
 
@@ -25,7 +27,13 @@ public class ModelBoneSerpentTail extends AdvancedEntityModel<EntityBoneSerpentP
     }
 
     @Override
-    public void setupAnim(EntityBoneSerpentPart entityIn, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+    public void setupAnim(AMRenderState state) {
+        EntityBoneSerpentPart entityIn = (EntityBoneSerpentPart) state.entity;
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        float netHeadYaw = state.yRot;
+        float headPitch = state.xRot;
         this.resetToDefaultPose();
         this.tail.rotateAngleX = headPitch * Mth.DEG_TO_RAD;
         this.tail.rotateAngleY = netHeadYaw * Mth.DEG_TO_RAD;

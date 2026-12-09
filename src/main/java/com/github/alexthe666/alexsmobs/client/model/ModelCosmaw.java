@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.model;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.alexsmobs.entity.EntityCosmaw;
 import com.github.alexthe666.alexsmobs.entity.util.Maths;
 import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
@@ -11,7 +13,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
 
-public class ModelCosmaw extends AdvancedEntityModel<EntityCosmaw> {
+public class ModelCosmaw extends AdvancedEntityModel<AMRenderState> {
     public final AdvancedModelBox root;
     public final AdvancedModelBox body;
     public final AdvancedModelBox leftArm;
@@ -143,7 +145,13 @@ public class ModelCosmaw extends AdvancedEntityModel<EntityCosmaw> {
     }
 
     @Override
-    public void setupAnim(EntityCosmaw entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+    public void setupAnim(AMRenderState state) {
+        EntityCosmaw entity = (EntityCosmaw) state.entity;
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        float netHeadYaw = state.yRot;
+        float headPitch = state.xRot;
         this.resetToDefaultPose();
         float walkSpeed = 0.7F;
         float walkDegree = 0.4F;
@@ -213,7 +221,7 @@ public class ModelCosmaw extends AdvancedEntityModel<EntityCosmaw> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
+    public void renderToBufferCustom(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
         if (this.young) {
             float f = 1.5F;
             eyesBase.setScale(f, f, f);

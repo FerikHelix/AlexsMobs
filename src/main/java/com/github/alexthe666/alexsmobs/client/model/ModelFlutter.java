@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.model;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.alexsmobs.entity.EntityFlutter;
 import com.github.alexthe666.alexsmobs.entity.util.Maths;
 import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
@@ -11,7 +13,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
-public class ModelFlutter extends AdvancedEntityModel<EntityFlutter> {
+public class ModelFlutter extends AdvancedEntityModel<AMRenderState> {
 
     private final AdvancedModelBox root;
     private final AdvancedModelBox body;
@@ -111,7 +113,13 @@ public class ModelFlutter extends AdvancedEntityModel<EntityFlutter> {
     }
 
     @Override
-    public void setupAnim(EntityFlutter entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+    public void setupAnim(AMRenderState state) {
+        EntityFlutter entity = (EntityFlutter) state.entity;
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        float netHeadYaw = state.yRot;
+        float headPitch = state.xRot;
         this.resetToDefaultPose();
         float idleSpeed = 0.25F;
         float idleDegree = 0.1F;

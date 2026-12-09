@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.model;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.alexsmobs.entity.EntityVoidWorm;
 import com.github.alexthe666.alexsmobs.entity.util.Maths;
 import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
@@ -8,7 +10,7 @@ import com.github.alexthe666.citadel.client.model.basic.BasicModelPart;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.util.Mth;
 
-public class ModelVoidWorm extends AdvancedEntityModel<EntityVoidWorm> {
+public class ModelVoidWorm extends AdvancedEntityModel<AMRenderState> {
 	private final AdvancedModelBox root;
 	private final AdvancedModelBox neck;
 	private final AdvancedModelBox topfrills_left;
@@ -90,7 +92,13 @@ public class ModelVoidWorm extends AdvancedEntityModel<EntityVoidWorm> {
 	}
 
 	@Override
-	public void setupAnim(EntityVoidWorm entityIn, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+	public void setupAnim(AMRenderState state) {
+        EntityVoidWorm entityIn = (EntityVoidWorm) state.entity;
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        float netHeadYaw = state.yRot;
+        float headPitch = state.xRot;
 		this.resetToDefaultPose();
 		this.root.rotateAngleX += headPitch * Mth.DEG_TO_RAD;
 		this.root.rotationPointY += -3 - Math.clamp(headPitch * -0.125F, -10, 10) * 0.3F;

@@ -13,7 +13,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 
-public class ModelAlligatorSnappingTurtle extends AdvancedEntityModel<EntityAlligatorSnappingTurtle> {
+public class ModelAlligatorSnappingTurtle extends AdvancedEntityModel<AMRenderState> {
     private final AdvancedModelBox root;
     private final AdvancedModelBox body;
     private final AdvancedModelBox arm_left;
@@ -111,7 +111,13 @@ public class ModelAlligatorSnappingTurtle extends AdvancedEntityModel<EntityAlli
     }
 
     @Override
-    public void setupAnim(EntityAlligatorSnappingTurtle entityIn, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+    public void setupAnim(AMRenderState state) {
+        EntityAlligatorSnappingTurtle entityIn = (EntityAlligatorSnappingTurtle) state.entity;
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        float netHeadYaw = state.yRot;
+        float headPitch = state.xRot;
         this.resetToDefaultPose();
         float idleSpeed = 0.05F;
         float idleDegree = 0.25F;
@@ -140,7 +146,7 @@ public class ModelAlligatorSnappingTurtle extends AdvancedEntityModel<EntityAlli
 
     }
 
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
+    public void renderToBufferCustom(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
         this.head_inside.setScale(0.99F, 0.99F, 0.99F);
         if (this.young) {
             this.head.setScale(1.5F, 1.5F, 1.5F);

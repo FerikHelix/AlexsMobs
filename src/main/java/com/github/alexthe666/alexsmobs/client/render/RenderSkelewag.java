@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 
-public class RenderSkelewag extends MobRenderer<EntitySkelewag, ModelSkelewag> {
+public class RenderSkelewag extends AMMobRenderer<EntitySkelewag, ModelSkelewag> {
     private static final Identifier TEXTURE_0 = Identifier.parse("alexsmobs:textures/entity/skelewag_0.png");
     private static final Identifier TEXTURE_1 = Identifier.parse("alexsmobs:textures/entity/skelewag_1.png");
 

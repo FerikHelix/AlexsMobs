@@ -1,13 +1,17 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelMimicOctopus;
 import com.github.alexthe666.alexsmobs.entity.EntityMimicOctopus;
 import com.github.alexthe666.alexsmobs.entity.util.Maths;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
@@ -21,7 +25,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
-public class RenderMimicOctopus extends MobRenderer<EntityMimicOctopus, ModelMimicOctopus> {
+public class RenderMimicOctopus extends AMMobRenderer<EntityMimicOctopus, ModelMimicOctopus> {
     private static final Identifier TEXTURE = Identifier
             .parse("alexsmobs:textures/entity/mimic_octopus.png");
     private static final Identifier TEXTURE_OVERLAY = Identifier
@@ -38,7 +42,7 @@ public class RenderMimicOctopus extends MobRenderer<EntityMimicOctopus, ModelMim
             .parse("alexsmobs:textures/entity/mimic_octopus_eyes.png");
     private static final Identifier GUARDIAN_BEAM_TEXTURE = Identifier
             .withDefaultNamespace("textures/entity/guardian_beam.png");
-    private static final RenderType BEAM_RENDER_TYPE = RenderType.entityCutoutNoCull(GUARDIAN_BEAM_TEXTURE);
+    private static final RenderType BEAM_RENDER_TYPE = RenderTypes.entityCutout(GUARDIAN_BEAM_TEXTURE);
 
     public RenderMimicOctopus(EntityRendererProvider.Context renderManagerIn) {
         super(renderManagerIn, new ModelMimicOctopus(), 0.4F);
@@ -58,7 +62,7 @@ public class RenderMimicOctopus extends MobRenderer<EntityMimicOctopus, ModelMim
     }
 
     public void render(EntityMimicOctopus entityIn, float entityYaw, float partialTicks, PoseStack matrixStackIn,
-            MultiBufferSource bufferIn, int packedLightIn) {
+            AMBufferSource bufferIn, int packedLightIn) {
         LivingEntity livingentity = entityIn.getGuardianLaser();
         if (livingentity != null) {
             float f = entityIn.getLaserAttackAnimationScale(partialTicks);
@@ -166,13 +170,13 @@ public class RenderMimicOctopus extends MobRenderer<EntityMimicOctopus, ModelMim
         return TEXTURE;
     }
 
-    static class OverlayLayer extends RenderLayer<EntityMimicOctopus, ModelMimicOctopus> {
+    static class OverlayLayer extends AMRenderLayer<EntityMimicOctopus, ModelMimicOctopus> {
 
         public OverlayLayer(RenderMimicOctopus render) {
             super(render);
         }
 
-        public void render(PoseStack matrixStackIn, MultiBufferSource buffer, int packedLightIn,
+        public void render(PoseStack matrixStackIn, AMBufferSource buffer, int packedLightIn,
                 EntityMimicOctopus entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks,
                 float ageInTicks, float netHeadYaw, float headPitch) {
             float transProgress = entitylivingbaseIn.prevTransProgress
@@ -227,16 +231,16 @@ public class RenderMimicOctopus extends MobRenderer<EntityMimicOctopus, ModelMim
                 if (entitylivingbaseIn.getPrevMimicState() == entitylivingbaseIn.getMimicState()) {
                     alphaPrev *= a;
                 }
-                this.getParentModel().renderToBuffer(matrixStackIn, prev, packedLightIn,
+                this.getParentModel().renderToBufferCustom(matrixStackIn, prev, packedLightIn,
                         getOverlayCoords(entitylivingbaseIn, 0), AMColorUtil.packColor(r, g, b, alphaPrev));
             }
             float alphaCurrent = transProgress * 0.2F;
             VertexConsumer current = buffer
                     .getBuffer(AMRenderTypes.entityTranslucent(getFor(entitylivingbaseIn.getMimicState())));
-            this.getParentModel().renderToBuffer(matrixStackIn, current, packedLightIn,
+            this.getParentModel().renderToBufferCustom(matrixStackIn, current, packedLightIn,
                     getOverlayCoords(entitylivingbaseIn, 0), AMColorUtil.packColor(r, g, b, a * alphaCurrent));
             VertexConsumer eyes = buffer.getBuffer(AMRenderTypes.entityTranslucent(TEXTURE_EYES));
-            this.getParentModel().renderToBuffer(matrixStackIn, eyes, packedLightIn,
+            this.getParentModel().renderToBufferCustom(matrixStackIn, eyes, packedLightIn,
                     getOverlayCoords(entitylivingbaseIn, 0), -1);
         }
 

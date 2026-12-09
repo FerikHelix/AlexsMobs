@@ -14,7 +14,7 @@ import com.google.common.collect.ImmutableList;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
-public class ModelLeafcutterAntQueen extends AdvancedEntityModel<EntityLeafcutterAnt> {
+public class ModelLeafcutterAntQueen extends AdvancedEntityModel<AMRenderState> {
 	private final AdvancedModelBox root;
 	private final AdvancedModelBox body;
 	private final AdvancedModelBox legront_left;
@@ -139,7 +139,13 @@ public class ModelLeafcutterAntQueen extends AdvancedEntityModel<EntityLeafcutte
 	}
 
 	@Override
-	public void setupAnim(EntityLeafcutterAnt entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch){
+	public void setupAnim(AMRenderState state) {
+        EntityLeafcutterAnt entity = (EntityLeafcutterAnt) state.entity;
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        float netHeadYaw = state.yRot;
+        float headPitch = state.xRot;
 		animate(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
 		float idleSpeed = 0.25F;
 		float idleDegree = 0.25F;
@@ -168,7 +174,7 @@ public class ModelLeafcutterAntQueen extends AdvancedEntityModel<EntityLeafcutte
 
 	}
 
-	public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
+	public void renderToBufferCustom(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
 		if (this.young) {
 			float f = 1.5F;
 			head.setScale(f, f, f);

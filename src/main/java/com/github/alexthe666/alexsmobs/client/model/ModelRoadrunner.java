@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.model;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.alexsmobs.entity.EntityRoadrunner;
 import com.github.alexthe666.alexsmobs.entity.util.Maths;
 import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
@@ -11,7 +13,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
 
-public class ModelRoadrunner extends AdvancedEntityModel<EntityRoadrunner> {
+public class ModelRoadrunner extends AdvancedEntityModel<AMRenderState> {
     private final AdvancedModelBox root;
     private final AdvancedModelBox body;
     private final AdvancedModelBox left_wing;
@@ -123,7 +125,13 @@ public class ModelRoadrunner extends AdvancedEntityModel<EntityRoadrunner> {
     }
 
     @Override
-    public void setupAnim(EntityRoadrunner entityIn, float limbSwing, float limbSwingAmount, float ageInTicks, float netneckYaw, float neckPitch) {
+    public void setupAnim(AMRenderState state) {
+        EntityRoadrunner entityIn = (EntityRoadrunner) state.entity;
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        float netneckYaw = state.yRot;
+        float neckPitch = state.xRot;
         this.resetToDefaultPose();
         float walkSpeed = 0.9F;
         float walkDegree = 0.4F;
@@ -183,7 +191,7 @@ public class ModelRoadrunner extends AdvancedEntityModel<EntityRoadrunner> {
         }
     }
 
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
+    public void renderToBufferCustom(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
         if (this.young) {
             float f = 1.75F;
             neck.setScale(f, f, f);

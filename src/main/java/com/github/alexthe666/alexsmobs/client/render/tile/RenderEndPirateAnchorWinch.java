@@ -1,18 +1,22 @@
 package com.github.alexthe666.alexsmobs.client.render.tile;
 
+import com.github.alexthe666.alexsmobs.client.render.AMBlockEntityRenderer;
+
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.block.BlockEndPirateAnchorWinch;
 import com.github.alexthe666.alexsmobs.client.model.ModelEndPirateAnchorChain;
 import com.github.alexthe666.alexsmobs.client.model.ModelEndPirateAnchorWinch;
 import com.github.alexthe666.alexsmobs.tileentity.TileEntityEndPirateAnchorWinch;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context;
 import net.minecraft.resources.Identifier;
 
-public class RenderEndPirateAnchorWinch<T extends TileEntityEndPirateAnchorWinch> implements BlockEntityRenderer<T> {
+public class RenderEndPirateAnchorWinch<T extends TileEntityEndPirateAnchorWinch> extends AMBlockEntityRenderer<T> {
 
     private static final Identifier TEXTURE = Identifier
             .parse("alexsmobs:textures/entity/end_pirate/anchor_winch.png");
@@ -25,7 +29,7 @@ public class RenderEndPirateAnchorWinch<T extends TileEntityEndPirateAnchorWinch
     }
 
     @Override
-    public void render(T tileEntityIn, float partialTicks, PoseStack matrixStackIn, MultiBufferSource bufferIn,
+    public void render(T tileEntityIn, float partialTicks, PoseStack matrixStackIn, AMBufferSource bufferIn,
             int combinedLightIn, int combinedOverlayIn) {
         matrixStackIn.pushPose();
         boolean east = tileEntityIn.getBlockState().getValue(BlockEndPirateAnchorWinch.EASTORWEST);
@@ -56,18 +60,18 @@ public class RenderEndPirateAnchorWinch<T extends TileEntityEndPirateAnchorWinch
                 matrixStackIn.translate(0, (1F - moveDown) * 0.5F, 0);
                 matrixStackIn.scale(modulatedScale, modulatedScale, modulatedScale);
             }
-            CHAIN_MODEL.renderToBuffer(matrixStackIn, bufferIn.getBuffer(RenderType.entityCutout(TEXTURE_CHAIN)),
+            CHAIN_MODEL.renderToBufferCustom(matrixStackIn, bufferIn.getBuffer(RenderTypes.entityCutout(TEXTURE_CHAIN)),
                     combinedLightIn, combinedOverlayIn, -1);
-            CHAIN_MODEL.renderToBuffer(matrixStackIn, bufferIn.getBuffer(RenderType.eyes(TEXTURE_CHAIN)),
+            CHAIN_MODEL.renderToBufferCustom(matrixStackIn, bufferIn.getBuffer(RenderTypes.eyes(TEXTURE_CHAIN)),
                     combinedLightIn, combinedOverlayIn, -1);
             matrixStackIn.popPose();
             flag = !flag;
         }
         matrixStackIn.popPose();
         WINCH_MODEL.renderAnchor(tileEntityIn, partialTicks, east);
-        WINCH_MODEL.renderToBuffer(matrixStackIn, bufferIn.getBuffer(RenderType.entityCutout(TEXTURE)), combinedLightIn,
+        WINCH_MODEL.renderToBufferCustom(matrixStackIn, bufferIn.getBuffer(RenderTypes.entityCutout(TEXTURE)), combinedLightIn,
                 combinedOverlayIn, -1);
-        WINCH_MODEL.renderToBuffer(matrixStackIn, bufferIn.getBuffer(RenderType.eyes(TEXTURE)), combinedLightIn,
+        WINCH_MODEL.renderToBufferCustom(matrixStackIn, bufferIn.getBuffer(RenderTypes.eyes(TEXTURE)), combinedLightIn,
                 combinedOverlayIn, -1);
         matrixStackIn.popPose();
         matrixStackIn.popPose();
@@ -81,11 +85,11 @@ public class RenderEndPirateAnchorWinch<T extends TileEntityEndPirateAnchorWinch
                 matrixStackIn.rotate(Axis.YP.rotationDegrees(90.0F));
             }
             RenderEndPirateAnchor.ANCHOR_MODEL.resetToDefaultPose();
-            RenderEndPirateAnchor.ANCHOR_MODEL.renderToBuffer(matrixStackIn,
-                    bufferIn.getBuffer(RenderType.entityCutout(RenderEndPirateAnchor.TEXTURE_ANCHOR)), combinedLightIn,
+            RenderEndPirateAnchor.ANCHOR_MODEL.renderToBufferCustom(matrixStackIn,
+                    bufferIn.getBuffer(RenderTypes.entityCutout(RenderEndPirateAnchor.TEXTURE_ANCHOR)), combinedLightIn,
                     combinedOverlayIn, -1);
-            RenderEndPirateAnchor.ANCHOR_MODEL.renderToBuffer(matrixStackIn,
-                    bufferIn.getBuffer(RenderType.eyes(RenderEndPirateAnchor.TEXTURE_ANCHOR_GLOW)), combinedLightIn,
+            RenderEndPirateAnchor.ANCHOR_MODEL.renderToBufferCustom(matrixStackIn,
+                    bufferIn.getBuffer(RenderTypes.eyes(RenderEndPirateAnchor.TEXTURE_ANCHOR_GLOW)), combinedLightIn,
                     combinedOverlayIn, -1);
 
             matrixStackIn.popPose();

@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelBaldEagle;
 import com.github.alexthe666.alexsmobs.entity.EntityBaldEagle;
 import com.github.alexthe666.alexsmobs.item.AMItemRegistry;
@@ -9,8 +13,8 @@ import com.mojang.math.Axis;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -22,7 +26,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 
-public class RenderBaldEagle extends MobRenderer<EntityBaldEagle, ModelBaldEagle> {
+public class RenderBaldEagle extends AMMobRenderer<EntityBaldEagle, ModelBaldEagle> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/bald_eagle.png");
     private static final Identifier TEXTURE_CAP = Identifier.parse("alexsmobs:textures/entity/bald_eagle_hood.png");
 
@@ -75,16 +79,16 @@ public class RenderBaldEagle extends MobRenderer<EntityBaldEagle, ModelBaldEagle
         return TEXTURE;
     }
 
-    static class CapLayer extends RenderLayer<EntityBaldEagle, ModelBaldEagle> {
+    static class CapLayer extends AMRenderLayer<EntityBaldEagle, ModelBaldEagle> {
 
         public CapLayer(RenderBaldEagle p_i50928_1_) {
             super(p_i50928_1_);
         }
 
-        public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn, EntityBaldEagle entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
+        public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn, EntityBaldEagle entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
             if (entitylivingbaseIn.hasCap()) {
-                VertexConsumer lead = bufferIn.getBuffer(RenderType.entityTranslucent(TEXTURE_CAP));
-                this.getParentModel().renderToBuffer(matrixStackIn, lead, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0), -1);
+                VertexConsumer lead = bufferIn.getBuffer(RenderTypes.entityTranslucent(TEXTURE_CAP));
+                this.getParentModel().renderToBufferCustom(matrixStackIn, lead, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0), -1);
             }
         }
     }

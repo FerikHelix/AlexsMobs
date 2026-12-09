@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class RenderEmu extends MobRenderer<EntityEmu, ModelEmu> {
+public class RenderEmu extends AMMobRenderer<EntityEmu, ModelEmu> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/emu.png");
     private static final Identifier TEXTURE_BABY = Identifier.parse("alexsmobs:textures/entity/emu_baby.png");
     private static final Identifier TEXTURE_BLONDE = Identifier.parse("alexsmobs:textures/entity/emu_blonde.png");

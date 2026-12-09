@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class RenderShoebill extends MobRenderer<EntityShoebill, ModelShoebill> {
+public class RenderShoebill extends AMMobRenderer<EntityShoebill, ModelShoebill> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/shoebill.png");
 
     public RenderShoebill(EntityRendererProvider.Context renderManagerIn) {

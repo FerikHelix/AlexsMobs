@@ -1,12 +1,13 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelBunfungus;
 import com.github.alexthe666.alexsmobs.entity.EntityBunfungus;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ItemInHandRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
@@ -15,7 +16,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-public class RenderBunfungus extends MobRenderer<EntityBunfungus, ModelBunfungus> {
+public class RenderBunfungus extends AMMobRenderer<EntityBunfungus, ModelBunfungus> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/bunfungus.png");
     private static final Identifier TEXTURE_SLEEPING = Identifier.parse("alexsmobs:textures/entity/bunfungus_sleeping.png");
 
@@ -36,13 +37,13 @@ public class RenderBunfungus extends MobRenderer<EntityBunfungus, ModelBunfungus
         return entity.isSleeping() ? TEXTURE_SLEEPING : TEXTURE;
     }
 
-    static class LayerHeldItem extends RenderLayer<EntityBunfungus, ModelBunfungus> {
+    static class LayerHeldItem extends AMRenderLayer<EntityBunfungus, ModelBunfungus> {
 
         public LayerHeldItem(RenderBunfungus render) {
             super(render);
         }
 
-        public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn, EntityBunfungus entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
+        public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn, EntityBunfungus entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
             ItemStack itemstack = entitylivingbaseIn.getItemBySlot(EquipmentSlot.MAINHAND);
             matrixStackIn.pushPose();
             if (entitylivingbaseIn.isBaby()) {
@@ -55,8 +56,9 @@ public class RenderBunfungus extends MobRenderer<EntityBunfungus, ModelBunfungus
             matrixStackIn.rotate(Axis.YP.rotationDegrees(90F));
             matrixStackIn.rotate(Axis.XP.rotationDegrees(-90F));
             matrixStackIn.scale(1.15F, 1.15F, 1.15F);
-            ItemInHandRenderer renderer = Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer();
-            renderer.renderItem(entitylivingbaseIn, itemstack, ItemDisplayContext.GROUND, false, matrixStackIn, bufferIn, packedLightIn);
+            net.minecraft.client.renderer.item.ItemStackRenderState renderer = new net.minecraft.client.renderer.item.ItemStackRenderState();
+            Minecraft.getInstance().getItemModelResolver().updateForLiving(renderer, itemstack, ItemDisplayContext.GROUND, entitylivingbaseIn);
+                renderer.submit(matrixStackIn, this.submitNodeCollector, packedLightIn, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0);
             matrixStackIn.popPose();
             matrixStackIn.popPose();
         }

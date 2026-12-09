@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.model;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.alexsmobs.entity.EntityFarseer;
 import com.github.alexthe666.alexsmobs.entity.util.Maths;
 import com.github.alexthe666.citadel.animation.IAnimatedEntity;
@@ -11,7 +13,7 @@ import com.google.common.collect.ImmutableList;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
-public class ModelFarseer extends AdvancedEntityModel<EntityFarseer> {
+public class ModelFarseer extends AdvancedEntityModel<AMRenderState> {
     public final AdvancedModelBox eye;
     private final AdvancedModelBox root;
     private final AdvancedModelBox bodyCube1;
@@ -347,7 +349,13 @@ public class ModelFarseer extends AdvancedEntityModel<EntityFarseer> {
 
 
     @Override
-    public void setupAnim(EntityFarseer entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+    public void setupAnim(AMRenderState state) {
+        EntityFarseer entity = (EntityFarseer) state.entity;
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        float netHeadYaw = state.yRot;
+        float headPitch = state.xRot;
         this.resetToDefaultPose();
         animate(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
         float partialTick = ageInTicks - entity.tickCount;

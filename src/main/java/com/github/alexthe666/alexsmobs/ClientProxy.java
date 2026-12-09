@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.block.AMBlockRegistry;
 import com.github.alexthe666.alexsmobs.client.ClientLayerRegistry;
 import com.github.alexthe666.alexsmobs.client.event.ClientEvents;
@@ -54,7 +56,7 @@ import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.RegisterRenderBuffersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.world.level.material.Fluids;
 
 import java.util.ArrayList;
@@ -115,8 +117,8 @@ public class ClientProxy extends CommonProxy {
     public void clientInit() {
         NeoForge.EVENT_BUS.register(new ClientEvents());
         // Set lava to translucent render layer for lava vision effect
-        ItemBlockRenderTypes.setRenderLayer(Fluids.LAVA, RenderType.translucent());
-        ItemBlockRenderTypes.setRenderLayer(Fluids.LAVA, RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(Fluids.LAVA, RenderTypes.translucentMovingBlock());
+        ItemBlockRenderTypes.setRenderLayer(Fluids.LAVA, RenderTypes.translucentMovingBlock());
         initializedRainbowBuffers = true;
         ItemRenderer itemRendererIn = Minecraft.getInstance().getItemRenderer();
         registerRenderer(AMEntityRegistry.GRIZZLY_BEAR.get(), RenderGrizzlyBear::new);

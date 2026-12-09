@@ -1,10 +1,14 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelAlligatorSnappingTurtle;
 import com.github.alexthe666.alexsmobs.entity.EntityAlligatorSnappingTurtle;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.renderer.MultiBufferSource;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.MobRenderer;
@@ -13,7 +17,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
 public class RenderAlligatorSnappingTurtle
-        extends MobRenderer<EntityAlligatorSnappingTurtle, ModelAlligatorSnappingTurtle> {
+        extends AMMobRenderer<EntityAlligatorSnappingTurtle, ModelAlligatorSnappingTurtle> {
     private static final Identifier TEXTURE_MOSS = Identifier
             .parse("alexsmobs:textures/entity/alligator_snapping_turtle_moss.png");
     private static final Identifier TEXTURE = Identifier
@@ -35,19 +39,19 @@ public class RenderAlligatorSnappingTurtle
     }
 
     static class AlligatorSnappingTurtleMossLayer
-            extends RenderLayer<EntityAlligatorSnappingTurtle, ModelAlligatorSnappingTurtle> {
+            extends AMRenderLayer<EntityAlligatorSnappingTurtle, ModelAlligatorSnappingTurtle> {
 
         public AlligatorSnappingTurtleMossLayer(RenderAlligatorSnappingTurtle p_i50928_1_) {
             super(p_i50928_1_);
         }
 
-        public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn,
+        public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn,
                 EntityAlligatorSnappingTurtle entitylivingbaseIn, float limbSwing, float limbSwingAmount,
                 float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
             if (entitylivingbaseIn.getMoss() > 0) {
                 float mossAlpha = 0.15F * Math.clamp(entitylivingbaseIn.getMoss(), 0, 10);
                 VertexConsumer mossbuffer = bufferIn.getBuffer(AMRenderTypes.entityTranslucent(TEXTURE_MOSS));
-                this.getParentModel().renderToBuffer(matrixStackIn, mossbuffer, packedLightIn,
+                this.getParentModel().renderToBufferCustom(matrixStackIn, mossbuffer, packedLightIn,
                         LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0),
                         AMColorUtil.packColor(1.0F, 1.0F, 1.0F, Math.min(1.0F, mossAlpha)));
             }

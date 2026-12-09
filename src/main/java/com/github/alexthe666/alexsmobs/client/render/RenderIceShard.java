@@ -1,11 +1,13 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.entity.EntityIceShard;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -14,7 +16,7 @@ import net.minecraft.util.Mth;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
-public class RenderIceShard extends EntityRenderer<EntityIceShard> {
+public class RenderIceShard extends AMEntityRenderer<EntityIceShard> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/ice_shard.png");
 
     public RenderIceShard(EntityRendererProvider.Context renderManagerIn) {
@@ -22,7 +24,7 @@ public class RenderIceShard extends EntityRenderer<EntityIceShard> {
     }
 
     public void render(EntityIceShard p_225623_1_, float p_225623_2_, float p_225623_3_, PoseStack p_225623_4_,
-            MultiBufferSource p_225623_5_, int p_225623_6_) {
+            AMBufferSource p_225623_5_, int p_225623_6_) {
         p_225623_4_.pushPose();
         p_225623_4_.rotate(
                 Axis.YP.rotationDegrees(Mth.lerp(p_225623_3_, p_225623_1_.yRotO, p_225623_1_.getYRot()) - 90.0F));
@@ -36,7 +38,7 @@ public class RenderIceShard extends EntityRenderer<EntityIceShard> {
         p_225623_4_.rotate(Axis.XP.rotationDegrees(45.0F));
         p_225623_4_.scale(0.05625F, 0.05625F, 0.05625F);
         p_225623_4_.translate(-4.0D, 0.0D, 0.0D);
-        VertexConsumer lvt_18_2_ = p_225623_5_.getBuffer(RenderType.entityCutout(this.getTextureLocation(p_225623_1_)));
+        VertexConsumer lvt_18_2_ = p_225623_5_.getBuffer(RenderTypes.entityCutout(this.getTextureLocation(p_225623_1_)));
         PoseStack.Pose lvt_19_1_ = p_225623_4_.last();
         Matrix4f lvt_20_1_ = lvt_19_1_.pose();
         Matrix3f lvt_21_1_ = lvt_19_1_.normal();

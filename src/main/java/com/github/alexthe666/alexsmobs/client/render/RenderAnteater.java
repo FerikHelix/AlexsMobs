@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class RenderAnteater extends MobRenderer<EntityAnteater, ModelAnteater> {
+public class RenderAnteater extends AMMobRenderer<EntityAnteater, ModelAnteater> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/anteater.png");
     private static final Identifier TEXTURE_PETER = Identifier.parse("alexsmobs:textures/entity/anteater_peter.png");
 

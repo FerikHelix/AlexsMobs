@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class RenderMantisShrimp extends MobRenderer<EntityMantisShrimp, ModelMantisShrimp> {
+public class RenderMantisShrimp extends AMMobRenderer<EntityMantisShrimp, ModelMantisShrimp> {
     private static final Identifier TEXTURE_0 = Identifier.parse("alexsmobs:textures/entity/mantis_shrimp_0.png");
     private static final Identifier TEXTURE_1 = Identifier.parse("alexsmobs:textures/entity/mantis_shrimp_1.png");
     private static final Identifier TEXTURE_2 = Identifier.parse("alexsmobs:textures/entity/mantis_shrimp_2.png");

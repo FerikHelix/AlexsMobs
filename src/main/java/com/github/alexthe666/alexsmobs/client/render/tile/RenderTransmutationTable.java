@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.client.render.tile;
 
+import com.github.alexthe666.alexsmobs.client.render.AMBlockEntityRenderer;
+
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.block.BlockTransmutationTable;
 import com.github.alexthe666.alexsmobs.client.model.ModelTransmutationTable;
 import com.github.alexthe666.alexsmobs.client.render.AMColorUtil;
@@ -8,8 +12,8 @@ import com.github.alexthe666.alexsmobs.tileentity.TileEntityTransmutationTable;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -18,7 +22,7 @@ import net.minecraft.resources.Identifier;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
-public class RenderTransmutationTable<T extends TileEntityTransmutationTable> implements BlockEntityRenderer<T> {
+public class RenderTransmutationTable<T extends TileEntityTransmutationTable> extends AMBlockEntityRenderer<T> {
 
         private static final Identifier TEXTURE = Identifier
                         .parse("alexsmobs:textures/entity/farseer/transmutation_table.png");
@@ -33,7 +37,7 @@ public class RenderTransmutationTable<T extends TileEntityTransmutationTable> im
         }
 
         @Override
-        public void render(T tileEntityIn, float partialTicks, PoseStack matrixStackIn, MultiBufferSource bufferIn,
+        public void render(T tileEntityIn, float partialTicks, PoseStack matrixStackIn, AMBufferSource bufferIn,
                         int combinedLightIn, int combinedOverlayIn) {
                 matrixStackIn.pushPose();
                 Direction dir = tileEntityIn.getBlockState().getValue(BlockTransmutationTable.FACING);
@@ -49,18 +53,18 @@ public class RenderTransmutationTable<T extends TileEntityTransmutationTable> im
                 matrixStackIn.rotate(Axis.XP.rotationDegrees(90.0F));
                 matrixStackIn.pushPose();
                 MODEL.animate(tileEntityIn, partialTicks);
-                MODEL.renderToBuffer(matrixStackIn, bufferIn.getBuffer(RenderType.entityTranslucent(TEXTURE)),
+                MODEL.renderToBufferCustom(matrixStackIn, bufferIn.getBuffer(RenderTypes.entityTranslucent(TEXTURE)),
                                 combinedLightIn,
                                 combinedOverlayIn, -1);
-                MODEL.renderToBuffer(matrixStackIn, bufferIn.getBuffer(AMRenderTypes.getEyesAlphaEnabled(GLOW_TEXTURE)),
+                MODEL.renderToBufferCustom(matrixStackIn, bufferIn.getBuffer(AMRenderTypes.getEyesAlphaEnabled(GLOW_TEXTURE)),
                                 240,
                                 combinedOverlayIn, AMColorUtil.packColor(1.0F, 1.0F, 1.0F,
                                                 0.5F + (float) Math.sin(ageInTicks * 0.05F) * 0.25F));
                 // In 1.21, merged vertex consumers with different formats can cause issues
                 // Render using just the overlay texture without the static effect
-                VertexConsumer staticyOverlay = bufferIn.getBuffer(RenderType.entityCutoutNoCull(OVERLAY));
+                VertexConsumer staticyOverlay = bufferIn.getBuffer(RenderTypes.entityCutout(OVERLAY));
                 OVERLAY_MODEL.animate(tileEntityIn, partialTicks);
-                OVERLAY_MODEL.renderToBuffer(matrixStackIn, staticyOverlay, combinedLightIn, OverlayTexture.NO_OVERLAY,
+                OVERLAY_MODEL.renderToBufferCustom(matrixStackIn, staticyOverlay, combinedLightIn, OverlayTexture.NO_OVERLAY,
                                 -1);
                 matrixStackIn.popPose();
                 matrixStackIn.popPose();

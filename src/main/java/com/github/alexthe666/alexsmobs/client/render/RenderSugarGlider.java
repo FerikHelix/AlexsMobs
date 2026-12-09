@@ -19,7 +19,7 @@ import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import org.joml.Quaternionf;
 
-public class RenderSugarGlider extends MobRenderer<EntitySugarGlider, ModelSugarGlider> {
+public class RenderSugarGlider extends AMMobRenderer<EntitySugarGlider, ModelSugarGlider> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/sugar_glider.png");
 
     public RenderSugarGlider(EntityRendererProvider.Context renderManagerIn) {

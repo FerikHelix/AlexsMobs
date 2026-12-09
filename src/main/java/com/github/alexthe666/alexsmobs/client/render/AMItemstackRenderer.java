@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.github.alexthe666.alexsmobs.block.AMBlockRegistry;
 import com.github.alexthe666.alexsmobs.client.model.*;
@@ -19,8 +21,8 @@ import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.core.component.DataComponents;
@@ -160,13 +162,13 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
         quaternion1.conjugate();
         entityrenderdispatcher.overrideCameraOrientation(quaternion1);
         entityrenderdispatcher.setRenderShadow(false);
-        MultiBufferSource.BufferSource multibuffersource$buffersource = Minecraft.getInstance().renderBuffers()
+        AMBufferSource.BufferSource AMBufferSource$buffersource = Minecraft.getInstance().renderBuffers()
                 .bufferSource();
         RenderSystem.runAsFancy(() -> {
             entityrenderdispatcher.render(entity, 0.0D, 0.0D, 0.0D, 0.0F, partialTicksForRender, matrixstack,
-                    multibuffersource$buffersource, 15728880);
+                    AMBufferSource$buffersource, 15728880);
         });
-        multibuffersource$buffersource.endBatch();
+        AMBufferSource$buffersource.endBatch();
         entityrenderdispatcher.setRenderShadow(true);
         entity.setYRot(0.0F);
         entity.setXRot(0.0F);
@@ -181,7 +183,7 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
 
     @Override
     public void renderByItem(ItemStack itemStackIn, ItemDisplayContext transformType, PoseStack matrixStackIn,
-            MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
+            AMBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
         int tick;
         if (Minecraft.getInstance().player == null || Minecraft.getInstance().isPaused()) {
             tick = ticksExisted;
@@ -194,8 +196,8 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
             matrixStackIn.translate(0.4F, -0.75F, 0.5F);
             matrixStackIn.rotate(Axis.YP.rotationDegrees(-180));
             VertexConsumer vertexconsumer = ItemRenderer.getFoilBufferDirect(bufferIn,
-                    RenderType.armorCutoutNoCull(SHIELD_OF_THE_DEEP_TEXTURE), false, itemStackIn.hasFoil());
-            SHIELD_OF_THE_DEEP_MODEL.renderToBuffer(matrixStackIn, vertexconsumer, combinedLightIn, combinedOverlayIn, -1);
+                    RenderTypes.armorCutoutNoCull(SHIELD_OF_THE_DEEP_TEXTURE), false, itemStackIn.hasFoil());
+            SHIELD_OF_THE_DEEP_MODEL.renderToBufferCustom(matrixStackIn, vertexconsumer, combinedLightIn, combinedOverlayIn, -1);
             matrixStackIn.popPose();
         }
         if (itemStackIn.getItem() == AMItemRegistry.MYSTERIOUS_WORM.get()) {
@@ -203,8 +205,8 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
             matrixStackIn.translate(0, -2F, 0);
             matrixStackIn.rotate(Axis.YP.rotationDegrees(-180));
             MYTERIOUS_WORM_MODEL.animateStack(itemStackIn);
-            MYTERIOUS_WORM_MODEL.renderToBuffer(matrixStackIn,
-                    bufferIn.getBuffer(RenderType.entityCutoutNoCull(MYTERIOUS_WORM_TEXTURE)), combinedLightIn,
+            MYTERIOUS_WORM_MODEL.renderToBufferCustom(matrixStackIn,
+                    bufferIn.getBuffer(RenderTypes.entityCutout(MYTERIOUS_WORM_TEXTURE)), combinedLightIn,
                     combinedOverlayIn, -1);
             matrixStackIn.popPose();
         }
@@ -271,15 +273,15 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
             matrixStackIn.translate(0.5F, 1.6F, 0.5F);
             matrixStackIn.rotate(Axis.XP.rotationDegrees(-180));
             TRANSMUTATION_TABLE_MODEL.resetToDefaultPose();
-            TRANSMUTATION_TABLE_MODEL.renderToBuffer(matrixStackIn,
-                    bufferIn.getBuffer(RenderType.entityCutoutNoCull(TRANSMUTATION_TABLE_TEXTURE)), combinedLightIn,
+            TRANSMUTATION_TABLE_MODEL.renderToBufferCustom(matrixStackIn,
+                    bufferIn.getBuffer(RenderTypes.entityCutout(TRANSMUTATION_TABLE_TEXTURE)), combinedLightIn,
                     combinedOverlayIn, -1);
-            TRANSMUTATION_TABLE_MODEL.renderToBuffer(matrixStackIn,
-                    bufferIn.getBuffer(RenderType.entityTranslucentEmissive(TRANSMUTATION_TABLE_GLOW_TEXTURE)),
+            TRANSMUTATION_TABLE_MODEL.renderToBufferCustom(matrixStackIn,
+                    bufferIn.getBuffer(RenderTypes.entityTranslucentEmissive(TRANSMUTATION_TABLE_GLOW_TEXTURE)),
                     combinedLightIn, combinedOverlayIn, -1);
             TRANSMUTATION_TABLE_OVERLAY_MODEL.resetToDefaultPose();
-            VertexConsumer staticyOverlay = bufferIn.getBuffer(RenderType.eyes(TRANSMUTATION_TABLE_OVERLAY));
-            TRANSMUTATION_TABLE_OVERLAY_MODEL.renderToBuffer(matrixStackIn, staticyOverlay, combinedLightIn,
+            VertexConsumer staticyOverlay = bufferIn.getBuffer(RenderTypes.eyes(TRANSMUTATION_TABLE_OVERLAY));
+            TRANSMUTATION_TABLE_OVERLAY_MODEL.renderToBufferCustom(matrixStackIn, staticyOverlay, combinedLightIn,
                     combinedOverlayIn, -1);
             matrixStackIn.popPose();
         }
@@ -333,8 +335,8 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
             matrixStackIn.rotate(Axis.XP.rotationDegrees(-180));
             matrixStackIn.scale(0.75F, 0.75F, 0.75F);
             ANCHOR_MODEL.animateStack(itemStackIn);
-            ANCHOR_MODEL.renderToBuffer(matrixStackIn,
-                bufferIn.getBuffer(RenderType.entityCutoutNoCull(ANCHOR_TEXTURE)),
+            ANCHOR_MODEL.renderToBufferCustom(matrixStackIn,
+                bufferIn.getBuffer(RenderTypes.entityCutout(ANCHOR_TEXTURE)),
                 combinedLightIn, combinedOverlayIn, -1);
             matrixStackIn.popPose();
         }
@@ -343,8 +345,8 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
             matrixStackIn.translate(1, -1F, 0);
             matrixStackIn.rotate(Axis.YP.rotationDegrees(-180));
             WINCH_MODEL.animateStack(itemStackIn);
-            WINCH_MODEL.renderToBuffer(matrixStackIn,
-                bufferIn.getBuffer(RenderType.entityCutoutNoCull(WINCH_TEXTURE)),
+            WINCH_MODEL.renderToBufferCustom(matrixStackIn,
+                bufferIn.getBuffer(RenderTypes.entityCutout(WINCH_TEXTURE)),
                 combinedLightIn, combinedOverlayIn, -1);
             matrixStackIn.popPose();
         }
@@ -353,8 +355,8 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
             matrixStackIn.rotate(Axis.XP.rotationDegrees(-90));
             matrixStackIn.scale(0.8F, 0.8F, 0.8F);
             SHIP_WHEEL_MODEL.resetToDefaultPose();
-            SHIP_WHEEL_MODEL.renderToBuffer(matrixStackIn,
-                bufferIn.getBuffer(RenderType.entityCutoutNoCull(SHIP_WHEEL_TEXTURE)),
+            SHIP_WHEEL_MODEL.renderToBufferCustom(matrixStackIn,
+                bufferIn.getBuffer(RenderTypes.entityCutout(SHIP_WHEEL_TEXTURE)),
                 combinedLightIn, combinedOverlayIn, -1);
             matrixStackIn.popPose();
         }

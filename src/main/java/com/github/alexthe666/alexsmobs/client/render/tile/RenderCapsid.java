@@ -1,10 +1,12 @@
 package com.github.alexthe666.alexsmobs.client.render.tile;
 
+import com.github.alexthe666.alexsmobs.client.render.AMBlockEntityRenderer;
+
 import com.github.alexthe666.alexsmobs.entity.util.Maths;
 import com.github.alexthe666.alexsmobs.tileentity.TileEntityCapsid;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -17,7 +19,7 @@ import org.joml.Quaternionf;
 
 import java.util.Random;
 
-public class RenderCapsid<T extends TileEntityCapsid> implements BlockEntityRenderer<T> {
+public class RenderCapsid<T extends TileEntityCapsid> extends AMBlockEntityRenderer<T> {
 
     private final Random random = new Random();
     public RenderCapsid(BlockEntityRendererProvider.Context rendererDispatcherIn) {
@@ -39,7 +41,7 @@ public class RenderCapsid<T extends TileEntityCapsid> implements BlockEntityRend
     }
 
     @Override
-    public void render(T entity, float partialTicks, PoseStack matrixStackIn, MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
+    public void render(T entity, float partialTicks, PoseStack matrixStackIn, AMBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
         ItemStack stack = entity.getItem(0);
         if (!stack.isEmpty()) {
             int i =  Item.getId(stack.getItem()) + stack.getDamageValue();

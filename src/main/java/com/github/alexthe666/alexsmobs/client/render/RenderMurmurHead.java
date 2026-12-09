@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelMurmurHead;
 import com.github.alexthe666.alexsmobs.client.model.ModelMurmurNeck;
 import com.github.alexthe666.alexsmobs.entity.EntityMurmurHead;
@@ -7,8 +9,8 @@ import com.github.alexthe666.alexsmobs.misc.AMBlockPos;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
@@ -18,7 +20,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-public class RenderMurmurHead extends MobRenderer<EntityMurmurHead, ModelMurmurHead> {
+public class RenderMurmurHead extends AMMobRenderer<EntityMurmurHead, ModelMurmurHead> {
 
     private static final ModelMurmurNeck NECK_MODEL = new ModelMurmurNeck();
     public static final int MAX_NECK_SEGMENTS = 128;
@@ -47,7 +49,7 @@ public class RenderMurmurHead extends MobRenderer<EntityMurmurHead, ModelMurmurH
         return 0.0F;
     }
 
-    public void render(EntityMurmurHead head, float entityYaw, float partialTicks, PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn) {
+    public void render(EntityMurmurHead head, float entityYaw, float partialTicks, PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn) {
         super.render(head, entityYaw, partialTicks, matrixStackIn, bufferIn, packedLightIn);
         matrixStackIn.pushPose();
         if (head.hasNeckBottom()) {
@@ -57,7 +59,7 @@ public class RenderMurmurHead extends MobRenderer<EntityMurmurHead, ModelMurmurH
             Vec3 top = head.getNeckTop(partialTicks).subtract(renderingAt);
             Vec3 moveDownFrom = bottom.subtract(top);
             Vec3 moveUpTowards = top.subtract(bottom);
-            RenderType renderType = RenderType.entityCutoutNoCull(getTextureLocation(head));
+            RenderType renderType = RenderTypes.entityCutout(getTextureLocation(head));
             int overlayCoords = getOverlayCoords(head, this.getWhiteOverlayProgress(head, partialTicks));
             matrixStackIn.translate(moveDownFrom.x, moveDownFrom.y - 0.5F, moveDownFrom.z);
             Vec3 currentNeckButt = Vec3.ZERO;
@@ -92,7 +94,7 @@ public class RenderMurmurHead extends MobRenderer<EntityMurmurHead, ModelMurmurH
         poseStack.pushPose();
         poseStack.translate(from.x, from.y, from.z);
         NECK_MODEL.setAttributes((float) sub.length(), rotX, rotY, additionalYaw);
-        NECK_MODEL.renderToBuffer(poseStack, buffer, packedLightIn, overlayCoords, -1);
+        NECK_MODEL.renderToBufferCustom(poseStack, buffer, packedLightIn, overlayCoords, -1);
         poseStack.popPose();
     }
 

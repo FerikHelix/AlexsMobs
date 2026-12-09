@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class RenderAnaconda extends MobRenderer<EntityAnaconda, ModelAnaconda<EntityAnaconda>> {
+public class RenderAnaconda extends AMMobRenderer<EntityAnaconda, ModelAnaconda<EntityAnaconda>> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/anaconda.png");
     private static final Identifier TEXTURE_SHEDDING = Identifier.parse("alexsmobs:textures/entity/anaconda_shedding.png");
     private static final Identifier TEXTURE_YELLOW = Identifier.parse("alexsmobs:textures/entity/anaconda_yellow.png");

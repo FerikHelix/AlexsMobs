@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.model;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.alexsmobs.entity.EntityBananaSlug;
 import com.github.alexthe666.alexsmobs.entity.util.Maths;
 import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
@@ -10,7 +12,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.util.Mth;
 
-public class ModelBananaSlug extends AdvancedEntityModel<EntityBananaSlug> {
+public class ModelBananaSlug extends AdvancedEntityModel<AMRenderState> {
 
     private final AdvancedModelBox root;
     private final AdvancedModelBox body;
@@ -61,7 +63,13 @@ public class ModelBananaSlug extends AdvancedEntityModel<EntityBananaSlug> {
     }
 
     @Override
-    public void setupAnim(EntityBananaSlug entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+    public void setupAnim(AMRenderState state) {
+        EntityBananaSlug entity = (EntityBananaSlug) state.entity;
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        float netHeadYaw = state.yRot;
+        float headPitch = state.xRot;
         this.resetToDefaultPose();
         float idleSpeed = 0.25F;
         float idleDegree = 0.25F;
@@ -96,7 +104,7 @@ public class ModelBananaSlug extends AdvancedEntityModel<EntityBananaSlug> {
         goo.setScale(1, 0, (1 + limbSwingAmount));
     }
 
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
+    public void renderToBufferCustom(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
         if (this.young) {
             matrixStackIn.pushPose();
             matrixStackIn.scale(0.65F, 0.65F, 0.65F);

@@ -13,7 +13,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.util.Mth;
 
-public class ModelCachalotWhale extends AdvancedEntityModel<EntityCachalotWhale> {
+public class ModelCachalotWhale extends AdvancedEntityModel<AMRenderState> {
 	public final AdvancedModelBox root;
 	public final AdvancedModelBox body;
 	public final AdvancedModelBox top_fin;
@@ -97,7 +97,13 @@ public class ModelCachalotWhale extends AdvancedEntityModel<EntityCachalotWhale>
 	}
 
 	@Override
-	public void setupAnim(EntityCachalotWhale entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch){
+	public void setupAnim(AMRenderState state) {
+        EntityCachalotWhale entity = (EntityCachalotWhale) state.entity;
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        float netHeadYaw = state.yRot;
+        float headPitch = state.xRot;
 		this.resetToDefaultPose();
 		float partialTicks = ageInTicks - entity.tickCount;
 		float renderYaw = (float)entity.getMovementOffsets(0, partialTicks)[0] ;
@@ -154,7 +160,7 @@ public class ModelCachalotWhale extends AdvancedEntityModel<EntityCachalotWhale>
 	}
 
 	@Override
-	public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
+	public void renderToBufferCustom(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
 		if (this.young) {
 			float f = 1.25F;
 			head.setScale(f, f, f);

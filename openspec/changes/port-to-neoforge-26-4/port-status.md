@@ -320,3 +320,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Custom advancement criteria use the 26.4 SimpleCriterionTrigger + LootItemCondition player predicate; nested compounds use getCompoundOrEmpty; models use EntityRenderState generics.- Compiler errors: **8,432** (from 8,558).
 
+
+## Update: thirteenth Alex's Mobs pass
+
+- Rewrote AMRenderTypes as thin RenderTypes delegates; custom glints/statics/textures now use stock emissive/energy/crumbling/end-portal types.- Added the 26.4 submit bridge: AMRenderState, AMBufferSource, AMSubmitBufferSource, AMRecordingVertexConsumer, AMMobRenderer, AMLivingEntityRenderer, AMEntityRenderer, AMRenderLayer, AMBlockEntityRenderer.- Migrated 93 mob renderers, 67 layers, 4 living renderers, 20 projectile renderers and 8 block entity renderers onto the bridge; models now extend AdvancedEntityModel<AMRenderState> with state-based setupAnim.- Held-item layers resolve ItemStackRenderState and submit through the collector; Citadel gained a legacy young flag.- Compiler errors: **5,016** (from 8,432).
+

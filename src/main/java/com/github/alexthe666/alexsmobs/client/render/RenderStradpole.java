@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class RenderStradpole extends MobRenderer<EntityStradpole, ModelStradpole> {
+public class RenderStradpole extends AMMobRenderer<EntityStradpole, ModelStradpole> {
     public static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/stradpole.png");
 
     public RenderStradpole(EntityRendererProvider.Context renderManagerIn) {

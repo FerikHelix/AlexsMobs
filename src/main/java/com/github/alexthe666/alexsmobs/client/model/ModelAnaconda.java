@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.model;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.alexsmobs.entity.EntityAnaconda;
 import com.github.alexthe666.alexsmobs.entity.EntityAnacondaPart;
 import com.github.alexthe666.alexsmobs.entity.util.AnacondaPartIndex;
@@ -11,7 +13,7 @@ import com.google.common.collect.ImmutableList;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 
-public class ModelAnaconda<T extends LivingEntity> extends AdvancedEntityModel<T> {
+public class ModelAnaconda<T extends LivingEntity> extends AdvancedEntityModel<AMRenderState> {
     private final AdvancedModelBox root;
     private final AdvancedModelBox part;
     private AdvancedModelBox jaw;
@@ -57,7 +59,13 @@ public class ModelAnaconda<T extends LivingEntity> extends AdvancedEntityModel<T
     }
 
     @Override
-    public void setupAnim(LivingEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+    public void setupAnim(AMRenderState state) {
+        LivingEntity entity = (LivingEntity) state.entity;
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        float netHeadYaw = state.yRot;
+        float headPitch = state.xRot;
         this.resetToDefaultPose();
         float partialTick = ageInTicks - entity.tickCount;
         float strangle = 0F;

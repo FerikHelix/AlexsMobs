@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class RenderCrow extends MobRenderer<EntityCrow, ModelCrow> {
+public class RenderCrow extends AMMobRenderer<EntityCrow, ModelCrow> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/crow.png");
 
     public RenderCrow(EntityRendererProvider.Context renderManagerIn) {

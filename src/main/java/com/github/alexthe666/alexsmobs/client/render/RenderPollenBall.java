@@ -1,18 +1,20 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelPollenBall;
 import com.github.alexthe666.alexsmobs.entity.EntityPollenBall;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.MultiBufferSource;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
-public class RenderPollenBall extends EntityRenderer<EntityPollenBall> {
+public class RenderPollenBall extends AMEntityRenderer<EntityPollenBall> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/pollen_ball.png");
     private static final ModelPollenBall MODEL_POLLEN_BALL = new ModelPollenBall();
 
@@ -27,7 +29,7 @@ public class RenderPollenBall extends EntityRenderer<EntityPollenBall> {
 
     @Override
     public void render(EntityPollenBall entityIn, float entityYaw, float partialTicks, PoseStack matrixStackIn,
-            MultiBufferSource bufferIn, int packedLightIn) {
+            AMBufferSource bufferIn, int packedLightIn) {
         matrixStackIn.pushPose();
         matrixStackIn.pushPose();
         matrixStackIn.translate(0.0D, (double) -0.25F, 0.0D);
@@ -37,7 +39,7 @@ public class RenderPollenBall extends EntityRenderer<EntityPollenBall> {
         matrixStackIn.translate(0, 0.5F, 0);
         matrixStackIn.scale(1F, 1F, 1F);
         VertexConsumer ivertexbuilder = bufferIn.getBuffer(AMRenderTypes.getFullBright(getTextureLocation(entityIn)));
-        MODEL_POLLEN_BALL.renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY, -1);
+        MODEL_POLLEN_BALL.renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY, -1);
         matrixStackIn.popPose();
         matrixStackIn.popPose();
         matrixStackIn.popPose();

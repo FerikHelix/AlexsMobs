@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelMungus;
 import com.github.alexthe666.alexsmobs.entity.EntityMungus;
 import com.github.alexthe666.alexsmobs.entity.util.Maths;
@@ -8,8 +12,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -27,7 +31,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
-public class RenderMungus extends MobRenderer<EntityMungus, ModelMungus> {
+public class RenderMungus extends AMMobRenderer<EntityMungus, ModelMungus> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/mungus.png");
     private static final Identifier BEAM_TEXTURE = Identifier
             .parse("alexsmobs:textures/entity/mungus_beam.png");
@@ -115,7 +119,7 @@ public class RenderMungus extends MobRenderer<EntityMungus, ModelMungus> {
     }
 
     public void render(EntityMungus entityIn, float entityYaw, float partialTicks, PoseStack matrixStackIn,
-            MultiBufferSource bufferIn, int packedLightIn) {
+            AMBufferSource bufferIn, int packedLightIn) {
         super.render(entityIn, entityYaw, partialTicks, matrixStackIn, bufferIn, packedLightIn);
         BlockPos target = entityIn.getBeamTarget();
         if (target != null) {
@@ -195,23 +199,23 @@ public class RenderMungus extends MobRenderer<EntityMungus, ModelMungus> {
         return TEXTURE;
     }
 
-    static class MungusSackLayer extends RenderLayer<EntityMungus, ModelMungus> {
+    static class MungusSackLayer extends AMRenderLayer<EntityMungus, ModelMungus> {
 
         public MungusSackLayer(RenderMungus p_i50928_1_) {
             super(p_i50928_1_);
         }
 
-        public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn,
+        public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn,
                 EntityMungus entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks,
                 float ageInTicks, float netHeadYaw, float headPitch) {
             VertexConsumer lead = bufferIn.getBuffer(AMRenderTypes.getEyesFlickering(TEXTURE_SACK_OVERLAY, 0));
             float alpha = 0.75F + (Mth.cos(ageInTicks * 0.2F) + 1F) * 0.125F;
-            this.getParentModel().renderToBuffer(matrixStackIn, lead, 240, OverlayTexture.NO_OVERLAY,
+            this.getParentModel().renderToBufferCustom(matrixStackIn, lead, 240, OverlayTexture.NO_OVERLAY,
                     AMColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
             if (entitylivingbaseIn.getBeamTarget() != null) {
                 VertexConsumer beam = bufferIn.getBuffer(AMRenderTypes.getGhost(TEXTURE_BEAM_OVERLAY));
                 float beamAlpha = 0.75F + (Mth.cos(ageInTicks * 1) + 1F) * 0.125F;
-                this.getParentModel().renderToBuffer(matrixStackIn, beam, 240,
+                this.getParentModel().renderToBufferCustom(matrixStackIn, beam, 240,
                         LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0),
                         AMColorUtil.packColor(1.0F, 1.0F, 1.0F, beamAlpha));
             }
@@ -220,7 +224,7 @@ public class RenderMungus extends MobRenderer<EntityMungus, ModelMungus> {
                 VertexConsumer shoeBuffer = bufferIn.getBuffer(AMRenderTypes.entityCutoutNoCull(TEXTURE_SHOES));
                 matrixStackIn.pushPose();
                 this.getParentModel().renderShoes();
-                this.getParentModel().renderToBuffer(matrixStackIn, shoeBuffer, packedLightIn,
+                this.getParentModel().renderToBufferCustom(matrixStackIn, shoeBuffer, packedLightIn,
                         OverlayTexture.NO_OVERLAY, -1);
                 this.getParentModel().postRenderShoes();
                 matrixStackIn.popPose();
@@ -228,13 +232,13 @@ public class RenderMungus extends MobRenderer<EntityMungus, ModelMungus> {
         }
     }
 
-    static class MungusMushroomLayer extends RenderLayer<EntityMungus, ModelMungus> {
+    static class MungusMushroomLayer extends AMRenderLayer<EntityMungus, ModelMungus> {
 
         public MungusMushroomLayer(RenderMungus p_i50928_1_) {
             super(p_i50928_1_);
         }
 
-        public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn,
+        public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn,
                 EntityMungus entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks,
                 float ageInTicks, float netHeadYaw, float headPitch) {
             BlockRenderDispatcher blockrendererdispatcher = Minecraft.getInstance().getBlockRenderer();

@@ -1,19 +1,21 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelTarantulaHawk;
 import com.github.alexthe666.alexsmobs.client.model.ModelTarantulaHawkBaby;
 import com.github.alexthe666.alexsmobs.entity.EntityTarantulaHawk;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.model.EntityModel;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
 import javax.annotation.Nullable;
 
-public class RenderTarantulaHawk extends MobRenderer<EntityTarantulaHawk, EntityModel<EntityTarantulaHawk>> {
+public class RenderTarantulaHawk extends AMMobRenderer<EntityTarantulaHawk, EntityModel<EntityTarantulaHawk>> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/tarantula_hawk.png");
     private static final Identifier TEXTURE_ANGRY = Identifier.parse("alexsmobs:textures/entity/tarantula_hawk_angry.png");
     private static final Identifier TEXTURE_NETHER = Identifier.parse("alexsmobs:textures/entity/tarantula_hawk_nether.png");
@@ -45,11 +47,11 @@ public class RenderTarantulaHawk extends MobRenderer<EntityTarantulaHawk, Entity
     protected RenderType getRenderType(EntityTarantulaHawk hawk, boolean b0, boolean b1, boolean b2) {
         Identifier resourcelocation = this.getTextureLocation(hawk);
         if (b1) {
-            return RenderType.itemEntityTranslucentCull(resourcelocation);
+            return RenderTypes.entityTranslucentCull(resourcelocation);
         } else if (b0) {
-            return RenderType.entityTranslucent(resourcelocation);
+            return RenderTypes.entityTranslucent(resourcelocation);
         } else {
-            return b2 ? RenderType.outline(resourcelocation) : null;
+            return b2 ? RenderTypes.outline(resourcelocation) : null;
         }
     }
 

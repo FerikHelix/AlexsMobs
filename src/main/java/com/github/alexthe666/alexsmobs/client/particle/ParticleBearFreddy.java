@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.particle;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelGrizzlyBear;
 import com.github.alexthe666.alexsmobs.client.render.AMRenderTypes;
 import com.github.alexthe666.alexsmobs.client.render.RenderGrizzlyBear;
@@ -13,7 +15,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
-import net.minecraft.client.renderer.MultiBufferSource;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.Mth;
@@ -47,8 +49,8 @@ public class ParticleBearFreddy extends Particle {
         posestack.rotate(Axis.XP.rotationDegrees(10F - laterFlip * 35F));
         posestack.scale(-scale, -scale, scale);
         posestack.translate(0.0D, 0.5F, 2 + (1F - initalFlip));
-        MultiBufferSource.BufferSource multibuffersource$buffersource = Minecraft.getInstance().renderBuffers().bufferSource();
-        VertexConsumer vertexconsumer = multibuffersource$buffersource.getBuffer(AMRenderTypes.getFreddy(RenderGrizzlyBear.TEXTURE_FREDDY));
+        AMBufferSource.BufferSource AMBufferSource$buffersource = Minecraft.getInstance().renderBuffers().bufferSource();
+        VertexConsumer vertexconsumer = AMBufferSource$buffersource.getBuffer(AMRenderTypes.getFreddy(RenderGrizzlyBear.TEXTURE_FREDDY));
         posestack.rotate(Axis.XP.rotationDegrees(initalFlip * 20F - 5F));
         float swing = laterFlip * (float) Math.sin((age + partialTick) * 0.3F) * 20;
         posestack.rotate(Axis.ZP.rotationDegrees((1F - initalFlip) * 45F + swing));
@@ -56,9 +58,9 @@ public class ParticleBearFreddy extends Particle {
         this.model.young = false;
         this.model.positionForParticle(partialTick, age + partialTick);
         // renderToBuffer in 1.21 takes color as single int (ARGB), not 4 floats
-        this.model.renderToBuffer(posestack, vertexconsumer, 240, OverlayTexture.NO_OVERLAY);
+        this.model.renderToBufferCustom(posestack, vertexconsumer, 240, OverlayTexture.NO_OVERLAY);
         this.model.young = baby;
-        multibuffersource$buffersource.endBatch();
+        AMBufferSource$buffersource.endBatch();
         RenderSystem.setShaderFogEnd(fogBefore);
     }
 

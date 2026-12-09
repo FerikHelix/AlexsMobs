@@ -1,12 +1,14 @@
 package com.github.alexthe666.alexsmobs.client.model;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
 import com.github.alexthe666.citadel.client.model.AdvancedModelBox;
 import com.github.alexthe666.citadel.client.model.basic.BasicModelPart;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.world.entity.Entity;
 
-public class ModelPollenBall extends AdvancedEntityModel<net.minecraft.client.renderer.entity.state.EntityRenderState> {
+public class ModelPollenBall extends AdvancedEntityModel<AMRenderState> {
 	private final AdvancedModelBox root;
 	public ModelPollenBall() {
 		texWidth = 8;
@@ -28,7 +30,13 @@ public class ModelPollenBall extends AdvancedEntityModel<net.minecraft.client.re
 	}
 
 	@Override
-	public void setupAnim(Entity entity, float v, float v1, float v2, float v3, float v4) {
+	public void setupAnim(AMRenderState state) {
+        Entity entity = (Entity) state.entity;
+        float v = state.walkAnimationPos;
+        float v1 = state.walkAnimationSpeed;
+        float v2 = state.ageInTicks;
+        float v3 = state.yRot;
+        float v4 = state.xRot;
 		this.resetToDefaultPose();
 	}
 

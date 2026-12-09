@@ -1,11 +1,15 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelSunbird;
 import com.github.alexthe666.alexsmobs.entity.EntitySunbird;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.MultiBufferSource;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.MobRenderer;
@@ -16,7 +20,7 @@ import net.minecraft.resources.Identifier;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
-public class RenderSunbird extends MobRenderer<EntitySunbird, ModelSunbird> {
+public class RenderSunbird extends AMMobRenderer<EntitySunbird, ModelSunbird> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/sunbird.png");
     private static final Identifier TEXTURE_GLOW = Identifier
             .parse("alexsmobs:textures/entity/sunbird_glow.png");
@@ -39,7 +43,7 @@ public class RenderSunbird extends MobRenderer<EntitySunbird, ModelSunbird> {
 
     @Override
     public void render(EntitySunbird entity, float yaw, float partialTicks, PoseStack poseStack,
-            MultiBufferSource buffer, int light) {
+            AMBufferSource buffer, int light) {
         super.render(entity, yaw, partialTicks, poseStack, buffer, light);
         final float ageInTicks = entity.tickCount + partialTicks;
         final float scale = (12.0F + (float) Math.sin(ageInTicks * 0.3F)) * entity.getScorchProgress(partialTicks);
@@ -75,18 +79,18 @@ public class RenderSunbird extends MobRenderer<EntitySunbird, ModelSunbird> {
         return TEXTURE;
     }
 
-    static class LayerScorch extends RenderLayer<EntitySunbird, ModelSunbird> {
+    static class LayerScorch extends AMRenderLayer<EntitySunbird, ModelSunbird> {
 
         public LayerScorch(RenderSunbird p_i50928_1_) {
             super(p_i50928_1_);
         }
 
-        public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn,
+        public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn,
                 EntitySunbird entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks,
                 float ageInTicks, float netHeadYaw, float headPitch) {
             VertexConsumer scorch = bufferIn.getBuffer(AMRenderTypes.getEyesAlphaEnabled(TEXTURE_GLOW));
             float alpha = entitylivingbaseIn.getScorchProgress(partialTicks);
-            this.getParentModel().renderToBuffer(matrixStackIn, scorch, 240,
+            this.getParentModel().renderToBufferCustom(matrixStackIn, scorch, 240,
                     LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0), AMColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
         }
     }

@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.event;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.github.alexthe666.alexsmobs.ClientProxy;
 import com.github.alexthe666.alexsmobs.client.model.ModelRockyChestplateRolling;
@@ -43,9 +45,8 @@ import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.ItemInHandRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.block.LiquidBlockRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -187,7 +188,7 @@ public class ClientEvents {
             float roll = event.getEntity().walkDistO
                     + (event.getEntity().walkDist - event.getEntity().walkDistO) * event.getPartialTick();
             VertexConsumer vertexconsumer = ItemRenderer.getArmorFoilBuffer(event.getMultiBufferSource(),
-                    RenderType.armorCutoutNoCull(ROCKY_CHESTPLATE_TEXTURE),
+                    RenderTypes.armorCutoutNoCull(ROCKY_CHESTPLATE_TEXTURE),
                     event.getEntity().getItemBySlot(EquipmentSlot.CHEST).hasFoil());
             event.getPoseStack().translate(0.0D,
                     event.getEntity().getBbHeight() - event.getEntity().getBbHeight() * 0.5F, 0.0D);
@@ -343,7 +344,7 @@ public class ClientEvents {
                 && event.getItemStack().getItem() instanceof ItemDimensionalCarver) {
             PoseStack matrixStackIn = event.getPoseStack();
             matrixStackIn.pushPose();
-            ItemInHandRenderer renderer = Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer();
+            net.minecraft.client.renderer.item.ItemStackRenderState renderer = new net.minecraft.client.renderer.item.ItemStackRenderState();
             InteractionHand hand = MoreObjects.firstNonNull(Minecraft.getInstance().player.swingingArm,
                     InteractionHand.MAIN_HAND);
             float f = Minecraft.getInstance().player.getAttackAnim(event.getPartialTick());
@@ -362,7 +363,7 @@ public class ClientEvents {
     }
 
     public <E extends Entity> void renderEntity(E entityIn, double x, double y, double z, float yaw, float partialTicks,
-            PoseStack matrixStack, MultiBufferSource bufferIn, int packedLight) {
+            PoseStack matrixStack, AMBufferSource bufferIn, int packedLight) {
         EntityRenderer<? super E> render = null;
         EntityRenderDispatcher manager = Minecraft.getInstance().getEntityRenderDispatcher();
         try {

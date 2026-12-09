@@ -1,12 +1,14 @@
 package com.github.alexthe666.alexsmobs.client.model;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
 import com.github.alexthe666.citadel.client.model.AdvancedModelBox;
 import com.github.alexthe666.citadel.client.model.basic.BasicModelPart;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.world.entity.LivingEntity;
 
-public class ModelRockyChestplateRolling extends AdvancedEntityModel<LivingEntity> {
+public class ModelRockyChestplateRolling extends AdvancedEntityModel<AMRenderState> {
     private final AdvancedModelBox Body;
     private final AdvancedModelBox LeftArm;
     private final AdvancedModelBox RightArm;
@@ -47,7 +49,13 @@ public class ModelRockyChestplateRolling extends AdvancedEntityModel<LivingEntit
 
 
     @Override
-    public void setupAnim(LivingEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+    public void setupAnim(AMRenderState state) {
+        LivingEntity entity = (LivingEntity) state.entity;
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        float netHeadYaw = state.yRot;
+        float headPitch = state.xRot;
         this.resetToDefaultPose();
     }
 

@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.model;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.alexsmobs.entity.EntityRaccoon;
 import com.github.alexthe666.alexsmobs.entity.util.Maths;
 import com.github.alexthe666.citadel.animation.IAnimatedEntity;
@@ -14,7 +16,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector4f;
 
-public class ModelRaccoon extends AdvancedEntityModel<EntityRaccoon> {
+public class ModelRaccoon extends AdvancedEntityModel<AMRenderState> {
     public AdvancedModelBox root;
     public AdvancedModelBox body;
     public AdvancedModelBox tail;
@@ -124,7 +126,13 @@ public class ModelRaccoon extends AdvancedEntityModel<EntityRaccoon> {
     }
 
     @Override
-    public void setupAnim(EntityRaccoon entityRaccoon, float limbSwing, float limbSwingAmount, float ageInTicks, float v3, float v4) {
+    public void setupAnim(AMRenderState state) {
+        EntityRaccoon entityRaccoon = (EntityRaccoon) state.entity;
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        float v3 = state.yRot;
+        float v4 = state.xRot;
         this.animate(entityRaccoon, limbSwing, limbSwingAmount, ageInTicks, v3, v4);
         float partialTicks = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         float normalProgress = 5F;
@@ -228,7 +236,7 @@ public class ModelRaccoon extends AdvancedEntityModel<EntityRaccoon> {
 
     }
 
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
+    public void renderToBufferCustom(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
         if (this.young) {
             float f = 1.65F;
             head.setScale(f, f, f);

@@ -1,11 +1,15 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelRaccoon;
 import com.github.alexthe666.alexsmobs.client.render.layer.LayerRaccoonEyes;
 import com.github.alexthe666.alexsmobs.client.render.layer.LayerRaccoonItem;
 import com.github.alexthe666.alexsmobs.entity.EntityRaccoon;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.MultiBufferSource;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
@@ -13,7 +17,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
 
-public class RenderRaccoon extends MobRenderer<EntityRaccoon, ModelRaccoon> {
+public class RenderRaccoon extends AMMobRenderer<EntityRaccoon, ModelRaccoon> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/raccoon.png");
     private static final Identifier TEXTURE_RIGBY = Identifier
             .parse("alexsmobs:textures/entity/raccoon_rigby.png");
@@ -35,12 +39,12 @@ public class RenderRaccoon extends MobRenderer<EntityRaccoon, ModelRaccoon> {
         return entity.isRigby() ? TEXTURE_RIGBY : TEXTURE;
     }
 
-    private static class BandanaLayer extends RenderLayer<EntityRaccoon, ModelRaccoon> {
+    private static class BandanaLayer extends AMRenderLayer<EntityRaccoon, ModelRaccoon> {
         public BandanaLayer(RenderRaccoon renderRaccoon) {
             super(renderRaccoon);
         }
 
-        public void render(PoseStack p_225628_1_, MultiBufferSource p_225628_2_, int p_225628_3_, EntityRaccoon raccoon,
+        public void render(PoseStack p_225628_1_, AMBufferSource p_225628_2_, int p_225628_3_, EntityRaccoon raccoon,
                 float p_225628_5_, float p_225628_6_, float p_225628_7_, float p_225628_8_, float p_225628_9_,
                 float p_225628_10_) {
             if (raccoon.getColor() != null && !raccoon.isInvisible()) {
@@ -70,7 +74,7 @@ public class RenderRaccoon extends MobRenderer<EntityRaccoon, ModelRaccoon> {
                     lvt_12_2_ = (float)(color >> 8 & 255) / 255.0F;
                     lvt_13_2_ = (float)(color & 255) / 255.0F;
                 }
-                this.getParentModel().renderToBuffer(p_225628_1_,
+                this.getParentModel().renderToBufferCustom(p_225628_1_,
                         p_225628_2_.getBuffer(AMRenderTypes.entityCutoutNoCull(TEXTURE_BANDANA)), p_225628_3_,
                         OverlayTexture.NO_OVERLAY, AMColorUtil.packColor(lvt_11_2_, lvt_12_2_, lvt_13_2_, 1.0F));
             }

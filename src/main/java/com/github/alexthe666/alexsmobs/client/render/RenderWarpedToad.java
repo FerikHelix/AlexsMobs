@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class RenderWarpedToad extends MobRenderer<EntityWarpedToad, ModelWarpedToad> {
+public class RenderWarpedToad extends AMMobRenderer<EntityWarpedToad, ModelWarpedToad> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/warped_toad.png");
     private static final Identifier TEXTURE_BLINKING = Identifier.parse("alexsmobs:textures/entity/warped_toad_blink.png");
     private static final Identifier TEXTURE_PEPE = Identifier.parse("alexsmobs:textures/entity/warped_toad_pepe.png");

@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class RenderJerboa extends MobRenderer<EntityJerboa, ModelJerboa> {
+public class RenderJerboa extends AMMobRenderer<EntityJerboa, ModelJerboa> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/jerboa.png");
     private static final Identifier TEXTURE_SLEEPING = Identifier.parse("alexsmobs:textures/entity/jerboa_sleeping.png");
 

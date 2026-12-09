@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class RenderSoulVulture extends MobRenderer<EntitySoulVulture, ModelSoulVulture> {
+public class RenderSoulVulture extends AMMobRenderer<EntitySoulVulture, ModelSoulVulture> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/soul_vulture/soul_vulture.png");
 
     public RenderSoulVulture(EntityRendererProvider.Context renderManagerIn) {

@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelTiger;
 import com.github.alexthe666.alexsmobs.client.render.layer.LayerTigerEyes;
 import com.github.alexthe666.alexsmobs.entity.EntityTiger;
@@ -8,8 +10,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
@@ -27,7 +29,7 @@ import org.joml.Matrix4f;
 
 import javax.annotation.Nullable;
 
-public class RenderTiger extends MobRenderer<EntityTiger, ModelTiger> {
+public class RenderTiger extends AMMobRenderer<EntityTiger, ModelTiger> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/tiger/tiger.png");
     private static final Identifier TEXTURE_ANGRY = Identifier
             .parse("alexsmobs:textures/entity/tiger/tiger_angry.png");
@@ -49,7 +51,7 @@ public class RenderTiger extends MobRenderer<EntityTiger, ModelTiger> {
     }
 
     public void render(EntityTiger entityIn, float entityYaw, float partialTicks, PoseStack matrixStackIn,
-            MultiBufferSource bufferIn, int packedLightIn) {
+            AMBufferSource bufferIn, int packedLightIn) {
         if (net.neoforged.neoforge.common.NeoForge.EVENT_BUS
                 .post(new net.neoforged.neoforge.client.event.RenderLivingEvent.Pre<EntityTiger, ModelTiger>(entityIn,
                         this, partialTicks, matrixStackIn, bufferIn, packedLightIn)).isCanceled())
@@ -127,7 +129,7 @@ public class RenderTiger extends MobRenderer<EntityTiger, ModelTiger> {
             this.shadowRadius = 0.6F * (1 - stealthLevel * 0.1F);
             VertexConsumer ivertexbuilder = bufferIn.getBuffer(rendertype);
             int i = getOverlayCoords(entityIn, this.getWhiteOverlayProgress(entityIn, partialTicks));
-            this.model.renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, i,
+            this.model.renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn, i,
                     AMColorUtil.packColor(1.0F, 1.0F, 1.0F, flag1 ? 0.15F : Math.clamp(1 - stealthLevel * 0.1F, 0, 1)));
         }
 
@@ -157,7 +159,7 @@ public class RenderTiger extends MobRenderer<EntityTiger, ModelTiger> {
     }
 
     private <E extends Entity> void renderLeash(EntityTiger tiger, float p_115463_, PoseStack p_115464_,
-            MultiBufferSource p_115465_, E p_115466_) {
+            AMBufferSource p_115465_, E p_115466_) {
         p_115464_.pushPose();
         Vec3 vec3 = p_115466_.getRopeHoldPosition(p_115463_);
         double d0 = (double) (Mth.lerp(p_115463_, tiger.yBodyRot, tiger.yBodyRotO) * Mth.DEG_TO_RAD) + (Math.PI / 2D);
@@ -172,7 +174,7 @@ public class RenderTiger extends MobRenderer<EntityTiger, ModelTiger> {
         float f1 = (float) (vec3.y - d4);
         float f2 = (float) (vec3.z - d5);
         float f3 = 0.025F;
-        VertexConsumer vertexconsumer = p_115465_.getBuffer(RenderType.leash());
+        VertexConsumer vertexconsumer = p_115465_.getBuffer(RenderTypes.leash());
         Matrix4f matrix4f = p_115464_.last().pose();
         float f4 = (float) (Mth.fastInvSqrt(f * f + f2 * f2) * 0.025F / 2.0F);
         float f5 = f2 * f4;
@@ -228,7 +230,7 @@ public class RenderTiger extends MobRenderer<EntityTiger, ModelTiger> {
     protected RenderType getRenderType(EntityTiger tiger, boolean b0, boolean b1, boolean b2) {
         if (tiger.isStealth()) {
             Identifier resourcelocation = this.getTextureLocation(tiger);
-            return RenderType.itemEntityTranslucentCull(resourcelocation);
+            return RenderTypes.entityTranslucentCull(resourcelocation);
         } else {
             return super.getRenderType(tiger, b0, b1, b2);
         }

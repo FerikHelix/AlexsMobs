@@ -1,12 +1,14 @@
 package com.github.alexthe666.alexsmobs.client.model;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.alexsmobs.entity.EntityFart;
 import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
 import com.github.alexthe666.citadel.client.model.AdvancedModelBox;
 import com.github.alexthe666.citadel.client.model.basic.BasicModelPart;
 import com.google.common.collect.ImmutableList;
 
-public class ModelFart extends AdvancedEntityModel<EntityFart> {
+public class ModelFart extends AdvancedEntityModel<AMRenderState> {
     private final AdvancedModelBox main;
     private final AdvancedModelBox cube_r1;
     private final AdvancedModelBox cube_r2;
@@ -44,7 +46,13 @@ public class ModelFart extends AdvancedEntityModel<EntityFart> {
     }
 
     @Override
-    public void setupAnim(EntityFart entity, float limbSwing, float limbSwingAmount, float partialTicks, float netHeadYaw, float headPitch){
+    public void setupAnim(AMRenderState state) {
+        EntityFart entity = (EntityFart) state.entity;
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float partialTicks = state.ageInTicks;
+        float netHeadYaw = state.yRot;
+        float headPitch = state.xRot;
         this.resetToDefaultPose();
         float f = Math.min(entity.tickCount + partialTicks, 30) / 30F;
         float expand = 1.5F * f;

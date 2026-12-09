@@ -6,7 +6,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class RenderCaiman extends MobRenderer<EntityCaiman, ModelCaiman> {
+public class RenderCaiman extends AMMobRenderer<EntityCaiman, ModelCaiman> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/caiman.png");
 
     public RenderCaiman(EntityRendererProvider.Context renderManagerIn) {

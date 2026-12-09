@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class RenderDevilsHolePupfish extends MobRenderer<EntityDevilsHolePupfish, ModelDevilsHolePupfish> {
+public class RenderDevilsHolePupfish extends AMMobRenderer<EntityDevilsHolePupfish, ModelDevilsHolePupfish> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/devils_hole_pupfish.png");
 
     public RenderDevilsHolePupfish(EntityRendererProvider.Context renderManagerIn) {

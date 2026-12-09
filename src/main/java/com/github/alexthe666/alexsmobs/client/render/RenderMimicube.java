@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class RenderMimicube extends MobRenderer<EntityMimicube, ModelMimicube> {
+public class RenderMimicube extends AMMobRenderer<EntityMimicube, ModelMimicube> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/mimicube.png");
 
     public RenderMimicube(EntityRendererProvider.Context renderManagerIn) {

@@ -1,12 +1,16 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelGiantSquid;
 import com.github.alexthe666.alexsmobs.entity.EntityGiantSquid;
 import com.github.alexthe666.alexsmobs.entity.EntityGiantSquidPart;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
@@ -14,7 +18,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.resources.Identifier;
 
-public class RenderGiantSquid extends MobRenderer<EntityGiantSquid, ModelGiantSquid> {
+public class RenderGiantSquid extends AMMobRenderer<EntityGiantSquid, ModelGiantSquid> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/giant_squid.png");
     private static final Identifier TEXTURE_BLUE = Identifier
             .parse("alexsmobs:textures/entity/giant_squid_blue.png");
@@ -54,19 +58,19 @@ public class RenderGiantSquid extends MobRenderer<EntityGiantSquid, ModelGiantSq
         return entity.isBlue() ? TEXTURE_BLUE : TEXTURE;
     }
 
-    static class LayerDepressurization extends RenderLayer<EntityGiantSquid, ModelGiantSquid> {
+    static class LayerDepressurization extends AMRenderLayer<EntityGiantSquid, ModelGiantSquid> {
 
         public LayerDepressurization(RenderGiantSquid render) {
             super(render);
         }
 
-        public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn,
+        public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn,
                 EntityGiantSquid squid, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks,
                 float netHeadYaw, float headPitch) {
-            VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderType.entityTranslucent(TEXTURE_DEPRESSURIZED));
+            VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.entityTranslucent(TEXTURE_DEPRESSURIZED));
             float alpha = squid.prevDepressurization
                     + (squid.getDepressurization() - squid.prevDepressurization) * partialTicks;
-            this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn,
+            this.getParentModel().renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn,
                     LivingEntityRenderer.getOverlayCoords(squid, 0.0F), AMColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
         }
     }

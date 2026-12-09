@@ -1,11 +1,13 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.entity.EntityCachalotEcho;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -14,7 +16,7 @@ import net.minecraft.util.Mth;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
-public class RenderCachalotEcho extends EntityRenderer<EntityCachalotEcho> {
+public class RenderCachalotEcho extends AMEntityRenderer<EntityCachalotEcho> {
     private static final Identifier TEXTURE_0 = Identifier
             .parse("alexsmobs:textures/entity/cachalot/whale_echo_0.png");
     private static final Identifier TEXTURE_1 = Identifier
@@ -37,7 +39,7 @@ public class RenderCachalotEcho extends EntityRenderer<EntityCachalotEcho> {
     }
 
     public void render(EntityCachalotEcho entityIn, float entityYaw, float partialTicks, PoseStack matrixStackIn,
-            MultiBufferSource bufferIn, int packedLightIn) {
+            AMBufferSource bufferIn, int packedLightIn) {
         matrixStackIn.pushPose();
         matrixStackIn.translate(0.0D, 0.25F, 0.0D);
         matrixStackIn
@@ -55,7 +57,7 @@ public class RenderCachalotEcho extends EntityRenderer<EntityCachalotEcho> {
         super.render(entityIn, entityYaw, partialTicks, matrixStackIn, bufferIn, packedLightIn);
     }
 
-    private void renderArc(PoseStack matrixStackIn, MultiBufferSource bufferIn, int age, boolean fast, boolean green) {
+    private void renderArc(PoseStack matrixStackIn, AMBufferSource bufferIn, int age, boolean fast, boolean green) {
         matrixStackIn.pushPose();
         Identifier res;
         if (fast) {
@@ -63,7 +65,7 @@ public class RenderCachalotEcho extends EntityRenderer<EntityCachalotEcho> {
         } else {
             res = getEntityTexture(age);
         }
-        VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderType.entityCutoutNoCull(res));
+        VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.entityCutout(res));
         PoseStack.Pose lvt_19_1_ = matrixStackIn.last();
         Matrix4f lvt_20_1_ = lvt_19_1_.pose();
         Matrix3f lvt_21_1_ = lvt_19_1_.normal();

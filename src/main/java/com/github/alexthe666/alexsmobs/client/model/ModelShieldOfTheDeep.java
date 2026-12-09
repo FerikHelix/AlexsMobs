@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.model;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
 import com.github.alexthe666.citadel.client.model.AdvancedModelBox;
 import com.github.alexthe666.citadel.client.model.basic.BasicModelPart;
@@ -8,7 +10,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.world.entity.Entity;
 
-public class ModelShieldOfTheDeep extends AdvancedEntityModel<net.minecraft.client.renderer.entity.state.EntityRenderState> {
+public class ModelShieldOfTheDeep extends AdvancedEntityModel<AMRenderState> {
 	private final AdvancedModelBox shield;
 	private final AdvancedModelBox handle;
 
@@ -34,12 +36,18 @@ public class ModelShieldOfTheDeep extends AdvancedEntityModel<net.minecraft.clie
 	}
 
 	@Override
-	public void setupAnim(Entity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch){
+	public void setupAnim(AMRenderState state) {
+        Entity entity = (Entity) state.entity;
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        float netHeadYaw = state.yRot;
+        float headPitch = state.xRot;
 		//previously the render function, render code was moved to a method below
 	}
 
 	@Override
-	public void renderToBuffer(PoseStack matrixStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color){
+	public void renderToBufferCustom(PoseStack matrixStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color){
 		shield.render(matrixStack, buffer, packedLight, packedOverlay);
 	}
 

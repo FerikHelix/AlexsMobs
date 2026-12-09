@@ -12,7 +12,7 @@ import com.google.common.collect.ImmutableList;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
-public class ModelSoulVulture extends AdvancedEntityModel<EntitySoulVulture> {
+public class ModelSoulVulture extends AdvancedEntityModel<AMRenderState> {
 	private final AdvancedModelBox root;
 	private final AdvancedModelBox body;
 	private final AdvancedModelBox leftWing;
@@ -105,7 +105,13 @@ public class ModelSoulVulture extends AdvancedEntityModel<EntitySoulVulture> {
 	}
 
 	@Override
-	public void setupAnim(EntitySoulVulture entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch){
+	public void setupAnim(AMRenderState state) {
+        EntitySoulVulture entity = (EntitySoulVulture) state.entity;
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        float netHeadYaw = state.yRot;
+        float headPitch = state.xRot;
 		this.resetToDefaultPose();
 		float idleSpeed = 0.1F;
 		float idleDegree = 0.1F;
@@ -163,7 +169,7 @@ public class ModelSoulVulture extends AdvancedEntityModel<EntitySoulVulture> {
 	}
 
 	@Override
-	public void renderToBuffer(PoseStack matrixStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color){
+	public void renderToBufferCustom(PoseStack matrixStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color){
 		root.render(matrixStack, buffer, packedLight, packedOverlay);
 	}
 

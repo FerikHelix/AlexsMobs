@@ -1,18 +1,20 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelMurmurBody;
 import com.github.alexthe666.alexsmobs.client.model.ModelMurmurHead;
 import com.github.alexthe666.alexsmobs.client.model.ModelMurmurNeck;
 import com.github.alexthe666.alexsmobs.entity.EntityMurmur;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
-public class RenderMurmurBody extends MobRenderer<EntityMurmur, ModelMurmurBody> {
+public class RenderMurmurBody extends AMMobRenderer<EntityMurmur, ModelMurmurBody> {
     public static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/murmur.png");
     public static final Identifier TEXTURE_ANGRY = Identifier.parse("alexsmobs:textures/entity/murmur_angry.png");
     public static boolean renderWithHead = false;
@@ -27,7 +29,7 @@ public class RenderMurmurBody extends MobRenderer<EntityMurmur, ModelMurmurBody>
         matrixStackIn.scale(0.85F, 0.85F, 0.85F);
     }
 
-    public void render(EntityMurmur body, float entityYaw, float partialTicks, PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn) {
+    public void render(EntityMurmur body, float entityYaw, float partialTicks, PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn) {
         super.render(body, entityYaw, partialTicks, matrixStackIn, bufferIn, packedLightIn);
         if (renderWithHead || body.shouldRenderFakeHead()) {
             float f = Mth.rotLerp(partialTicks, body.yBodyRotO, body.yBodyRot);
@@ -42,11 +44,11 @@ public class RenderMurmurBody extends MobRenderer<EntityMurmur, ModelMurmurBody>
             scale(body, matrixStackIn, partialTicks);
             HEAD_MODEL.resetToDefaultPose();
             HEAD_MODEL.animateHair(f7);
-            HEAD_MODEL.renderToBuffer(matrixStackIn, bufferIn.getBuffer(RenderType.entityCutoutNoCull(loc)), packedLightIn, overlayCoords, -1);
+            HEAD_MODEL.renderToBufferCustom(matrixStackIn, bufferIn.getBuffer(RenderTypes.entityCutout(loc)), packedLightIn, overlayCoords, -1);
             matrixStackIn.translate(0, 0.5F, 0);
             NECK_MODEL.resetToDefaultPose();
             NECK_MODEL.setAttributes(0.5F, 0, 0, 0);
-            NECK_MODEL.renderToBuffer(matrixStackIn, bufferIn.getBuffer(RenderType.entityCutoutNoCull(loc)), packedLightIn, overlayCoords, -1);
+            NECK_MODEL.renderToBufferCustom(matrixStackIn, bufferIn.getBuffer(RenderTypes.entityCutout(loc)), packedLightIn, overlayCoords, -1);
             matrixStackIn.popPose();
             matrixStackIn.popPose();
         }

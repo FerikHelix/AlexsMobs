@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.client.render.layer;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelVoidWormBody;
 import com.github.alexthe666.alexsmobs.client.model.ModelVoidWormTail;
 import com.github.alexthe666.alexsmobs.client.render.AMColorUtil;
@@ -11,8 +15,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import it.unimi.dsi.fastutil.objects.Object2BooleanMap;
 import it.unimi.dsi.fastutil.objects.Object2BooleanOpenHashMap;
 import net.minecraft.client.model.EntityModel;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
@@ -22,7 +26,7 @@ import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.LivingEntity;
 
-public abstract class LayerVoidWormGlow<T extends LivingEntity> extends RenderLayer<T, EntityModel<T>> {
+public abstract class LayerVoidWormGlow<T extends LivingEntity> extends AMRenderLayer<T, EntityModel<T>> {
 
     private final ResourceManager resourceManager;
     private final Object2BooleanMap<Identifier> mcmetaData;
@@ -39,7 +43,7 @@ public abstract class LayerVoidWormGlow<T extends LivingEntity> extends RenderLa
     }
 
     @Override
-    public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn, T worm, float limbSwing,
+    public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn, T worm, float limbSwing,
             float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
         Identifier texture = getGlowTexture(worm);
         boolean special = isSpecialRenderer(texture);
@@ -50,11 +54,11 @@ public abstract class LayerVoidWormGlow<T extends LivingEntity> extends RenderLa
                     this.layerModel = body.isTail() ? tailModel : bodyModel;
                 }
                 this.layerModel.setupAnim(worm, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-                VertexConsumer consumer = AMRenderTypes.createMergedVertexConsumer(bufferIn.getBuffer(AMRenderTypes.VOID_WORM_PORTAL_OVERLAY), bufferIn.getBuffer(RenderType.entityCutoutNoCull(texture)));
-                this.layerModel.renderToBuffer(matrixStackIn, consumer, 240, OverlayTexture.NO_OVERLAY, -1);
+                VertexConsumer consumer = AMRenderTypes.createMergedVertexConsumer(bufferIn.getBuffer(AMRenderTypes.VOID_WORM_PORTAL_OVERLAY), bufferIn.getBuffer(RenderTypes.entityCutout(texture)));
+                this.layerModel.renderToBufferCustom(matrixStackIn, consumer, 240, OverlayTexture.NO_OVERLAY, -1);
             } else {
                 float f = getAlpha(worm);
-                this.getParentModel().renderToBuffer(matrixStackIn, bufferIn.getBuffer(RenderType.eyes(texture)), 240,
+                this.getParentModel().renderToBufferCustom(matrixStackIn, bufferIn.getBuffer(RenderTypes.eyes(texture)), 240,
                         LivingEntityRenderer.getOverlayCoords(worm, 1.0F), AMColorUtil.packColor(1.0F, 1.0F, 1.0F, f));
             }
         }

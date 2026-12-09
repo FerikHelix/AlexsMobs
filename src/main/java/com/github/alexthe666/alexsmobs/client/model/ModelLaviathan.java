@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.model;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.alexsmobs.entity.EntityLaviathan;
 import com.github.alexthe666.alexsmobs.entity.util.Maths;
 import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
@@ -11,7 +13,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
 
-public class ModelLaviathan extends AdvancedEntityModel<EntityLaviathan> {
+public class ModelLaviathan extends AdvancedEntityModel<AMRenderState> {
     /**
      * When true, the model will render in a static pose without interpolation animations.
      * Used for rendering in the animal dictionary book to prevent shaking.
@@ -158,7 +160,13 @@ public class ModelLaviathan extends AdvancedEntityModel<EntityLaviathan> {
     }
 
                                 @Override
-    public void setupAnim(EntityLaviathan entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+    public void setupAnim(AMRenderState state) {
+        EntityLaviathan entity = (EntityLaviathan) state.entity;
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        float netHeadYaw = state.yRot;
+        float headPitch = state.xRot;
         this.resetToDefaultPose();
         
         float rawHeadHeight;
@@ -241,7 +249,7 @@ public class ModelLaviathan extends AdvancedEntityModel<EntityLaviathan> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
+    public void renderToBufferCustom(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
         if (this.young) {
             float f = 1.45F;
             head.setScale(f, f, f);

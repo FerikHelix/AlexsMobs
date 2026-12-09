@@ -1,13 +1,17 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelBananaSlug;
 import com.github.alexthe666.alexsmobs.entity.EntityBananaSlug;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.MobRenderer;
@@ -17,7 +21,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Pose;
 
-public class RenderBananaSlug extends MobRenderer<EntityBananaSlug, ModelBananaSlug> {
+public class RenderBananaSlug extends AMMobRenderer<EntityBananaSlug, ModelBananaSlug> {
     private static final Identifier TEXTURE_0 = Identifier
             .parse("alexsmobs:textures/entity/banana_slug/banana_slug_0.png");
     private static final Identifier TEXTURE_1 = Identifier
@@ -133,20 +137,20 @@ public class RenderBananaSlug extends MobRenderer<EntityBananaSlug, ModelBananaS
         };
     }
 
-    class LayerSlime extends RenderLayer<EntityBananaSlug, ModelBananaSlug> {
+    class LayerSlime extends AMRenderLayer<EntityBananaSlug, ModelBananaSlug> {
 
         public LayerSlime() {
             super(RenderBananaSlug.this);
         }
 
-        public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn,
+        public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn,
                 EntityBananaSlug entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks,
                 float ageInTicks, float netHeadYaw, float headPitch) {
             float alpha = entitylivingbaseIn.prevTrailVisability
                     + (entitylivingbaseIn.trailVisability - entitylivingbaseIn.prevTrailVisability) * partialTicks;
             if (alpha > 0) {
-                VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderType.entityTranslucent(TEXTURE_SLIME));
-                this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn,
+                VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.entityTranslucent(TEXTURE_SLIME));
+                this.getParentModel().renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn,
                         LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F),
                         AMColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
             }

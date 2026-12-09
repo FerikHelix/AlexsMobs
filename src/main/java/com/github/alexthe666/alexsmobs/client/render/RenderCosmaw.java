@@ -1,13 +1,14 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelCosmaw;
 import com.github.alexthe666.alexsmobs.client.render.layer.LayerBasicGlow;
 import com.github.alexthe666.alexsmobs.entity.EntityCosmaw;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ItemInHandRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
@@ -15,7 +16,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-public class RenderCosmaw extends MobRenderer<EntityCosmaw, ModelCosmaw> {
+public class RenderCosmaw extends AMMobRenderer<EntityCosmaw, ModelCosmaw> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/cosmaw.png");
     private static final Identifier TEXTURE_GLOW = Identifier.parse("alexsmobs:textures/entity/cosmaw_glow.png");
 
@@ -33,13 +34,13 @@ public class RenderCosmaw extends MobRenderer<EntityCosmaw, ModelCosmaw> {
         return TEXTURE;
     }
 
-    class LayerHeldItem extends RenderLayer<EntityCosmaw, ModelCosmaw> {
+    class LayerHeldItem extends AMRenderLayer<EntityCosmaw, ModelCosmaw> {
 
         public LayerHeldItem() {
             super(RenderCosmaw.this);
         }
 
-        public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn, EntityCosmaw entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
+        public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn, EntityCosmaw entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
             ItemStack itemstack = entitylivingbaseIn.getMainHandItem();
             matrixStackIn.pushPose();
             translateToHand(matrixStackIn);
@@ -48,8 +49,9 @@ public class RenderCosmaw extends MobRenderer<EntityCosmaw, ModelCosmaw> {
             matrixStackIn.rotate(Axis.YP.rotationDegrees(-180F));
             matrixStackIn.rotate(Axis.ZP.rotationDegrees(135F));
             matrixStackIn.scale(2, 2, 2);
-            ItemInHandRenderer renderer = Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer();
-            renderer.renderItem(entitylivingbaseIn, itemstack, ItemDisplayContext.GROUND, false, matrixStackIn, bufferIn, packedLightIn);
+            net.minecraft.client.renderer.item.ItemStackRenderState renderer = new net.minecraft.client.renderer.item.ItemStackRenderState();
+            Minecraft.getInstance().getItemModelResolver().updateForLiving(renderer, itemstack, ItemDisplayContext.GROUND, entitylivingbaseIn);
+                renderer.submit(matrixStackIn, this.submitNodeCollector, packedLightIn, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0);
             matrixStackIn.popPose();
         }
 

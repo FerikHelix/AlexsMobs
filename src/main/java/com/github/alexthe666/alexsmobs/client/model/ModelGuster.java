@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.model;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.alexsmobs.entity.EntityGust;
 import com.github.alexthe666.alexsmobs.entity.EntityGuster;
 import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
@@ -10,7 +12,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.util.Mth;
 
-public class ModelGuster extends AdvancedEntityModel<EntityGuster> {
+public class ModelGuster extends AdvancedEntityModel<AMRenderState> {
     private final AdvancedModelBox root;
     private final AdvancedModelBox tornado;
     private final AdvancedModelBox tornado2;
@@ -77,7 +79,13 @@ public class ModelGuster extends AdvancedEntityModel<EntityGuster> {
     }
 
     @Override
-    public void setupAnim(EntityGuster entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch){
+    public void setupAnim(AMRenderState state) {
+        EntityGuster entity = (EntityGuster) state.entity;
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        float netHeadYaw = state.yRot;
+        float headPitch = state.xRot;
         this.resetToDefaultPose();
         AdvancedModelBox[] tornadoBoxes = new AdvancedModelBox[]{tornado, tornado2, tornado3, tornado4};
         float idleSpeed = 0.1F;
@@ -147,7 +155,7 @@ public class ModelGuster extends AdvancedEntityModel<EntityGuster> {
         this.eye_right.showModel = true;
     }
     @Override
-    public void renderToBuffer(PoseStack matrixStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color){
+    public void renderToBufferCustom(PoseStack matrixStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color){
         root.render(matrixStack, buffer, packedLight, packedOverlay);
     }
 

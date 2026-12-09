@@ -1,19 +1,21 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelFart;
 import com.github.alexthe666.alexsmobs.entity.EntityFart;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
-public class RenderFart extends EntityRenderer<EntityFart> {
+public class RenderFart extends AMEntityRenderer<EntityFart> {
     private static final Identifier FART_TEXTURE = Identifier.parse("alexsmobs:textures/entity/fart.png");
     private static final ModelFart MODEL = new ModelFart();
 
@@ -22,7 +24,7 @@ public class RenderFart extends EntityRenderer<EntityFart> {
     }
 
     public void render(EntityFart entityIn, float entityYaw, float partialTicks, PoseStack matrixStackIn,
-            MultiBufferSource bufferIn, int packedLightIn) {
+            AMBufferSource bufferIn, int packedLightIn) {
         float f = Math.min(entityIn.tickCount + partialTicks, 30F) / 30F;
         float alpha = 1F - f;
         matrixStackIn.pushPose();
@@ -30,9 +32,9 @@ public class RenderFart extends EntityRenderer<EntityFart> {
         matrixStackIn
                 .rotate(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 180.0F));
         matrixStackIn.rotate(Axis.XP.rotationDegrees(Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot())));
-        VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderType.entityTranslucent(FART_TEXTURE));
+        VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.entityTranslucent(FART_TEXTURE));
         MODEL.setupAnim(entityIn, 0.0F, 0.0F, partialTicks, 0.0F, 0.0F);
-        MODEL.renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY,
+        MODEL.renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY,
                 AMColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
         matrixStackIn.popPose();
         super.render(entityIn, entityYaw, partialTicks, matrixStackIn, bufferIn, packedLightIn);

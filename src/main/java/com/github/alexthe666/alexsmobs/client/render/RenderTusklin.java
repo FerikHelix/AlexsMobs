@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class RenderTusklin extends MobRenderer<EntityTusklin, ModelTusklin> {
+public class RenderTusklin extends AMMobRenderer<EntityTusklin, ModelTusklin> {
 
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/tusklin.png");
 

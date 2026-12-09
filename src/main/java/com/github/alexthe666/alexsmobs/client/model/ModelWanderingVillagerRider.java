@@ -16,7 +16,13 @@ public class ModelWanderingVillagerRider extends VillagerModel {
     }
 
     @Override
-    public void setupAnim(Entity entity, float f, float f1, float f2, float f3, float f4) {
+    public void setupAnim(AMRenderState state) {
+        Entity entity = (Entity) state.entity;
+        float f = state.walkAnimationPos;
+        float f1 = state.walkAnimationSpeed;
+        float f2 = state.ageInTicks;
+        float f3 = state.yRot;
+        float f4 = state.xRot;
         super.setupAnim(entity, f, f1, f2, f3, f4);
      if(riding){
             this.rightLegRider.xRot = -1.4137167F;

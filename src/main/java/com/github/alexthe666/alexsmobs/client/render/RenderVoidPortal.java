@@ -1,10 +1,12 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.entity.EntityVoidPortal;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -13,7 +15,7 @@ import net.minecraft.util.Mth;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
-public class RenderVoidPortal extends EntityRenderer<EntityVoidPortal> {
+public class RenderVoidPortal extends AMEntityRenderer<EntityVoidPortal> {
     private static final Identifier TEXTURE_0 = Identifier
             .parse("alexsmobs:textures/entity/void_worm/portal/portal_idle_0.png");
     private static final Identifier TEXTURE_1 = Identifier
@@ -40,7 +42,7 @@ public class RenderVoidPortal extends EntityRenderer<EntityVoidPortal> {
     }
 
     public void render(EntityVoidPortal entityIn, float entityYaw, float partialTicks, PoseStack matrixStackIn,
-            MultiBufferSource bufferIn, int packedLightIn) {
+            AMBufferSource bufferIn, int packedLightIn) {
         matrixStackIn.pushPose();
         matrixStackIn.rotate(entityIn.getAttachmentFacing().getOpposite().getRotation());
         matrixStackIn.translate(0.5D, 0, 0.5D);
@@ -61,7 +63,7 @@ public class RenderVoidPortal extends EntityRenderer<EntityVoidPortal> {
         super.render(entityIn, entityYaw, partialTicks, matrixStackIn, bufferIn, packedLightIn);
     }
 
-    private void renderPortal(EntityVoidPortal entityIn, PoseStack matrixStackIn, MultiBufferSource bufferIn,
+    private void renderPortal(EntityVoidPortal entityIn, PoseStack matrixStackIn, AMBufferSource bufferIn,
             boolean shattered) {
         Identifier tex;
         if (entityIn.getLifespan() < 20) {
@@ -74,7 +76,7 @@ public class RenderVoidPortal extends EntityRenderer<EntityVoidPortal> {
         // In 1.21, merged vertex consumers with different formats can cause issues
         // Use entityCutoutNoCull for shattered, getFullBright for normal
         VertexConsumer ivertexbuilder = shattered
-                ? bufferIn.getBuffer(RenderType.entityCutoutNoCull(tex))
+                ? bufferIn.getBuffer(RenderTypes.entityCutout(tex))
                 : bufferIn.getBuffer(AMRenderTypes.getFullBright(tex));
         renderArc(matrixStackIn, ivertexbuilder);
     }

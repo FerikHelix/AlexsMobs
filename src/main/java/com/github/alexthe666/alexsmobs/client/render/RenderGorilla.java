@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class RenderGorilla extends MobRenderer<EntityGorilla, ModelGorilla> {
+public class RenderGorilla extends AMMobRenderer<EntityGorilla, ModelGorilla> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/gorilla.png");
     private static final Identifier TEXTURE_SILVERBACK = Identifier.parse("alexsmobs:textures/entity/gorilla_silverback.png");
     private static final Identifier TEXTURE_DK = Identifier.parse("alexsmobs:textures/entity/gorilla_dk.png");

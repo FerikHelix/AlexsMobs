@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.particle;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.render.AMRenderTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -10,8 +12,8 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.resources.Identifier;
@@ -81,11 +83,11 @@ public class ParticleStaticSpark extends Particle {
             float f3 = Mth.lerp(partialTick, this.oRoll, this.roll);
             quaternion.mul(Axis.ZP.rotation(f3));
         }
-        MultiBufferSource.BufferSource multibuffersource$buffersource = Minecraft.getInstance().renderBuffers()
+        AMBufferSource.BufferSource AMBufferSource$buffersource = Minecraft.getInstance().renderBuffers()
                 .bufferSource();
         // In 1.21, merged vertex consumers with different formats can cause issues
         // Use entityTranslucent directly without the static particle overlay
-        VertexConsumer portalStatic = multibuffersource$buffersource.getBuffer(RenderType.entityTranslucent(TEXTURES[textureIndex]));
+        VertexConsumer portalStatic = AMBufferSource$buffersource.getBuffer(RenderTypes.entityTranslucent(TEXTURES[textureIndex]));
         PoseStack posestack = new PoseStack();
         PoseStack.Pose posestack$pose = posestack.last();
         // Matrix4f matrix4f = posestack$pose.pose();
@@ -128,7 +130,7 @@ public class ParticleStaticSpark extends Particle {
                 .setOverlay(OverlayTexture.NO_OVERLAY)
                 .setLight(j).setNormal(0.0F, -1.0F, 0.0F);
 
-        multibuffersource$buffersource.endBatch();
+        AMBufferSource$buffersource.endBatch();
     }
 
     @Override

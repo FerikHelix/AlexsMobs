@@ -1,11 +1,15 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelSpectre;
 import com.github.alexthe666.alexsmobs.entity.EntitySpectre;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.MobRenderer;
@@ -14,7 +18,7 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 
-public class RenderSpectre extends MobRenderer<EntitySpectre, ModelSpectre> {
+public class RenderSpectre extends AMMobRenderer<EntitySpectre, ModelSpectre> {
     private static final Identifier TEXTURE_BONE = Identifier
             .parse("alexsmobs:textures/entity/spectre_bone.png");
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/spectre.png");
@@ -52,26 +56,26 @@ public class RenderSpectre extends MobRenderer<EntitySpectre, ModelSpectre> {
         }
 
         public RenderType renderType() {
-            return RenderType.eyes(TEXTURE_EYES);
+            return RenderTypes.eyes(TEXTURE_EYES);
         }
     }
 
-    class SpectreMembraneLayer extends RenderLayer<EntitySpectre, ModelSpectre> {
+    class SpectreMembraneLayer extends AMRenderLayer<EntitySpectre, ModelSpectre> {
 
         public SpectreMembraneLayer(RenderSpectre p_i50928_1_) {
             super(p_i50928_1_);
         }
 
-        public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn,
+        public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn,
                 EntitySpectre entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks,
                 float ageInTicks, float netHeadYaw, float headPitch) {
             VertexConsumer lvt_11_1_ = bufferIn.getBuffer(this.getRenderType());
-            this.getParentModel().renderToBuffer(matrixStackIn, lvt_11_1_, 15728640,
+            this.getParentModel().renderToBufferCustom(matrixStackIn, lvt_11_1_, 15728640,
                     LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0),
                     AMColorUtil.packColor(1.0F, 1.0F, 1.0F, getAlphaForRender(entitylivingbaseIn, partialTicks)));
             if (entitylivingbaseIn.isLeashed()) {
                 VertexConsumer lead = bufferIn.getBuffer(AMRenderTypes.entityCutoutNoCull(TEXTURE_LEAD));
-                this.getParentModel().renderToBuffer(matrixStackIn, lead, 15728640,
+                this.getParentModel().renderToBufferCustom(matrixStackIn, lead, 15728640,
                         LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0), -1);
             }
         }

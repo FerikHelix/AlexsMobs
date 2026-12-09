@@ -1,0 +1,97 @@
+package com.github.alexthe666.alexsmobs.client.render;
+
+import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
+import net.minecraft.world.entity.LivingEntity;
+
+/**
+ * Compatibility base for the 1.20.1 style living entity renderers.
+ */
+public abstract class AMLivingEntityRenderer<T extends LivingEntity, M extends AdvancedEntityModel<AMRenderState>>
+        extends LivingEntityRenderer<T, AMRenderState, M> {
+
+    protected SubmitNodeCollector submitNodeCollector;
+
+    public AMLivingEntityRenderer(EntityRendererProvider.Context context, M model, float shadow) {
+        super(context, model, shadow);
+    }
+
+    @Override
+    public AMRenderState createRenderState() {
+        return new AMRenderState();
+    }
+
+    @Override
+    public void extractRenderState(T entity, AMRenderState state, float partialTicks) {
+        super.extractRenderState(entity, state, partialTicks);
+        state.entity = entity;
+    }
+
+    @Override
+    public void submit(AMRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        this.submitNodeCollector = collector;
+        AMSubmitBufferSource modelBuffer = new AMSubmitBufferSource(collector);
+        this.submitModel(state, poseStack, modelBuffer, state.lightCoords);
+        modelBuffer.flush();
+
+        if (this.shouldRenderLayers(state) && !this.layers.isEmpty()) {
+            this.model.setupAnim(state);
+            for (RenderLayer<AMRenderState, M> layer : this.layers) {
+                layer.submit(poseStack, collector, state.lightCoords, state, state.yRot, state.xRot);
+            }
+        }
+
+        AMSubmitBufferSource extraBuffer = new AMSubmitBufferSource(collector);
+        this.render((T) state.entity, state.bodyRot, state.partialTick, poseStack, extraBuffer, state.lightCoords);
+        extraBuffer.flush();
+
+        if (state.leashStates != null) {
+            for (EntityRenderState.LeashState leashState : state.leashStates) {
+                collector.submitLeash(poseStack, leashState);
+            }
+        }
+        this.submitNameDisplay(state, poseStack, collector, camera);
+    }
+
+    protected void submitModel(AMRenderState state, PoseStack poseStack, AMBufferSource buffer, int light) {
+        poseStack.pushPose();
+        float scale = state.scale;
+        poseStack.scale(scale, scale, scale);
+        this.setupRotations(state, poseStack, state.bodyRot, scale);
+        poseStack.scale(-1.0F, -1.0F, 1.0F);
+        this.scale(state, poseStack);
+        poseStack.translate(0.0F, -1.501F, 0.0F);
+        boolean isBodyVisible = this.isBodyVisible(state);
+        boolean forceTransparent = !isBodyVisible && !state.isInvisibleToPlayer;
+        RenderType renderType = this.getRenderType(state, isBodyVisible, forceTransparent, state.appearsGlowing());
+        if (renderType != null) {
+            int overlay = getOverlayCoords(state, this.getWhiteOverlayProgress(state));
+            int baseColor = forceTransparent ? 654311423 : -1;
+            int tintedColor = ARGB.multiply(baseColor, this.getModelTint(state));
+            this.model.young = state.isBaby;
+            this.model.setupAnim(state);
+            this.model.renderToBufferCustom(poseStack, buffer.getBuffer(renderType), light, overlay, tintedColor);
+        }
+        poseStack.popPose();
+    }
+
+    public void render(T entity, float entityYaw, float partialTicks, PoseStack poseStack, AMBufferSource buffer,
+            int packedLight) {
+    }
+
+    @Override
+    public Identifier getTextureLocation(AMRenderState state) {
+        return this.getTextureLocation((T) state.entity);
+    }
+
+    public abstract Identifier getTextureLocation(T entity);
+}

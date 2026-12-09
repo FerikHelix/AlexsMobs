@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexthe666.alexsmobs.client.model.ModelLaviathan;
 import com.github.alexthe666.alexsmobs.entity.EntityLaviathan;
 import com.github.alexthe666.alexsmobs.entity.EntityLaviathanPart;
@@ -7,8 +11,8 @@ import com.github.alexthe666.alexsmobs.misc.AMBlockPos;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
@@ -23,7 +27,7 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
-public class RenderLaviathan extends MobRenderer<EntityLaviathan, ModelLaviathan> {
+public class RenderLaviathan extends AMMobRenderer<EntityLaviathan, ModelLaviathan> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/laviathan.png");
     private static final Identifier TEXTURE_GLOW = Identifier
             .parse("alexsmobs:textures/entity/laviathan_glow.png");
@@ -84,7 +88,7 @@ public class RenderLaviathan extends MobRenderer<EntityLaviathan, ModelLaviathan
     }
 
     public void render(EntityLaviathan mob, float p_115456_, float partialTick, PoseStack ms,
-            MultiBufferSource p_115459_, int p_115460_) {
+            AMBufferSource p_115459_, int p_115460_) {
         super.render(mob, p_115456_, partialTick, ms, p_115459_, p_115460_);
         Entity entity = mob.getControllingPassenger();
         if (entity != null) {
@@ -140,7 +144,7 @@ public class RenderLaviathan extends MobRenderer<EntityLaviathan, ModelLaviathan
     }
 
     private <E extends Entity> void renderRein(EntityLaviathan mob, float partialTick, PoseStack p_115464_,
-            MultiBufferSource p_115465_, E rider, boolean left) {
+            AMBufferSource p_115465_, E rider, boolean left) {
         p_115464_.pushPose();
         Entity head = mob.headPart;
         if (head == null) {
@@ -167,7 +171,7 @@ public class RenderLaviathan extends MobRenderer<EntityLaviathan, ModelLaviathan
         float f1 = (float) (vec3.y - d4);
         float f2 = (float) (vec3.z - d5);
         // float f3 = 0.025F;
-        VertexConsumer vertexconsumer = p_115465_.getBuffer(RenderType.leash());
+        VertexConsumer vertexconsumer = p_115465_.getBuffer(RenderTypes.leash());
         Matrix4f matrix4f = p_115464_.last().pose();
         float f4 = (float) (Mth.fastInvSqrt(f * f + f2 * f2) * 0.025F / 2.0F);
         float f5 = f2 * f4;
@@ -218,28 +222,28 @@ public class RenderLaviathan extends MobRenderer<EntityLaviathan, ModelLaviathan
         }
     }
 
-    static class LayerOverlays extends RenderLayer<EntityLaviathan, ModelLaviathan> {
+    static class LayerOverlays extends AMRenderLayer<EntityLaviathan, ModelLaviathan> {
 
         public LayerOverlays(RenderLaviathan render) {
             super(render);
         }
 
-        public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn,
+        public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn,
                 EntityLaviathan laviathan, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks,
                 float netHeadYaw, float headPitch) {
             if (!laviathan.isObsidian()) {
-                VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderType.eyes(TEXTURE_GLOW));
-                this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn,
+                VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.eyes(TEXTURE_GLOW));
+                this.getParentModel().renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn,
                         OverlayTexture.NO_OVERLAY, -1);
             }
             if (laviathan.hasBodyGear()) {
-                VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderType.entityCutoutNoCull(TEXTURE_GEAR));
-                this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn,
+                VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.entityCutout(TEXTURE_GEAR));
+                this.getParentModel().renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn,
                         OverlayTexture.NO_OVERLAY, -1);
             }
             if (laviathan.hasHeadGear()) {
-                VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderType.entityCutoutNoCull(TEXTURE_HELMET));
-                this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn,
+                VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.entityCutout(TEXTURE_HELMET));
+                this.getParentModel().renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn,
                         OverlayTexture.NO_OVERLAY, -1);
             }
         }

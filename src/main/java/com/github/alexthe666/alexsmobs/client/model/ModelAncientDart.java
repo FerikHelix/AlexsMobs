@@ -1,12 +1,14 @@
 package com.github.alexthe666.alexsmobs.client.model;
 
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+
 import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
 import com.github.alexthe666.citadel.client.model.AdvancedModelBox;
 import com.github.alexthe666.citadel.client.model.basic.BasicModelPart;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.world.entity.Entity;
 
-public class ModelAncientDart extends AdvancedEntityModel<net.minecraft.client.renderer.entity.state.EntityRenderState> {
+public class ModelAncientDart extends AdvancedEntityModel<AMRenderState> {
 	private final AdvancedModelBox root;
 	private final AdvancedModelBox main;
 	private final AdvancedModelBox feathers;
@@ -56,7 +58,13 @@ public class ModelAncientDart extends AdvancedEntityModel<net.minecraft.client.r
 	}
 
 	@Override
-	public void setupAnim(Entity entity, float v, float v1, float v2, float v3, float v4) {
+	public void setupAnim(AMRenderState state) {
+        Entity entity = (Entity) state.entity;
+        float v = state.walkAnimationPos;
+        float v1 = state.walkAnimationSpeed;
+        float v2 = state.ageInTicks;
+        float v3 = state.yRot;
+        float v4 = state.xRot;
 
 	}
 

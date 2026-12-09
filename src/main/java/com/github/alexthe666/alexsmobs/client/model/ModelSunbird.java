@@ -11,7 +11,7 @@ import com.google.common.collect.ImmutableList;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
 
-public class ModelSunbird extends AdvancedEntityModel<EntitySunbird> {
+public class ModelSunbird extends AdvancedEntityModel<AMRenderState> {
     private final AdvancedModelBox root;
     private final AdvancedModelBox body;
     private final AdvancedModelBox neck;
@@ -135,7 +135,13 @@ public class ModelSunbird extends AdvancedEntityModel<EntitySunbird> {
     }
 
     @Override
-    public void setupAnim(EntitySunbird entityIn, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+    public void setupAnim(AMRenderState state) {
+        EntitySunbird entityIn = (EntitySunbird) state.entity;
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        float netHeadYaw = state.yRot;
+        float headPitch = state.xRot;
         this.resetToDefaultPose();
         float flySpeed = 0.2F;
         float flyDegree = 0.6F;
