@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.ai.*;
 import com.github.alexthe666.alexsmobs.entity.util.Maths;
@@ -120,15 +124,12 @@ public class EntityMantisShrimp extends TamableAnimal implements ISemiAquatic, I
     //killEntity
     public void awardKillScore(Entity entity, int score, DamageSource src) {
         if(entity instanceof LivingEntity living){
-            if(living.getType() == EntityType.SHULKER){
-                CompoundTag fishNbt = new CompoundTag();
-                living.addAdditionalSaveData(fishNbt);
-                fishNbt.putString("DeathLootTable", BuiltInLootTables.EMPTY.location().toString());
-                living.readAdditionalSaveData(fishNbt);
+            if(living.getType() == EntityTypes.SHULKER){
+                // 26.4 removed per-entity death loot tables, so the shell is spawned explicitly here.
                 living.spawnAtLocation((net.minecraft.server.level.ServerLevel) living.level(), Items.SHULKER_SHELL);
             }
         }
-        super.awardKillScore(entity, score, src);
+        super.awardKillScore(entity, src);
     }
 
     public static boolean canMantisShrimpSpawn(EntityType type, LevelAccessor worldIn, EntitySpawnReason reason, BlockPos pos, RandomSource randomIn) {
@@ -429,13 +430,6 @@ public class EntityMantisShrimp extends TamableAnimal implements ISemiAquatic, I
 
         if (this.entityData.get(PUNCH_TICK) > 0) {
             if (this.entityData.get(PUNCH_TICK) == 2 && this.getTarget() != null && this.distanceTo(this.getTarget()) < 2.8D) {
-                if (this.getTarget() instanceof AbstractFish && !this.isTame()) {
-                    AbstractFish fish = (AbstractFish) this.getTarget();
-                    CompoundTag fishNbt = new CompoundTag();
-                    fish.addAdditionalSaveData(fishNbt);
-                    fishNbt.putString("DeathLootTable", BuiltInLootTables.EMPTY.location().toString());
-                    fish.readAdditionalSaveData(fishNbt);
-                }
                 this.getTarget().knockback(1.7F, this.getX() - this.getTarget().getX(), this.getZ() - this.getTarget().getZ(), this.damageSources().generic(), 0.0F);
                 float knockbackResist = (float) Math.clamp((1.0D - this.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)), 0, 1);
                 this.getTarget().setDeltaMovement(this.getTarget().getDeltaMovement().add(0, knockbackResist * 0.8F, 0));

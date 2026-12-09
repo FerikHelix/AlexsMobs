@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
 import com.github.alexthe666.alexsmobs.entity.ai.AMNearestAttackableTargetGoal;
 
 import com.github.alexthe666.alexsmobs.client.particle.AMParticleRegistry;
@@ -214,7 +218,7 @@ public class EntityTiger extends Animal implements ICustomCollisions, IAnimatedE
     @Override
     public void awardKillScore(Entity entity, int score, DamageSource src) {
         this.heal(5);
-        super.awardKillScore(entity, score, src);
+        super.awardKillScore(entity, src);
     }
 
     public void travel(Vec3 vec3d) {
@@ -542,7 +546,7 @@ public class EntityTiger extends Animal implements ICustomCollisions, IAnimatedE
         ItemStack stack = e.getItem();
         if (stack.has(net.minecraft.core.component.DataComponents.FOOD) && stack.getFoodProperties(this) != null && stack.getItem() != Items.ROTTEN_FLESH) {
             this.gameEvent(GameEvent.EAT);
-            this.playSound(SoundEvents.CAT_EAT, this.getVoicePitch(), this.getSoundVolume());
+            this.playSound(SoundEvents.GENERIC_EAT, this.getVoicePitch(), this.getSoundVolume());
             this.heal(5);
             Entity thrower = e.getOwner();
             if (thrower != null && random.nextFloat() < getChanceForEffect(stack) && level().getPlayerByUUID(thrower.getUUID()) != null) {

@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
 import com.github.alexthe666.alexsmobs.entity.ai.AMNearestAttackableTargetGoal;
 
 import com.github.alexthe666.alexsmobs.AlexsMobs;
@@ -496,15 +500,15 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
             }
             if (distanceTo(attackTarget) < attackTarget.getBbWidth() + this.getBbWidth() + 2.5F) {
                 if (this.getAnimation() == ANIMATION_MAUL && this.getAnimationTick() % 5 == 0 && this.getAnimationTick() > 3) {
-                    doHurtTarget(attackTarget);
+                    doHurtTarget((net.minecraft.server.level.ServerLevel) level(), attackTarget);
                 }
                 if ((this.getAnimation() == ANIMATION_SWIPE_L) && this.getAnimationTick() == 7) {
-                    doHurtTarget(attackTarget);
+                    doHurtTarget((net.minecraft.server.level.ServerLevel) level(), attackTarget);
                     float rot = getYRot() + 90;
                     attackTarget.knockback(0.5F, Mth.sin(rot * Mth.DEG_TO_RAD), -Mth.cos(rot * Mth.DEG_TO_RAD), this.damageSources().generic(), 0.0F);
                 }
                 if ((this.getAnimation() == ANIMATION_SWIPE_R) && this.getAnimationTick() == 7) {
-                    doHurtTarget(attackTarget);
+                    doHurtTarget((net.minecraft.server.level.ServerLevel) level(), attackTarget);
                     float rot = getYRot() - 90;
                     attackTarget.knockback(0.5F, Mth.sin(rot * Mth.DEG_TO_RAD), -Mth.cos(rot * Mth.DEG_TO_RAD), this.damageSources().generic(), 0.0F);
                 }

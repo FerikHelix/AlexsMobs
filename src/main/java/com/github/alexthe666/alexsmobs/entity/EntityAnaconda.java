@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
 import com.github.alexthe666.alexsmobs.entity.ai.AMNearestAttackableTargetGoal;
 
 import com.github.alexthe666.alexsmobs.config.AMConfig;
@@ -527,16 +531,11 @@ public class EntityAnaconda extends Animal implements ISemiAquatic {
     @Override
     public void awardKillScore(Entity entity, int score, DamageSource src) {
         if(entity instanceof LivingEntity living){
-            final CompoundTag emptyNbt = new CompoundTag();
-            living.addAdditionalSaveData(emptyNbt);
-            emptyNbt.putString("DeathLootTable", BuiltInLootTables.EMPTY.location().toString());
-            living.readAdditionalSaveData(emptyNbt);
-
             if (this.getChild() instanceof EntityAnacondaPart)
                 ((EntityAnacondaPart) this.getChild()).setSwell(5);
 
         }
-        super.awardKillScore(entity, score, src);
+        super.awardKillScore(entity, src);
     }
 
     @Override

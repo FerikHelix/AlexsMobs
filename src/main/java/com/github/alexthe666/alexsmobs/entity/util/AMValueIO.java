@@ -1,0 +1,35 @@
+package com.github.alexthe666.alexsmobs.entity.util;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+
+/**
+ * 26.4 replaced compound-tag entity serialization with {@link ValueInput}/{@link ValueOutput}.
+ * Several Alex's Mobs features (bucket tags, swallowed entities, anthills) still carry plain
+ * {@link CompoundTag}s in item/block data, so these helpers bridge the two worlds.
+ */
+public final class AMValueIO {
+
+    private AMValueIO() {
+    }
+
+    public static ValueOutput output() {
+        return TagValueOutput.createWithoutContext(ProblemReporter.DISCARDING);
+    }
+
+    public static CompoundTag toTag(ValueOutput output) {
+        if (output instanceof TagValueOutput tagOutput) {
+            return tagOutput.buildResult();
+        }
+        throw new IllegalArgumentException("Not a tag-backed output: " + output);
+    }
+
+    public static ValueInput input(CompoundTag tag, Level level) {
+        return TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), tag);
+    }
+}

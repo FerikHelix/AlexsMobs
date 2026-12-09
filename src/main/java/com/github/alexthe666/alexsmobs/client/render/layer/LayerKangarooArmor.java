@@ -210,19 +210,19 @@ public class LayerKangarooArmor extends AMRenderLayer<EntityKangaroo, ModelKanga
         modelIn.rightArm.y = renderer.getModel().arm_right.rotationPointY - 4 + (sitProgress * 0.25F);
         modelIn.leftArm.z = renderer.getModel().arm_left.rotationPointZ - 0.5F;
         modelIn.rightArm.z = renderer.getModel().arm_right.rotationPointZ - 0.5F;
-        modelIn.body.visible = false;
+        modelIn.body.setVisible(false);
         modelIn.renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY,
                 AMColorUtil.packColor(red, green, blue, 1.0F));
-        modelIn.body.visible = true;
-        modelIn.rightArm.visible = false;
-        modelIn.leftArm.visible = false;
+        modelIn.body.setVisible(true);
+        modelIn.rightArm.setVisible(false);
+        modelIn.leftArm.setVisible(false);
         matrixStackIn.pushPose();
         matrixStackIn.scale(1.1F, 1.65F, 1.1F);
         modelIn.renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY,
                 AMColorUtil.packColor(red, green, blue, 1.0F));
         matrixStackIn.popPose();
-        modelIn.rightArm.visible = true;
-        modelIn.leftArm.visible = true;
+        modelIn.rightArm.setVisible(true);
+        modelIn.leftArm.setVisible(true);
 
     }
 
@@ -253,22 +253,22 @@ public class LayerKangarooArmor extends AMRenderLayer<EntityKangaroo, ModelKanga
         this.setModelVisible(p_188359_1_);
         switch (slotIn) {
             case HEAD -> {
-                p_188359_1_.head.visible = true;
-                p_188359_1_.hat.visible = true;
+                p_188359_1_.head.setVisible(true);
+                p_188359_1_.hat.setVisible(true);
             }
             case CHEST -> {
-                p_188359_1_.body.visible = true;
-                p_188359_1_.rightArm.visible = true;
-                p_188359_1_.leftArm.visible = true;
+                p_188359_1_.body.setVisible(true);
+                p_188359_1_.rightArm.setVisible(true);
+                p_188359_1_.leftArm.setVisible(true);
             }
             case LEGS -> {
-                p_188359_1_.body.visible = true;
-                p_188359_1_.rightLeg.visible = true;
-                p_188359_1_.leftLeg.visible = true;
+                p_188359_1_.body.setVisible(true);
+                p_188359_1_.rightLeg.setVisible(true);
+                p_188359_1_.leftLeg.setVisible(true);
             }
             case FEET -> {
-                p_188359_1_.rightLeg.visible = true;
-                p_188359_1_.leftLeg.visible = true;
+                p_188359_1_.rightLeg.setVisible(true);
+                p_188359_1_.leftLeg.setVisible(true);
             }
         }
     }

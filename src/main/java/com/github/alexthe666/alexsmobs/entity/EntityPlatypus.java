@@ -1,5 +1,11 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import com.github.alexthe666.alexsmobs.block.AMBlockRegistry;
 import com.github.alexthe666.alexsmobs.block.BlockReptileEgg;
 import com.github.alexthe666.alexsmobs.client.particle.AMParticleRegistry;
@@ -123,8 +129,9 @@ public class EntityPlatypus extends Animal implements ISemiAquatic, ITargetsDrop
         if (this.hasCustomName()) {
             bucket.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, this.getCustomName());
         }
-        CompoundTag platTag = new CompoundTag();
-        this.addAdditionalSaveData(platTag);
+        ValueOutput platTagOut = AMValueIO.output();
+        this.addAdditionalSaveData(platTagOut);
+        CompoundTag platTag = AMValueIO.toTag(platTagOut);
         bucket.update(DataComponents.CUSTOM_DATA, CustomData.EMPTY, data -> data.update(tag -> {
             tag.put("PlatypusData", platTag);
         }));
@@ -134,7 +141,7 @@ public class EntityPlatypus extends Animal implements ISemiAquatic, ITargetsDrop
     public void loadFromBucketTag(@Nonnull CompoundTag compound) {
         Bucketable.loadDefaultDataFromBucketTag(this, compound);
         if (compound.contains("PlatypusData")) {
-            this.readAdditionalSaveData(compound.getCompoundOrEmpty("PlatypusData"));
+            this.readAdditionalSaveData(AMValueIO.input(compound.getCompoundOrEmpty("PlatypusData"), this.level()));
         }
     }
 
@@ -463,7 +470,7 @@ public class EntityPlatypus extends Animal implements ISemiAquatic, ITargetsDrop
     @Override
     public void onGetItem(ItemEntity e) {
         this.gameEvent(GameEvent.EAT);
-        this.playSound(SoundEvents.CAT_EAT, this.getSoundVolume(), this.getVoicePitch());
+        this.playSound(SoundEvents.GENERIC_EAT, this.getSoundVolume(), this.getVoicePitch());
         if(e.getItem().is(AMTagRegistry.PLATYPUS_CHARGEABLES)) {
             superCharged = e.getItem().is(AMTagRegistry.PLATYPUS_SUPER_CHARGEABLES);
             this.setSensing(true);

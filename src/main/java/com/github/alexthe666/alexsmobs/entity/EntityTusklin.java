@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
 import com.github.alexthe666.alexsmobs.entity.ai.AMNearestAttackableTargetGoal;
 
 import com.github.alexthe666.alexsmobs.AlexsMobs;
@@ -350,7 +354,7 @@ public class EntityTusklin extends Animal implements IAnimatedEntity {
         if(isInNether()) {
             conversionTime++;
             if (conversionTime > 300 && !this.level().isClientSide()) {
-                Hoglin hoglin = this.convertTo(EntityType.HOGLIN, false);
+                Hoglin hoglin = this.convertTo(EntityTypes.HOGLIN, false);
                 if(hoglin != null){
                     hoglin.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0));
                     this.dropEquipment((net.minecraft.server.level.ServerLevel) this.level());

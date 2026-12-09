@@ -34,9 +34,9 @@ public class GUITransmutationTable extends AbstractContainerScreen<MenuTransmuta
         this.addRenderableWidget(transmuteBtn3 = new ButtonTransmute(this, i + 30, j + 54, (button) -> {
             this.menu.clickMenuButton(minecraft.player, 2);
         }));
-        transmuteBtn1.visible = false;
-        transmuteBtn2.visible = false;
-        transmuteBtn3.visible = false;
+        transmuteBtn1.setVisible(false);
+        transmuteBtn2.setVisible(false);
+        transmuteBtn3.setVisible(false);
     }
 
     public void render(GuiGraphics guiGraphics, int x, int y, float partialTick) {

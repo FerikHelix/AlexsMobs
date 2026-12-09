@@ -1,5 +1,11 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.ai.*;
 import com.github.alexthe666.alexsmobs.entity.util.Maths;
@@ -412,7 +418,7 @@ public class EntityFlutter extends TamableAnimal implements IFollower {
         if (isTame() && itemstack.is(ItemTags.FLOWERS) && this.getHealth() < this.getMaxHealth()) {
             this.usePlayerItem(player, hand, itemstack);
             this.gameEvent(GameEvent.EAT);
-            this.playSound(SoundEvents.CAT_EAT, this.getSoundVolume(), this.getVoicePitch());
+            this.playSound(SoundEvents.GENERIC_EAT, this.getSoundVolume(), this.getVoicePitch());
             this.heal(5);
             return InteractionResult.SUCCESS;
         }
@@ -599,8 +605,9 @@ public class EntityFlutter extends TamableAnimal implements IFollower {
 
     protected ItemStack getFishBucket() {
         ItemStack stack = new ItemStack(AMItemRegistry.POTTED_FLUTTER.get());
-        CompoundTag platTag = new CompoundTag();
-        this.addAdditionalSaveData(platTag);
+        ValueOutput platTagOut = AMValueIO.output();
+        this.addAdditionalSaveData(platTagOut);
+        CompoundTag platTag = AMValueIO.toTag(platTagOut);
         stack.update(DataComponents.CUSTOM_DATA, CustomData.EMPTY, data -> data.update(tag -> {
             tag.put("FlutterData", platTag);
         }));

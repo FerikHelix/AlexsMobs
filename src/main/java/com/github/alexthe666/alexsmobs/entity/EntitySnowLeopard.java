@@ -245,12 +245,12 @@ public class EntitySnowLeopard extends Animal implements IAnimatedEntity, ITarge
         if (attackTarget != null) {
             if (distanceTo(attackTarget) < attackTarget.getBbWidth() + this.getBbWidth() + 0.6D && this.hasLineOfSight(attackTarget)) {
                 if (this.getAnimation() == ANIMATION_ATTACK_L && this.getAnimationTick() == 7) {
-                    doHurtTarget(attackTarget);
+                    doHurtTarget((net.minecraft.server.level.ServerLevel) level(), attackTarget);
                     float rot = getYRot() + 90;
                     attackTarget.knockback(0.5F, Mth.sin(rot * Mth.DEG_TO_RAD), -Mth.cos(rot * Mth.DEG_TO_RAD), this.damageSources().generic(), 0.0F);
                 }
                 if (this.getAnimation() == ANIMATION_ATTACK_R && this.getAnimationTick() == 7) {
-                    doHurtTarget(attackTarget);
+                    doHurtTarget((net.minecraft.server.level.ServerLevel) level(), attackTarget);
                     float rot = getYRot() - 90;
                     attackTarget.knockback(0.5F, Mth.sin(rot * Mth.DEG_TO_RAD), -Mth.cos(rot * Mth.DEG_TO_RAD), this.damageSources().generic(), 0.0F);
                 }

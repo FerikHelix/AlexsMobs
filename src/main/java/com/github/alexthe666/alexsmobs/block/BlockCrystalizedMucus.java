@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.block;
 
+import net.minecraft.world.level.LevelReader;
+
+import net.minecraft.world.level.ScheduledTickAccess;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -53,13 +57,13 @@ public class BlockCrystalizedMucus extends TransparentBlock {
         return 1;
     }
 
-    public BlockState updateShape(BlockState p_54440_, Direction p_54441_, BlockState p_54442_, LevelAccessor p_54443_, BlockPos p_54444_, BlockPos p_54445_) {
-        int i = getDistanceAt(p_54442_) + 1;
-        if (i != 1 || p_54440_.getValue(DISTANCE) != i) {
-            p_54443_.scheduleTick(p_54444_, this, 1);
+    public BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
+        int i = getDistanceAt(neighbourState) + 1;
+        if (i != 1 || state.getValue(DISTANCE) != i) {
+            ticks.scheduleTick(pos, this, 1);
         }
 
-        return p_54440_;
+        return state;
     }
 
     private static BlockState updateDistance(BlockState p_54436_, LevelAccessor p_54437_, BlockPos p_54438_) {

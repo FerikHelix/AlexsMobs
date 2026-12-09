@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
 import com.github.alexthe666.alexsmobs.client.particle.AMParticleRegistry;
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.effect.AMEffectRegistry;
@@ -440,7 +444,7 @@ public class EntitySunbird extends Animal {
             final double extraZ = gatheringCircleDist * Mth.cos(angle);
             if (orbitPos != null) {
                 BlockPos pos = AMBlockPos.fromCoords(orbitPos.getX() + extraX, orbitPos.getY() + parentEntity.random.nextInt(2) + 2, orbitPos.getZ() + extraZ);
-                if (parentEntity.level().isEmptyBlock(new BlockPos(pos))) {
+                if (parentEntity.level().isEmptyBlock(new BlockPos(pos.getX(), pos.getY(), pos.getZ()))) {
                     return pos;
                 }
             }

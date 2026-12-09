@@ -44,7 +44,7 @@ public class ClientLayerRegistry {
     @SuppressWarnings("unchecked")
     private static void addLayerIfApplicable(EntityType<? extends LivingEntity> entityType, EntityRenderersEvent.AddLayers event) {
         LivingEntityRenderer renderer = null;
-        if(entityType != EntityType.ENDER_DRAGON){
+        if(entityType != EntityTypes.ENDER_DRAGON){
             try{
                 renderer = (LivingEntityRenderer) event.getRenderer(entityType);
             }catch (Exception e){

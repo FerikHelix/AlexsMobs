@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
 import com.github.alexthe666.alexsmobs.entity.ai.AMNearestAttackableTargetGoal;
 
 import com.github.alexthe666.alexsmobs.entity.ai.*;
@@ -450,7 +454,7 @@ public class EntitySeal extends Animal implements ISemiAquatic, IHerdPanic, ITar
         if (e.getItem().is(AMTagRegistry.SEAL_OFFERINGS)) {
             fishFeedings++;
             this.gameEvent(GameEvent.EAT);
-            this.playSound(SoundEvents.CAT_EAT, this.getSoundVolume(), this.getVoicePitch());
+            this.playSound(SoundEvents.GENERIC_EAT, this.getSoundVolume(), this.getVoicePitch());
             Entity itemThrower = e.getOwner();
             if (fishFeedings >= 3) {
                 if(itemThrower != null){

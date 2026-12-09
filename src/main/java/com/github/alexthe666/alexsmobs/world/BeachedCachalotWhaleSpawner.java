@@ -102,7 +102,7 @@ public class BeachedCachalotWhaleSpawner {
             BlockPos blockpos1 = new BlockPos(j, l, k);
             // In 1.21+, check spawn position manually instead of using NaturalSpawner.isSpawnPositionOk
             BlockState blockState = this.world.getBlockState(blockpos1.below());
-            boolean isValidSpawn = blockState.isValidSpawn(this.world, blockpos1.below(), EntityType.WANDERING_TRADER);
+            boolean isValidSpawn = blockState.isValidSpawn(this.world, blockpos1.below(), EntityTypes.WANDERING_TRADER);
             if (AMWorldRegistry.testBiome(BiomeConfig.cachalot_whale_beached_spawns, world.getBiome(blockpos1)) && isValidSpawn) {
                 blockpos = blockpos1;
                 break;

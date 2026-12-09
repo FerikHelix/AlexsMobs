@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.block;
 
+import net.minecraft.util.RandomSource;
+
+import net.minecraft.world.level.ScheduledTickAccess;
+
 import com.github.alexthe666.alexsmobs.tileentity.AMTileEntityRegistry;
 import com.github.alexthe666.alexsmobs.tileentity.TileEntityEndPirateDoor;
 import com.mojang.serialization.MapCodec;
@@ -69,12 +73,12 @@ public class BlockEndPirateDoor extends BaseEntityBlock {
         };
     }
 
-    public BlockState updateShape(BlockState state, Direction direction, BlockState state2, LevelAccessor level, BlockPos pos, BlockPos p_52801_) {
+    public BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos neighbourPos, BlockState state2, RandomSource random) {
         if(state.getValue(SEGMENT) == 0){
-            return !state.canSurvive(level, pos) || !level.getBlockState(pos.above()).is(this) || !level.getBlockState(pos.above(2)).is(this) ? Blocks.AIR.defaultBlockState() : super.updateShape(state, direction, state2, level, pos, p_52801_);
+            return !state.canSurvive(level, pos) || !level.getBlockState(pos.above()).is(this) || !level.getBlockState(pos.above(2)).is(this) ? Blocks.AIR.defaultBlockState() : super.updateShape(state, level, ticks, pos, direction, neighbourPos, state2, random);
 
         }
-        return !state.canSurvive(level, pos) ? Blocks.AIR.defaultBlockState() : super.updateShape(state, direction, state2, level, pos, p_52801_);
+        return !state.canSurvive(level, pos) ? Blocks.AIR.defaultBlockState() : super.updateShape(state, level, ticks, pos, direction, neighbourPos, state2, random);
     }
 
     public BlockState rotate(BlockState p_185499_1_, Rotation p_185499_2_) {

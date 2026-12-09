@@ -117,8 +117,8 @@ public class AMWorldData extends SavedData {
             compound.putString("beachedCachalotId", this.beachedCachalotID.toString());
         }
         if (this.pupfishChunk != null) {
-            compound.putInt("PupfishChunkX", this.pupfishChunk.x);
-            compound.putInt("PupfishChunkZ", this.pupfishChunk.z);
+            compound.putInt("PupfishChunkX", this.pupfishChunk.x());
+            compound.putInt("PupfishChunkZ", this.pupfishChunk.z());
         }
         if(this.noPupfishChunk){
             compound.putBoolean("NoPupfishChunk", noPupfishChunk);

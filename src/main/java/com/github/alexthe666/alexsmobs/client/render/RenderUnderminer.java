@@ -86,10 +86,7 @@ public class RenderUnderminer extends AMMobRenderer<EntityUnderminer, EntityMode
 
     public void render(EntityUnderminer entityIn, float entityYaw, float partialTicks, PoseStack matrixStackIn,
             AMBufferSource bufferIn, int packedLightIn) {
-        if (net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(
-                new net.neoforged.neoforge.client.event.RenderLivingEvent.Pre<EntityUnderminer, EntityModel<EntityUnderminer>>(
-                        entityIn, this, partialTicks, matrixStackIn, bufferIn, packedLightIn)).isCanceled())
-            return;
+        
         matrixStackIn.pushPose();
         this.model.attackTime = this.getAttackAnim(entityIn, partialTicks);
 
@@ -166,7 +163,7 @@ public class RenderUnderminer extends AMMobRenderer<EntityUnderminer, EntityMode
                     + (entityIn.hidingProgress - entityIn.prevHidingProgress) * partialTicks) * 0.1F;
             float alpha = (1F - hide) * 0.6F;
             this.shadowRadius = 0.9F * alpha;
-            int i = getOverlayCoords(entityIn, this.getWhiteOverlayProgress(entityIn, partialTicks));
+            int i = getOverlayCoords(entityIn, 0.0F);
             this.renderUnderminerModel(matrixStackIn, bufferIn, rendertype, partialTicks, packedLightIn, i,
                     flag1 ? 0.15F : Math.clamp(alpha, 0, 1), entityIn);
         } else {
@@ -185,12 +182,10 @@ public class RenderUnderminer extends AMMobRenderer<EntityUnderminer, EntityMode
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(renderNameplateEvent);
         if (renderNameplateEvent.canRender().isTrue()
                 || (renderNameplateEvent.canRender().isDefault()
-                        && this.shouldShowName(entityIn))) {
+                        && this.shouldShowName(entityIn, 0.0D))) {
             this.renderNameTag(entityIn, renderNameplateEvent.getContent(), matrixStackIn, bufferIn, packedLightIn, partialTicks);
         }
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(
-                new net.neoforged.neoforge.client.event.RenderLivingEvent.Post<EntityUnderminer, EntityModel<EntityUnderminer>>(
-                        entityIn, this, partialTicks, matrixStackIn, bufferIn, packedLightIn));
+        
 
         BlockPos miningPos = entityIn.getMiningPos();
         if (miningPos != null) {

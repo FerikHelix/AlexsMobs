@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.block;
 
+import net.minecraft.util.RandomSource;
+
+import net.minecraft.world.level.ScheduledTickAccess;
+
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -63,7 +67,7 @@ public class BlockEndPirateSail extends Block {
         return axisState.setValue(SAIL, getSailTypeFor(axisState, downState, upState));
     }
 
-    public BlockState updateShape(BlockState state, Direction direction, BlockState state2, LevelAccessor levelreader, BlockPos blockpos, BlockPos pos2) {
+    public BlockState updateShape(BlockState state, LevelReader levelreader, ScheduledTickAccess ticks, BlockPos blockpos, Direction direction, BlockPos neighbourPos, BlockState state2, RandomSource random) {
         BlockPos u = blockpos.above();
         BlockPos d = blockpos.below();
         BlockState upState = levelreader.getBlockState(u);

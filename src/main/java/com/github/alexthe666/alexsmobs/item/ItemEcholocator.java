@@ -55,7 +55,7 @@ public class ItemEcholocator extends Item {
         }else  if(type == EchoType.PUPFISH){
             AMWorldData data = AMWorldData.get(world);
             if(data != null && data.getPupfishChunk() != null){
-                AlexsMobs.sendMSGToAll(new MessageSetPupfishChunkOnClient(data.getPupfishChunk().x, data.getPupfishChunk().z));
+                AlexsMobs.sendMSGToAll(new MessageSetPupfishChunkOnClient(data.getPupfishChunk().x(), data.getPupfishChunk().z()));
                 if(!data.isInPupfishChunk(blockpos)){
                     return Collections.singletonList(data.getPupfishChunk().getMiddleBlockPosition(blockpos.getY()));
                 }

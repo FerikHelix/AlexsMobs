@@ -1,5 +1,11 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.ai.CosmicCodAIFollowLeader;
 import com.github.alexthe666.alexsmobs.entity.ai.FlightMoveController;
@@ -142,7 +148,7 @@ public class EntityCosmicCod extends Mob implements Bucketable {
     public void loadFromBucketTag(@Nonnull CompoundTag compound) {
         Bucketable.loadDefaultDataFromBucketTag(this, compound);
         if (compound.contains("CosmicCodData")) {
-            this.readAdditionalSaveData(compound.getCompoundOrEmpty("CosmicCodData"));
+            this.readAdditionalSaveData(AMValueIO.input(compound.getCompoundOrEmpty("CosmicCodData"), this.level()));
         }
     }
 

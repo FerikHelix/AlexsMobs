@@ -1,5 +1,11 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import com.github.alexthe666.alexsmobs.client.particle.AMParticleRegistry;
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.ai.*;
@@ -227,8 +233,9 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
             bucket.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, this.getCustomName());
         }
         Bucketable.saveDefaultDataToBucketTag(this, bucket);
-        CompoundTag platTag = new CompoundTag();
-        this.addAdditionalSaveData(platTag);
+        ValueOutput platTagOut = AMValueIO.output();
+        this.addAdditionalSaveData(platTagOut);
+        CompoundTag platTag = AMValueIO.toTag(platTagOut);
         bucket.update(DataComponents.CUSTOM_DATA, CustomData.EMPTY, data -> data.update(tag -> {
             tag.put("MimicOctopusData", platTag);
         }));
@@ -238,7 +245,7 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
     public void loadFromBucketTag(@Nonnull CompoundTag compound) {
         Bucketable.loadDefaultDataFromBucketTag(this, compound);
         if (compound.contains("MimicOctopusData")) {
-            this.readAdditionalSaveData(compound.getCompoundOrEmpty("MimicOctopusData"));
+            this.readAdditionalSaveData(AMValueIO.input(compound.getCompoundOrEmpty("MimicOctopusData"), this.level()));
         }
         this.setMoistness(60000);
     }

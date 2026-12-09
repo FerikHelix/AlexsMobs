@@ -1,5 +1,11 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import com.github.alexthe666.alexsmobs.block.AMBlockRegistry;
 import com.github.alexthe666.alexsmobs.block.BlockTerrapinEgg;
 import com.github.alexthe666.alexsmobs.config.AMConfig;
@@ -545,8 +551,9 @@ public class EntityTerrapin extends Animal implements ISemiAquatic, Bucketable {
         if (this.hasCustomName()) {
             bucket.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, this.getCustomName());
         }
-        CompoundTag platTag = new CompoundTag();
-        this.addAdditionalSaveData(platTag);
+        ValueOutput platTagOut = AMValueIO.output();
+        this.addAdditionalSaveData(platTagOut);
+        CompoundTag platTag = AMValueIO.toTag(platTagOut);
         bucket.update(DataComponents.CUSTOM_DATA, CustomData.EMPTY, data -> data.update(tag -> {
             tag.put("TerrapinData", platTag);
         }));
@@ -556,7 +563,7 @@ public class EntityTerrapin extends Animal implements ISemiAquatic, Bucketable {
     public void loadFromBucketTag(@Nonnull CompoundTag compound) {
         Bucketable.loadDefaultDataFromBucketTag(this, compound);
         if (compound.contains("TerrapinData")) {
-            this.readAdditionalSaveData(compound.getCompoundOrEmpty("TerrapinData"));
+            this.readAdditionalSaveData(AMValueIO.input(compound.getCompoundOrEmpty("TerrapinData"), this.level()));
         }
     }
 

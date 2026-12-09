@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.ai.*;
 import com.github.alexthe666.alexsmobs.misc.AMSoundRegistry;
@@ -329,11 +333,11 @@ public class EntityAnteater extends Animal implements NeutralMob, IAnimatedEntit
                 if (distanceTo(attackTarget) < attackTarget.getBbWidth() + this.getBbWidth() + 2) {
                     if (this.getAnimationTick() == 7) {
                         if (this.getAnimation() == ANIMATION_SLASH_L) {
-                            doHurtTarget(attackTarget);
+                            doHurtTarget((net.minecraft.server.level.ServerLevel) level(), attackTarget);
                             final float rot = getYRot() + 90;
                             attackTarget.knockback(0.5F, Mth.sin(rot * Mth.DEG_TO_RAD), -Mth.cos(rot * Mth.DEG_TO_RAD), this.damageSources().generic(), 0.0F);
                         } else if (this.getAnimation() == ANIMATION_SLASH_R) {
-                            doHurtTarget(attackTarget);
+                            doHurtTarget((net.minecraft.server.level.ServerLevel) level(), attackTarget);
                             final float rot = getYRot() - 90;
                             attackTarget.knockback(0.5F, Mth.sin(rot * Mth.DEG_TO_RAD), -Mth.cos(rot * Mth.DEG_TO_RAD), this.damageSources().generic(), 0.0F);
                         }

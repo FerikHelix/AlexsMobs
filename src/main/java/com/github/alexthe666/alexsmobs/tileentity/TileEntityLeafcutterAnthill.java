@@ -1,5 +1,11 @@
 package com.github.alexthe666.alexsmobs.tileentity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import com.github.alexthe666.alexsmobs.block.AMBlockRegistry;
 import com.github.alexthe666.alexsmobs.block.BlockLeafcutterAntChamber;
 import com.github.alexthe666.alexsmobs.config.AMConfig;
@@ -71,7 +77,7 @@ public class TileEntityLeafcutterAnthill extends BlockEntity {
 
     public static Optional<Entity> loadEntityUnchecked(CompoundTag compound, Level worldIn) {
         EntityLeafcutterAnt leafcutterAnt = AMEntityRegistry.LEAFCUTTER_ANT.get().create(worldIn, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
-        leafcutterAnt.load(compound);
+        leafcutterAnt.load(AMValueIO.input(compound, worldIn));
         return Optional.of(leafcutterAnt);
     }
 
@@ -187,8 +193,9 @@ public class TileEntityLeafcutterAnthill extends BlockEntity {
         if (this.ants.size() < AMConfig.leafcutterAntColonySize) {
             p_226962_1_.stopRiding();
             p_226962_1_.ejectPassengers();
-            CompoundTag compoundnbt = new CompoundTag();
-            p_226962_1_.save(compoundnbt);
+            ValueOutput antOut = AMValueIO.output();
+            p_226962_1_.saveWithoutId(antOut);
+            CompoundTag compoundnbt = AMValueIO.toTag(antOut);
             if (p_226962_2_) {
                 if (!level.isClientSide() && p_226962_1_.getRandom().nextFloat() < AMConfig.leafcutterAntFungusGrowChance) {
                     growFungus();

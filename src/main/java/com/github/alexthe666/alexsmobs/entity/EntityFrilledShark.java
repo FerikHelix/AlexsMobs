@@ -1,5 +1,11 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import com.github.alexthe666.alexsmobs.client.particle.AMParticleRegistry;
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.effect.AMEffectRegistry;
@@ -198,8 +204,9 @@ public class EntityFrilledShark extends WaterAnimal implements IAnimatedEntity, 
             bucket.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, this.getCustomName());
         }
         Bucketable.saveDefaultDataToBucketTag(this, bucket);
-        CompoundTag platTag = new CompoundTag();
-        this.addAdditionalSaveData(platTag);
+        ValueOutput platTagOut = AMValueIO.output();
+        this.addAdditionalSaveData(platTagOut);
+        CompoundTag platTag = AMValueIO.toTag(platTagOut);
         bucket.update(DataComponents.CUSTOM_DATA, CustomData.EMPTY, data -> data.update(tag -> {
             tag.put("FrilledSharkData", platTag);
         }));
@@ -209,7 +216,7 @@ public class EntityFrilledShark extends WaterAnimal implements IAnimatedEntity, 
     public void loadFromBucketTag(@Nonnull CompoundTag compound) {
         Bucketable.loadDefaultDataFromBucketTag(this, compound);
         if (compound.contains("FrilledSharkData")) {
-            this.readAdditionalSaveData(compound.getCompoundOrEmpty("FrilledSharkData"));
+            this.readAdditionalSaveData(AMValueIO.input(compound.getCompoundOrEmpty("FrilledSharkData"), this.level()));
         }
     }
 

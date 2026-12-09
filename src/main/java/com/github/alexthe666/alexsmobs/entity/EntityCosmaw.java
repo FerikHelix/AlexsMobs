@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.ai.*;
 import com.github.alexthe666.alexsmobs.entity.util.Maths;
@@ -252,11 +256,7 @@ public class EntityCosmaw extends TamableAnimal implements ITargetsDroppedItems,
             } else {
                 if (this.getTarget() != null && this.distanceTo(this.getTarget()) < 3.3D) {
                     if (this.getTarget() instanceof EntityCosmicCod && !this.isTame()) {
-                        EntityCosmicCod fish = (EntityCosmicCod) this.getTarget();
-                        CompoundTag fishNbt = new CompoundTag();
-                        fish.addAdditionalSaveData(fishNbt);
-                        fishNbt.putString("DeathLootTable", BuiltInLootTables.EMPTY.location().toString());
-                        fish.readAdditionalSaveData(fishNbt);
+                        // death loot is type-driven in 26.4; nothing to suppress per-instance
                     }
                     this.getTarget().hurt(this.damageSources().mobAttack(this), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
                 }

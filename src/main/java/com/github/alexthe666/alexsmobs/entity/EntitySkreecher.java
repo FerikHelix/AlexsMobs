@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
 import com.github.alexthe666.alexsmobs.client.particle.AMParticleRegistry;
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.ai.EntityAINearestTarget3D;
@@ -239,7 +243,7 @@ public class EntitySkreecher extends Monster {
                     }
                     Holder<Biome> holder = level().getBiome(spawnAt);
                     if(!this.level().isClientSide() && getNearbyWardens().isEmpty() && holder.is(AMTagRegistry.SKREECHERS_CAN_SPAWN_WARDENS)){
-                        Warden warden = EntityType.WARDEN.create(this.level(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
+                        Warden warden = EntityTypes.WARDEN.create(this.level(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
 
                         warden.snapTo(this.getX(), spawnAt.getY() + 1, this.getZ(), this.getYRot(), 0.0F);
                         warden.finalizeSpawn((ServerLevelAccessor)level(), level().getCurrentDifficultyAt(this.blockPosition()), EntitySpawnReason.TRIGGERED, (SpawnGroupData)null);

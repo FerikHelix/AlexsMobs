@@ -89,10 +89,7 @@ public class RenderFarseer extends AMMobRenderer<EntityFarseer, ModelFarseer> {
 
     public void render(EntityFarseer entityIn, float entityYaw, float partialTicks, PoseStack matrixStackIn,
             AMBufferSource bufferIn, int packedLightIn) {
-        if (net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(
-                new net.neoforged.neoforge.client.event.RenderLivingEvent.Pre<EntityFarseer, ModelFarseer>(entityIn,
-                        this, partialTicks, matrixStackIn, bufferIn, packedLightIn)).isCanceled())
-            return;
+        
         LivingEntity laserTarget = entityIn.getLaserTarget();
         float faceCameraAmount = entityIn.getFacingCameraAmount(partialTicks);
         Quaternionf camera = this.entityRenderDispatcher.cameraOrientation();
@@ -174,7 +171,7 @@ public class RenderFarseer extends AMMobRenderer<EntityFarseer, ModelFarseer> {
         if (rendertype != null) {
             float portalLevel = entityIn.getFarseerOpacity(partialTicks);
             this.shadowRadius = 0.9F * portalLevel;
-            int i = getOverlayCoords(entityIn, this.getWhiteOverlayProgress(entityIn, partialTicks));
+            int i = getOverlayCoords(entityIn, 0.0F);
             this.renderFarseerModel(matrixStackIn, bufferIn, rendertype, partialTicks, packedLightIn, i,
                     flag1 ? 0.15F : Math.clamp(portalLevel, 0, 1), entityIn);
         }
@@ -191,12 +188,10 @@ public class RenderFarseer extends AMMobRenderer<EntityFarseer, ModelFarseer> {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(renderNameplateEvent);
         if (renderNameplateEvent.canRender().isTrue()
                 || (renderNameplateEvent.canRender().isDefault()
-                        && this.shouldShowName(entityIn))) {
+                        && this.shouldShowName(entityIn, 0.0D))) {
             this.renderNameTag(entityIn, renderNameplateEvent.getContent(), matrixStackIn, bufferIn, packedLightIn, partialTicks);
         }
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(
-                new net.neoforged.neoforge.client.event.RenderLivingEvent.Post<EntityFarseer, ModelFarseer>(entityIn,
-                        this, partialTicks, matrixStackIn, bufferIn, packedLightIn));
+        
 
         // emergence portal
         if (entityIn.getAnimation() == EntityFarseer.ANIMATION_EMERGE) {

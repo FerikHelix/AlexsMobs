@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.ai.AnimalAIFindWater;
 import com.github.alexthe666.alexsmobs.entity.ai.AnimalAILeaveWater;
@@ -211,7 +215,7 @@ public class EntityLobster extends WaterAnimal implements ISemiAquatic, Bucketab
         }
         if(this.getTarget() != null && this.distanceTo(this.getTarget()) <= 1F && attackCooldown == 0){
             this.lookAt(this.getTarget(), 180F, 20F);
-            doHurtTarget(this.getTarget());
+            doHurtTarget((net.minecraft.server.level.ServerLevel) level(), this.getTarget());
             attackCooldown = 20;
         }
     }

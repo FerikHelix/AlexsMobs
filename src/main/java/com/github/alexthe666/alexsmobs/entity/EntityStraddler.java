@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
 import com.github.alexthe666.alexsmobs.entity.ai.AMNearestAttackableTargetGoal;
 
 import com.github.alexthe666.alexsmobs.config.AMConfig;
@@ -65,8 +69,8 @@ public class EntityStraddler extends Monster implements IAnimatedEntity {
     protected EntityStraddler(EntityType type, Level world) {
         super(type, world);
         this.setPathfindingMalus(PathType.LAVA, 0.0F);
-        this.setPathfindingMalus(PathType.DANGER_FIRE, 0.0F);
-        this.setPathfindingMalus(PathType.DAMAGE_FIRE, 0.0F);
+        this.setPathfindingMalus(PathType.DAMAGING, 0.0F);
+        this.setPathfindingMalus(PathType.DAMAGING, 0.0F);
     }
 
     protected SoundEvent getAmbientSound() {
@@ -304,7 +308,7 @@ public class EntityStraddler extends Monster implements IAnimatedEntity {
         }
 
         protected boolean hasValidPathType(PathType p_230287_1_) {
-            return p_230287_1_ == PathType.LAVA || p_230287_1_ == PathType.DAMAGE_FIRE || p_230287_1_ == PathType.DANGER_FIRE || super.hasValidPathType(p_230287_1_);
+            return p_230287_1_ == PathType.LAVA || p_230287_1_ == PathType.DAMAGING || p_230287_1_ == PathType.DAMAGING || super.hasValidPathType(p_230287_1_);
         }
 
         public boolean isStableDestination(BlockPos pos) {

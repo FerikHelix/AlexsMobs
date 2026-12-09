@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
 import com.github.alexthe666.alexsmobs.block.AMBlockRegistry;
 import com.github.alexthe666.alexsmobs.block.BlockReptileEgg;
 import com.github.alexthe666.alexsmobs.config.AMConfig;
@@ -235,13 +239,6 @@ public class EntityCaiman extends TamableAnimal implements ISemiAquatic,IFollowe
                 }
                 swimTimer--;
             }
-            if (this.getTarget() instanceof WaterAnimal && !this.isTame()) {
-                WaterAnimal fish = (WaterAnimal) this.getTarget();
-                CompoundTag fishNbt = new CompoundTag();
-                fish.addAdditionalSaveData(fishNbt);
-                fishNbt.putString("DeathLootTable", BuiltInLootTables.EMPTY.location().toString());
-                fish.readAdditionalSaveData(fishNbt);
-            }
         } else {
             if (this.isInWater() && this.isBellowing()) {
                 int particles = 4 + getRandom().nextInt(3);
@@ -263,7 +260,7 @@ public class EntityCaiman extends TamableAnimal implements ISemiAquatic,IFollowe
         if (isTame() && itemstack.is(AMTagRegistry.CAIMAN_FOODSTUFFS) && this.getHealth() < this.getMaxHealth()) {
             this.usePlayerItem(player, hand, itemstack);
             this.gameEvent(GameEvent.EAT);
-            this.playSound(SoundEvents.CAT_EAT, this.getSoundVolume(), this.getVoicePitch());
+            this.playSound(SoundEvents.GENERIC_EAT, this.getSoundVolume(), this.getVoicePitch());
             this.heal(5);
             return InteractionResult.SUCCESS;
         }

@@ -1,5 +1,11 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.ai.AnimalAISwimBottom;
 import com.github.alexthe666.alexsmobs.entity.ai.AquaticMoveController;
@@ -278,7 +284,7 @@ public class EntityCatfish extends WaterAnimal implements Bucketable, ContainerL
     @Override
     public void loadFromBucketTag(@Nonnull CompoundTag compound) {
         Bucketable.loadDefaultDataFromBucketTag(this, compound);
-        readAdditionalSaveData(compound);
+        readAdditionalSaveData(AMValueIO.input(compound, this.level()));
     }
 
     @Override
@@ -487,9 +493,9 @@ public class EntityCatfish extends WaterAnimal implements Bucketable, ContainerL
             if (mobtype != null) {
                 this.setSwallowedEntityType(mobtype.toString());
             }
-            final CompoundTag tag = new CompoundTag();
-            mob.addAdditionalSaveData(tag);
-            this.setSwallowedData(tag);
+            ValueOutput swallowedOut = AMValueIO.output();
+            mob.saveWithoutId(swallowedOut);
+            this.setSwallowedData(AMValueIO.toTag(swallowedOut));
             this.gameEvent(GameEvent.EAT);
             this.playSound(SoundEvents.GENERIC_EAT, this.getSoundVolume(), this.getVoicePitch());
             return true;
@@ -513,7 +519,7 @@ public class EntityCatfish extends WaterAnimal implements Bucketable, ContainerL
                 if (type != null) {
                     Entity entity = type.create(level(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
                     if (entity instanceof final LivingEntity alive) {
-                        alive.readAdditionalSaveData(this.getSwallowedData());
+                        alive.load(AMValueIO.input(this.getSwallowedData(), this.level()));
                         alive.setHealth(Math.max(2, alive.getMaxHealth() * 0.25F));
                         alive.setYRot(random.nextFloat() * 360 - 180);
                         alive.setPos(this.getMouthVec());

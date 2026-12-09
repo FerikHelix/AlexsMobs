@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
 import com.github.alexthe666.alexsmobs.entity.ai.AMNearestAttackableTargetGoal;
 
 import com.github.alexthe666.alexsmobs.config.AMConfig;
@@ -93,8 +97,8 @@ public class EntityFroststalker extends Animal implements IAnimatedEntity, ISemi
     protected EntityFroststalker(EntityType<? extends Animal> type, Level level) {
         super(type, level);
         this.setPathfindingMalus(PathType.LAVA, -1.0F);
-        this.setPathfindingMalus(PathType.DANGER_FIRE, -1.0F);
-        this.setPathfindingMalus(PathType.DAMAGE_FIRE, -1.0F);
+        this.setPathfindingMalus(PathType.DAMAGING, -1.0F);
+        this.setPathfindingMalus(PathType.DAMAGING, -1.0F);
     }
 
     protected SoundEvent getAmbientSound() {

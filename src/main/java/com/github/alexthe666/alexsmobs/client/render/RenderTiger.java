@@ -52,10 +52,6 @@ public class RenderTiger extends AMMobRenderer<EntityTiger, ModelTiger> {
 
     public void render(EntityTiger entityIn, float entityYaw, float partialTicks, PoseStack matrixStackIn,
             AMBufferSource bufferIn, int packedLightIn) {
-        if (net.neoforged.neoforge.common.NeoForge.EVENT_BUS
-                .post(new net.neoforged.neoforge.client.event.RenderLivingEvent.Pre<EntityTiger, ModelTiger>(entityIn,
-                        this, partialTicks, matrixStackIn, bufferIn, packedLightIn)).isCanceled())
-            return;
         matrixStackIn.pushPose();
         this.model.attackTime = this.getAttackAnim(entityIn, partialTicks);
 
@@ -128,7 +124,7 @@ public class RenderTiger extends AMMobRenderer<EntityTiger, ModelTiger> {
                     + (entityIn.stealthProgress - entityIn.prevStealthProgress) * partialTicks;
             this.shadowRadius = 0.6F * (1 - stealthLevel * 0.1F);
             VertexConsumer ivertexbuilder = bufferIn.getBuffer(rendertype);
-            int i = getOverlayCoords(entityIn, this.getWhiteOverlayProgress(entityIn, partialTicks));
+            int i = getOverlayCoords(entityIn, 0.0F);
             this.model.renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn, i,
                     AMColorUtil.packColor(1.0F, 1.0F, 1.0F, flag1 ? 0.15F : Math.clamp(1 - stealthLevel * 0.1F, 0, 1)));
         }
@@ -150,12 +146,9 @@ public class RenderTiger extends AMMobRenderer<EntityTiger, ModelTiger> {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(renderNameplateEvent);
         if (renderNameplateEvent.canRender().isTrue()
                 || (renderNameplateEvent.canRender().isDefault()
-                        && this.shouldShowName(entityIn))) {
+                        && this.shouldShowName(entityIn, 0.0D))) {
             this.renderNameTag(entityIn, renderNameplateEvent.getContent(), matrixStackIn, bufferIn, packedLightIn, partialTicks);
         }
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS
-                .post(new net.neoforged.neoforge.client.event.RenderLivingEvent.Post<EntityTiger, ModelTiger>(entityIn,
-                        this, partialTicks, matrixStackIn, bufferIn, packedLightIn));
     }
 
     private <E extends Entity> void renderLeash(EntityTiger tiger, float p_115463_, PoseStack p_115464_,

@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
 import com.github.alexthe666.alexsmobs.entity.ai.AMNearestAttackableTargetGoal;
 
 import com.github.alexthe666.alexsmobs.config.AMConfig;
@@ -223,7 +227,7 @@ public class EntityKomodoDragon extends TamableAnimal implements ITargetsDropped
             if(rider.getLastHurtMob() != null && this.distanceTo(rider.getLastHurtMob()) < this.getBbWidth() + 3F && !this.isAlliedTo(rider.getLastHurtMob())){
                 UUID preyUUID = rider.getLastHurtMob().getUUID();
                 if (!this.getUUID().equals(preyUUID) && riderAttackCooldown == 0) {
-                    doHurtTarget(rider.getLastHurtMob());
+                    doHurtTarget((net.minecraft.server.level.ServerLevel) level(), rider.getLastHurtMob());
                     riderAttackCooldown = 20;
                 }
             }

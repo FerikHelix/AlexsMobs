@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.item;
 
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import com.github.alexthe666.alexsmobs.entity.AMEntityRegistry;
 import com.github.alexthe666.alexsmobs.entity.EntityFlutter;
 import net.minecraft.core.BlockPos;
@@ -54,7 +56,7 @@ public class ItemFlutterPot extends Item implements DispensibleContainerItem {
             CustomData customData = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
             CompoundTag compoundnbt = customData.copyTag();
             if(compoundnbt.contains("FlutterData")){
-                ((EntityFlutter)entity).readAdditionalSaveData(compoundnbt.getCompoundOrEmpty("FlutterData"));
+                ((EntityFlutter)entity).readAdditionalSaveData(AMValueIO.input(compoundnbt.getCompoundOrEmpty("FlutterData"), entity.level()));
             }
             return true;
         }

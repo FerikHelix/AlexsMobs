@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
 import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.ai.AquaticMoveController;
@@ -746,8 +750,8 @@ public class EntityGiantSquid extends WaterAnimal {
         }
 
         private BlockPos getDeeperTarget(BlockPos waterAtPos){
-            BlockPos surface = new BlockPos(waterAtPos);
-            BlockPos seafloor = new BlockPos(waterAtPos);
+            BlockPos surface = new BlockPos(waterAtPos.getX(), waterAtPos.getY(), waterAtPos.getZ());
+            BlockPos seafloor = new BlockPos(waterAtPos.getX(), waterAtPos.getY(), waterAtPos.getZ());
             while (EntityGiantSquid.this.level().isWaterAt(surface) && surface.getY() < 320){
                 surface = surface.above();
             }

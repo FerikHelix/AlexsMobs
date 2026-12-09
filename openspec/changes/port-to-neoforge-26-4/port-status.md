@@ -345,3 +345,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Migrated target-selection goals (Predicate to TargetingConditions.Selector), nearest-player lookups, hurt to hurtServer, equipment/drop/leash helpers, spawn reasons, entity create, and compound-tag optional getters.- Compiler errors: **3,452** (from 3,758).
 
+
+## Update: eighteenth Alex's Mobs pass
+
+- Bridged compound-tag bucket/swallowed-entity data through `TagValueInput`/`TagValueOutput` (AMValueIO).- Rewrote block `updateShape` overrides for the scheduled-tick signature, chunk-pos accessors, swing/awardKillScore, widget visibility and target goals.- Compiler errors: **3,250** (from 3,728).
+

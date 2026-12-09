@@ -1,5 +1,11 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
+import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
+
 import com.github.alexthe666.alexsmobs.block.AMBlockRegistry;
 import com.github.alexthe666.alexsmobs.entity.ai.AnimalAISwimBottom;
 import com.github.alexthe666.alexsmobs.entity.ai.AquaticMoveController;
@@ -283,7 +289,7 @@ public class EntityTriops extends WaterAnimal implements ITargetsDroppedItems, B
         ItemStack stack = e.getItem();
         if (stack.has(net.minecraft.core.component.DataComponents.FOOD) && stack.getFoodProperties(this) != null) {
             this.gameEvent(GameEvent.EAT);
-            this.playSound(SoundEvents.CAT_EAT, this.getVoicePitch(), this.getSoundVolume());
+            this.playSound(SoundEvents.GENERIC_EAT, this.getVoicePitch(), this.getSoundVolume());
             this.heal(5);
             if (!this.level().isClientSide()) {
                 if (breedCooldown == 0 && !fedCarrot) {
@@ -302,7 +308,7 @@ public class EntityTriops extends WaterAnimal implements ITargetsDroppedItems, B
                 itemstack.shrink(1);
             }
             this.gameEvent(GameEvent.EAT);
-            this.playSound(SoundEvents.CAT_EAT, this.getVoicePitch(), this.getSoundVolume());
+            this.playSound(SoundEvents.GENERIC_EAT, this.getVoicePitch(), this.getSoundVolume());
             this.heal(5);
             if (itemstack.is(AMTagRegistry.TRIOPS_BREEDABLES)) {
                 if (!this.level().isClientSide()) {
@@ -326,8 +332,9 @@ public class EntityTriops extends WaterAnimal implements ITargetsDroppedItems, B
         if (this.hasCustomName()) {
             bucket.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, this.getCustomName());
         }
-        CompoundTag platTag = new CompoundTag();
-        this.addAdditionalSaveData(platTag);
+        ValueOutput platTagOut = AMValueIO.output();
+        this.addAdditionalSaveData(platTagOut);
+        CompoundTag platTag = AMValueIO.toTag(platTagOut);
         bucket.update(DataComponents.CUSTOM_DATA, CustomData.EMPTY, data -> data.update(tag -> {
             tag.put("TriopsTag", platTag);
         }));
@@ -336,7 +343,7 @@ public class EntityTriops extends WaterAnimal implements ITargetsDroppedItems, B
     @Override
     public void loadFromBucketTag(@Nonnull CompoundTag compound) {
         if (compound.contains("TriopsTag")) {
-            this.readAdditionalSaveData(compound.getCompoundOrEmpty("TriopsTag"));
+            this.readAdditionalSaveData(AMValueIO.input(compound.getCompoundOrEmpty("TriopsTag"), this.level()));
         }
         this.setAirSupply(2000);
     }

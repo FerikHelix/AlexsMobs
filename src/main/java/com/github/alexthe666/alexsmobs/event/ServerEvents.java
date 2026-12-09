@@ -238,7 +238,7 @@ public class ServerEvents {
 
     @SubscribeEvent
     public static void onStruckByLightning(EntityStruckByLightningEvent event) {
-        if (event.getEntity().getType() == EntityType.SQUID && !event.getEntity().level().isClientSide()) {
+        if (event.getEntity().getType() == EntityTypes.SQUID && !event.getEntity().level().isClientSide()) {
             ServerLevel level = (ServerLevel) event.getEntity().level();
             event.setCanceled(true);
             EntityGiantSquid squid = AMEntityRegistry.GIANT_SQUID.get().create(level, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
@@ -462,7 +462,7 @@ public class ServerEvents {
             stack = event.getEntity().getItemBySlot(EquipmentSlot.MAINHAND);
         }
         if (RainbowUtil.getRainbowType(event.getEntity()) > 0 && (stack.is(Items.SPONGE))) {
-            event.getEntity().swing(InteractionHand.MAIN_HAND);
+            event.getEntity().swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
             RainbowUtil.setRainbowType(event.getEntity(), 0);
             if (!event.getEntity().isCreative()) {
                 stack.shrink(1);
@@ -533,7 +533,7 @@ public class ServerEvents {
             if (RAND.nextFloat() <= AMConfig.elephantTraderSpawnChance
                     && (!AMConfig.limitElephantTraderBiomes || biome.getBaseTemperature() >= 1.0F)) {
                 ChunkPos chunkPos = ChunkPos.containing(trader.blockPosition());
-                if (event.getLevel().getChunkSource().getChunkNow(chunkPos.x, chunkPos.z) != null) {
+                if (event.getLevel().getChunkSource().getChunkNow(chunkPos.x(), chunkPos.z()) != null) {
                     EntityElephant elephant = AMEntityRegistry.ELEPHANT.get().create(trader.level());
                     elephant.copyPosition(trader);
                     if (elephant.canSpawnWithTraderHere()) {

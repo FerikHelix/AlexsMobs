@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
 import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.ai.*;
@@ -834,7 +838,7 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
     // The bald eagle challenge advancement is triggered via LivingDeathEvent in ServerEvents instead.
     @Override
     public void awardKillScore(Entity entity, int score, DamageSource src) {
-        super.awardKillScore(entity, score, src);
+        super.awardKillScore(entity, src);
     }
 
 
@@ -856,7 +860,7 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
             for (int i = -1; i <= 1; i++) {
                 for (int j = -1; j <= 1; j++) {
                     ChunkPos pos = ChunkPos.containing(this.blockPosition().offset(i * 16, 0, j * 16));
-                    serverWorld.setChunkForced(pos.x, pos.z, true);
+                    serverWorld.setChunkForced(pos.x(), pos.z(), true);
 
                 }
             }

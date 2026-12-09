@@ -1,5 +1,9 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.level.storage.ValueInput;
+
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.ai.DirectPathNavigator;
 import com.github.alexthe666.alexsmobs.entity.ai.FlightMoveController;
@@ -84,9 +88,9 @@ public class EntityToucan extends Animal implements ITargetsDroppedItems {
     protected EntityToucan(EntityType type, Level worldIn) {
         super(type, worldIn);
         initFeedingData();
-        this.setPathfindingMalus(PathType.DANGER_FIRE, -1.0F);
-        this.setPathfindingMalus(PathType.DAMAGE_FIRE, -1.0F);
-        this.setPathfindingMalus(PathType.COCOA, -1.0F);
+        this.setPathfindingMalus(PathType.DAMAGING, -1.0F);
+        this.setPathfindingMalus(PathType.DAMAGING, -1.0F);
+        this.setPathfindingMalus(PathType.STICKY, -1.0F);
         this.setPathfindingMalus(PathType.LEAVES, 0.0F);
         switchNavigator(true);
     }
