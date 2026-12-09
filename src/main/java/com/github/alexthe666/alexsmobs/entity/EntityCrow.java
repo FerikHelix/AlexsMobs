@@ -262,9 +262,9 @@ public class EntityCrow extends TamableAnimal implements ITargetsDroppedItems {
                     this.setCommand(0);
                 }
                 if(this.getCommand() == 3){
-                    player.displayClientMessage(Component.translatable("entity.alexsmobs.crow.command_3", this.getName()), true);
+                    player.sendSystemMessage(Component.translatable("entity.alexsmobs.crow.command_3", this.getName()));
                 }else{
-                    player.displayClientMessage(Component.translatable("entity.alexsmobs.all.command_" + this.getCommand(), this.getName()), true);
+                    player.sendSystemMessage(Component.translatable("entity.alexsmobs.all.command_" + this.getCommand(), this.getName()));
                 }
                 final boolean sit = this.getCommand() == 2;
                 this.setOrderedToSit(sit);
@@ -492,7 +492,7 @@ public class EntityCrow extends TamableAnimal implements ITargetsDroppedItems {
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageableEntity) {
-        return AMEntityRegistry.CROW.get().create(serverWorld);
+        return AMEntityRegistry.CROW.get().create(serverWorld, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
     }
 
     public boolean isTargetBlocked(Vec3 target) {

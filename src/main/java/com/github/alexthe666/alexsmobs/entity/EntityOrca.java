@@ -251,7 +251,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
                     this.setDeltaMovement(this.getDeltaMovement().add((this.random.nextFloat() * 2.0F - 1.0F) * 0.2F, 0.5D, (this.random.nextFloat() * 2.0F - 1.0F) * 0.2F));
                     this.setYRot( this.random.nextFloat() * 360.0F);
                     this.setOnGround(false);
-                    this.hasImpulse = true;
+                    this.needsSync = true;
                 }
             }
 
@@ -351,7 +351,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob p_241840_2_) {
-        return AMEntityRegistry.ORCA.get().create(serverWorld);
+        return AMEntityRegistry.ORCA.get().create(serverWorld, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
     }
 
     public boolean shouldUseJumpAttack(LivingEntity attackTarget) {

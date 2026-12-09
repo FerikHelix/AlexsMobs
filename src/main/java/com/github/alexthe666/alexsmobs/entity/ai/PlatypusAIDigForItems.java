@@ -86,7 +86,7 @@ public class PlatypusAIDigForItems extends Goal {
                 if (lootList.size() > 0) {
                     for (ItemStack stack : lootList) {
                         ItemEntity e = this.platypus.spawnAtLocation((net.minecraft.server.level.ServerLevel) platypus.level(), stack.copy());
-                        e.hasImpulse = true;
+                        e.needsSync = true;
                         e.setDeltaMovement(e.getDeltaMovement().multiply(0.2, 0.2, 0.2));
                     }
                 }

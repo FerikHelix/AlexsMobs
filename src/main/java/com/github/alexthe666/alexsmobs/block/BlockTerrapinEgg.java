@@ -124,7 +124,7 @@ public class BlockTerrapinEgg extends BaseEntityBlock {
                 worldIn.removeBlock(pos, false);
                 for (int j = 0; j < state.getValue(EGGS); ++j) {
                     worldIn.levelEvent(2001, pos, Block.getId(state));
-                    EntityTerrapin turtleentity = AMEntityRegistry.TERRAPIN.get().create(worldIn);
+                    EntityTerrapin turtleentity = AMEntityRegistry.TERRAPIN.get().create(worldIn, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
                     turtleentity.setAge(-24000);
                     if(worldIn.getBlockEntity(pos) instanceof TileEntityTerrapinEgg eggTE){
                         eggTE.addAttributesToOffspring(turtleentity, random);

@@ -376,7 +376,7 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
                     }
                     if (this.renderedEntites.get(index) == null && !blockedRenderEntities.contains(local)) {
                         try {
-                            Entity entity = local.create(level);
+                            Entity entity = local.create(level, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
                             if (entity instanceof EntityBlobfish) {
                                 ((EntityBlobfish) entity).setDepressurized(true);
                             }
@@ -396,7 +396,7 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
                         if (this.renderedEntites.get(type.getDescriptionId()) == null
                                 && !blockedRenderEntities.contains(type)) {
                             try {
-                                Entity entity = type.create(level);
+                                Entity entity = type.create(level, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
                                 if (entity instanceof EntityBlobfish) {
                                     ((EntityBlobfish) entity).setDepressurized(true);
                                 }

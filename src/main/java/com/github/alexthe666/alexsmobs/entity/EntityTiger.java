@@ -401,7 +401,7 @@ public class EntityTiger extends Animal implements ICustomCollisions, IAnimatedE
                 final double extraY = -0.5F;
                 Vec3 minus = new Vec3(this.getX() + extraX - target.getX(), this.getY() + extraY - target.getY(), this.getZ() + extraZ - target.getZ());
                 target.setDeltaMovement(minus);
-                target.hasImpulse = true;
+                target.needsSync = true;
                 if (holdTime % 20 == 0) {
                     target.hurt(this.damageSources().mobAttack(this), 5 + this.getRandom().nextInt(2));
                 }

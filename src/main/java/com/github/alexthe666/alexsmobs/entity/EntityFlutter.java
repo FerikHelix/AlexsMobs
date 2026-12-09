@@ -437,7 +437,7 @@ public class EntityFlutter extends TamableAnimal implements IFollower, FlyingAni
                 if (this.getCommand() == 3) {
                     this.setCommand(0);
                 }
-                player.displayClientMessage(Component.translatable("entity.alexsmobs.all.command_" + this.getCommand(), this.getName()), true);
+                player.sendSystemMessage(Component.translatable("entity.alexsmobs.all.command_" + this.getCommand(), this.getName()));
                 boolean sit = this.getCommand() == 2;
                 if (sit) {
                     this.setOrderedToSit(true);
@@ -613,7 +613,7 @@ public class EntityFlutter extends TamableAnimal implements IFollower, FlyingAni
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob mobo) {
-        EntityFlutter baby = AMEntityRegistry.FLUTTER.get().create(level());
+        EntityFlutter baby = AMEntityRegistry.FLUTTER.get().create(level(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
         baby.setPersistenceRequired();
         return baby;
     }

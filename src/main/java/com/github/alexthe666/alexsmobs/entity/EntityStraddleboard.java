@@ -295,7 +295,7 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
     }
 
     private void tickMovement() {
-        this.hasImpulse = true;
+        this.needsSync = true;
         float moveForwards = Math.min(boardForwards, 1.0F);
         float yRot = this.getYRot();
         Vec3 prev = this.getDeltaMovement();
@@ -449,7 +449,7 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
 
     @Override
     public void handleStartJump(int i) {
-        this.hasImpulse = true;
+        this.needsSync = true;
         if(canJump()){
             float f = 0.075F + getEnchantLevel(AMEnchantmentRegistry.STRADDLE_JUMP) * 0.05F;
             jumpFor = 5 + (int)(i * f);

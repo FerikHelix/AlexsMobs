@@ -120,7 +120,7 @@ public class EntityStradpole extends WaterAnimal implements Bucketable {
                 itemstack.shrink(1);
             }
             if(random.nextFloat() < 0.45F){
-                EntityStraddler straddler = AMEntityRegistry.STRADDLER.get().create(level());
+                EntityStraddler straddler = AMEntityRegistry.STRADDLER.get().create(level(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
                 straddler.copyPosition(this);
                 if(!this.level().isClientSide() && level().addFreshEntity(straddler)){
                     this.remove(RemovalReason.DISCARDED);
@@ -271,7 +271,7 @@ public class EntityStradpole extends WaterAnimal implements Bucketable {
             this.setDeltaMovement(this.getDeltaMovement().add((this.random.nextFloat() * 2.0F - 1.0F) * 0.2F, 0.5D, (this.random.nextFloat() * 2.0F - 1.0F) * 0.2F));
             this.setYRot( this.random.nextFloat() * 360.0F);
             this.setOnGround(false);
-            this.hasImpulse = true;
+            this.needsSync = true;
         }
         this.setNoGravity(false);
         if (liquid) {

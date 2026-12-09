@@ -360,7 +360,7 @@ public class EntityCosmaw extends TamableAnimal implements ITargetsDroppedItems,
             if (this.getCommand() == 3) {
                 this.setCommand(0);
             }
-            player.displayClientMessage(Component.translatable("entity.alexsmobs.all.command_" + this.getCommand(), this.getName()), true);
+            player.sendSystemMessage(Component.translatable("entity.alexsmobs.all.command_" + this.getCommand(), this.getName()));
             final boolean sit = this.getCommand() == 2;
             if (sit) {
                 this.setOrderedToSit(true);
@@ -409,7 +409,7 @@ public class EntityCosmaw extends TamableAnimal implements ITargetsDroppedItems,
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob parent) {
-        return AMEntityRegistry.COSMAW.get().create(level());
+        return AMEntityRegistry.COSMAW.get().create(level(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
     }
 
     private BlockPos getCosmawGround(BlockPos in) {

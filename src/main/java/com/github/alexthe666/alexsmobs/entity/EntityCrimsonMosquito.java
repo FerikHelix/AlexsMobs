@@ -473,7 +473,7 @@ public class EntityCrimsonMosquito extends Monster {
             this.setFlying(true);
             this.setDeltaMovement(this.getDeltaMovement().add((this.random.nextFloat() * 2.0F - 1.0F) * 0.2F, 0.5D, (this.random.nextFloat() * 2.0F - 1.0F) * 0.2F));
             this.setOnGround(false);
-            this.hasImpulse = true;
+            this.needsSync = true;
         }
         if (flightTicks < 0) {
             flightTicks++;
@@ -541,7 +541,7 @@ public class EntityCrimsonMosquito extends Monster {
                 this.setShrink(false);
                 this.setMosquitoScale(this.getMosquitoScale() + 0.015F);
                 if (sickTicks > 160) {
-                    EntityWarpedMosco mosco = AMEntityRegistry.WARPED_MOSCO.get().create(level());
+                    EntityWarpedMosco mosco = AMEntityRegistry.WARPED_MOSCO.get().create(level(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
                     mosco.copyPosition(this);
                     if (!this.level().isClientSide()) {
                         mosco.finalizeSpawn((ServerLevelAccessor) level(), level().getCurrentDifficultyAt(this.blockPosition()), EntitySpawnReason.CONVERSION, null);

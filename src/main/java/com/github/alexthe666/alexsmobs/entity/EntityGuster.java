@@ -257,7 +257,7 @@ public class EntityGuster extends Monster {
             double d0 = (extraX - lifted.getX()) * resist;
             double d1 = (extraZ - lifted.getZ()) * resist;
             lifted.setDeltaMovement(d0, 0.1 * resist, d1);
-            lifted.hasImpulse = true;
+            lifted.needsSync = true;
             if (liftingTime > maxLiftTime) {
                 this.setLiftedEntity(0);
                 liftingTime = -20;

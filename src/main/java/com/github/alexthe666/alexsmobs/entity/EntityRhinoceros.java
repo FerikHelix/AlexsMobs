@@ -308,7 +308,7 @@ public class EntityRhinoceros extends Animal implements IAnimatedEntity {
         final float rotRad = rot * Mth.DEG_TO_RAD;
         final float x = Mth.sin(rotRad);
         final float z = -Mth.cos(rotRad);
-        launch.hasImpulse = true;
+        launch.needsSync = true;
         Vec3 vec3 = this.getDeltaMovement();
         Vec3 vec31 = vec3.add((new Vec3(x, 0.0D, z)).normalize().scale(strength));
         launch.setDeltaMovement(vec31.x, hugeScale * 0.3F, vec31.z);
@@ -347,7 +347,7 @@ public class EntityRhinoceros extends Animal implements IAnimatedEntity {
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverLevel, AgeableMob ageableMob) {
-        return AMEntityRegistry.RHINOCEROS.get().create(serverLevel);
+        return AMEntityRegistry.RHINOCEROS.get().create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
     }
 
     public boolean isAngry() {

@@ -228,7 +228,7 @@ public class EntityEmu extends Animal implements IAnimatedEntity, IHerdPanic {
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageableEntity) {
-        EntityEmu emu = AMEntityRegistry.EMU.get().create(serverWorld);
+        EntityEmu emu = AMEntityRegistry.EMU.get().create(serverWorld, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
         emu.setVariant(this.getVariant());
         return emu;
     }

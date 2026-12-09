@@ -304,7 +304,7 @@ public class EntitySugarGlider extends TamableAnimal implements IFollower {
                         for (ItemStack stack : lootList) {
                             ItemEntity e = this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), stack.copy());
                             if(e != null){
-                                e.hasImpulse = true;
+                                e.needsSync = true;
                                 e.setDeltaMovement(e.getDeltaMovement().multiply(0.2, 0.2, 0.2));
                             }
                         }
@@ -514,7 +514,7 @@ public class EntitySugarGlider extends TamableAnimal implements IFollower {
                 if (this.getCommand() == 3) {
                     this.setCommand(0);
                 }
-                player.displayClientMessage(Component.translatable("entity.alexsmobs.all.command_" + this.getCommand(), this.getName()), true);
+                player.sendSystemMessage(Component.translatable("entity.alexsmobs.all.command_" + this.getCommand(), this.getName()));
                 boolean sit = this.getCommand() == 2;
                 if (sit) {
                     this.setOrderedToSit(true);
@@ -548,7 +548,7 @@ public class EntitySugarGlider extends TamableAnimal implements IFollower {
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverLevel, AgeableMob ageableMob) {
-        return AMEntityRegistry.SUGAR_GLIDER.get().create(serverLevel);
+        return AMEntityRegistry.SUGAR_GLIDER.get().create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
     }
 
     private boolean shouldStopGliding() {

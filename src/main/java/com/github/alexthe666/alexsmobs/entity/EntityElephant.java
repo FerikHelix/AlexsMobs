@@ -386,7 +386,7 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
             }
             if (this.distanceTo(target) < 2.1D && charging) {
                 target.knockback(1F, target.getX() - this.getX(), target.getZ() - this.getZ());
-                target.hasImpulse = true;
+                target.needsSync = true;
                 target.setDeltaMovement(target.getDeltaMovement().add(0, 0.7F, 0));
                 target.hurt(this.damageSources().mobAttack(this), 2.4F * (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
                 launch(target, true);
@@ -495,7 +495,7 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
             float angle = (Maths.STARTING_ANGLE * this.yBodyRot);
             double extraX = radius * Mth.sin(Mth.PI + angle);
             double extraZ = radius * Mth.cos(angle);
-            ParticleOptions data = new ItemParticleOption(ParticleTypes.ITEM, heldItemMainhand);
+            ParticleOptions data = new ItemParticleOption(ParticleTypes.ITEM, net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(heldItemMainhand));
             if (heldItemMainhand.getItem() instanceof BlockItem) {
                 data = new BlockParticleOption(ParticleTypes.BLOCK, ((BlockItem) heldItemMainhand.getItem()).getBlock().defaultBlockState());
             }
@@ -643,7 +643,7 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageableEntity) {
-        EntityElephant baby = AMEntityRegistry.ELEPHANT.get().create(serverWorld);
+        EntityElephant baby = AMEntityRegistry.ELEPHANT.get().create(serverWorld, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
         baby.setTusked(this.getNearestTusked(level(), 15) == null || random.nextInt(2) == 0);
         return baby;
     }

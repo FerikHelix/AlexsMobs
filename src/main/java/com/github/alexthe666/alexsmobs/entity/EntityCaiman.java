@@ -273,7 +273,7 @@ public class EntityCaiman extends TamableAnimal implements ISemiAquatic,IFollowe
             if (this.getCommand() == 3) {
                 this.setCommand(0);
             }
-            player.displayClientMessage(Component.translatable("entity.alexsmobs.all.command_" + this.getCommand(), this.getName()), true);
+            player.sendSystemMessage(Component.translatable("entity.alexsmobs.all.command_" + this.getCommand(), this.getName()));
             boolean sit = this.getCommand() == 2;
             if (sit) {
                 this.setOrderedToSit(true);
@@ -396,7 +396,7 @@ public class EntityCaiman extends TamableAnimal implements ISemiAquatic,IFollowe
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverLevel, AgeableMob ageableMob) {
-        return AMEntityRegistry.CAIMAN.get().create(serverLevel);
+        return AMEntityRegistry.CAIMAN.get().create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
     }
 
     public Vec3 getShakePreyPos() {

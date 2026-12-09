@@ -364,9 +364,9 @@ public class EntityMantisShrimp extends TamableAnimal implements ISemiAquatic, I
                     this.setCommand(0);
                 }
                 if (this.getCommand() == 3) {
-                    player.displayClientMessage(Component.translatable("entity.alexsmobs.mantis_shrimp.command_3", this.getName()), true);
+                    player.sendSystemMessage(Component.translatable("entity.alexsmobs.mantis_shrimp.command_3", this.getName()));
                 } else {
-                    player.displayClientMessage(Component.translatable("entity.alexsmobs.all.command_" + this.getCommand(), this.getName()), true);
+                    player.sendSystemMessage(Component.translatable("entity.alexsmobs.all.command_" + this.getCommand(), this.getName()));
                 }
                 boolean sit = this.getCommand() == 2;
                 if (sit) {
@@ -570,7 +570,7 @@ public class EntityMantisShrimp extends TamableAnimal implements ISemiAquatic, I
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageableEntity) {
-        EntityMantisShrimp shrimp = AMEntityRegistry.MANTIS_SHRIMP.get().create(serverWorld);
+        EntityMantisShrimp shrimp = AMEntityRegistry.MANTIS_SHRIMP.get().create(serverWorld, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
         shrimp.setVariant(getRandom().nextInt(3));
         return shrimp;
     }

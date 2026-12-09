@@ -445,7 +445,7 @@ public class EntityFroststalker extends Animal implements IAnimatedEntity, ISemi
         this.setDeltaMovement(vec3.x, d0, vec3.z);
         float f = this.getYRot() * Mth.DEG_TO_RAD;
         this.setDeltaMovement(this.getDeltaMovement().add(-Mth.sin(f) * 0.2F, 0, Mth.cos(f) * 0.2F));
-        this.hasImpulse = true;
+        this.needsSync = true;
     }
 
     public void frostJump() {

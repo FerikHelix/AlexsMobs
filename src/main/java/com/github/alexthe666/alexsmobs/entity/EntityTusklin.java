@@ -369,7 +369,7 @@ public class EntityTusklin extends Animal implements IAnimatedEntity {
                     float x = Mth.sin(rot * Mth.DEG_TO_RAD);
                     float z = -Mth.cos(rot * Mth.DEG_TO_RAD);
                     if (!(strength <= 0.0D)) {
-                        launch.hasImpulse = true;
+                        launch.needsSync = true;
                         Vec3 vec3 = this.getDeltaMovement();
                         Vec3 vec31 = vec3.add((new Vec3(x, 0.0D, z)).normalize().scale(strength));
                         launch.setDeltaMovement(vec31.x, strength, vec31.z);
@@ -496,6 +496,6 @@ public class EntityTusklin extends Animal implements IAnimatedEntity {
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob mob) {
-        return AMEntityRegistry.TUSKLIN.get().create(level());
+        return AMEntityRegistry.TUSKLIN.get().create(level(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
     }
 }

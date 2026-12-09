@@ -223,7 +223,7 @@ public class EntitySkelewag extends Monster implements IAnimatedEntity {
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, EntitySpawnReason reason, @Nullable SpawnGroupData spawnDataIn) {
         this.setVariant(this.getRandom().nextFloat() < 0.3F ? 1 : 0);
         if (this.random.nextFloat() < 0.2F) {
-            Drowned drowned = EntityType.DROWNED.create(level());
+            Drowned drowned = EntityType.DROWNED.create(level(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
             drowned.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
             drowned.copyPosition(this);
             drowned.startRiding(this);

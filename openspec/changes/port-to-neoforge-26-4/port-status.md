@@ -274,3 +274,9 @@ dominated by the entity/model/renderer render-state rewrite and block
 
 - Blocks now use BlockSoundSets resource keys instead of SoundType; block hit sounds come from BlockState#getSounds.- spawnAtLocation, isInvulnerableTo and doHurtTarget now pass ServerLevel; Entity#moveTo calls became snapTo.- Compiler errors: **10,638** (down from 11,006). The render-state rewrite remains the dominant block.
 
+
+## Update: fourth Alex's Mobs pass
+
+- hasImpulse -> 
+eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gained EntitySpawnReason.MOB_SUMMONED; item particles use ItemStackTemplate.fromNonEmptyStack.- Compiler errors: **10,398**. The remaining bulk is still the renderer/model render-state rewrite.
+

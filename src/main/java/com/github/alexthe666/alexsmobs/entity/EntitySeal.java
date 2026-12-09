@@ -407,7 +407,7 @@ public class EntitySeal extends Animal implements ISemiAquatic, IHerdPanic, ITar
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageableEntity) {
-        EntitySeal seal = AMEntityRegistry.SEAL.get().create(serverWorld);
+        EntitySeal seal = AMEntityRegistry.SEAL.get().create(serverWorld, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
         seal.setArctic(this.isBiomeArctic(serverWorld, this.blockPosition()));
         return seal;
     }

@@ -70,7 +70,7 @@ public class TileEntityLeafcutterAnthill extends BlockEntity {
     }
 
     public static Optional<Entity> loadEntityUnchecked(CompoundTag compound, Level worldIn) {
-        EntityLeafcutterAnt leafcutterAnt = AMEntityRegistry.LEAFCUTTER_ANT.get().create(worldIn);
+        EntityLeafcutterAnt leafcutterAnt = AMEntityRegistry.LEAFCUTTER_ANT.get().create(worldIn, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
         leafcutterAnt.load(compound);
         return Optional.of(leafcutterAnt);
     }

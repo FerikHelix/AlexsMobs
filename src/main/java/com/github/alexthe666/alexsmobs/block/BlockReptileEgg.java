@@ -119,7 +119,7 @@ public class BlockReptileEgg extends Block {
                 worldIn.removeBlock(pos, false);
                 for (int j = 0; j < state.getValue(EGGS); ++j) {
                     worldIn.levelEvent(2001, pos, Block.getId(state));
-                    Entity fromType = births.get().create(worldIn);
+                    Entity fromType = births.get().create(worldIn, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
                     if(fromType instanceof Animal animal){
                         animal.setAge(-24000);
                         animal.restrictTo(pos, 20);

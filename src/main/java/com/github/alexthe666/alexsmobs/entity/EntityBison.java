@@ -151,7 +151,7 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob mob) {
-        return AMEntityRegistry.BISON.get().create(level());
+        return AMEntityRegistry.BISON.get().create(level(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
     }
 
     public void readAdditionalSaveData(CompoundTag compound) {
@@ -294,7 +294,7 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
         final float rotRad = rot * Mth.DEG_TO_RAD;
         final float x = Mth.sin(rotRad);
         final float z = -Mth.cos(rotRad);
-        launch.hasImpulse = true;
+        launch.needsSync = true;
         final Vec3 vec3 = this.getDeltaMovement();
         final Vec3 vec31 = vec3.add((new Vec3(x, 0.0D, z)).normalize().scale(strength));
         launch.setDeltaMovement(vec31.x, huge ? 1F : 0.5F, vec31.z);
@@ -456,7 +456,7 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
         ratioX = event.getRatioX();
         ratioZ = event.getRatioZ();
         if (!(strength <= 0.0F)) {
-            this.hasImpulse = true;
+            this.needsSync = true;
             Vec3 vector3d = this.getDeltaMovement();
             Vec3 vector3d1 = (new Vec3(ratioX, 0.0D, ratioZ)).normalize().scale(strength);
             this.setDeltaMovement(vector3d.x / 2.0D - vector3d1.x, 0.3F, vector3d.z / 2.0D - vector3d1.z);

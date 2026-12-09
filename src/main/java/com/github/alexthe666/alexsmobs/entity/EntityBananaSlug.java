@@ -311,7 +311,7 @@ public class EntityBananaSlug extends Animal {
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob mob) {
-        EntityBananaSlug slug = AMEntityRegistry.BANANA_SLUG.get().create(level());
+        EntityBananaSlug slug = AMEntityRegistry.BANANA_SLUG.get().create(level(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
         slug.setVariant(this.getVariant());
         return slug;
     }

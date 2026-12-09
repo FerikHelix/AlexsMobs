@@ -102,7 +102,7 @@ public class TileEntityCapsid extends BaseContainerBlockEntity implements Worldl
                     this.setItem(0, ItemStack.EMPTY);
                     this.level.destroyBlock(this.getBlockPos(), false);
                     this.level.destroyBlock(this.getBlockPos().below(), false);
-                    EntityEnderiophage phage = AMEntityRegistry.ENDERIOPHAGE.get().create(level);
+                    EntityEnderiophage phage = AMEntityRegistry.ENDERIOPHAGE.get().create(level, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
                     phage.setPos(this.getBlockPos().getX() + 0.5F, this.getBlockPos().getY() - 1.0F, this.getBlockPos().getZ() + 0.5F);
                     phage.setVariant(0);
                     if(!level.isClientSide()){
