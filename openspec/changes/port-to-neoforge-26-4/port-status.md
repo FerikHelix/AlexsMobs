@@ -300,3 +300,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Added AMIngredientUtil to resolve tag-backed ingredients through BuiltInRegistries.ITEM.getTags(), replacing the removed Ingredient.of(TagKey).- Compiler errors: **9,324** (from 9,392).
 
+
+## Update: ninth Alex's Mobs pass
+
+- Armor materials are plain ArmorMaterial records consumed by Item.Properties#humanoidArmor; ArmorItem.Type became ArmorType; armor items now extend Item.- Compiler errors: **9,184** (from 9,324).
+

@@ -1,28 +1,28 @@
 package com.github.alexthe666.alexsmobs.item;
 
 import com.github.alexthe666.alexsmobs.AlexsMobs;
-import net.minecraft.Util;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAsset;
 
 import java.util.EnumMap;
-import java.util.List;
-import java.util.function.Supplier;
+import java.util.Map;
 
 /**
- * Armor material helper class for NeoForge 1.21.
- * In 1.21, ArmorMaterial is a record and must be registered.
+ * Armor material helper for NeoForge 26.4. Armor materials are plain records
+ * consumed by {@code Item.Properties#humanoidArmor}, not registry entries.
  */
 public class AMArmorMaterial {
 
-    public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, AlexsMobs.MODID);
-
-    protected static final int[] MAX_DAMAGE_ARRAY = new int[]{13, 15, 16, 11};
+    private static final ResourceKey<? extends Registry<EquipmentAsset>> EQUIPMENT_ASSET_REGISTRY =
+        ResourceKey.createRegistryKey(Identifier.parse("minecraft:equipment_asset"));
 
     private final String name;
     private final int durability;
@@ -30,19 +30,11 @@ public class AMArmorMaterial {
     private final int enchantability;
     private final Holder<SoundEvent> sound;
     private final float toughness;
-    private Supplier<Ingredient> ingredient = () -> Ingredient.EMPTY;
     public float knockbackResistance = 0.0F;
-    private Holder<ArmorMaterial> holder;
+    private final ArmorMaterial material;
 
     public AMArmorMaterial(String name, int durability, int[] damageReduction, int enchantability, Holder<SoundEvent> sound, float toughness) {
-        this.name = name;
-        this.durability = durability;
-        this.damageReduction = damageReduction;
-        this.enchantability = enchantability;
-        this.sound = sound;
-        this.toughness = toughness;
-        this.knockbackResistance = 0;
-        registerMaterial();
+        this(name, durability, damageReduction, enchantability, sound, toughness, 0.0F);
     }
 
     public AMArmorMaterial(String name, int durability, int[] damageReduction, int enchantability, Holder<SoundEvent> sound, float toughness, float knockbackResist) {
@@ -53,36 +45,23 @@ public class AMArmorMaterial {
         this.sound = sound;
         this.toughness = toughness;
         this.knockbackResistance = knockbackResist;
-        registerMaterial();
+        Map<ArmorType, Integer> defenseMap = new EnumMap<>(ArmorType.class);
+        defenseMap.put(ArmorType.HELMET, damageReduction[0]);
+        defenseMap.put(ArmorType.CHESTPLATE, damageReduction[1]);
+        defenseMap.put(ArmorType.LEGGINGS, damageReduction[2]);
+        defenseMap.put(ArmorType.BOOTS, damageReduction[3]);
+        defenseMap.put(ArmorType.BODY, damageReduction[1]);
+        ResourceKey<EquipmentAsset> assetId = ResourceKey.create(EQUIPMENT_ASSET_REGISTRY, AlexsMobs.prefix(name));
+        this.material = new ArmorMaterial(durability, defenseMap, enchantability, sound, toughness, knockbackResist,
+            ItemTags.IRON_INGOT, assetId);
     }
 
-    private void registerMaterial() {
-        this.holder = ARMOR_MATERIALS.register(this.name, () -> {
-            EnumMap<ArmorItem.Type, Integer> defenseMap = Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
-                map.put(ArmorItem.Type.BOOTS, this.damageReduction[3]);
-                map.put(ArmorItem.Type.LEGGINGS, this.damageReduction[2]);
-                map.put(ArmorItem.Type.CHESTPLATE, this.damageReduction[1]);
-                map.put(ArmorItem.Type.HELMET, this.damageReduction[0]);
-                map.put(ArmorItem.Type.BODY, this.damageReduction[1]);
-            });
-            return new ArmorMaterial(
-                    defenseMap,
-                    this.enchantability,
-                    this.sound,
-                    this.ingredient,
-                    List.of(new ArmorMaterial.Layer(AlexsMobs.prefix(this.name))),
-                    this.toughness,
-                    this.knockbackResistance
-            );
-        });
+    public int getDurabilityForType(ArmorType type) {
+        return type.getDurability(this.durability);
     }
 
-    public int getDurabilityForType(ArmorItem.Type type) {
-        return MAX_DAMAGE_ARRAY[type.ordinal()] * this.durability;
-    }
-
-    public int getDefenseForType(ArmorItem.Type type) {
-        return this.damageReduction[type.ordinal()];
+    public int getDefenseForType(ArmorType type) {
+        return this.material.defense().getOrDefault(type, 0);
     }
 
     public int getEnchantmentValue() {
@@ -93,12 +72,12 @@ public class AMArmorMaterial {
         return this.sound;
     }
 
-    public Ingredient getRepairIngredient() {
-        return this.ingredient.get();
-    }
-
+    /**
+     * Legacy hook kept for call-site compatibility. The 26.4 armor material record
+     * is immutable and repairs are tag-driven; custom per-material repair tags are
+     * tracked as a parity follow-up.
+     */
     public void setRepairMaterial(Ingredient ingredient) {
-        this.ingredient = () -> ingredient;
     }
 
     public String getName() {
@@ -113,7 +92,7 @@ public class AMArmorMaterial {
         return knockbackResistance;
     }
 
-    public Holder<ArmorMaterial> getHolder() {
-        return holder;
+    public ArmorMaterial getMaterial() {
+        return material;
     }
 }
