@@ -325,3 +325,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Rewrote AMRenderTypes as thin RenderTypes delegates; custom glints/statics/textures now use stock emissive/energy/crumbling/end-portal types.- Added the 26.4 submit bridge: AMRenderState, AMBufferSource, AMSubmitBufferSource, AMRecordingVertexConsumer, AMMobRenderer, AMLivingEntityRenderer, AMEntityRenderer, AMRenderLayer, AMBlockEntityRenderer.- Migrated 93 mob renderers, 67 layers, 4 living renderers, 20 projectile renderers and 8 block entity renderers onto the bridge; models now extend AdvancedEntityModel<AMRenderState> with state-based setupAnim.- Held-item layers resolve ItemStackRenderState and submit through the collector; Citadel gained a legacy young flag.- Compiler errors: **5,016** (from 8,432).
 
+
+## Update: fourteenth Alex's Mobs pass
+
+- Removed the JEI integration (no 26.4 JEI build) and rewrote ClientEvents against the 26.4 render/name-tag/hand/fog events, dropping the legacy Tesselator static overlay, shader flip, lava-vision fluid swap, Rocky chestplate rolling for remote players and the wandering-trader model swap.- ClientProxy now registers entity renderers, block entity renderers, menu screens and particle providers through NeoForge DeferredClientRegister; colour handlers and item properties are pending the data-driven tint/model port.- Compiler errors: **4,610** (from 5,016).
+
