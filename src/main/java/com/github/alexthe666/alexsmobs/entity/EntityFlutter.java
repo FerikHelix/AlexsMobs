@@ -431,7 +431,7 @@ public class EntityFlutter extends TamableAnimal implements IFollower {
                     player.drop(fish, false);
                 }
                 this.remove(RemovalReason.DISCARDED);
-                return InteractionResult.sidedSuccess(this.level().isClientSide());
+                return InteractionResult.SUCCESS;
             } else {
                 this.setCommand(this.getCommand() + 1);
                 if (this.getCommand() == 3) {

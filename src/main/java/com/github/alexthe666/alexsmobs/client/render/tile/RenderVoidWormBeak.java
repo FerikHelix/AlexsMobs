@@ -33,7 +33,7 @@ public class RenderVoidWormBeak<T extends TileEntityVoidWormBeak> implements Blo
             case SOUTH -> matrixStackIn.translate(0.5, 0.5F, 1.5F);
             case WEST -> matrixStackIn.translate(-0.5F, 0.5F, 0.5F);
         }
-        matrixStackIn.mulPose(dir.getOpposite().getRotation());
+        matrixStackIn.rotate(dir.getOpposite().getRotation());
         matrixStackIn.pushPose();
         matrixStackIn.translate(0, -0.01F, 0.0F);
         HEAD_MODEL.renderBeak(tileEntityIn, partialTicks);

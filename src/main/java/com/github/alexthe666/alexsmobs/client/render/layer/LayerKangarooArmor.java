@@ -118,8 +118,8 @@ public class LayerKangarooArmor extends RenderLayer<EntityKangaroo, ModelKangaro
                 } else {
                     translateToHead(matrixStackIn);
                     matrixStackIn.translate(0, -0.2, -0.1F);
-                    matrixStackIn.mulPose((new Quaternionf()).rotateX(Mth.PI));
-                    matrixStackIn.mulPose((new Quaternionf()).rotateY(Mth.PI));
+                    matrixStackIn.rotate((new Quaternionf()).rotateX(Mth.PI));
+                    matrixStackIn.rotate((new Quaternionf()).rotateY(Mth.PI));
                     matrixStackIn.scale(1.0F, 1.0F, 1.0F);
                     Minecraft.getInstance().getItemRenderer().renderStatic(itemstack, ItemDisplayContext.FIXED,
                             packedLightIn, OverlayTexture.NO_OVERLAY, matrixStackIn, bufferIn, roo.level(), 0);

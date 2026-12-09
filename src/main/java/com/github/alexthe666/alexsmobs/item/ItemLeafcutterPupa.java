@@ -52,7 +52,7 @@ public class ItemLeafcutterPupa extends Item {
                 }
             }
 
-            return InteractionResult.sidedSuccess(world.isClientSide());
+            return InteractionResult.SUCCESS;
         } else {
             return InteractionResult.PASS;
         }

@@ -45,7 +45,7 @@ public class RenderTransmutationTable<T extends TileEntityTransmutationTable> im
                 }
                 float ageInTicks = partialTicks + tileEntityIn.ticksExisted;
 
-                matrixStackIn.mulPose(dir.getOpposite().getRotation());
+                matrixStackIn.rotate(dir.getOpposite().getRotation());
                 matrixStackIn.rotate(Axis.XP.rotationDegrees(90.0F));
                 matrixStackIn.pushPose();
                 MODEL.animate(tileEntityIn, partialTicks);

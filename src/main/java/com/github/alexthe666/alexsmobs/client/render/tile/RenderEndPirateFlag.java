@@ -32,7 +32,7 @@ public class RenderEndPirateFlag<T extends TileEntityEndPirateFlag> implements B
             case SOUTH -> matrixStackIn.translate(0.5, 1.5F, 0.5F);
             case WEST -> matrixStackIn.translate(0.5F, 1.5F, 0.5F);
         }
-        matrixStackIn.mulPose(dir.getOpposite().getRotation());
+        matrixStackIn.rotate(dir.getOpposite().getRotation());
         matrixStackIn.rotate(Axis.XP.rotationDegrees(90.0F));
         matrixStackIn.rotate(Axis.YN.rotationDegrees(dir.getAxis() == Direction.Axis.Y ? -90.0F : 90.0F));
         matrixStackIn.pushPose();

@@ -127,7 +127,7 @@ public class EntityStradpole extends WaterAnimal implements Bucketable {
 
                 }
             }
-            return InteractionResult.sidedSuccess(this.level().isClientSide());
+            return InteractionResult.SUCCESS;
         }
         if (itemstack.getItem() == Items.LAVA_BUCKET && this.isAlive()) {
             this.gameEvent(GameEvent.ENTITY_INTERACT);
@@ -142,7 +142,7 @@ public class EntityStradpole extends WaterAnimal implements Bucketable {
             }
 
             this.discard();
-            return InteractionResult.sidedSuccess(level.isClientSide());
+            return InteractionResult.SUCCESS;
         }
         return super.mobInteract(player, hand);
     }

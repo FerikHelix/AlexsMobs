@@ -35,7 +35,7 @@ public class RenderStraddleboard extends EntityRenderer<EntityStraddleboard> {
     public void render(EntityStraddleboard entityIn, float entityYaw, float partialTicks, PoseStack matrixStackIn,
             MultiBufferSource bufferIn, int packedLightIn) {
         matrixStackIn.pushPose();
-        matrixStackIn.mulPose(new Quaternionf().rotateY(180F * Mth.DEG_TO_RAD));
+        matrixStackIn.rotate(new Quaternionf().rotateY(180F * Mth.DEG_TO_RAD));
         matrixStackIn
                 .rotate(Axis.YN.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) + 180));
         matrixStackIn.rotate(Axis.XP.rotationDegrees(Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot())));

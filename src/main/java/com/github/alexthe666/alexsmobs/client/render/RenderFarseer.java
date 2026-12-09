@@ -134,7 +134,7 @@ public class RenderFarseer extends MobRenderer<EntityFarseer, ModelFarseer> {
 
         float f7 = this.getBob(entityIn, partialTicks);
         if (faceCameraAmount != 0) {
-            matrixStackIn.mulPose(camera);
+            matrixStackIn.rotate(camera);
             matrixStackIn.rotate(Axis.YP.rotationDegrees(180.0F));
         }
         this.setupRotations(entityIn, matrixStackIn, f7, f, partialTicks, partialTicks);
@@ -196,7 +196,7 @@ public class RenderFarseer extends MobRenderer<EntityFarseer, ModelFarseer> {
         if (entityIn.getAnimation() == EntityFarseer.ANIMATION_EMERGE) {
             matrixStackIn.pushPose();
             matrixStackIn.scale(3.0F, 3.0F, 3.0F);
-            matrixStackIn.mulPose(camera);
+            matrixStackIn.rotate(camera);
             matrixStackIn.rotate(Axis.YP.rotationDegrees(180.0F));
             PoseStack.Pose posestack$pose = matrixStackIn.last();
             Matrix4f matrix4f = posestack$pose.pose();

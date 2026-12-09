@@ -62,10 +62,10 @@ public class RenderSugarGlider extends MobRenderer<EntitySugarGlider, ModelSugar
             matrixStackIn.translate(0.0D, trans, 0.0D);
             Quaternionf current = rotate(entityLiving.getAttachmentFacing()).getRotation();
             current.mul(1F - prevProg);
-            matrixStackIn.mulPose(current);
+            matrixStackIn.rotate(current);
             //Quaternionf prev = rotate(entityLiving.prevAttachDir).getRotation();
             //prev.mul(prevProg);
-            //matrixStackIn.mulPose(prev);
+            //matrixStackIn.rotate(prev);
             matrixStackIn.translate(0.0D, -trans, 0.0D);
         }
 

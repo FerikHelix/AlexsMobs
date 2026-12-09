@@ -37,7 +37,7 @@ public class RenderTossedItem extends EntityRenderer<EntityTossedItem> {
         matrixStackIn.pushPose();
         if (entityIn.isDart()) {
             matrixStackIn.translate(0.0D, (double) -0.15F, 0.0D);
-            matrixStackIn.mulPose(
+            matrixStackIn.rotate(
                     Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 180F));
             matrixStackIn.pushPose();
             matrixStackIn.rotate(Axis.XP.rotationDegrees(Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot())));
@@ -47,12 +47,12 @@ public class RenderTossedItem extends EntityRenderer<EntityTossedItem> {
             DART_MODEL.renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY, -1);
             matrixStackIn.popPose();
         } else {
-            matrixStackIn.mulPose(
+            matrixStackIn.rotate(
                     Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 90.0F));
             matrixStackIn.rotate(Axis.ZP.rotationDegrees(Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot())));
             matrixStackIn.translate(0, 0.5F, 0);
             matrixStackIn.scale(1F, 1F, 1F);
-            matrixStackIn.mulPose((new Quaternionf()).rotateZ(Maths.rad(-(entityIn.tickCount + partialTicks) * 30F)));
+            matrixStackIn.rotate((new Quaternionf()).rotateZ(Maths.rad(-(entityIn.tickCount + partialTicks) * 30F)));
             matrixStackIn.translate(0, -0.15F, 0);
             Minecraft.getInstance().getItemRenderer().renderStatic(entityIn.getItem(), ItemDisplayContext.GROUND,
                     packedLightIn, OverlayTexture.NO_OVERLAY, matrixStackIn, bufferIn, entityIn.level(), 0);

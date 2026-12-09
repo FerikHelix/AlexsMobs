@@ -49,7 +49,7 @@ public class RenderCapsid<T extends TileEntityCapsid> implements BlockEntityRend
             int j = this.getModelCount(stack);
             matrixStackIn.pushPose();
             matrixStackIn.translate(0.5F, 0.5F + floatProgress, 0.5F);
-            matrixStackIn.mulPose((new Quaternionf()).rotateY(Maths.rad(entity.getBlockAngle() + yaw)));
+            matrixStackIn.rotate((new Quaternionf()).rotateY(Maths.rad(entity.getBlockAngle() + yaw)));
             matrixStackIn.pushPose();
             matrixStackIn.translate(0, -0.1F, 0);
             if(entity.vibratingThisTick && entity.getLevel() != null){

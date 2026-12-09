@@ -310,3 +310,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Particle classes moved to SingleQuadParticle/SingleQuadParticle.Layer with a no-sprite AMSingleQuadParticle bridge and RandomSource provider arguments.- Potions carry their registration name; entity save/saveAsPassenger/saveWithoutId overrides use ValueOutput.- Compiler errors: **8,634** (from 9,184).
 
+
+## Update: eleventh Alex's Mobs pass
+
+- Remaining mulPose calls became otate; InteractionResult.sidedSuccess became SUCCESS; fluid-height checks use getFluidHeight(Fluids...).- Compiler errors: **8,558** (from 8,634).
+

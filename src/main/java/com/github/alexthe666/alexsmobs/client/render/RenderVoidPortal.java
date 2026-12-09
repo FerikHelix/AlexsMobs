@@ -42,7 +42,7 @@ public class RenderVoidPortal extends EntityRenderer<EntityVoidPortal> {
     public void render(EntityVoidPortal entityIn, float entityYaw, float partialTicks, PoseStack matrixStackIn,
             MultiBufferSource bufferIn, int packedLightIn) {
         matrixStackIn.pushPose();
-        matrixStackIn.mulPose(entityIn.getAttachmentFacing().getOpposite().getRotation());
+        matrixStackIn.rotate(entityIn.getAttachmentFacing().getOpposite().getRotation());
         matrixStackIn.translate(0.5D, 0, 0.5D);
         matrixStackIn.scale(2F, 2F, 2F);
         renderPortal(entityIn, matrixStackIn, bufferIn, false);

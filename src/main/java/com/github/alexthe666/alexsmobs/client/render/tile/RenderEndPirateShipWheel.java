@@ -36,7 +36,7 @@ public class RenderEndPirateShipWheel<T extends TileEntityEndPirateShipWheel> im
             case SOUTH -> matrixStackIn.translate(0.5, 0.5F, 1.5F);
             case WEST -> matrixStackIn.translate(-0.5F, 0.5F, 0.5F);
         }
-        matrixStackIn.mulPose(dir.getOpposite().getRotation());
+        matrixStackIn.rotate(dir.getOpposite().getRotation());
         matrixStackIn.pushPose();
         WHEEL_MODEL.renderWheel(tileEntityIn, partialTicks);
         WHEEL_MODEL.renderToBuffer(matrixStackIn, bufferIn.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)),

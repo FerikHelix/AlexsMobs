@@ -33,7 +33,7 @@ public class RenderEndPirateDoor<T extends TileEntityEndPirateDoor> implements B
             case SOUTH -> matrixStackIn.translate(0.5, 0.5F, 1.5F);
             case WEST -> matrixStackIn.translate(-0.5F, 0.5F, 0.5F);
         }
-        matrixStackIn.mulPose(dir.getOpposite().getRotation());
+        matrixStackIn.rotate(dir.getOpposite().getRotation());
         matrixStackIn.pushPose();
         matrixStackIn.translate(0, 1, -1);
         matrixStackIn.rotate(Axis.XP.rotationDegrees(90.0F));

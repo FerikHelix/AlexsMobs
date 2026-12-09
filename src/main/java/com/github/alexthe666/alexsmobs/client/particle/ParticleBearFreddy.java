@@ -42,7 +42,7 @@ public class ParticleBearFreddy extends Particle {
         float laterFlip = Math.clamp(f - 0.1F, 0F, 0.1F) / 0.1F;
         float scale = 1;
         PoseStack posestack = new PoseStack();
-        posestack.mulPose(camera.rotation());
+        posestack.rotate(camera.rotation());
         posestack.translate(0.0D, -1, 0);
         posestack.rotate(Axis.XP.rotationDegrees(10F - laterFlip * 35F));
         posestack.scale(-scale, -scale, scale);

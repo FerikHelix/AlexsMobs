@@ -37,7 +37,7 @@ public class ItemFlutterPot extends Item implements DispensibleContainerItem {
             if(this.placeFish((ServerLevel)world, context.getItemInHand(), blockpos) && (context.getPlayer() == null || !context.getPlayer().isCreative())){
                 context.getItemInHand().shrink(1);
             }
-            return InteractionResult.sidedSuccess(world.isClientSide());
+            return InteractionResult.SUCCESS;
         }else{
             return InteractionResult.PASS;
         }

@@ -33,7 +33,7 @@ public class RenderVoidWormShot extends EntityRenderer<EntityVoidWormShot> {
     public void render(EntityVoidWormShot entityIn, float entityYaw, float partialTicks, PoseStack matrixStackIn,
             MultiBufferSource bufferIn, int packedLightIn) {
         matrixStackIn.pushPose();
-        matrixStackIn.mulPose((new Quaternionf()).rotateX(Maths.rad(180)));
+        matrixStackIn.rotate((new Quaternionf()).rotateX(Maths.rad(180)));
         matrixStackIn.rotate(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot())));
         matrixStackIn.rotate(Axis.XP.rotationDegrees(Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot())));
         matrixStackIn.pushPose();
