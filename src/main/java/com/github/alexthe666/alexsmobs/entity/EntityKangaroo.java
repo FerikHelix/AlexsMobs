@@ -69,7 +69,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 import javax.annotation.Nullable;
 import java.util.Map;
 
-public class EntityKangaroo extends TamableAnimal implements ContainerListener, IAnimatedEntity, IFollower {
+public class EntityKangaroo extends TamableAnimal implements IAnimatedEntity, IFollower {
 
     public static final Animation ANIMATION_EAT_GRASS = Animation.create(30);
     public static final Animation ANIMATION_KICK = Animation.create(15);
@@ -198,7 +198,6 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
                 return EntityKangaroo.this.isAlive() && EntityKangaroo.this.portalProcess == null;
             }
         };
-        kangarooInventory.addListener(this);
         if (animalchest != null) {
             int i = Math.min(animalchest.getContainerSize(), this.kangarooInventory.getContainerSize());
             for (int j = 0; j < i; ++j) {
@@ -633,7 +632,10 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
         return super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source) || source.is(DamageTypes.IN_WALL);
     }
 
-    public boolean isAlliedTo(Entity entityIn) {
+    protected boolean considersEntityAsAlly(Entity entityIn) {
+        if (entityIn == null) {
+            return false;
+        }
         if (this.isTame()) {
             LivingEntity livingentity = this.getOwner();
             if (entityIn == livingentity) {
@@ -647,7 +649,7 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
             }
         }
 
-        return super.isAlliedTo(entityIn);
+        return super.considersEntityAsAlly(entityIn);
     }
 
     public MoveControl getMoveControl() {
@@ -961,11 +963,6 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
     @Override
     public boolean shouldFollow() {
         return this.getCommand() == 1;
-    }
-
-    @Override
-    public void containerChanged(Container iInventory) {
-        this.resetKangarooSlots();
     }
 
     static class MoveHelperController extends MoveControl {

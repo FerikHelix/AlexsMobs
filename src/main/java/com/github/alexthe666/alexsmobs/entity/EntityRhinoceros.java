@@ -258,7 +258,7 @@ public class EntityRhinoceros extends Animal implements IAnimatedEntity {
                 }
                 return -1;
             } else {
-                return potionToColor.getIntOr(s, 0);
+                return potionToColor.getInt(s);
             }
         }
     }
@@ -393,11 +393,11 @@ public class EntityRhinoceros extends Animal implements IAnimatedEntity {
         return false;
     }
 
-    public boolean isAlliedTo(Entity entityIn) {
-        if (entityIn instanceof TamableAnimal tamableAnimal && tamableAnimal.getOwnerReference() != null && trusts(tamableAnimal.getOwnerReference())) {
+    protected boolean considersEntityAsAlly(Entity entityIn) {
+        if (entityIn instanceof TamableAnimal tamableAnimal && tamableAnimal.getOwnerReference() != null && trusts(tamableAnimal.getOwnerReference().getUUID())) {
             return true;
         }
-        return super.isAlliedTo(entityIn) || trusts(entityIn.getUUID());
+        return super.considersEntityAsAlly(entityIn) || (entityIn != null && trusts(entityIn.getUUID()));
     }
     public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput tag) {
         CompoundTag compound = new CompoundTag();
@@ -409,7 +409,7 @@ public class EntityRhinoceros extends Animal implements IAnimatedEntity {
         while(var4.hasNext()) {
             UUID uuid = (UUID)var4.next();
             if (uuid != null) {
-                listtag.add(NbtUtils.createUUID(uuid));
+                listtag.add(new net.minecraft.nbt.IntArrayTag(net.minecraft.core.UUIDUtil.uuidToIntArray(uuid)));
             }
         }
 
@@ -429,7 +429,7 @@ public class EntityRhinoceros extends Animal implements IAnimatedEntity {
         ListTag listtag = compound.getListOrEmpty("Trusted");
 
         for(int i = 0; i < listtag.size(); ++i) {
-            this.addTrustedUUID(NbtUtils.loadUUID(listtag.get(i)));
+            this.addTrustedUUID(net.minecraft.core.UUIDUtil.uuidFromIntArray(((net.minecraft.nbt.IntArrayTag) listtag.get(i)).getAsIntArray()));
         }
 
         this.setAppliedPotionId(compound.getStringOr("PotionName", ""));
@@ -466,7 +466,7 @@ public class EntityRhinoceros extends Animal implements IAnimatedEntity {
     }
 
     public boolean applyPotion(Potion potion){
-        if(potion == null || potion == Potions.WATER){
+        if(potion == null || potion == Potions.WATER.value()){
             resetPotion();
             return true;
         }else{
@@ -514,7 +514,7 @@ public class EntityRhinoceros extends Animal implements IAnimatedEntity {
         private int timestamp;
 
         public DefendTrustedTargetGoal(Class<LivingEntity> entities, boolean b, @javax.annotation.Nullable boolean b2, Predicate<LivingEntity> pred) {
-            super(EntityRhinoceros.this, entities, 10, b, b2, pred);
+            super(EntityRhinoceros.this, entities, 10, b, b2, pred == null ? null : (target, level) -> pred.test(target));
         }
 
         public boolean canUse() {

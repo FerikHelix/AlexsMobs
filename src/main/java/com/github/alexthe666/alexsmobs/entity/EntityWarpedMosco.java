@@ -264,7 +264,7 @@ public class EntityWarpedMosco extends Monster implements IAnimatedEntity {
                 BlockState state = this.level().getBlockState(ground);
                 if (state.isSolid()) {
                     if (this.level().isClientSide()) {
-                        level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, state), true, this.getX() + extraX, ground.getY() + extraY, this.getZ() + extraZ, motionX, motionY, motionZ);
+                        level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, state), true, false, this.getX() + extraX, ground.getY() + extraY, this.getZ() + extraZ, motionX, motionY, motionZ);
                     }
                 }
             }

@@ -161,12 +161,26 @@ public class EntityAnteater extends Animal implements NeutralMob, IAnimatedEntit
         this.entityData.set(ANGER_TIME, time);
     }
 
-    public UUID getPersistentAngerTarget() {
-        return this.lastHurtBy;
+    @Override
+    public long getPersistentAngerEndTime() {
+        int remaining = this.getRemainingPersistentAngerTime();
+        return remaining <= 0 ? NeutralMob.NO_ANGER_END_TIME : this.level().getGameTime() + remaining;
     }
 
-    public void setPersistentAngerTarget(@Nullable UUID target) {
-        this.lastHurtBy = target;
+    @Override
+    public void setPersistentAngerEndTime(long endTime) {
+        int remaining = (int) Math.max(0, endTime - this.level().getGameTime());
+        this.setRemainingPersistentAngerTime(endTime <= 0 ? 0 : remaining);
+    }
+
+    @Override
+    public net.minecraft.world.entity.EntityReference<LivingEntity> getPersistentAngerTarget() {
+        return this.lastHurtBy == null ? null : net.minecraft.world.entity.EntityReference.of(this.lastHurtBy);
+    }
+
+    @Override
+    public void setPersistentAngerTarget(@Nullable net.minecraft.world.entity.EntityReference<LivingEntity> target) {
+        this.lastHurtBy = target == null ? null : target.getUUID();
     }
 
     public void startPersistentAngerTimer() {
@@ -442,7 +456,7 @@ public class EntityAnteater extends Animal implements NeutralMob, IAnimatedEntit
         return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
     }
 
-    private class AITargetAnts extends NearestAttackableTargetGoal {
+    private class AITargetAnts extends AMNearestAttackableTargetGoal<EntityLeafcutterAnt> {
         private static final Predicate<EntityLeafcutterAnt> QUEEN_ANT = (entity) -> !entity.isQueen();
 
         public AITargetAnts() {

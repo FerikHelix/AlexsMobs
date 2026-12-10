@@ -59,9 +59,9 @@ public class EntityBoneSerpentPart extends LivingEntity implements IHurtableMult
         this.offsetY = offsetY;
     }
 
-    public boolean startRiding(Entity entityIn) {
+    public boolean startRiding(Entity entityIn, boolean force, boolean sendEventAndTriggers) {
         if(!(entityIn instanceof AbstractMinecart || entityIn instanceof Boat)){
-            return super.startRiding(entityIn);
+            return super.startRiding(entityIn, force, sendEventAndTriggers);
         }
         return false;
     }
@@ -176,11 +176,6 @@ public class EntityBoneSerpentPart extends LivingEntity implements IHurtableMult
     }
 
     @Override
-    public boolean is(net.minecraft.world.entity.Entity entity) {
-        return this == entity || this.getParent() == entity;
-    }
-
-    @Override
     public boolean isPickable() {
         return true;
     }
@@ -212,11 +207,6 @@ public class EntityBoneSerpentPart extends LivingEntity implements IHurtableMult
             AlexsMobs.sendMSGToAll(new MessageHurtMultipart(this.getId(), parent.getId(), damage * this.damageMultiplier));
         }
         return prev;
-    }
-
-    @Override
-    public Iterable<ItemStack> getArmorSlots() {
-        return ImmutableList.of();
     }
 
     @Override

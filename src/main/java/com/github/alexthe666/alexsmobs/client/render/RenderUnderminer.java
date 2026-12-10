@@ -1,40 +1,32 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-
 import com.github.alexthe666.alexsmobs.client.model.ModelUnderminerDwarf;
 import com.github.alexthe666.alexsmobs.client.model.layered.AMModelLayers;
 import com.github.alexthe666.alexsmobs.client.render.layer.LayerUnderminerItem;
 import com.github.alexthe666.alexsmobs.entity.EntityUnderminer;
+import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
+import com.github.alexthe666.citadel.client.model.AdvancedModelBox;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.SheetedDecalTextureGenerator;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.ArmedModel;
 import net.minecraft.client.model.HumanoidModel;
-import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
-import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.event.RenderNameTagEvent;
 
-import javax.annotation.Nullable;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-public class RenderUnderminer extends AMMobRenderer<EntityUnderminer, EntityModel<EntityUnderminer>> {
+public class RenderUnderminer extends AMMobRenderer<EntityUnderminer, AdvancedEntityModel<AMRenderState>> {
     private static final Identifier TEXTURE_DWARF = Identifier
             .parse("alexsmobs:textures/entity/underminer_dwarf.png");
     private static final Identifier TEXTURE_0 = Identifier
@@ -46,20 +38,53 @@ public class RenderUnderminer extends AMMobRenderer<EntityUnderminer, EntityMode
                     .parse("alexsmobs:textures/block/ghostly_pickaxe/destroy_stage_" + destroyStage + ".png"))
             .collect(Collectors.toList());
     private static final ModelUnderminerDwarf DWARF_MODEL = new ModelUnderminerDwarf();
-    private static HumanoidModel<EntityUnderminer> NORMAL_MODEL = null;
+    private static AdvancedEntityModel<AMRenderState> NORMAL_MODEL = null;
     private static final List<RenderType> DESTROY_TYPES = BREAKING_LOCATIONS.stream()
             .map(AMRenderTypes::getGhostCrumbling).collect(Collectors.toList());
     public static boolean renderWithPickaxe = false;
 
     public RenderUnderminer(EntityRendererProvider.Context renderManagerIn) {
         super(renderManagerIn, DWARF_MODEL, 0.4F);
-        NORMAL_MODEL = new HumanoidModel<>(
-                Minecraft.getInstance().getEntityModels().bakeLayer(AMModelLayers.UNDERMINER));
+        NORMAL_MODEL = new HumanoidWrapper(new HumanoidModel<>(
+                Minecraft.getInstance().getEntityModels().bakeLayer(AMModelLayers.UNDERMINER)));
         this.addLayer(new LayerUnderminerItem(this));
     }
 
-    protected void scale(EntityUnderminer entitylivingbaseIn, PoseStack matrixStackIn, float partialTickTime) {
+    @Override
+    public void extractRenderState(EntityUnderminer entity, AMRenderState state, float partialTicks) {
+        super.extractRenderState(entity, state, partialTicks);
+        this.model = entity.isDwarf() ? DWARF_MODEL : NORMAL_MODEL;
+        state.shadowRadius = 0.9F * alpha(entity, partialTicks);
+    }
+
+    @Override
+    protected int getModelTint(AMRenderState state) {
+        EntityUnderminer entity = (EntityUnderminer) state.entity;
+        boolean hurt = Math.max(entity.hurtTime, entity.deathTime) > 0;
+        return AMColorUtil.packColor(hurt ? 0.4F : 1.0F, hurt ? 0.8F : 1.0F, hurt ? 0.7F : 1.0F,
+                alpha(entity, state.partialTick));
+    }
+
+    @Override
+    protected RenderType getRenderType(AMRenderState state, boolean isBodyVisible, boolean forceTransparent,
+            boolean appearGlowing) {
+        EntityUnderminer entity = (EntityUnderminer) state.entity;
+        if (entity.isFullyHidden()) {
+            return null;
+        }
+        Identifier resourcelocation = this.getTextureLocation(entity);
+        return appearGlowing ? RenderTypes.outline(resourcelocation) : AMRenderTypes.getUnderminer(resourcelocation);
+    }
+
+    @Override
+    protected void scale(AMRenderState state, PoseStack matrixStackIn) {
         matrixStackIn.scale(0.925F, 0.925F, 0.925F);
+    }
+
+    private static float alpha(EntityUnderminer entity, float partialTicks) {
+        float hide = (entity.prevHidingProgress
+                + (entity.hidingProgress - entity.prevHidingProgress) * partialTicks) * 0.1F;
+        return (1F - hide) * 0.6F;
     }
 
     public boolean shouldRender(EntityUnderminer livingEntityIn, Frustum camera, double camX, double camY,
@@ -80,147 +105,50 @@ public class RenderUnderminer extends AMMobRenderer<EntityUnderminer, EntityMode
         }
     }
 
-    protected float getFlipDegrees() {
-        return 0.0F;
-    }
-
+    @Override
     public void render(EntityUnderminer entityIn, float entityYaw, float partialTicks, PoseStack matrixStackIn,
             AMBufferSource bufferIn, int packedLightIn) {
-        
-        matrixStackIn.pushPose();
-        this.model.attackTime = this.getAttackAnim(entityIn, partialTicks);
-
-        boolean shouldSit = entityIn.isPassenger()
-                && (entityIn.getVehicle() != null && entityIn.getVehicle().shouldRiderSit());
-        this.model.riding = shouldSit;
-        this.model.young = entityIn.isBaby();
-        float f = Mth.rotLerp(partialTicks, entityIn.yBodyRotO, entityIn.yBodyRot);
-        float f1 = Mth.rotLerp(partialTicks, entityIn.yHeadRotO, entityIn.yHeadRot);
-        float f2 = f1 - f;
-        if (shouldSit && entityIn.getVehicle() instanceof LivingEntity) {
-            LivingEntity livingentity = (LivingEntity) entityIn.getVehicle();
-            f = Mth.rotLerp(partialTicks, livingentity.yBodyRotO, livingentity.yBodyRot);
-            f2 = f1 - f;
-            float f3 = Mth.wrapDegrees(f2);
-            if (f3 < -85.0F) {
-                f3 = -85.0F;
-            }
-
-            if (f3 >= 85.0F) {
-                f3 = 85.0F;
-            }
-
-            f = f1 - f3;
-            if (f3 * f3 > 2500.0F) {
-                f += f3 * 0.2F;
-            }
-
-            f2 = f1 - f;
-        }
-
-        float f6 = Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot());
-        if (entityIn.getPose() == Pose.SLEEPING) {
-            Direction direction = entityIn.getBedOrientation();
-            if (direction != null) {
-                float f4 = entityIn.getEyeHeight(Pose.STANDING) - 0.1F;
-                matrixStackIn.translate((float) (-direction.getStepX()) * f4, 0.0D,
-                        (float) (-direction.getStepZ()) * f4);
-            }
-        }
-
-        float f7 = this.getBob(entityIn, partialTicks);
-        this.setupRotations(entityIn, matrixStackIn, f7, f, partialTicks, 1.0F);
-        matrixStackIn.scale(-1.0F, -1.0F, 1.0F);
-        this.scale(entityIn, matrixStackIn, partialTicks);
-        matrixStackIn.translate(0.0D, -1.501F, 0.0D);
-        float f8 = 0.0F;
-        float f5 = 0.0F;
-        if (!shouldSit && entityIn.isAlive()) {
-            f8 = entityIn.walkAnimation.speed(partialTicks);
-            f5 = entityIn.walkAnimation.position(partialTicks);
-            if (entityIn.isBaby()) {
-                f5 *= 3.0F;
-            }
-
-            if (f8 > 1.0F) {
-                f8 = 1.0F;
-            }
-        }
-        if (entityIn.isDwarf()) {
-            this.model = DWARF_MODEL;
-        } else {
-            this.model = NORMAL_MODEL;
-        }
-        this.model.prepareMobModel(entityIn, f5, f8, partialTicks);
-        this.model.setupAnim(entityIn, f5, f8, f7, f2, f6);
-        Minecraft minecraft = Minecraft.getInstance();
-        boolean flag = this.isBodyVisible(entityIn);
-        boolean flag1 = !flag && !entityIn.isInvisibleTo(minecraft.player);
-        boolean flag2 = minecraft.shouldEntityAppearGlowing(entityIn);
-        RenderType rendertype = this.getRenderType(entityIn, flag, flag1, flag2);
-        if (rendertype != null && !entityIn.isFullyHidden()) {
-            float hide = (entityIn.prevHidingProgress
-                    + (entityIn.hidingProgress - entityIn.prevHidingProgress) * partialTicks) * 0.1F;
-            float alpha = (1F - hide) * 0.6F;
-            this.shadowRadius = 0.9F * alpha;
-            int i = getOverlayCoords(entityIn, 0.0F);
-            this.renderUnderminerModel(matrixStackIn, bufferIn, rendertype, partialTicks, packedLightIn, i,
-                    flag1 ? 0.15F : Math.clamp(alpha, 0, 1), entityIn);
-        } else {
-            this.shadowRadius = 0;
-        }
-        if (!entityIn.isSpectator()) {
-            for (RenderLayer layerrenderer : this.layers) {
-                layerrenderer.render(matrixStackIn, bufferIn, packedLightIn, entityIn, f5, f8, partialTicks, f7, f2,
-                        f6);
-            }
-        }
-
-        matrixStackIn.popPose();
-        this.renderNameTag(entityIn, entityIn.getDisplayName(), matrixStackIn, bufferIn, packedLightIn, partialTicks);
-        
-
-        BlockPos miningPos = entityIn.getMiningPos();
-        if (miningPos != null) {
-            matrixStackIn.pushPose();
-            double d0 = Mth.lerp(partialTicks, entityIn.xo, entityIn.getX());
-            double d1 = Mth.lerp(partialTicks, entityIn.yo, entityIn.getY());
-            double d2 = Mth.lerp(partialTicks, entityIn.zo, entityIn.getZ());
-
-            matrixStackIn.translate((double) miningPos.getX() - d0, (double) miningPos.getY() - d1,
-                    (double) miningPos.getZ() - d2);
-            int progress = (int) Math
-                    .round((DESTROY_TYPES.size() - 1) * (float) Math.clamp(entityIn.getMiningProgress(), 0F, 1.0F));
-            PoseStack.Pose posestack$pose = matrixStackIn.last();
-            VertexConsumer vertexconsumer1 = new SheetedDecalTextureGenerator(
-                    bufferIn.getBuffer(DESTROY_TYPES.get(progress)), posestack$pose,
-                    1.0F);
-
-            net.neoforged.neoforge.client.model.data.ModelData modelData = entityIn.level().getModelDataManager()
-                    .getAt(miningPos);
-            Minecraft.getInstance().getBlockRenderer().renderBreakingTexture(entityIn.level().getBlockState(miningPos),
-                    miningPos, entityIn.level(), matrixStackIn, vertexconsumer1,
-                    modelData == null ? net.neoforged.neoforge.client.model.data.ModelData.EMPTY : modelData);
-            matrixStackIn.popPose();
-        }
-    }
-
-    private void renderUnderminerModel(PoseStack matrixStackIn, AMBufferSource source, RenderType defRenderType,
-            float partialTicks, int packedLightIn, int overlayColors, float alphaIn, EntityUnderminer entityIn) {
-        boolean hurt = Math.max(entityIn.hurtTime, entityIn.deathTime) > 0;
-        this.model.renderToBufferCustom(matrixStackIn, source.getBuffer(defRenderType), packedLightIn,
-                LivingEntityRenderer.getOverlayCoords(entityIn, 0.0F),
-                AMColorUtil.packColor(hurt ? 0.4F : 1.0F, hurt ? 0.8F : 1.0F, hurt ? 0.7F : 1.0F, alphaIn));
-    }
-
-    @Nullable
-    protected RenderType getRenderType(EntityUnderminer farseer, boolean normal, boolean invis, boolean outline) {
-        Identifier resourcelocation = this.getTextureLocation(farseer);
-        return outline ? RenderTypes.outline(resourcelocation) : AMRenderTypes.getUnderminer(resourcelocation);
+        // 26.4 removed BlockRenderer#renderBreakingTexture and the model-data manager, so the
+        // mining crack overlay has no direct equivalent yet; DESTROY_TYPES above are kept for
+        // when a custom crack pass is reimplemented.
     }
 
     public Identifier getTextureLocation(EntityUnderminer entity) {
         return entity.isDwarf() ? TEXTURE_DWARF : entity.getVariant() == 0 ? TEXTURE_0 : TEXTURE_1;
     }
 
+    /** Bridges the vanilla humanoid model behind Citadel's AdvancedEntityModel API. */
+    static class HumanoidWrapper extends AdvancedEntityModel<AMRenderState> implements ArmedModel<AMRenderState> {
+        private final HumanoidModel<AMRenderState> inner;
+
+        HumanoidWrapper(HumanoidModel<AMRenderState> inner) {
+            this.inner = inner;
+        }
+
+        @Override
+        public void setupAnim(AMRenderState state) {
+            this.inner.setupAnim(state);
+        }
+
+        @Override
+        public Iterable<com.github.alexthe666.citadel.client.model.basic.BasicModelPart> parts() {
+            return List.of();
+        }
+
+        @Override
+        public Iterable<AdvancedModelBox> getAllParts() {
+            return List.of();
+        }
+
+        @Override
+        public void renderToBufferCustom(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLightIn,
+                int packedOverlayIn, int color) {
+            this.inner.renderToBuffer(poseStack, vertexConsumer, packedLightIn, packedOverlayIn, color);
+        }
+
+        @Override
+        public void translateToHand(AMRenderState state, HumanoidArm arm, PoseStack poseStack) {
+            this.inner.translateToHand(state, arm, poseStack);
+        }
+    }
 }

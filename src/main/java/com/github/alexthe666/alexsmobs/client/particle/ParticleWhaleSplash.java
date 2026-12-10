@@ -11,8 +11,8 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 public class ParticleWhaleSplash  extends WaterDropParticle {
 
-    private ParticleWhaleSplash(ClientLevel p_i232433_1_, double p_i232433_2_, double p_i232433_4_, double p_i232433_6_, double p_i232433_8_, double p_i232433_10_, double p_i232433_12_) {
-        super(p_i232433_1_, p_i232433_2_, p_i232433_4_, p_i232433_6_);
+    private ParticleWhaleSplash(ClientLevel p_i232433_1_, double p_i232433_2_, double p_i232433_4_, double p_i232433_6_, double p_i232433_8_, double p_i232433_10_, double p_i232433_12_, net.minecraft.client.renderer.texture.TextureAtlasSprite sprite) {
+        super(p_i232433_1_, p_i232433_2_, p_i232433_4_, p_i232433_6_, sprite);
         this.gravity = 0.04F;
         this.yd = 1D;
         this.lifetime = (int)(16.0D / (Math.random() * 0.4D + 0.1D));
@@ -41,7 +41,7 @@ public class ParticleWhaleSplash  extends WaterDropParticle {
         }
 
         public Particle createParticle(SimpleParticleType p_199234_1_, ClientLevel p_199234_2_, double p_199234_3_, double p_199234_5_, double p_199234_7_, double p_199234_9_, double p_199234_11_, double p_199234_13_, net.minecraft.util.RandomSource random) {
-            ParticleWhaleSplash lvt_15_1_ = new ParticleWhaleSplash(p_199234_2_, p_199234_3_, p_199234_5_, p_199234_7_, p_199234_9_, p_199234_11_, p_199234_13_);
+            ParticleWhaleSplash lvt_15_1_ = new ParticleWhaleSplash(p_199234_2_, p_199234_3_, p_199234_5_, p_199234_7_, p_199234_9_, p_199234_11_, p_199234_13_, this.spriteSet.get(random));
             lvt_15_1_.setSpriteFromAge(this.spriteSet);
             return lvt_15_1_;
         }

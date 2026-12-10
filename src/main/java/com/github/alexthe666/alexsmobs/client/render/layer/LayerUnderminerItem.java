@@ -1,6 +1,8 @@
 package com.github.alexthe666.alexsmobs.client.render.layer;
 
 import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
+import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
 
 import com.github.alexthe666.alexsmobs.client.model.ModelUnderminerDwarf;
 import com.github.alexthe666.alexsmobs.client.render.RenderUnderminer;
@@ -18,7 +20,7 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-public class LayerUnderminerItem extends AMRenderLayer<EntityUnderminer, EntityModel<EntityUnderminer>> {
+public class LayerUnderminerItem extends AMRenderLayer<EntityUnderminer, AdvancedEntityModel<AMRenderState>> {
 
     public LayerUnderminerItem(RenderUnderminer render) {
         super(render);
@@ -57,7 +59,7 @@ public class LayerUnderminerItem extends AMRenderLayer<EntityUnderminer, EntityM
         if(getParentModel() instanceof ModelUnderminerDwarf){
             ((ModelUnderminerDwarf)getParentModel()).translateToHand(arm, matrixStack);
         }else if(getParentModel() instanceof ArmedModel){
-            ((ArmedModel)getParentModel()).translateToHand(arm, matrixStack);
+            ((ArmedModel) getParentModel()).translateToHand(this.renderState, arm, matrixStack);
         }
     }
 }

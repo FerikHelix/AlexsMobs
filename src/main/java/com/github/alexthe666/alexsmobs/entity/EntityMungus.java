@@ -236,8 +236,8 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
             final double ffDouble = ff;
             BlockPos center = this.blockPosition();
             BlockState transformState = Blocks.MYCELIUM.defaultBlockState();
-            Registry<Biome> registry = serverLevel.getServer().registryAccess().registryOrThrow(Registries.BIOME);
-            Holder<Biome> biome = registry.getHolder(Biomes.MUSHROOM_FIELDS).get();
+            var registry = serverLevel.registryAccess().lookupOrThrow(Registries.BIOME);
+            Holder<Biome> biome = registry.get(Biomes.MUSHROOM_FIELDS).get();
             TagKey<Block> transformMatches = AMTagRegistry.MUNGUS_REPLACE_MUSHROOM;
             if (this.getMushroomState() != null) {
                 String mushroomKey = BuiltInRegistries.BLOCK.getKey(this.getMushroomState().getBlock()).toString();
@@ -288,7 +288,7 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
     }
 
     private Holder<Biome> getBiomeKeyFromShroom() {
-        Registry<Biome> registry = this.level().registryAccess().registryOrThrow(Registries.BIOME);
+        var registry = this.level().registryAccess().lookupOrThrow(Registries.BIOME);
         BlockState state = this.getMushroomState();
         if (state == null) {
             return null;
@@ -296,9 +296,7 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
         Identifier blockRegName = BuiltInRegistries.BLOCK.getKey(state.getBlock());
         if (blockRegName != null && MUSHROOM_TO_BIOME.containsKey(blockRegName.toString())) {
             String str = MUSHROOM_TO_BIOME.get(blockRegName.toString());
-            Biome biome = registry.getOptional(Identifier.parse(str)).orElse(null);
-            ResourceKey<Biome> resourceKey = registry.getResourceKey(biome).orElse(null);
-            return registry.getHolder(resourceKey).orElse(null);
+            return registry.get(ResourceKey.create(Registries.BIOME, Identifier.parse(str))).map(h -> (Holder<Biome>) h).orElse(null);
         }
         return null;
     }
@@ -335,13 +333,13 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
             for(int k = 0; k < 4; ++k) {
                 for(int l = 0; l < 4; ++l) {
                     for(int i1 = 0; i1 < 4; ++i1) {
-                        container.getAndSetUnchecked(k, l, i1, ((ServerLevel) level()).getUncachedNoiseBiome(lvt_4_1_ + k, yChunk + l, lvt_5_1_ + i1));
+                        container.getAndSetUnchecked(k, l, i1, ((ServerLevel) level()).getUncachedBiome(lvt_4_1_ + k, yChunk + l, lvt_5_1_ + i1));
                     }
                 }
             }
             setChunkBiomes(chunk, container);
             if (!this.level().isClientSide()) {
-                //AlexsMobs.sendMSGToAll(new MessageMungusBiomeChange(this.getId(), pos.getX(), pos.getZ(), biome.unwrapKey().map(k -> k.location()).orElse(null).toString()));
+                //AlexsMobs.sendMSGToAll(new MessageMungusBiomeChange(this.getId(), pos.getX(), pos.getZ(), biome.unwrapKey().map(k -> k.identifier()).orElse(null).toString()));
             }
         } else {
             if (biome == null) {
@@ -356,7 +354,7 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
                     }
                 }
                 setChunkBiomes(chunk, container);
-                Identifier biomeKey = biome.unwrapKey().map(k -> k.location()).orElse(null);
+                Identifier biomeKey = biome.unwrapKey().map(k -> k.identifier()).orElse(null);
                 if(biomeKey != null){
                     AlexsMobs.sendMSGToAll(new MessageMungusBiomeChange(this.getId(), pos.getX(), pos.getZ(), biomeKey.toString()));
                 }
@@ -436,7 +434,7 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
         compound.putInt("BeamCounter", this.beamCounter);
         compound.putBoolean("AltMush", this.entityData.get(ALT_ORDER_MUSHROOMS));
         if (this.getBeamTarget() != null) {
-            compound.put("BeamTarget", NbtUtils.writeBlockPos(this.getBeamTarget()));
+            compound.put("BeamTarget", AMValueIO.writeBlockPos(this.getBeamTarget()));
         }
         compound.putInt("EggTime", this.timeUntilNextEgg);
     
@@ -454,7 +452,7 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
             }
         }
         if (compound.contains("BeamTarget")) {
-            this.setBeamTarget(NbtUtils.readBlockPos(compound, "BeamTarget").orElse(BlockPos.ZERO));
+            this.setBeamTarget(AMValueIO.readBlockPos(compound, "BeamTarget"));
         }
         this.setMushroomState(blockstate);
         this.setMushroomCount(compound.getIntOr("MushroomCount", 0));
@@ -503,7 +501,7 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
                     if (state.getBlock() instanceof BonemealableBlock) {
                         BonemealableBlock igrowable = (BonemealableBlock) state.getBlock();
                         boolean flag = false;
-                        if (igrowable.isValidBonemealTarget(this.level(), t, state)) {
+                        if (igrowable.isValidBonemealTarget(this.level(), t, state, net.minecraft.world.level.block.BonemealSource.MOB)) {
                             for (int i = 0; i < 5; i++) {
                                 float r1 = 3F * (random.nextFloat() - 0.5F);
                                 float r2 = 2F * (random.nextFloat() - 0.5F);
@@ -512,7 +510,7 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
                             }
                             if (!this.level().isClientSide()) {
                                 this.level().levelEvent(2005, t, 0);
-                                igrowable.performBonemeal((ServerLevel) this.level(), this.level().getRandom(), t, state);
+                                igrowable.performBonemeal((ServerLevel) this.level(), this.level().getRandom(), t, state, net.minecraft.world.level.block.BonemealSource.MOB);
                                 flag = level().getBlockState(t).getBlock() != state.getBlock();
                             }
                         }
@@ -649,6 +647,10 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
     }
 
     @Override
+    public void shear(net.minecraft.server.level.ServerLevel level, SoundSource soundSource, ItemStack tool) {
+        this.shear(soundSource);
+    }
+
     public void shear(SoundSource category) {
         this.gameEvent(GameEvent.ENTITY_INTERACT);
         level().playSound(null, this, SoundEvents.SHEEP_SHEAR, category, 1.0F, 1.0F);

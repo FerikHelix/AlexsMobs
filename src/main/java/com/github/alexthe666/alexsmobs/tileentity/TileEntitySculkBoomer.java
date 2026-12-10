@@ -59,7 +59,7 @@ public class TileEntitySculkBoomer extends BlockEntity implements GameEventListe
                     double distance = 0.5F + entity.position().subtract(center).horizontalDistance();
                     if(distance < 4 * screamProgress && distance > 3.5F * screamProgress && !isOccluded(level, Vec3.atCenterOf(pos), entity.position())){
                         entity.hurtServer((net.minecraft.server.level.ServerLevel) entity.level(), entity.damageSources().magic(), 6 + entity.getRandom().nextInt(3));
-                        entity.knockback(0.4F,  center.x - entity.getX(), center.z - entity.getZ(), this.damageSources().generic(), 0.0F);
+                        entity.knockback(0.4F,  center.x - entity.getX(), center.z - entity.getZ(), entity.damageSources().generic(), 0.0F);
                     }
                 }
             }
@@ -87,9 +87,7 @@ public class TileEntitySculkBoomer extends BlockEntity implements GameEventListe
     @Override
     protected void loadAdditional(net.minecraft.world.level.storage.ValueInput tag) {
         super.loadAdditional(tag);
-        if (tag.contains("ScreamCooldown")) {
-            this.screamTime = tag.getIntOr("ScreamCooldown", 0);
-        }
+        this.screamTime = tag.getIntOr("ScreamCooldown", this.screamTime);
     }
 
     @Override

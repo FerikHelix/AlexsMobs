@@ -132,7 +132,7 @@ public class BiomeConfig {
 	}
 
 	public static boolean test(Pair<String, SpawnBiomeData> spawns, Holder<Biome> biome) {
-		Identifier key = biome.unwrapKey().map(k -> k.location()).orElse(null);
+		Identifier key = biome.unwrapKey().map(k -> k.identifier()).orElse(null);
 		return test(spawns, biome, key);
 	}
 }

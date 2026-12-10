@@ -1,6 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.render.layer;
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
 
-import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;import com.github.alexthe666.alexsmobs.client.render.AMRenderUtil;
 
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
@@ -21,7 +22,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-public class LayerLeafcutterAntLeaf extends AMRenderLayer<EntityLeafcutterAnt, AdvancedEntityModel<EntityLeafcutterAnt>> {
+public class LayerLeafcutterAntLeaf extends AMRenderLayer<EntityLeafcutterAnt, AdvancedEntityModel<AMRenderState>> {
 
     private static final Identifier TEXTURE_0 = Identifier
             .parse("alexsmobs:textures/entity/leafcutter_ant_leaf_0.png");
@@ -46,7 +47,7 @@ public class LayerLeafcutterAntLeaf extends AMRenderLayer<EntityLeafcutterAnt, A
                 default -> TEXTURE_0;
             };
             VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.entityCutout(res));
-            int leafColor = Minecraft.getInstance().getItemColors().getColor(new ItemStack(Items.JUNGLE_LEAVES), 0);
+            int leafColor = OctopusColorRegistry.getBlockColor(net.minecraft.world.level.block.Blocks.JUNGLE_LEAVES.defaultBlockState());
             if (entitylivingbaseIn.getHarvestedPos() != null && entitylivingbaseIn.getHarvestedState() != null) {
                 leafColor = OctopusColorRegistry.getBlockColor(entitylivingbaseIn.getHarvestedState());
             }
@@ -54,7 +55,7 @@ public class LayerLeafcutterAntLeaf extends AMRenderLayer<EntityLeafcutterAnt, A
             final float f1 = (float) (leafColor >> 8 & 255) / 255.0F;
             final float f2 = (float) (leafColor & 255) / 255.0F;
             this.getParentModel().renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn,
-                    LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F),
+                    AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0.0F),
                     AMColorUtil.packColor(f, f1, f2, 1.0F));
 
         }

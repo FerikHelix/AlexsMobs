@@ -232,16 +232,16 @@ public class RenderMimicOctopus extends AMMobRenderer<EntityMimicOctopus, ModelM
                     alphaPrev *= a;
                 }
                 this.getParentModel().renderToBufferCustom(matrixStackIn, prev, packedLightIn,
-                        getOverlayCoords(entitylivingbaseIn, 0), AMColorUtil.packColor(r, g, b, alphaPrev));
+                        AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0), AMColorUtil.packColor(r, g, b, alphaPrev));
             }
             float alphaCurrent = transProgress * 0.2F;
             VertexConsumer current = buffer
                     .getBuffer(AMRenderTypes.entityTranslucent(getFor(entitylivingbaseIn.getMimicState())));
             this.getParentModel().renderToBufferCustom(matrixStackIn, current, packedLightIn,
-                    getOverlayCoords(entitylivingbaseIn, 0), AMColorUtil.packColor(r, g, b, a * alphaCurrent));
+                    AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0), AMColorUtil.packColor(r, g, b, a * alphaCurrent));
             VertexConsumer eyes = buffer.getBuffer(AMRenderTypes.entityTranslucent(TEXTURE_EYES));
             this.getParentModel().renderToBufferCustom(matrixStackIn, eyes, packedLightIn,
-                    getOverlayCoords(entitylivingbaseIn, 0), -1);
+                    AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0), -1);
         }
 
         public Identifier getFor(EntityMimicOctopus.MimicState state) {

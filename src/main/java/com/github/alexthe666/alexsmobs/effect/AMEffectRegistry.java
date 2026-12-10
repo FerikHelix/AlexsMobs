@@ -13,7 +13,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -63,29 +62,9 @@ public class AMEffectRegistry {
         return stack;
     }
 
-    public static void registerBrewingRecipes(net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent event){
-        var builder = event.getBuilder();
-        builder.addMix(Potions.STRENGTH, AMItemRegistry.BEAR_FUR.get(), KNOCKBACK_RESISTANCE_POTION);
-        builder.addMix(KNOCKBACK_RESISTANCE_POTION, Items.REDSTONE, LONG_KNOCKBACK_RESISTANCE_POTION);
-        builder.addMix(KNOCKBACK_RESISTANCE_POTION, Items.GLOWSTONE_DUST, STRONG_KNOCKBACK_RESISTANCE_POTION);
-        builder.addRecipe(new ProperBrewingRecipe(Ingredient.of(AMItemRegistry.KOMODO_SPIT_BOTTLE.get()), Ingredient.of(AMItemRegistry.RATTLESNAKE_RATTLE.get()), new ItemStack(AMItemRegistry.POISON_BOTTLE.get())));
-        builder.addRecipe(new ProperBrewingRecipe(Ingredient.of(createPotion(Potions.POISON)), Ingredient.of(AMItemRegistry.RATTLESNAKE_RATTLE.get()), new ItemStack(AMItemRegistry.POISON_BOTTLE.get())));
-        builder.addRecipe(new ProperBrewingRecipe(Ingredient.of(AMItemRegistry.KOMODO_SPIT_BOTTLE.get()), Ingredient.of(AMItemRegistry.CENTIPEDE_LEG.get()), new ItemStack(AMItemRegistry.POISON_BOTTLE.get())));
-        builder.addRecipe(new ProperBrewingRecipe(Ingredient.of(AMItemRegistry.POISON_BOTTLE.get()), Ingredient.of(AMItemRegistry.CENTIPEDE_LEG.get()), createPotion(POISON_RESISTANCE_POTION)));
-        builder.addMix(POISON_RESISTANCE_POTION, AMItemRegistry.KOMODO_SPIT.get(), LONG_POISON_RESISTANCE_POTION);
-        builder.addMix(Potions.STRONG_SWIFTNESS, AMItemRegistry.GAZELLE_HORN.get(), SPEED_III_POTION);
-        builder.addMix(Potions.AWKWARD, AMItemRegistry.COCKROACH_WING.get(), BUG_PHEROMONES_POTION);
-        builder.addMix(BUG_PHEROMONES_POTION, Items.REDSTONE, LONG_BUG_PHEROMONES_POTION);
-        builder.addMix(Potions.AWKWARD, AMItemRegistry.SOUL_HEART.get(), SOULSTEAL_POTION);
-        builder.addMix(SOULSTEAL_POTION, Items.REDSTONE, LONG_SOULSTEAL_POTION);
-        builder.addMix(SOULSTEAL_POTION, Items.GLOWSTONE_DUST, STRONG_SOULSTEAL_POTION);
-        builder.addMix(Potions.AWKWARD, AMItemRegistry.DROPBEAR_CLAW.get(), CLINGING_POTION);
-        builder.addMix(CLINGING_POTION, Items.REDSTONE, LONG_CLINGING_POTION);
-        builder.addRecipe(new ProperBrewingRecipe(Ingredient.of(AMItemRegistry.LAVA_BOTTLE.get()), Ingredient.of(AMItemRegistry.BONE_SERPENT_TOOTH.get()), createPotion(LAVA_VISION_POTION)));
-        builder.addMix(LAVA_VISION_POTION, Items.REDSTONE, LONG_LAVA_VISION_POTION);
-    }
+    // Brewing recipes are datapack JSON under data/alexsmobs/recipe/brewing/
+    // ("minecraft:brewing" with PotionIngredient input/reagent and ItemStackTemplate output).
 
     public static void init(){
-        // Brewing recipes are now registered via RegisterBrewingRecipesEvent
     }
 }

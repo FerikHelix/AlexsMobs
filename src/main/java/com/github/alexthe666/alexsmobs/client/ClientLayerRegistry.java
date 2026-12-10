@@ -4,8 +4,9 @@ import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.github.alexthe666.alexsmobs.client.render.layer.LayerRainbow;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
-import net.minecraft.client.renderer.entity.player.PlayerRenderer;
-import net.minecraft.world.entity.player.PlayerSkin;
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.player.PlayerModelType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -33,8 +34,8 @@ public class ClientLayerRegistry {
             addLayerIfApplicable(entityType, event);
         }));
         // Add rainbow layer to player renderers
-        for (PlayerSkin.Model model : event.getSkins()){
-            PlayerRenderer skin = event.getSkin(model);
+        for (PlayerModelType model : event.getSkins()){
+            AvatarRenderer skin = event.getPlayerRenderer(model);
             if (skin != null) {
                 skin.addLayer(new LayerRainbow(skin));
             }

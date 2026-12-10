@@ -369,7 +369,7 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
                     final float innerAngle = (Maths.STARTING_ANGLE * (this.yBodyRot + tickCount * 5) * (i + 1));
                     final double extraX = 0.5F * Mth.sin((float) (Math.PI + innerAngle));
                     final double extraZ = 0.5F * Mth.cos(innerAngle);
-                    level().addParticle(ParticleTypes.CRIT, true, this.getX() + headX + extraX, this.getEyeY() + 0.5F, this.getZ() + headZ + extraZ, 0, 0, 0);
+                    level().addParticle(ParticleTypes.CRIT, true, false, this.getX() + headX + extraX, this.getEyeY() + 0.5F, this.getZ() + headZ + extraZ, 0, 0, 0);
                 }
             }
         }
@@ -412,7 +412,10 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
         return false;
     }
 
-    public boolean isAlliedTo(Entity entityIn) {
+    protected boolean considersEntityAsAlly(Entity entityIn) {
+        if (entityIn == null) {
+            return false;
+        }
         if (this.isTame()) {
             LivingEntity livingentity = this.getOwner();
             if (entityIn == livingentity) {
@@ -426,7 +429,7 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
             }
         }
 
-        return super.isAlliedTo(entityIn);
+        return super.considersEntityAsAlly(entityIn);
     }
 
     public void positionRider(Entity passenger, Entity.MoveFunction moveFunc) {

@@ -101,13 +101,6 @@ public class EntityVoidWormPart extends LivingEntity implements IHurtableMultipa
         this.entityData.set(WORM_SCALE, scale);
     }
 
-    @Override
-    public float getScale() {
-        // Return 1.0F to prevent double scaling in 1.21+
-        // The actual scaling is handled by RenderVoidWormBody.scale() using getWormScale()
-        return 1.0F;
-    }
-
     public float getWormScaleForDimensions() {
         return getWormScale() + 0.5F;
     }
@@ -117,9 +110,10 @@ public class EntityVoidWormPart extends LivingEntity implements IHurtableMultipa
         return false;
     }
 
-    public boolean startRiding(Entity entityIn) {
+    @Override
+    public boolean startRiding(Entity entityIn, boolean force, boolean sendEventAndTriggers) {
         if (!(entityIn instanceof AbstractMinecart || entityIn instanceof Boat)) {
-            return super.startRiding(entityIn);
+            return super.startRiding(entityIn, force, sendEventAndTriggers);
         }
         return false;
     }
@@ -326,7 +320,7 @@ public class EntityVoidWormPart extends LivingEntity implements IHurtableMultipa
                 EntityVoidWormPart segment = (EntityVoidWormPart) this.getChild();
                 EntityVoidWorm worm2 = AMEntityRegistry.VOID_WORM.get().create(level(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
                 worm2.setNoAi(worm.isNoAi());
-                worm2.setInvulnerable(worm.isInvulnerable());
+                worm2.setPermanentlyInvulnerable(worm.isInvulnerable());
                 worm2.copyPosition(this);
                 segment.copyPosition(this);
                 worm2.setChildId(segment.getUUID());
@@ -350,9 +344,9 @@ public class EntityVoidWormPart extends LivingEntity implements IHurtableMultipa
         }
     }
 
-    public boolean isAlliedTo(Entity entityIn) {
+    protected boolean considersEntityAsAlly(Entity entityIn) {
         EntityVoidWorm worm = this.getWorm();
-        return super.isAlliedTo(entityIn) || worm != null && worm.isAlliedTo(entityIn);
+        return super.considersEntityAsAlly(entityIn) || worm != null && worm.isAlliedTo(entityIn);
     }
 
     public EntityVoidWorm getWorm() {
@@ -386,7 +380,6 @@ public class EntityVoidWormPart extends LivingEntity implements IHurtableMultipa
         this.setParentId(entity.getUUID());
     }
 
-    @Override
     public boolean is(net.minecraft.world.entity.Entity entity) {
         return this == entity || this.getParent() == entity;
     }
@@ -442,7 +435,6 @@ public class EntityVoidWormPart extends LivingEntity implements IHurtableMultipa
         return false;
     }
 
-    @Override
     public Iterable<ItemStack> getArmorSlots() {
         return ImmutableList.of();
     }

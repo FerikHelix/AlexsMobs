@@ -46,16 +46,21 @@ public class RenderGuster extends AMMobRenderer<EntityGuster, ModelGuster> {
         return entity.isGooglyEyes() ? TEXTURE_GOOGLY : entity.getVariant() == 2 ? TEXTURE_SOUL : entity.getVariant() == 1 ? TEXTURE_RED : TEXTURE;
     }
 
-    static class GusterEyesLayer extends EyesLayer<EntityGuster, ModelGuster> {
+    static class GusterEyesLayer extends EyesLayer<AMRenderState, ModelGuster> {
 
         public GusterEyesLayer(RenderGuster p_i50928_1_) {
             super(p_i50928_1_);
         }
 
-        public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn, EntityGuster entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-            if(!entitylivingbaseIn.isGooglyEyes()){
-                VertexConsumer ivertexbuilder = bufferIn.getBuffer(entitylivingbaseIn.getVariant() == 2 ? AMRenderTypes.getEyesNoCull(TEXTURE_SOUL_EYES) : AMRenderTypes.getEyesNoCull(TEXTURE_EYES));
-                this.getParentModel().renderToBufferCustom(matrixStackIn, ivertexbuilder, 15728640, OverlayTexture.NO_OVERLAY, -1);
+        @Override
+        public void submit(PoseStack poseStack, net.minecraft.client.renderer.SubmitNodeCollector submitNodeCollector,
+                int lightCoords, AMRenderState state, float yRot, float xRot) {
+            EntityGuster entity = (EntityGuster) state.entity;
+            if (!entity.isGooglyEyes()) {
+                submitNodeCollector.order(1).submitModel(this.getParentModel(), state, poseStack,
+                        entity.getVariant() == 2 ? AMRenderTypes.getEyesNoCull(TEXTURE_SOUL_EYES)
+                                : AMRenderTypes.getEyesNoCull(TEXTURE_EYES),
+                        lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
             }
         }
 

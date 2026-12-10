@@ -18,4 +18,9 @@ public abstract class AMSingleQuadParticle extends SingleQuadParticle {
     protected AMSingleQuadParticle(ClientLevel level, double x, double y, double z, double xa, double ya, double za) {
         super(level, x, y, z, xa, ya, za, (TextureAtlasSprite) null);
     }
+
+    @Override
+    protected SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.TRANSLUCENT;
+    }
 }

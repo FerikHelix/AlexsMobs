@@ -122,9 +122,13 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
         super.setTarget(entitylivingbaseIn);
     }
 
-    @Nullable
-    protected ResourceKey<LootTable> getDefaultLootTable() {
-        return this.isQueen() ? QUEEN_LOOT : super.getDefaultLootTable();
+    @Override
+    protected void dropFromLootTable(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, boolean playerKilled) {
+        if (this.isQueen()) {
+            this.dropFromLootTable(level, source, playerKilled, QUEEN_LOOT);
+        } else {
+            super.dropFromLootTable(level, source, playerKilled);
+        }
     }
 
     private void switchNavigator(boolean rightsideUp) {
@@ -397,12 +401,26 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
         this.entityData.set(ANGER_TIME, time);
     }
 
-    public UUID getPersistentAngerTarget() {
-        return this.lastHurtBy;
+    @Override
+    public long getPersistentAngerEndTime() {
+        int remaining = this.getRemainingPersistentAngerTime();
+        return remaining <= 0 ? NeutralMob.NO_ANGER_END_TIME : this.level().getGameTime() + remaining;
     }
 
-    public void setPersistentAngerTarget(@Nullable UUID target) {
-        this.lastHurtBy = target;
+    @Override
+    public void setPersistentAngerEndTime(long endTime) {
+        int remaining = (int) Math.max(0, endTime - this.level().getGameTime());
+        this.setRemainingPersistentAngerTime(endTime <= 0 ? 0 : remaining);
+    }
+
+    @Override
+    public net.minecraft.world.entity.EntityReference<LivingEntity> getPersistentAngerTarget() {
+        return this.lastHurtBy == null ? null : net.minecraft.world.entity.EntityReference.of(this.lastHurtBy);
+    }
+
+    @Override
+    public void setPersistentAngerTarget(@Nullable net.minecraft.world.entity.EntityReference<LivingEntity> target) {
+        this.lastHurtBy = target == null ? null : target.getUUID();
     }
 
     public void startPersistentAngerTimer() {
@@ -502,7 +520,7 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
         this.haveBabyCooldown = compound.getIntOr("BabyCooldown", 0);
         this.hivePos = null;
         if (compound.contains("HivePos")) {
-            this.hivePos = NbtUtils.readBlockPos(compound, "HivePos").orElse(BlockPos.ZERO);
+            this.hivePos = com.github.alexthe666.alexsmobs.entity.util.AMValueIO.readBlockPos(compound, "HivePos");
         }
         this.setLeafHarvestedState(blockstate);
         if (compound.contains("HLPX")) {
@@ -527,7 +545,7 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
             compound.put("HarvestedLeafState", NbtUtils.writeBlockState(blockstate));
         }
         if (this.hasHive()) {
-            compound.put("HivePos", NbtUtils.writeBlockPos(this.getHivePos()));
+            compound.put("HivePos", com.github.alexthe666.alexsmobs.entity.util.AMValueIO.writeBlockPos(this.getHivePos()));
         }
         compound.putInt("CannotEnterHiveTicks", this.stayOutOfHiveCountdown);
         compound.putInt("BabyCooldown", this.haveBabyCooldown);
@@ -738,7 +756,7 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
                     if(moveToCooldown <= 0){
                         moveToCooldown = 50 + random.nextInt(30);
                         EntityLeafcutterAnt.this.navigation.resetMaxVisitedNodesMultiplier();
-                        EntityLeafcutterAnt.this.navigation.snapTo((double) hivePos.getX() + 0.5F, (double) hivePos.getY() + 1.6F, (double) hivePos.getZ() + 0.5F, 1.0D);
+                        EntityLeafcutterAnt.this.snapTo((double) hivePos.getX() + 0.5F, (double) hivePos.getY() + 1.6F, (double) hivePos.getZ() + 0.5F);
                     }
                 } else {
                     startMovingToFar(this.hivePos);
@@ -750,7 +768,7 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
             if(moveToCooldown <= 0){
                 moveToCooldown = 50 + random.nextInt(30);
                 EntityLeafcutterAnt.this.navigation.setMaxVisitedNodesMultiplier(10.0F);
-                EntityLeafcutterAnt.this.navigation.snapTo(pos.getX(), pos.getY(), pos.getZ(), 1.0D);
+                EntityLeafcutterAnt.this.snapTo(pos.getX(), pos.getY(), pos.getZ());
             }
             return EntityLeafcutterAnt.this.navigation.getPath() != null && EntityLeafcutterAnt.this.navigation.getPath().canReach();
         }

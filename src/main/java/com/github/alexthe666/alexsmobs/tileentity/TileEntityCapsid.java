@@ -220,7 +220,7 @@ public class TileEntityCapsid extends BaseContainerBlockEntity implements Worldl
     public void loadAdditional(net.minecraft.world.level.storage.ValueInput compound) {
         super.loadAdditional(compound);
         this.stacks = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
-        ContainerHelper.loadAllItems(compound, this.stacks, registries);
+        ContainerHelper.loadAllItems(compound, this.stacks);
         // Initialize recipe lookup for loaded items
         if (!this.stacks.get(0).isEmpty()) {
             lastRecipe = AlexsMobs.PROXY.getCapsidRecipeManager().getRecipeFor(this.stacks.get(0));
@@ -230,15 +230,15 @@ public class TileEntityCapsid extends BaseContainerBlockEntity implements Worldl
     @Override
     public void saveAdditional(net.minecraft.world.level.storage.ValueOutput compound) {
         super.saveAdditional(compound);
-        ContainerHelper.saveAllItems(compound, this.stacks, registries);
+        ContainerHelper.saveAllItems(compound, this.stacks);
     }
 
     @Override
-    public void startOpen(Player player) {
+    public void startOpen(net.minecraft.world.entity.ContainerUser containerUser) {
     }
 
     @Override
-    public void stopOpen(Player player) {
+    public void stopOpen(net.minecraft.world.entity.ContainerUser containerUser) {
     }
 
     @Override
@@ -287,15 +287,13 @@ public class TileEntityCapsid extends BaseContainerBlockEntity implements Worldl
     }
 
     @Override
-    public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket packet, net.minecraft.core.HolderLookup.Provider registries) {
-        if (packet != null && packet.getTag() != null) {
-            this.stacks = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
-            ContainerHelper.loadAllItems(packet.getTag(), this.stacks, registries);
-        }
+    public void onDataPacket(Connection net, net.minecraft.world.level.storage.ValueInput input) {
+        this.stacks = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
+        ContainerHelper.loadAllItems(input, this.stacks);
     }
 
     @Override
-    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         return this.saveWithoutMetadata(registries);
     }
 

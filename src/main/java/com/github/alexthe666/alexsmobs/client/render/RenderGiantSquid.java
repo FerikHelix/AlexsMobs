@@ -71,7 +71,7 @@ public class RenderGiantSquid extends AMMobRenderer<EntityGiantSquid, ModelGiant
             float alpha = squid.prevDepressurization
                     + (squid.getDepressurization() - squid.prevDepressurization) * partialTicks;
             this.getParentModel().renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn,
-                    LivingEntityRenderer.getOverlayCoords(squid, 0.0F), AMColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
+                    AMRenderUtil.getOverlayCoords(squid, 0.0F), AMColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
         }
     }
 }

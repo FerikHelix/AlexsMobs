@@ -267,7 +267,10 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
         return this.getCommand() == 1;
     }
 
-    public boolean isAlliedTo(Entity entityIn) {
+    protected boolean considersEntityAsAlly(Entity entityIn) {
+        if (entityIn == null) {
+            return false;
+        }
         if (this.isTame()) {
             LivingEntity livingentity = this.getOwner();
             if (entityIn == livingentity) {
@@ -280,7 +283,7 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
                 return livingentity.isAlliedTo(entityIn);
             }
         }
-        return super.isAlliedTo(entityIn);
+        return super.considersEntityAsAlly(entityIn);
     }
 
     public boolean isPushedByFluid() {
@@ -330,9 +333,9 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
 
     public double getVisibilityPercent(@Nullable Entity lookingEntity) {
         if (isActiveCamo()) {
-            return super.getVisibilityPercent(lookingEntity) * 0.1F;
+            return super.getVisibilityPercent((net.minecraft.server.level.ServerLevel) this.level(), lookingEntity) * 0.1F;
         } else {
-            return super.getVisibilityPercent(lookingEntity);
+            return super.getVisibilityPercent((net.minecraft.server.level.ServerLevel) this.level(), lookingEntity);
         }
     }
 

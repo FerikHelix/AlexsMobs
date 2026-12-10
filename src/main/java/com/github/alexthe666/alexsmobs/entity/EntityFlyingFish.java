@@ -247,7 +247,6 @@ public class EntityFlyingFish extends WaterAnimal implements Bucketable {
         return result.getBlockPos().equals(destinationBlock);
     }
 
-    @Override
     public boolean isFlying() {
         return true;
     }

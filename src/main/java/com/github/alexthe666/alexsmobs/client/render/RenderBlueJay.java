@@ -71,7 +71,7 @@ public class RenderBlueJay extends AMMobRenderer<EntityBlueJay, ModelBlueJay> {
                 VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.entityTranslucent(TEXTURE_SHINY));
                 float alpha = (float) (1F + Math.sin(ageInTicks * 0.3F)) * 0.1F + 0.8F;
                 this.getParentModel().renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn,
-                        LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F),
+                        AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0.0F),
                         AMColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
             }
         }

@@ -129,7 +129,6 @@ public class EntitySeaBear extends WaterAnimal implements IAnimatedEntity {
         }
         if(this.getAnimation() == ANIMATION_POINT){
             this.yBodyRot = this.getYHeadRot();
-            this.rotOffs = this.getYHeadRot();
         }
         AnimationHandler.INSTANCE.updateAnimations(this);
     }

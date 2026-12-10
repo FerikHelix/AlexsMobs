@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.block;
 
+import net.minecraft.world.item.ItemStack;
+
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 
 import com.github.alexthe666.alexsmobs.AlexsMobs;
@@ -51,7 +53,7 @@ public class BlockTransmutationTable extends BaseEntityBlock implements AMSpecia
     private static final VoxelShape EW_AABB = Shapes.or(BASE_AABB, ARMS_EW);
 
     public BlockTransmutationTable() {
-        super(Properties.of().pushReaction(PushReaction.BLOCK).mapColor(DyeColor.BLACK).noOcclusion().lightLevel((block) -> 2).emissiveRendering((block, world, pos) -> true).sound(BlockSoundSets.STONE).strength(1F).requiresCorrectToolForDrops());
+        super(Properties.of().pushReaction(PushReaction.IMMOVEABLE).mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK).noOcclusion().lightLevel((block) -> 2).emissiveRendering((state) -> true).sound(BlockSoundSets.STONE).strength(1F).requiresCorrectToolForDrops());
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
@@ -112,11 +114,11 @@ public class BlockTransmutationTable extends BaseEntityBlock implements AMSpecia
     }
 
     @Override
-    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest, FluidState fluid) {
+    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, ItemStack toolStack, boolean willHarvest, FluidState fluid) {
         if(AMConfig.transmutingTableExplodes){
             level.explode(null, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, 3F, false, Level.ExplosionInteraction.BLOCK);
         }
-        return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+        return super.onDestroyedByPlayer(state, level, pos, player, toolStack, willHarvest, fluid);
     }
 }
 

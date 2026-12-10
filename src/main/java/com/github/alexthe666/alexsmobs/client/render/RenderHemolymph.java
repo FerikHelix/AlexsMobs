@@ -77,7 +77,6 @@ public class RenderHemolymph extends AMEntityRenderer<EntityHemolymph> {
                 .setLight(p_229039_12_).setNormal(normal.x, normal.y, normal.z);
     }
 
-    @Override
     public Identifier getTextureLocation(EntityHemolymph entity) {
         return TEXTURE;
     }

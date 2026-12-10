@@ -360,7 +360,6 @@ public class EntityEndergrade extends Animal {
         return baseSpeed;
     }
 
-    @Override
     public boolean isFlying() {
         return true;
     }

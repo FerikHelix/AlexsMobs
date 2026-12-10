@@ -56,28 +56,13 @@ public class LayerCachalotWhaleCapturedSquid  extends AMRenderLayer<EntityCachal
     }
 
     public <E extends Entity> void renderEntity(E entityIn, double x, double y, double z, float yaw, float partialTicks, PoseStack matrixStack, AMBufferSource bufferIn, int packedLight) {
-        EntityRenderer<? super E> render = null;
-        EntityRenderDispatcher manager = Minecraft.getInstance().getEntityRenderDispatcher();
-        try {
-            render = manager.getRenderer(entityIn);
-
-            if (render != null) {
-                try {
-                    render.render(entityIn, yaw, partialTicks, matrixStack, bufferIn, packedLight);
-                } catch (Throwable throwable1) {
-                    throw new ReportedException(CrashReport.forThrowable(throwable1, "Rendering entity in world"));
-                }
-            }
-        } catch (Throwable throwable3) {
-            CrashReport crashreport = CrashReport.forThrowable(throwable3, "Rendering entity in world");
-            CrashReportCategory crashreportcategory = crashreport.addCategory("Entity being rendered");
-            entityIn.fillCrashReportCategory(crashreportcategory);
-            CrashReportCategory crashreportcategory1 = crashreport.addCategory("Renderer details");
-            crashreportcategory1.setDetail("Assigned renderer", render);
-            crashreportcategory1.setDetail("Rotation", Float.valueOf(yaw));
-            crashreportcategory1.setDetail("Delta", Float.valueOf(partialTicks));
-            throw new ReportedException(crashreport);
-        }
+        EntityRenderDispatcher dispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
+        net.minecraft.client.renderer.entity.state.EntityRenderState state = dispatcher.extractEntity(entityIn, partialTicks);
+        state.shadowRadius = 0.0F;
+        state.shadowPieces.clear();
+        net.minecraft.client.renderer.state.level.CameraRenderState camera = new net.minecraft.client.renderer.state.level.CameraRenderState();
+        camera.orientation = new org.joml.Quaternionf(dispatcher.camera.rotation());
+        dispatcher.submit(state, camera, x, y, z, matrixStack, this.submitNodeCollector);
     }
 
     protected void translateToPouch(PoseStack matrixStack) {

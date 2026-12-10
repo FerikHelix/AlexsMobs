@@ -504,7 +504,10 @@ public class EntityMudskipper extends TamableAnimal implements IFollower, ISemiA
         return Bucketable.bucketMobPickup(player, hand, this).orElse(type);
     }
 
-    public boolean isAlliedTo(Entity entityIn) {
+    protected boolean considersEntityAsAlly(Entity entityIn) {
+        if (entityIn == null) {
+            return false;
+        }
         if (this.isTame()) {
             LivingEntity livingentity = this.getOwner();
             if (entityIn == livingentity) {
@@ -518,6 +521,6 @@ public class EntityMudskipper extends TamableAnimal implements IFollower, ISemiA
             }
         }
 
-        return super.isAlliedTo(entityIn);
+        return super.considersEntityAsAlly(entityIn);
     }
 }

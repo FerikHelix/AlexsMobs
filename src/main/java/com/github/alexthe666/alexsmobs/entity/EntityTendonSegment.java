@@ -56,6 +56,11 @@ public class EntityTendonSegment  extends Entity {
     }
 
     @Override
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, float amount) {
+        return false;
+    }
+
+    @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(CREATOR_ID, Optional.empty());
         builder.define(FROM_ID, -1);

@@ -100,6 +100,11 @@ public class EntitySquidGrapple extends Entity {
 
 
     @Override
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, float amount) {
+        return false;
+    }
+
+    @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(OWNER_UUID, Optional.empty());
         builder.define(ATTACHED_FACE, Direction.DOWN);
@@ -166,8 +171,7 @@ public class EntitySquidGrapple extends Entity {
                 if (raytraceresult != null && raytraceresult.getType() != HitResult.Type.MISS) {
                     this.onImpact(raytraceresult);
                 }
-                this.checkInsideBlocks();
-                double d0 = this.getX() + vector3d.x;
+                        double d0 = this.getX() + vector3d.x;
                 double d1 = this.getY() + vector3d.y;
                 double d2 = this.getZ() + vector3d.z;
                 this.updateRotation();

@@ -23,12 +23,12 @@ public class VineLassoUtil {
     public static void lassoTo(@Nullable LivingEntity lassoer, LivingEntity lassoed) {
         CompoundTag lassoedTag = CitadelEntityData.getOrCreateCitadelTag(lassoed);
         if (lassoer == null) {
-            lassoedTag.putUUID(LASSOED_TO_TAG, UUID.randomUUID());
+            lassoedTag.putIntArray(LASSOED_TO_TAG, net.minecraft.core.UUIDUtil.uuidToIntArray(UUID.randomUUID()));
             lassoedTag.putInt(LASSOED_TO_ENTITY_ID_TAG, -1);
             lassoedTag.putBoolean(LASSO_REMOVED, true);
         } else {
             if (!lassoedTag.contains(LASSOED_TO_ENTITY_ID_TAG) || lassoedTag.getIntOr(LASSOED_TO_ENTITY_ID_TAG, 0) == -1) {
-                lassoedTag.putUUID(LASSOED_TO_TAG, lassoer.getUUID());
+                lassoedTag.putIntArray(LASSOED_TO_TAG, net.minecraft.core.UUIDUtil.uuidToIntArray(lassoer.getUUID()));
                 lassoedTag.putInt(LASSOED_TO_ENTITY_ID_TAG, lassoer.getId());
                 lassoedTag.putBoolean(LASSO_REMOVED, false);
             }

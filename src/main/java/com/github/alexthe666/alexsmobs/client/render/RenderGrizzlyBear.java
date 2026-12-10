@@ -61,7 +61,7 @@ public class RenderGrizzlyBear extends AMMobRenderer<EntityGrizzlyBear, ModelGri
             if (entitylivingbaseIn.isSnowy()) {
                 VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.entityCutout(TEXTURE_SNOWY));
                 this.getParentModel().renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn,
-                        LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
+                        AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
             }
         }
     }
@@ -78,7 +78,7 @@ public class RenderGrizzlyBear extends AMMobRenderer<EntityGrizzlyBear, ModelGri
             if (entitylivingbaseIn.getAprilFoolsFlag() == 4 && entitylivingbaseIn.tickCount % 6 <= 2) {
                 VertexConsumer ivertexbuilder = bufferIn.getBuffer(AMRenderTypes.getEyesNoFog(TEXTURE_FREDDY_EYES));
                 this.getParentModel().renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn,
-                        LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F),
+                        AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0.0F),
                         AMColorUtil.packColor(1.0F, 1.0F, 1.0F, 0.1F));
             }
         }

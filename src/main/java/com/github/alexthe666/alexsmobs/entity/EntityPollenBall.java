@@ -30,7 +30,7 @@ public class EntityPollenBall extends EntityMobProjectile {
         if (entity instanceof Mob && ((Mob) entity).getTarget() != null) {
             LivingEntity target = ((Mob) entity).getTarget();
             if (target == null) {
-                this.kill();
+                this.remove(RemovalReason.DISCARDED);
             }
             final double d0 = target.getX() - this.getX();
             final double d1 = target.getY() + target.getBbHeight() * 0.5F - this.getY();

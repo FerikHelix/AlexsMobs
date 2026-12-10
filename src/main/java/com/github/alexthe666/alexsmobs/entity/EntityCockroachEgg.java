@@ -22,11 +22,11 @@ public class EntityCockroachEgg extends ThrowableItemProjectile {
     }
 
     public EntityCockroachEgg(Level worldIn, LivingEntity throwerIn) {
-        super(AMEntityRegistry.COCKROACH_EGG.get(), throwerIn, worldIn);
+        super(AMEntityRegistry.COCKROACH_EGG.get(), throwerIn, worldIn, new net.minecraft.world.item.ItemStack(AMItemRegistry.COCKROACH_OOTHECA.get()));
     }
 
     public EntityCockroachEgg(Level worldIn, double x, double y, double z) {
-        super(AMEntityRegistry.COCKROACH_EGG.get(), x, y, z, worldIn);
+        super(AMEntityRegistry.COCKROACH_EGG.get(), x, y, z, worldIn, new net.minecraft.world.item.ItemStack(AMItemRegistry.COCKROACH_OOTHECA.get()));
     }
 
     @OnlyIn(Dist.CLIENT)

@@ -15,7 +15,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Pose;
 
-public class RenderAnacondaPart extends AMLivingEntityRenderer<EntityAnacondaPart, AdvancedEntityModel<EntityAnacondaPart>> {
+public class RenderAnacondaPart extends AMLivingEntityRenderer<EntityAnacondaPart, ModelAnaconda<EntityAnacondaPart>> {
     private final ModelAnaconda<EntityAnacondaPart> neckModel = new ModelAnaconda<>(AnacondaPartIndex.NECK);
     private final ModelAnaconda<EntityAnacondaPart> bodyModel = new ModelAnaconda<>(AnacondaPartIndex.BODY);
     private final ModelAnaconda<EntityAnacondaPart> tailModel = new ModelAnaconda<>(AnacondaPartIndex.TAIL);
@@ -58,16 +58,18 @@ public class RenderAnacondaPart extends AMLivingEntityRenderer<EntityAnacondaPar
 
     }
 
-    protected boolean shouldShowName(EntityAnacondaPart entity) {
-        return super.shouldShowName(entity) && (entity.shouldShowName() || entity.hasCustomName() && entity == this.entityRenderDispatcher.crosshairPickEntity);
+    protected boolean shouldShowName(EntityAnacondaPart entity, double distanceToCameraSq) {
+        return super.shouldShowName(entity, distanceToCameraSq) && (entity.shouldShowName() || entity.hasCustomName() && entity == this.entityRenderDispatcher.crosshairPickEntity);
     }
 
-    protected void scale(EntityAnacondaPart entitylivingbaseIn, PoseStack matrixStackIn, float partialTickTime) {
-        this.model = getModelForType(entitylivingbaseIn.getPartType());
-        matrixStackIn.scale(entitylivingbaseIn.getScale(), entitylivingbaseIn.getScale(), entitylivingbaseIn.getScale());
+    @Override
+    protected void scale(AMRenderState state, PoseStack matrixStackIn) {
+        EntityAnacondaPart part = (EntityAnacondaPart) state.entity;
+        this.model = getModelForType(part.getPartType());
+        matrixStackIn.scale(part.getScale(), part.getScale(), part.getScale());
     }
 
-    private AdvancedEntityModel<EntityAnacondaPart> getModelForType(AnacondaPartIndex partType) {
+    private ModelAnaconda<EntityAnacondaPart> getModelForType(AnacondaPartIndex partType) {
         switch (partType){
             case BODY: return bodyModel;
             case NECK: return neckModel;

@@ -35,6 +35,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
 import net.minecraft.world.entity.ai.goal.*;
+import com.github.alexthe666.alexsmobs.entity.ai.FollowBoatGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
@@ -697,8 +698,11 @@ public class EntityCachalotWhale extends Animal {
                                     }
                                     this.setCharging(false);
                                     if (target.getVehicle() instanceof final Boat boat) {
+                                        var boatTypeId = boat.getType().builtInRegistryHolder().key().identifier();
+                                        var planks = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(boatTypeId.getNamespace() + ":" + boatTypeId.getPath().replace("_boat", "_planks")));
+                                        var planksItem = planks != null ? planks : Items.OAK_PLANKS;
                                         for (int i = 0; i < 3; ++i) {
-                                            this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), boat.getVariant().getPlanks());
+                                            this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), planksItem);
                                         }
                                         for (int j = 0; j < 2; ++j) {
                                             this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), Items.STICK);

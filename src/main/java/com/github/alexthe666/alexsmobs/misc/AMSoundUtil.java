@@ -16,6 +16,6 @@ public final class AMSoundUtil {
     }
 
     public static SoundEvent sound(Optional<Holder<SoundEvent>> sound) {
-        return sound.map(Holder::value).orElseGet(() -> SoundEvents.ITEM_PICKUP.value());
+        return sound.map(Holder::value).orElseGet(() -> SoundEvents.ITEM_PICKUP);
     }
 }

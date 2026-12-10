@@ -467,3 +467,22 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 - `ItemStack.save/saveOptional` call sites use the new `AMValueIO.saveItem` codec helper.
 - Compiler errors: **1,618** (from 1,806).
 
+## Update: thirty-sixth pass (renderer bridge, goals and entity APIs)
+
+- Conditional loot tables converted to `dropFromLootTable(ServerLevel, DamageSource, boolean)` overrides (9 entities); `setOwnerUUID` became `setOwnerReference(EntityReference.of(...))` and `CompoundTag.putUUID` uses `UUIDUtil.uuidToIntArray`.
+- Renderer bridge: deleted copied vanilla 1.20 `LivingEntityRenderer.render` bodies; specials moved to `getModelTint`/`getRenderType(AMRenderState, ...)`/`extractRenderState` plus extra passes in the legacy `render(entity, ...)` hook. `AMRenderState` extends `HumanoidRenderState`, `AMRenderLayer` stashes the live `renderState`, the layer loop runs inside the model pose transform, and `EyesLayer` subclasses now override `submit`.
+- Legacy adapters in `AMMobRenderer`/`AMLivingEntityRenderer`: 26.4 `scale(state, poseStack)` and `getRenderType(state, ...)` delegate to the old entity-based hooks.
+- `ServerEvents` `Triple` replaced by a `TeleportRequest(Player, ServerLevel, BlockPos)` record; NeoForge `FluidType` entity hooks deleted (own `FollowBoatGoal` instead); `RegisterBrewingRecipesEvent` listener and villager-trade registration deleted (datapack-driven in 26.4).
+- Stateles custom recipes are singletons with `MapCodec.unit`/`StreamCodec.unit` serializers; loot modifiers restructured onto the NeoForge `LootModifier` base (`codecStart`).
+- NeutralMob anger bridged through `get/setPersistentAngerEndTime(long)` and `EntityReference<LivingEntity>` targets; `AMNearestAttackableTargetGoal` takes `Predicate<? super T>` and adapts it to the 26.4 `Selector`.
+- `Entity.isAlliedTo` is final in 26.4: all overrides renamed to `considersEntityAsAlly` (~22 files). `LivingEntity.canBeAffected` is final/tag-based: poison/wither `canBeAffected` overrides deleted in favour of `immune_to_poison`/`immune_to_wither` entity-type tags. Final `LivingEntity.getScale()` overrides deleted (baby-scale behaviour is debt).
+- `hurtServer` stubs added to 13 direct-`Entity` classes; block `playerDestroy(ServerLevel, ServerPlayer, ...)` and `TypedEntityData` stack data on the egg/anthill blocks; navigators dropped `DebugPackets`; `CapsidRecipeManager` is now a `SimplePreparableReloadListener` scanning `capsid_recipes` with Gson; dispenser behaviour implements the 26.4 `DispenseBehavior`.
+- Compiler errors: **280** (from 1,618; script-counted, javac duplicates each error).
+
+## Update: thirty-seventh pass (final cluster-6 sites, datapack JSON, green build)
+
+- Fixed the remaining `am-c18` sites (108 script-counted): `AdvancedAdvancedEntityModel` typo sweep, `PushReaction.DESTROY` -> `POPPED`, `BlockRainbowGlass` predicate signatures, `getUpdateTag(HolderGetter.Provider)`, stale `@Override` removals (`getLeashOffset` on parts, `isFlying`, projectile `getTextureLocation`), `CentipedeBody.is()` deletion, particle `getLightCoords` made public, `renderToBufferCustom` -> `renderToBuffer`, crafting remainders via `Item#getCraftingRemainder()` templates, `EntitySpawnReason.SPAWN_ITEM_USE`, `VoidWormMetadataSection` field order, `walkAnimation.position()` for the removed `walkDist`, `ArrowRenderer#createRenderState`, local-player vehicle checks, `isWithinHome`, `getEntitiesOfClass` for jostle goals, `PathNavigation#moveTo`, chunk `addTicketWithRadius`, boat planks derived from the boat entity-type id, fluid-tag checks via `builtInRegistryHolder()`, and `Math.clamp` (26.4 removed `Mth.clamp`).
+- Datapack JSON: the four NeoForge loot modifiers now use the singular `"condition"` field (`ancient_dart` split into two files, one per loot table); the 18 brewing recipes re-expressed as `minecraft:brewing` JSON under `data/alexsmobs/recipe/brewing/`.
+- Compiler errors: **0**. `gradlew build` succeeds and produces `build/libs/alexsmobs-1.22.9.jar`.
+- Remaining runtime debts (no server/client smoke test yet): villager/wandering-trader offers and dispenser/composter behaviours need datapack/data-component data; Underminer mining-crack overlay, armor glint on kangaroo/mimicube/toucan layers, Farseer/Tiger alpha approximations, rainbow layer on vanilla render states, baby-scale from deleted `getScale()` overrides, Mungus biome transformation no-op, and `LavaVisionFluidRenderer` is still unregistered.
+

@@ -14,11 +14,11 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Pose;
 
-public class RenderCentipedeBody extends AMMobRenderer<EntityCentipedeBody, AdvancedEntityModel<EntityCentipedeBody>> {
+public class RenderCentipedeBody extends AMMobRenderer<EntityCentipedeBody, AdvancedEntityModel<AMRenderState>> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/cave_centipede.png");
 
     public RenderCentipedeBody(EntityRendererProvider.Context renderManagerIn) {
-        super(renderManagerIn, new ModelCaveCentipede<>(1), 0.5F);
+        super(renderManagerIn, new ModelCaveCentipede<EntityCentipedeBody>(1), 0.5F);
     }
 
     protected float getFlipDegrees() {

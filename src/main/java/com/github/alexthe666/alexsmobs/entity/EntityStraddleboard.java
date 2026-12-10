@@ -82,7 +82,7 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
     }
 
     public static boolean canVehicleCollide(Entity p_242378_0_, Entity entity) {
-        return (entity.canBeCollidedWith() || entity.isPushable()) && !p_242378_0_.isPassengerOfSameVehicle(entity);
+        return !entity.isPassengerOfSameVehicle(p_242378_0_) && (entity.canBeCollidedWith(p_242378_0_) || entity.isPushable());
     }
 
     protected float getEyeHeight(Pose poseIn, EntityDimensions sizeIn) {
@@ -124,7 +124,7 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
     }
 
     public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float amount) {
-        if (this.isInvulnerableTo((net.minecraft.server.level.ServerLevel) this.level(), source)) {
+        if (this.isInvulnerable()) {
             return false;
         } else if (!this.level().isClientSide() && !this.isRemoved()) {
             this.entityData.set(REMOVE_SOON, true);
@@ -216,7 +216,7 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
                     drop = true;
                 }
                 if(drop){
-                    spawnAtLocation(this.getItemStack().copy());
+                    spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), this.getItemStack().copy());
                 }
                 this.discard();
             }
@@ -237,7 +237,6 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
                 this.setRot(this.getYRot(), this.getXRot());
             }
         } else {
-            this.checkInsideBlocks();
             float slowdown = this.isInWater() || onGround() ? 0.05F : 0.98F;
             tickMovement();
             this.move(MoverType.SELF, this.getDeltaMovement());
@@ -327,7 +326,6 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
     }
 
     // lerpTo signature changed in 1.21 - removed boolean parameter
-    @Override
     public void lerpTo(double x, double y, double z, float yr, float xr, int steps) {
         this.lx = x;
         this.ly = y;
@@ -338,7 +336,6 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
         this.setDeltaMovement(this.lxd, this.lyd, this.lzd);
     }
 
-    @Override
     public void lerpMotion(double lerpX, double lerpY, double lerpZ) {
         this.lxd = lerpX;
         this.lyd = lerpY;
@@ -375,7 +372,7 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
         super.addPassenger(passenger);
         if (this.isControlledByLocalInstance() && this.lSteps > 0) {
             this.lSteps = 0;
-            this.absMoveTo(this.lx, this.ly, this.lz, (float) this.lyr, (float) this.lxr);
+            this.snapTo(this.lx, this.ly, this.lz, (float) this.lyr, (float) this.lxr);
         }
     }
 

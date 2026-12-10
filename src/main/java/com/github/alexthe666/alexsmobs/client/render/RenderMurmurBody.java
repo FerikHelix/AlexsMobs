@@ -11,6 +11,7 @@ import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
+import com.mojang.math.Axis;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
@@ -33,11 +34,14 @@ public class RenderMurmurBody extends AMMobRenderer<EntityMurmur, ModelMurmurBod
         super.render(body, entityYaw, partialTicks, matrixStackIn, bufferIn, packedLightIn);
         if (renderWithHead || body.shouldRenderFakeHead()) {
             float f = Mth.rotLerp(partialTicks, body.yBodyRotO, body.yBodyRot);
-            float f7 = this.getBob(body, partialTicks);
+            float f7 = body.tickCount + partialTicks;
             Identifier loc = this.getTextureLocation(body);
-            int overlayCoords = getOverlayCoords(body, this.getWhiteOverlayProgress(body, partialTicks));
+            AMRenderState state = new AMRenderState();
+            state.entity = body;
+            state.hasRedOverlay = body.hurtTime > 0;
+            int overlayCoords = getOverlayCoords(state, 0.0F);
             matrixStackIn.pushPose();
-            this.setupRotations(body, matrixStackIn, f7, f, partialTicks, 1.0F);
+            matrixStackIn.rotateDegrees(Axis.YP, 180.0F - f);
             matrixStackIn.scale(-1.0F, -1.0F, 1.0F);
             matrixStackIn.pushPose();
             matrixStackIn.translate(0, -2.9F, 0);

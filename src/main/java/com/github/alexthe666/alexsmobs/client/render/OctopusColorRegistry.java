@@ -22,11 +22,12 @@ public class OctopusColorRegistry {
     public static int getBlockColor(BlockState stack) {
         String blockName = stack.toString();
         if (TEXTURES_TO_COLOR.containsKey(blockName)) {
-            return TEXTURES_TO_COLOR.getIntOr(blockName, 0);
+            return TEXTURES_TO_COLOR.getInt(blockName);
         } else {
             int colorizer = -1;
             try{
-                colorizer = Minecraft.getInstance().getBlockColors().getColor(stack, null, null, 0);
+                var tintSources = Minecraft.getInstance().getBlockColors().getTintSources(stack);
+                colorizer = tintSources.isEmpty() ? -1 : tintSources.get(0).color(stack);
             }catch (Exception e){
                 AlexsMobs.LOGGER.warn("Another mod did not use block colorizers correctly.");
             }
@@ -56,13 +57,13 @@ public class OctopusColorRegistry {
         int vMax = image.contents().height();
         for (float i = 0; i < uMax; i++)
             for (float j = 0; j < vMax; j++) {
-                int alpha = image.getPixel(0, (int) i, (int) j) >> 24 & 0xFF;
+                int alpha = image.getPixelARGB(0, (int) i, (int) j) >> 24 & 0xFF;
                 if (alpha == 0) {
                     continue;
                 }
-                red += image.getPixel(0, (int) i, (int) j) >> 0 & 0xFF;
-                green += image.getPixel(0, (int) i, (int) j) >> 8 & 0xFF;
-                blue += image.getPixel(0, (int) i, (int) j) >> 16 & 0xFF;
+                red += image.getPixelARGB(0, (int) i, (int) j) >> 0 & 0xFF;
+                green += image.getPixelARGB(0, (int) i, (int) j) >> 8 & 0xFF;
+                blue += image.getPixelARGB(0, (int) i, (int) j) >> 16 & 0xFF;
                 count++;
             }
         //Average color
@@ -70,6 +71,6 @@ public class OctopusColorRegistry {
     }
 
     private static TextureAtlasSprite getTextureAtlas(BlockState state) {
-        return Minecraft.getInstance().getBlockRenderer().getBlockModelShaper().getBlockModel(state).getParticleIcon();
+        return Minecraft.getInstance().getModelManager().getBlockStateModelSet().getParticleMaterial(state).sprite();
     }
 }

@@ -3,6 +3,7 @@ package com.github.alexthe666.alexsmobs.block;
 import com.github.alexthe666.alexsmobs.entity.AMEntityRegistry;
 import com.github.alexthe666.alexsmobs.entity.EntityTerrapin;
 import com.github.alexthe666.alexsmobs.misc.AMTagRegistry;
+import com.github.alexthe666.alexsmobs.tileentity.AMTileEntityRegistry;
 import com.github.alexthe666.alexsmobs.tileentity.TileEntityTerrapinEgg;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -107,7 +108,7 @@ public class BlockTerrapinEgg extends BaseEntityBlock {
     }
 
     public void randomTick(BlockState state, ServerLevel worldIn, BlockPos pos, RandomSource random) {
-        if (this.canGrow(worldIn) && hasProperHabitat(worldIn, pos)) {
+        if (this.canGrow(worldIn, pos) && hasProperHabitat(worldIn, pos)) {
             int i = state.getValue(HATCH);
             if (i < 2) {
                 worldIn.playSound(null, pos, SoundEvents.TURTLE_EGG_CRACK, SoundSource.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
@@ -140,18 +141,15 @@ public class BlockTerrapinEgg extends BaseEntityBlock {
 
     }
 
-    private boolean canGrow(Level worldIn) {
-        float f = worldIn.getTimeOfDay(1.0F);
-        if ((double) f < 0.69D && (double) f > 0.65D) {
-            return true;
-        } else {
-            return worldIn.getRandom().nextInt(15) == 0;
-        }
+    private boolean canGrow(Level worldIn, BlockPos pos) {
+        float chance = worldIn.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.TURTLE_EGG_HATCH_CHANCE, pos);
+        return chance > 0.0F && worldIn.getRandom().nextFloat() < chance;
     }
 
-    public void playerDestroy(Level worldIn, Player player, BlockPos pos, BlockState state, @Nullable BlockEntity te, ItemStack stack) {
-        super.playerDestroy((net.minecraft.server.level.ServerLevel) worldIn, player, pos, state, te, stack);
-        this.removeOneEgg(worldIn, pos, state);
+    @Override
+    public void playerDestroy(ServerLevel level, net.minecraft.server.level.ServerPlayer player, BlockPos pos, BlockState state, @Nullable BlockEntity te, ItemStack stack) {
+        super.playerDestroy(level, player, pos, state, te, stack);
+        this.removeOneEgg(level, pos, state);
     }
 
     public boolean canBeReplaced(BlockState state, BlockPlaceContext useContext) {
@@ -185,7 +183,7 @@ public class BlockTerrapinEgg extends BaseEntityBlock {
     }
 
     public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-        ItemStack pickaxe = builder.getOptionalParameter(LootContextParams.TOOL);
+        var pickaxe = builder.getOptionalParameter(LootContextParams.TOOL);
         BlockEntity blockentity = builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
         boolean silkTouch = false;
         if(pickaxe != null){
@@ -210,7 +208,7 @@ public class BlockTerrapinEgg extends BaseEntityBlock {
             if(flag){
                 tag.put("Parent1Data", parent1);
                 tag.put("Parent2Data", parent2);
-                stack.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(tag));
+                stack.set(DataComponents.BLOCK_ENTITY_DATA, net.minecraft.world.item.component.TypedEntityData.of(AMTileEntityRegistry.TERRAPIN_EGG.get(), tag));
             }
             return List.of(stack);
         }
@@ -232,11 +230,6 @@ public class BlockTerrapinEgg extends BaseEntityBlock {
     }
     */
 
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState state2, boolean b) {
-        if (state.is(AMBlockRegistry.TERRAPIN_EGG.get()) && state.getValue(EGGS) <= 1) {
-            super.onRemove(state, level, pos, state2, b);
-        }
-    }
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {

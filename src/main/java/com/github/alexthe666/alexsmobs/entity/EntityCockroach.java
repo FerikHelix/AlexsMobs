@@ -189,9 +189,13 @@ public class EntityCockroach extends Animal implements Shearable, net.neoforged.
         }
     }
 
-    @Nullable
-    protected ResourceKey<LootTable> getDefaultLootTable() {
-        return this.hasMaracas() ? this.isHeadless() ? MARACA_HEADLESS_LOOT : MARACA_LOOT : super.getDefaultLootTable();
+    @Override
+    protected void dropFromLootTable(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, boolean playerKilled) {
+        if (this.hasMaracas()) {
+            this.dropFromLootTable(level, source, playerKilled, this.isHeadless() ? MARACA_HEADLESS_LOOT : MARACA_LOOT);
+        } else {
+            super.dropFromLootTable(level, source, playerKilled);
+        }
     }
 
     public float getWalkTargetValue(BlockPos pos, LevelReader worldIn) {
@@ -394,7 +398,7 @@ public class EntityCockroach extends Animal implements Shearable, net.neoforged.
     }
 
     @Override
-    public void shear(SoundSource category) {
+    public void shear(net.minecraft.server.level.ServerLevel level, SoundSource category, ItemStack tool) {
         this.hurtServer((net.minecraft.server.level.ServerLevel) this.level(), damageSources().generic(), 0F);
         level().playSound(null, this, SoundEvents.SHEEP_SHEAR, category, 1.0F, 1.0F);
         this.gameEvent(GameEvent.ENTITY_INTERACT);

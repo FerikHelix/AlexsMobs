@@ -62,7 +62,7 @@ public class RenderCombJelly extends AMMobRenderer<EntityCombJelly, ModelCombJel
 
         public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn, EntityCombJelly entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
             VertexConsumer rainbow = AMRenderTypes.createMergedVertexConsumer(bufferIn.getBuffer(AMRenderTypes.COMBJELLY_RAINBOW_GLINT), bufferIn.getBuffer(RenderTypes.entityCutout(TEXTURE_OVERLAY)));
-            STRIPES_MODEL.setupAnim(entitylivingbaseIn, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+            STRIPES_MODEL.setupAnim(this.renderState);
             STRIPES_MODEL.renderToBufferCustom(matrixStackIn, rainbow, packedLightIn, OverlayTexture.NO_OVERLAY, -1);
         }
     }

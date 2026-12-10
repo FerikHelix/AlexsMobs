@@ -15,6 +15,8 @@ import net.minecraft.world.phys.Vec3;
 public abstract class AMBlockEntityRenderer<T extends BlockEntity>
         implements BlockEntityRenderer<T, AMBlockEntityState> {
 
+    protected SubmitNodeCollector submitNodeCollector;
+
     @Override
     public AMBlockEntityState createRenderState() {
         return new AMBlockEntityState();
@@ -31,6 +33,7 @@ public abstract class AMBlockEntityRenderer<T extends BlockEntity>
     @Override
     public void submit(AMBlockEntityState state, PoseStack poseStack, SubmitNodeCollector collector,
             CameraRenderState camera) {
+        this.submitNodeCollector = collector;
         AMSubmitBufferSource buffer = new AMSubmitBufferSource(collector);
         this.render((T) state.entity, state.partialTick, poseStack, buffer, state.lightCoords, OverlayTexture.NO_OVERLAY);
         buffer.flush();

@@ -32,7 +32,7 @@ public class AnimalAITemptDistance extends Goal {
         this.items = p_25941_;
         this.canScare = p_25942_;
         this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
-        this.targetingConditions = TargetingConditions.forNonCombat().range(distance).ignoreLineOfSight().copy().selector(this::shouldFollow);
+        this.targetingConditions = TargetingConditions.forNonCombat().range(distance).ignoreLineOfSight().copy().selector((target, level) -> this.shouldFollow(target));
     }
 
     public boolean canUse() {

@@ -290,7 +290,10 @@ public class EntityKomodoDragon extends TamableAnimal implements ITargetsDropped
         return isJostling() && !isBaby() ? JOSTLING_SIZE.scale(this.getScale()) : super.getDefaultDimensions(poseIn);
     }
 
-    public boolean isAlliedTo(Entity entityIn) {
+    protected boolean considersEntityAsAlly(Entity entityIn) {
+        if (entityIn == null) {
+            return false;
+        }
         if (this.isTame()) {
             LivingEntity livingentity = this.getOwner();
             if (entityIn == livingentity) {
@@ -304,7 +307,7 @@ public class EntityKomodoDragon extends TamableAnimal implements ITargetsDropped
             }
         }
 
-        return super.isAlliedTo(entityIn);
+        return super.considersEntityAsAlly(entityIn);
     }
 
     public boolean doHurtTarget(Entity entityIn) {
@@ -323,13 +326,6 @@ public class EntityKomodoDragon extends TamableAnimal implements ITargetsDropped
         } else {
             return false;
         }
-    }
-
-    public boolean canBeAffected(MobEffectInstance potioneffectIn) {
-        if (potioneffectIn.is(MobEffects.POISON)) {
-            return false;
-        }
-        return super.canBeAffected(potioneffectIn);
     }
 
     @Nullable

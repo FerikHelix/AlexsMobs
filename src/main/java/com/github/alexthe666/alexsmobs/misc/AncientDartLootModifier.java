@@ -14,33 +14,18 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.function.Predicate;
 
-public class AncientDartLootModifier implements IGlobalLootModifier {
+public class AncientDartLootModifier extends net.neoforged.neoforge.common.loot.LootModifier {
 
     public static final MapCodec<AncientDartLootModifier> CODEC =
-            RecordCodecBuilder.mapCodec(inst ->
-                    inst.group(
-                                    LOOT_CONDITIONS_CODEC.fieldOf("conditions").forGetter(lm -> lm.conditions)
-                            )
-                            .apply(inst, AncientDartLootModifier::new));
+            RecordCodecBuilder.mapCodec(inst -> codecStart(inst).apply(inst, AncientDartLootModifier::new));
 
-    private final LootItemCondition[] conditions;
-
-    private final Predicate<LootContext> orConditions;
-
-    public AncientDartLootModifier(LootItemCondition[] conditionsIn) {
-        this.conditions = conditionsIn;
-        this.orConditions = (context) -> {
-            for (LootItemCondition condition : conditionsIn) {
-                if (condition.test(context)) return true;
-            }
-            return false;
-        };
+    public AncientDartLootModifier(java.util.Optional<net.minecraft.core.Holder<LootItemCondition>> condition, int priority) {
+        super(condition, priority);
     }
 
-    @NotNull
     @Override
-    public ObjectArrayList<ItemStack> apply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
-        return this.orConditions.test(context) ? this.doApply(generatedLoot, context) : generatedLoot;
+    public MapCodec<AncientDartLootModifier> codec() {
+        return CODEC;
     }
 
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {

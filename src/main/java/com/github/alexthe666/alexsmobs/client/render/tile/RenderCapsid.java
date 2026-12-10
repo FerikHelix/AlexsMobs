@@ -10,7 +10,6 @@ import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -56,11 +55,11 @@ public class RenderCapsid<T extends TileEntityCapsid> extends AMBlockEntityRende
             matrixStackIn.translate(0, -0.1F, 0);
             if(entity.vibratingThisTick && entity.getLevel() != null){
                 float vibrate = 0.05F;
-                matrixStackIn.translate((entity.getLevel().random.nextFloat() - 0.5F)* vibrate, (entity.getLevel().random.nextFloat() - 0.5F) * vibrate, (entity.getLevel().random.nextFloat() - 0.5F)* vibrate);
+                matrixStackIn.translate((this.random.nextFloat() - 0.5F)* vibrate, (this.random.nextFloat() - 0.5F) * vibrate, (this.random.nextFloat() - 0.5F)* vibrate);
             }
             matrixStackIn.scale(1.3F, 1.3F, 1.3F);
-            BakedModel ibakedmodel = Minecraft.getInstance().getItemRenderer().getModel(stack, entity.getLevel(), (LivingEntity)null, 0);
-            boolean flag = ibakedmodel.isGui3d();
+            // 26.4 removed BakedModel#isGui3d; block items are the 3d case here
+            boolean flag = stack.getItem() instanceof net.minecraft.world.item.BlockItem;
             if (!flag) {
                 float f7 = -0.0F * (float)(j - 1) * 0.5F;
                 float f8 = -0.0F * (float)(j - 1) * 0.5F;
@@ -83,7 +82,9 @@ public class RenderCapsid<T extends TileEntityCapsid> extends AMBlockEntityRende
                     }
                 }
 
-                Minecraft.getInstance().getItemRenderer().render(stack, ItemDisplayContext.GROUND, false, matrixStackIn, bufferIn, combinedLightIn, OverlayTexture.NO_OVERLAY, ibakedmodel);
+                net.minecraft.client.renderer.item.ItemStackRenderState itemState = new net.minecraft.client.renderer.item.ItemStackRenderState();
+                Minecraft.getInstance().getItemModelResolver().updateForTopItem(itemState, stack, ItemDisplayContext.GROUND, entity.getLevel(), null, 0);
+                itemState.submit(matrixStackIn, this.submitNodeCollector, combinedLightIn, OverlayTexture.NO_OVERLAY, 0);
                 matrixStackIn.popPose();
                 if (!flag) {
                     matrixStackIn.translate(0.0, 0.0, 0.09375F);

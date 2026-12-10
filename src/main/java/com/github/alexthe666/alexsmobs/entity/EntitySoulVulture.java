@@ -79,9 +79,13 @@ public class EntitySoulVulture extends Monster {
         switchNavigator(true);
     }
 
-    @Nullable
-    protected ResourceKey<LootTable> getDefaultLootTable() {
-        return hasSoulHeart() ? SOUL_LOOT : super.getDefaultLootTable();
+    @Override
+    protected void dropFromLootTable(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, boolean playerKilled) {
+        if (hasSoulHeart()) {
+            this.dropFromLootTable(level, source, playerKilled, SOUL_LOOT);
+        } else {
+            super.dropFromLootTable(level, source, playerKilled);
+        }
     }
 
     public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {

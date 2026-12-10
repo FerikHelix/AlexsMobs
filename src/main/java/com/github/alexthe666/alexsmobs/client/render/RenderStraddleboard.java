@@ -28,7 +28,6 @@ public class RenderStraddleboard extends AMEntityRenderer<EntityStraddleboard> {
         super(renderManager);
     }
 
-    @Override
     public Identifier getTextureLocation(EntityStraddleboard entity) {
         return TEXTURE;
     }

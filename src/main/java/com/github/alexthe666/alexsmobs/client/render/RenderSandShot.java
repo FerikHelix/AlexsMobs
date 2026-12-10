@@ -17,11 +17,11 @@ import net.minecraft.world.entity.projectile.LlamaSpit;
 
 public class RenderSandShot extends AMEntityRenderer<EntitySandShot> {
     private static final Identifier SAND_SHOT = Identifier.parse("alexsmobs:textures/entity/sand_shot.png");
-    private final LlamaSpitModel<LlamaSpit> model;
+    private final LlamaSpitModel model;
 
     public RenderSandShot(EntityRendererProvider.Context renderManagerIn) {
         super(renderManagerIn);
-        model = new LlamaSpitModel<>(renderManagerIn.bakeLayer(ModelLayers.LLAMA_SPIT));
+        model = new LlamaSpitModel(renderManagerIn.bakeLayer(ModelLayers.LLAMA_SPIT));
     }
 
     public void render(EntitySandShot entityIn, float entityYaw, float partialTicks, PoseStack matrixStackIn,
@@ -37,7 +37,7 @@ public class RenderSandShot extends AMEntityRenderer<EntitySandShot> {
         float g = (float) (i >> 8 & 255) / 255.0F;
         float b = (float) (i & 255) / 255.0F;
         VertexConsumer ivertexbuilder = bufferIn.getBuffer(this.model.renderType(SAND_SHOT));
-        this.model.renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY,
+        this.model.renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY,
                 AMColorUtil.packColor(r, g, b, 1.0F));
         matrixStackIn.popPose();
         super.render(entityIn, entityYaw, partialTicks, matrixStackIn, bufferIn, packedLightIn);

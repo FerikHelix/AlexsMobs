@@ -1,30 +1,19 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 
-public class RenderNothing extends LivingEntityRenderer {
+/**
+ * No-op renderer kept for compatibility; renders nothing for its entity.
+ */
+public class RenderNothing extends AMEntityRenderer<LivingEntity> {
 
     public RenderNothing(EntityRendererProvider.Context context) {
-        super(context, null, 0);
+        super(context);
     }
 
-
-    @Override
-    public void render(LivingEntity entity, float f, float f1, PoseStack stack, AMBufferSource buf, int i) {
-
-    }
-
-    protected boolean shouldShowName(LivingEntity entity) {
-        return super.shouldShowName(entity) && (entity.shouldShowName() || entity.hasCustomName() && entity == this.entityRenderDispatcher.crosshairPickEntity);
-    }
-    @Override
-    public Identifier getTextureLocation(Entity entity) {
+    public Identifier getTextureLocation(AMRenderState state) {
         return null;
     }
 }

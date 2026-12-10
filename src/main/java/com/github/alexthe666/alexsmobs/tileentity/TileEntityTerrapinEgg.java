@@ -50,27 +50,30 @@ public class TileEntityTerrapinEgg extends BlockEntity {
     @Override
     protected void loadAdditional(net.minecraft.world.level.storage.ValueInput compound) {
         super.loadAdditional(compound);
-        if(compound.contains("Parent1Data")){
-            this.parent1 = new ParentData(compound.getCompoundOrEmpty("Parent1Data"));
+        CompoundTag tag = com.github.alexthe666.alexsmobs.entity.util.AMValueIO.toCompound(compound);
+        if(tag.contains("Parent1Data")){
+            this.parent1 = new ParentData(tag.getCompoundOrEmpty("Parent1Data"));
         }
-        if(compound.contains("Parent2Data")){
-            this.parent2 = new ParentData(compound.getCompoundOrEmpty("Parent2Data"));
+        if(tag.contains("Parent2Data")){
+            this.parent2 = new ParentData(tag.getCompoundOrEmpty("Parent2Data"));
         }
     }
 
     @Override
     protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput compound) {
         super.saveAdditional(compound);
+        CompoundTag out = new CompoundTag();
         if(this.parent1 != null){
             CompoundTag tag = new CompoundTag();
             parent1.writeToNBT(tag);
-            compound.put("Parent1Data", tag);
+            out.put("Parent1Data", tag);
         }
         if(this.parent2 != null){
             CompoundTag tag = new CompoundTag();
             parent2.writeToNBT(tag);
-            compound.put("Parent2Data", tag);
+            out.put("Parent2Data", tag);
         }
+        com.github.alexthe666.alexsmobs.entity.util.AMValueIO.store(compound, out);
     }
 
     public static class ParentData {

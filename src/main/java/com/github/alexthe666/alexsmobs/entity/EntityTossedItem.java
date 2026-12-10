@@ -34,11 +34,11 @@ public class EntityTossedItem extends ThrowableItemProjectile {
     }
 
     public EntityTossedItem(Level worldIn, LivingEntity throwerIn) {
-        super(AMEntityRegistry.TOSSED_ITEM.get(), throwerIn, worldIn);
+        super(AMEntityRegistry.TOSSED_ITEM.get(), throwerIn, worldIn, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COBBLESTONE));
     }
 
     public EntityTossedItem(Level worldIn, double x, double y, double z) {
-        super(AMEntityRegistry.TOSSED_ITEM.get(), x, y, z, worldIn);
+        super(AMEntityRegistry.TOSSED_ITEM.get(), x, y, z, worldIn, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COBBLESTONE));
     }
 
     @Override
@@ -108,7 +108,7 @@ public class EntityTossedItem extends ThrowableItemProjectile {
         if(this.getOwner() instanceof EntityCapuchinMonkey){
             EntityCapuchinMonkey boss = (EntityCapuchinMonkey) this.getOwner();
             if(!boss.isAlliedTo(p_213868_1_.getEntity()) || !boss.isTame() && !(p_213868_1_.getEntity() instanceof EntityCapuchinMonkey)){
-                p_213868_1_.getEntity().hurtServer((net.minecraft.server.level.ServerLevel) getEntity().level(), damageSources().thrown(this, boss), isDart() ? 8 : 4);
+                p_213868_1_.getEntity().hurtServer((net.minecraft.server.level.ServerLevel) this.level(), damageSources().thrown(this, boss), isDart() ? 8 : 4);
             }
         }
     }

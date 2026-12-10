@@ -45,7 +45,6 @@ public class EntityLaviathanPart extends PartEntity<EntityLaviathan> {
         return true;
     }
 
-    @Override
     public Vec3 getLeashOffset() {
         return new Vec3(0.0D, (double)this.getEyeHeight() * 0.15F, (double)(this.getBbWidth() * 0.1F));
     }
@@ -83,7 +82,7 @@ public class EntityLaviathanPart extends PartEntity<EntityLaviathan> {
     }
 
     public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float amount) {
-        return !this.isInvulnerableTo((net.minecraft.server.level.ServerLevel) this.level(), source) && this.getParent().attackEntityPartFrom(this, source, amount);
+        return !this.getParent().isInvulnerableTo((net.minecraft.server.level.ServerLevel) this.level(), source) && this.getParent().attackEntityPartFrom(this, source, amount);
     }
 
     public boolean is(Entity entityIn) {

@@ -183,7 +183,7 @@ public class EntityToucan extends Animal implements ITargetsDroppedItems {
         this.goalSelector.addGoal(1, new PanicGoal(this, 1.3D));
         this.goalSelector.addGoal(2, new AIPlantTrees());
         this.goalSelector.addGoal(3, new BreedGoal(this, 1.0D));
-        this.goalSelector.addGoal(4, new TemptGoal(this, 1.0D, Ingredient.of(FEEDING_STACKS.stream()), false) {
+        this.goalSelector.addGoal(4, new TemptGoal(this, 1.0D, Ingredient.of(FEEDING_STACKS.stream().map(ItemStack::getItem)), false) {
             public boolean canUse() {
                 return !EntityToucan.this.aiItemFlag && super.canUse();
             }

@@ -96,9 +96,15 @@ public class EntityGuster extends Monster {
         return true;
     }
 
-    @Nullable
-    protected ResourceKey<LootTable> getDefaultLootTable() {
-        return this.getVariant() == 2 ? SOUL_LOOT : this.getVariant() == 1 ? RED_LOOT : super.getDefaultLootTable();
+    @Override
+    protected void dropFromLootTable(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, boolean playerKilled) {
+        if (this.getVariant() == 2) {
+            this.dropFromLootTable(level, source, playerKilled, SOUL_LOOT);
+        } else if (this.getVariant() == 1) {
+            this.dropFromLootTable(level, source, playerKilled, RED_LOOT);
+        } else {
+            super.dropFromLootTable(level, source, playerKilled);
+        }
     }
 
     public static AttributeSupplier.Builder bakeAttributes() {
@@ -107,7 +113,7 @@ public class EntityGuster extends Monster {
 
     public static boolean canGusterSpawn(EntityType animal, LevelAccessor worldIn, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
         boolean spawnBlock = worldIn.getBlockState(pos.below()).is(BlockTags.SAND);
-        return spawnBlock && (!AMConfig.limitGusterSpawnsToWeather || worldIn.getLevelData() != null && (worldIn.getLevelData().isThundering() || worldIn.getLevelData().isRaining()) || isBiomeNether(worldIn, pos));
+        return spawnBlock && (!AMConfig.limitGusterSpawnsToWeather || worldIn instanceof net.minecraft.world.level.Level level && (level.isThundering() || level.isRaining()) || isBiomeNether(worldIn, pos));
     }
 
     public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {

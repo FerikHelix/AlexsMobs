@@ -15,11 +15,11 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 
-public class LayerBasicGlow<T extends LivingEntity> extends AMRenderLayer<T, EntityModel<T>> {
+public class LayerBasicGlow<T extends LivingEntity, M extends com.github.alexthe666.citadel.client.model.AdvancedEntityModel<com.github.alexthe666.alexsmobs.client.render.AMRenderState>> extends AMRenderLayer<T, M> {
     private final Identifier texture;
     private final RenderType renderType;
 
-    public LayerBasicGlow(RenderLayerParent<T, EntityModel<T>> renderer, Identifier texture) {
+    public LayerBasicGlow(RenderLayerParent<com.github.alexthe666.alexsmobs.client.render.AMRenderState, M> renderer, Identifier texture) {
         super(renderer);
         this.texture = texture;
         this.renderType = RenderTypes.eyes(texture);

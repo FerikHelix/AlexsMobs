@@ -1,6 +1,6 @@
 package com.github.alexthe666.alexsmobs.client.render.layer;
 
-import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;import com.github.alexthe666.alexsmobs.client.render.AMRenderUtil;
 
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
@@ -25,9 +25,9 @@ public class LayerSoulVultureGlow extends AMRenderLayer<EntitySoulVulture, Model
     }
 
     public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn, EntitySoulVulture entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-        this.getParentModel().renderToBufferCustom(matrixStackIn, bufferIn.getBuffer(AMRenderTypes.getGhost(TEXTURE_GLOW)), 240, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
+        this.getParentModel().renderToBufferCustom(matrixStackIn, bufferIn.getBuffer(AMRenderTypes.getGhost(TEXTURE_GLOW)), 240, AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
         if(entitylivingbaseIn.hasSoulHeart()){
-            this.getParentModel().renderToBufferCustom(matrixStackIn, bufferIn.getBuffer(AMRenderTypes.getGhost(getFlames(entitylivingbaseIn.tickCount))), 240, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
+            this.getParentModel().renderToBufferCustom(matrixStackIn, bufferIn.getBuffer(AMRenderTypes.getGhost(getFlames(entitylivingbaseIn.tickCount))), 240, AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
         }
     }
 

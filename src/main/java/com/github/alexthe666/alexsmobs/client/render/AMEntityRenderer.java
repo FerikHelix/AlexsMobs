@@ -2,6 +2,7 @@ package com.github.alexthe666.alexsmobs.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -42,5 +43,14 @@ public abstract class AMEntityRenderer<T extends Entity> extends EntityRenderer<
 
     public void render(T entity, float entityYaw, float partialTicks, PoseStack poseStack, AMBufferSource buffer,
             int packedLight) {
+    }
+
+    @Override
+    public boolean shouldRender(T entity, Frustum frustum, double camX, double camY, double camZ, float partialTicks) {
+        return this.shouldRender(entity, frustum, camX, camY, camZ);
+    }
+
+    public boolean shouldRender(T entity, Frustum frustum, double camX, double camY, double camZ) {
+        return super.shouldRender(entity, frustum, camX, camY, camZ, 0.0F);
     }
 }

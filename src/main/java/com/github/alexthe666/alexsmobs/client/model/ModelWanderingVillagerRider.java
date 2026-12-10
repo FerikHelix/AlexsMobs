@@ -1,10 +1,8 @@
 package com.github.alexthe666.alexsmobs.client.model;
 
-import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
-
-import net.minecraft.client.model.npc.VillagerModel;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.client.model.npc.VillagerModel;
+import net.minecraft.client.renderer.entity.state.VillagerRenderState;
 
 public class ModelWanderingVillagerRider extends VillagerModel {
     private ModelPart rightLegRider;
@@ -18,22 +16,16 @@ public class ModelWanderingVillagerRider extends VillagerModel {
     }
 
     @Override
-    public void setupAnim(AMRenderState state) {
-        Entity entity = (Entity) state.entity;
-        float f = state.walkAnimationPos;
-        float f1 = state.walkAnimationSpeed;
-        float f2 = state.ageInTicks;
-        float f3 = state.yRot;
-        float f4 = state.xRot;
-        super.setupAnim(entity, f, f1, f2, f3, f4);
-     if(riding){
+    public void setupAnim(VillagerRenderState state) {
+        super.setupAnim(state);
+        if (state.passengerOffset != null) {
             this.rightLegRider.xRot = -1.4137167F;
             this.rightLegRider.yRot = 0.31415927F;
             this.rightLegRider.zRot = 0.07853982F;
             this.leftLegRider.xRot = -1.4137167F;
             this.leftLegRider.yRot = -0.31415927F;
             this.leftLegRider.zRot = -0.07853982F;
-        }else{
+        } else {
             this.rightLegRider.yRot = 0F;
             this.rightLegRider.zRot = 0F;
             this.leftLegRider.yRot = 0F;

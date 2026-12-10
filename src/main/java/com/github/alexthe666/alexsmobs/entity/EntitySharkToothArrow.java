@@ -38,7 +38,7 @@ public class EntitySharkToothArrow extends Arrow {
     }
 
     protected void damageShield(Player player, float damage) {
-        if (damage >= 3.0F && player.getUseItem().getItem().canPerformAction(player.getUseItem(), ItemAbilities.SHIELD_BLOCK)) {
+        if (damage >= 3.0F && player.isBlocking()) {
             ItemStack copyBeforeUse = player.getUseItem().copy();
             int i = 1 + Mth.floor(damage);
             InteractionHand hand = player.getUsedItemHand();
@@ -61,7 +61,7 @@ public class EntitySharkToothArrow extends Arrow {
 
     protected void doPostHurtEffects(LivingEntity living) {
         if (living instanceof Player) {
-            this.damageShield((Player) living, (float) this.getBaseDamage());
+            this.damageShield((Player) living, 2.0F);
         }
         Entity entity1 = this.getOwner();
         if(living.getType().builtInRegistryHolder().is(net.minecraft.tags.EntityTypeTags.AQUATIC) || living instanceof Drowned || !living.getType().builtInRegistryHolder().is(net.minecraft.tags.EntityTypeTags.UNDEAD) && living.canBreatheUnderwater()){

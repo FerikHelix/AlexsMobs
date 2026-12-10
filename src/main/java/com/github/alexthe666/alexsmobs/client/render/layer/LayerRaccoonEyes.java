@@ -1,6 +1,6 @@
 package com.github.alexthe666.alexsmobs.client.render.layer;
 
-import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;import com.github.alexthe666.alexsmobs.client.render.AMRenderUtil;
 
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
@@ -38,7 +38,7 @@ public class LayerRaccoonEyes extends AMRenderLayer<EntityRaccoon, ModelRaccoon>
         }
         if (brightness < 7 && !raccoon.isRigby()) {
             VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.eyes(TEXTURE));
-            this.getParentModel().renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn, LivingEntityRenderer.getOverlayCoords(raccoon, 0.0F), -1);
+            this.getParentModel().renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn, AMRenderUtil.getOverlayCoords(raccoon, 0.0F), -1);
         }
 
     }

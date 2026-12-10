@@ -25,7 +25,7 @@ public class RainbowUtil {
         if (!fabulous.level().isClientSide()) {
             PacketDistributor.sendToPlayersTrackingEntityAndSelf(fabulous, new PropertiesMessage("CitadelPatreonConfig", tag, fabulous.getId()));
         } else {
-            PacketDistributor.sendToServer(new PropertiesMessage("CitadelPatreonConfig", tag, fabulous.getId()));
+            net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new PropertiesMessage("CitadelPatreonConfig", tag, fabulous.getId()));
         }
     }
 

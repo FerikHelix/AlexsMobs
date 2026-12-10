@@ -100,7 +100,7 @@ public class EntityVoidWormShot extends Entity {
             if (entity instanceof Mob && ((Mob) entity).getTarget() != null && homeScale > 0.0F) {
                 LivingEntity target = ((Mob) entity).getTarget();
                 if(target == null){
-                    this.kill();
+                    this.remove(RemovalReason.DISCARDED);
                 }
                 final double d0 = target.getX() - this.getX();
                 final double d1 = target.getEyeY() - this.getY();
@@ -136,13 +136,6 @@ public class EntityVoidWormShot extends Entity {
         Entity entity = this.getShooter();
         if (entity instanceof LivingEntity && !(p_213868_1_.getEntity() instanceof EntityVoidWorm || p_213868_1_.getEntity() instanceof EntityVoidWormPart)) {
             final boolean b = wormAttack(p_213868_1_.getEntity(), damageSources().mobProjectile(this, (LivingEntity) entity), (float) (AMConfig.voidWormDamageModifier * 4F));
-            if(b && p_213868_1_.getEntity() instanceof Player){
-                Player player = ((Player)p_213868_1_.getEntity());
-                if(player.isBlocking()){
-                    // disableShield() takes no parameters in 1.21
-                    player.disableShield();
-                }
-            }
         }
 
         this.remove(RemovalReason.DISCARDED);
@@ -158,6 +151,11 @@ public class EntityVoidWormShot extends Entity {
         if (!this.level().isClientSide()) {
             this.remove(RemovalReason.DISCARDED);
         }
+    }
+
+    @Override
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float amount) {
+        return false;
     }
 
     @Override

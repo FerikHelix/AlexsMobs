@@ -1,6 +1,6 @@
 package com.github.alexthe666.alexsmobs.client.render.layer;
 
-import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;import com.github.alexthe666.alexsmobs.client.render.AMRenderUtil;
 
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
@@ -88,7 +88,7 @@ public class LayerCockroachMaracas extends AMRenderLayer<EntityCockroach, ModelC
                 matrixStackIn.scale(0.8F, 0.8F, 0.8F);
                 matrixStackIn.rotate(Axis.XP.rotationDegrees(60F * entitylivingbaseIn.danceProgress * 0.2F));
                 VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.entityCutout(SOMBRERO_TEX));
-                sombrero.renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
+                sombrero.renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
                 matrixStackIn.popPose();
             }
             matrixStackIn.popPose();

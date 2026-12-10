@@ -778,7 +778,7 @@ public class EntityEnderiophage extends Animal implements Enemy {
                     parentEntity.setFlying(true);
                 }
                 if (parentEntity.dismountCooldown == 0 && parentEntity.getBoundingBox().inflate(0.3, 0.3, 0.3).intersects(parentEntity.getTarget().getBoundingBox()) && !isBittenByPhage(parentEntity.getTarget())) {
-                    parentEntity.startRiding(parentEntity.getTarget(), true);
+                    parentEntity.startRiding(parentEntity.getTarget(), true, false);
                     if (!parentEntity.level().isClientSide()) {
                         AlexsMobs.sendMSGToAll(new MessageMosquitoMountPlayer(parentEntity.getId(), parentEntity.getTarget().getId()));
                     }

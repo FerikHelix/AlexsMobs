@@ -93,7 +93,6 @@ public class RenderVoidPortal extends AMEntityRenderer<EntityVoidPortal> {
         matrixStackIn.popPose();
     }
 
-    @Override
     public Identifier getTextureLocation(EntityVoidPortal entity) {
         return TEXTURE_0;
     }

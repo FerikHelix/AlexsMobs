@@ -17,7 +17,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Pose;
 
-public class RenderLeafcutterAnt extends AMMobRenderer<EntityLeafcutterAnt, AdvancedEntityModel<EntityLeafcutterAnt>> {
+public class RenderLeafcutterAnt extends AMMobRenderer<EntityLeafcutterAnt, AdvancedEntityModel<AMRenderState>> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/leafcutter_ant.png");
     private static final Identifier TEXTURE_QUEEN = Identifier.parse("alexsmobs:textures/entity/leafcutter_ant_queen.png");
     private static final Identifier TEXTURE_ANGRY = Identifier.parse("alexsmobs:textures/entity/leafcutter_ant_angry.png");

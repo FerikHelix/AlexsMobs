@@ -44,17 +44,13 @@ public class RenderKomodoDragon extends AMMobRenderer<EntityKomodoDragon, ModelK
         public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn, EntityKomodoDragon entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
             if(entitylivingbaseIn.isMaid()){
                 VertexConsumer maid = bufferIn.getBuffer(AMRenderTypes.entityCutoutNoCull(TEXTURE_MAID));
-                this.getParentModel().copyPropertiesTo(MAID_MODEL);
-                MAID_MODEL.prepareMobModel(entitylivingbaseIn, limbSwing, limbSwingAmount, partialTicks);
-                MAID_MODEL.setupAnim(entitylivingbaseIn, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-                MAID_MODEL.renderToBufferCustom(matrixStackIn, maid, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0), -1);
+                MAID_MODEL.setupAnim(this.renderState);
+                MAID_MODEL.renderToBufferCustom(matrixStackIn, maid, packedLightIn, LivingEntityRenderer.getOverlayCoords(this.renderState, 0), -1);
             }
             if(entitylivingbaseIn.isSaddled()){
                 VertexConsumer saddle = bufferIn.getBuffer(AMRenderTypes.entityCutoutNoCull(TEXTURE_SADDLE));
-                this.getParentModel().copyPropertiesTo(SADDLE_MODEL);
-                SADDLE_MODEL.prepareMobModel(entitylivingbaseIn, limbSwing, limbSwingAmount, partialTicks);
-                SADDLE_MODEL.setupAnim(entitylivingbaseIn, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-                SADDLE_MODEL.renderToBufferCustom(matrixStackIn, saddle, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0), -1);
+                SADDLE_MODEL.setupAnim(this.renderState);
+                SADDLE_MODEL.renderToBufferCustom(matrixStackIn, saddle, packedLightIn, LivingEntityRenderer.getOverlayCoords(this.renderState, 0), -1);
             }
         }
     }

@@ -112,10 +112,6 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
         return AMSoundRegistry.BISON_HURT.get();
     }
 
-    protected void playStepSound(BlockPos p_28301_, BlockState p_28302_) {
-        this.playSound(SoundEvents.COW_STEP, 0.1F, 1.0F);
-    }
-
     public boolean isSnowy() {
         return this.entityData.get(SNOWY);
     }
@@ -426,13 +422,13 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
     }
 
     @Override
-    public void shear(SoundSource category) {
-        level().playSound(null, this, SoundEvents.SHEEP_SHEAR, category, 1.0F, 1.0F);
+    public void shear(net.minecraft.server.level.ServerLevel level, SoundSource category, ItemStack tool) {
+        level.playSound(null, this, SoundEvents.SHEEP_SHEAR, category, 1.0F, 1.0F);
         this.gameEvent(GameEvent.ENTITY_INTERACT);
         this.setSheared(true);
         this.feedingsSinceLastShear = 0;
         for (int i = 0; i < 2 + random.nextInt(2); i++) {
-            this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), AMItemRegistry.BISON_FUR.get());
+            this.spawnAtLocation(level, AMItemRegistry.BISON_FUR.get());
         }
     }
 

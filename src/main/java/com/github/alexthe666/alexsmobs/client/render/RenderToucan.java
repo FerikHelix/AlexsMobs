@@ -13,7 +13,6 @@ import net.minecraft.client.Minecraft;
 import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
@@ -67,8 +66,8 @@ public class RenderToucan extends AMMobRenderer<EntityToucan, ModelToucan> {
 
         public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn, EntityToucan entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
             if(entitylivingbaseIn.isEnchanted()){
-                VertexConsumer vertexconsumer = ItemRenderer.getArmorFoilBuffer(bufferIn, RenderTypes.armorCutoutNoCull(TEXTURE_GOLDEN), true);
-                this.getParentModel().renderToBufferCustom(matrixStackIn, vertexconsumer, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
+                VertexConsumer vertexconsumer = bufferIn.getBuffer(RenderTypes.armorCutoutNoCull(TEXTURE_GOLDEN));
+                this.getParentModel().renderToBufferCustom(matrixStackIn, vertexconsumer, packedLightIn, AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
             }
         }
     }

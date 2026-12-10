@@ -20,7 +20,6 @@ import net.minecraft.client.model.geom.ModelLayers;
 import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.component.DataComponents;
@@ -44,7 +43,7 @@ public class LayerKangarooArmor extends AMRenderLayer<EntityKangaroo, ModelKanga
 
     public LayerKangarooArmor(RenderKangaroo render, EntityRendererProvider.Context context) {
         super(render);
-        defaultBipedModel = new HumanoidModel(context.bakeLayer(ModelLayers.ARMOR_STAND_OUTER_ARMOR));
+        defaultBipedModel = new HumanoidModel(context.bakeLayer(ModelLayers.ARMOR_STAND_ARMOR.chest()));
         this.renderer = render;
     }
 
@@ -165,9 +164,7 @@ public class LayerKangarooArmor extends AMRenderLayer<EntityKangaroo, ModelKanga
     private void renderChestplate(EntityKangaroo entity, PoseStack matrixStackIn, AMBufferSource bufferIn,
             int packedLightIn, boolean glintIn, HumanoidModel modelIn, float red, float green, float blue,
             Identifier armorResource, boolean notAVanillaModel) {
-        VertexConsumer ivertexbuilder = ItemRenderer.getFoilBuffer(bufferIn,
-                RenderTypes.entityCutout(armorResource), false, glintIn);
-        renderer.getModel().copyPropertiesTo(modelIn);
+        VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.entityCutout(armorResource));
         float sitProgress = entity.prevSitProgress + (entity.sitProgress - entity.prevSitProgress)
                 * Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         modelIn.body.xRot = 90 * 0.017453292F;
@@ -193,14 +190,14 @@ public class LayerKangarooArmor extends AMRenderLayer<EntityKangaroo, ModelKanga
         modelIn.leftArm.z = renderer.getModel().arm_left.rotationPointZ - 0.5F;
         modelIn.rightArm.z = renderer.getModel().arm_right.rotationPointZ - 0.5F;
         modelIn.body.visible = false;
-        modelIn.renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY,
+        modelIn.renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY,
                 AMColorUtil.packColor(red, green, blue, 1.0F));
         modelIn.body.visible = true;
         modelIn.rightArm.visible = false;
         modelIn.leftArm.visible = false;
         matrixStackIn.pushPose();
         matrixStackIn.scale(1.1F, 1.65F, 1.1F);
-        modelIn.renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY,
+        modelIn.renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY,
                 AMColorUtil.packColor(red, green, blue, 1.0F));
         matrixStackIn.popPose();
         modelIn.rightArm.visible = true;
@@ -211,9 +208,7 @@ public class LayerKangarooArmor extends AMRenderLayer<EntityKangaroo, ModelKanga
     private void renderHelmet(EntityKangaroo entity, PoseStack matrixStackIn, AMBufferSource bufferIn,
             int packedLightIn, boolean glintIn, HumanoidModel modelIn, float red, float green, float blue,
             Identifier armorResource, boolean notAVanillaModel) {
-        VertexConsumer ivertexbuilder = ItemRenderer.getFoilBuffer(bufferIn,
-                RenderTypes.entityCutout(armorResource), false, glintIn);
-        renderer.getModel().copyPropertiesTo(modelIn);
+        VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.entityCutout(armorResource));
         modelIn.head.xRot = 0F;
         modelIn.head.yRot = 0F;
         modelIn.head.zRot = 0F;
@@ -226,7 +221,7 @@ public class LayerKangarooArmor extends AMRenderLayer<EntityKangaroo, ModelKanga
         modelIn.hat.x = 0F;
         modelIn.hat.y = 0F;
         modelIn.hat.z = 0F;
-        modelIn.renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY,
+        modelIn.renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY,
                 AMColorUtil.packColor(red, green, blue, 1.0F));
 
     }
@@ -256,7 +251,7 @@ public class LayerKangarooArmor extends AMRenderLayer<EntityKangaroo, ModelKanga
     }
 
     protected void setModelVisible(HumanoidModel model) {
-        model.setAllVisible(false);
+        model.allParts().forEach(part -> ((net.minecraft.client.model.geom.ModelPart) part).visible = false);
 
     }
 

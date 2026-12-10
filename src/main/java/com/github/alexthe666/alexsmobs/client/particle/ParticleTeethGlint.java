@@ -25,8 +25,8 @@ public class ParticleTeethGlint extends AMSingleQuadParticle {
         this.setAlpha(1F - (this.age / (float)this.lifetime) * 0.5F);
     }
 
-    public int getLightColor(float p_189214_1_) {
-        int lvt_2_1_ = super.getLightColor(p_189214_1_);
+    protected int getLightCoords(float p_189214_1_) {
+        int lvt_2_1_ = super.getLightCoords(p_189214_1_);
         int lvt_4_1_ = lvt_2_1_ >> 16 & 255;
         return 240 | lvt_4_1_ << 16;
     }

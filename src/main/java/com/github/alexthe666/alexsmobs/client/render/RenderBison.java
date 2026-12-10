@@ -18,7 +18,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.resources.Identifier;
 
-public class RenderBison extends AMMobRenderer<EntityBison, AdvancedEntityModel<EntityBison>> {
+public class RenderBison extends AMMobRenderer<EntityBison, AdvancedEntityModel<AMRenderState>> {
     private static final Identifier TEXTURE_BABY = Identifier.parse("alexsmobs:textures/entity/bison_baby.png");
     private static final Identifier TEXTURE_BABY_SNOWY = Identifier.parse("alexsmobs:textures/entity/bison_baby_snowy.png");
     private static final Identifier TEXTURE_SNOWY = Identifier.parse("alexsmobs:textures/entity/bison_snowy.png");
@@ -32,8 +32,10 @@ public class RenderBison extends AMMobRenderer<EntityBison, AdvancedEntityModel<
         this.addLayer(new LayerSnow());
     }
 
-    protected void scale(EntityBison entitylivingbaseIn, PoseStack matrixStackIn, float partialTickTime) {
-        if(entitylivingbaseIn.isBaby()){
+    @Override
+    protected void scale(AMRenderState state, PoseStack matrixStackIn) {
+        EntityBison bison = (EntityBison) state.entity;
+        if(bison.isBaby()){
             model = modelBaby;
         }else{
             model = modelBison;
@@ -44,7 +46,7 @@ public class RenderBison extends AMMobRenderer<EntityBison, AdvancedEntityModel<
         return entity.isBaby() ? TEXTURE_BABY : entity.isSheared() ? TEXTURE_SHEARED : TEXTURE;
     }
 
-    class LayerSnow extends AMRenderLayer<EntityBison, AdvancedEntityModel<EntityBison>> {
+    class LayerSnow extends AMRenderLayer<EntityBison, AdvancedEntityModel<AMRenderState>> {
 
         public LayerSnow() {
             super(RenderBison.this);
@@ -53,7 +55,7 @@ public class RenderBison extends AMMobRenderer<EntityBison, AdvancedEntityModel<
         public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn, EntityBison entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
             if (entitylivingbaseIn.isSnowy()) {
                 VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.entityCutout(entitylivingbaseIn.isBaby() ? TEXTURE_BABY_SNOWY : TEXTURE_SNOWY));
-                this.getParentModel().renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
+                this.getParentModel().renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn, AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
             }
         }
     }

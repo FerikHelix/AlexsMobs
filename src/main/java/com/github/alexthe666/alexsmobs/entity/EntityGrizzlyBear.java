@@ -193,12 +193,26 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
         this.angerTime = time;
     }
 
-    public UUID getPersistentAngerTarget() {
-        return this.angerTarget;
+    @Override
+    public long getPersistentAngerEndTime() {
+        int remaining = this.getRemainingPersistentAngerTime();
+        return remaining <= 0 ? NeutralMob.NO_ANGER_END_TIME : this.level().getGameTime() + remaining;
     }
 
-    public void setPersistentAngerTarget(@Nullable UUID target) {
-        this.angerTarget = target;
+    @Override
+    public void setPersistentAngerEndTime(long endTime) {
+        int remaining = (int) Math.max(0, endTime - this.level().getGameTime());
+        this.setRemainingPersistentAngerTime(endTime <= 0 ? 0 : remaining);
+    }
+
+    @Override
+    public net.minecraft.world.entity.EntityReference<LivingEntity> getPersistentAngerTarget() {
+        return this.angerTarget == null ? null : net.minecraft.world.entity.EntityReference.of(this.angerTarget);
+    }
+
+    @Override
+    public void setPersistentAngerTarget(@Nullable net.minecraft.world.entity.EntityReference<LivingEntity> target) {
+        this.angerTarget = target == null ? null : target.getUUID();
     }
 
     @Override
@@ -227,7 +241,7 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
         this.targetSelector.addGoal(3, new EntityGrizzlyBear.HurtByTargetGoal());
         this.targetSelector.addGoal(4, new CreatureAITargetItems(this, false));
         this.targetSelector.addGoal(5, new EntityGrizzlyBear.AttackPlayerGoal());
-        this.targetSelector.addGoal(6, new AMNearestAttackableTargetGoal(this, Player.class, 10, true, false, this::isAngryAt));
+        this.targetSelector.addGoal(6, new AMNearestAttackableTargetGoal<>(this, Player.class, 10, true, false, (player) -> this.level() instanceof net.minecraft.server.level.ServerLevel serverLevel && this.isAngryAt(player, serverLevel)));
         this.targetSelector.addGoal(7, new NonTameRandomTargetGoal<>(this, Fox.class, false, (net.minecraft.world.entity.ai.targeting.TargetingConditions.Selector) null));
         this.targetSelector.addGoal(8, new NonTameRandomTargetGoal<>(this, Wolf.class, false, (net.minecraft.world.entity.ai.targeting.TargetingConditions.Selector) null));
         this.targetSelector.addGoal(7, new ResetUniversalAngerTargetGoal<>(this, false));
@@ -442,7 +456,7 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
                     if(stack.is(AMTagRegistry.GRIZZLY_TAMEABLES) && !this.isTame() && this.salmonThrowerID != null){
                        if(getRandom().nextFloat() < 0.3F){
                            this.setTame(true, true);
-                           this.setOwnerUUID(this.salmonThrowerID);
+                           this.setOwnerReference(net.minecraft.world.entity.EntityReference.of(this.salmonThrowerID));
                            Player player = level().getPlayerByUUID(salmonThrowerID);
                            if (player instanceof ServerPlayer) {
                                CriteriaTriggers.TAME_ANIMAL.trigger((ServerPlayer)player, this);
@@ -574,11 +588,14 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
         } else if (world.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, position).getY() > position.getY()) {
             return false;
         } else {
-            return world.getBiome(position).value().getPrecipitationAt(position) == Biome.Precipitation.SNOW;
+            return world.getBiome(position).value().getPrecipitationAt(position, world.getSeaLevel()) == Biome.Precipitation.SNOW;
         }
     }
 
-    public boolean isAlliedTo(Entity entityIn) {
+    protected boolean considersEntityAsAlly(Entity entityIn) {
+        if (entityIn == null) {
+            return false;
+        }
         if (this.isTame()) {
             LivingEntity livingentity = this.getOwner();
             if (entityIn == livingentity) {
@@ -592,7 +609,7 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
             }
         }
 
-        return super.isAlliedTo(entityIn);
+        return super.considersEntityAsAlly(entityIn);
     }
 
     public void setOrderedToSit(boolean sit) {

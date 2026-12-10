@@ -14,14 +14,28 @@ import java.util.function.Predicate;
  */
 public class AMNearestAttackableTargetGoal<T extends LivingEntity> extends NearestAttackableTargetGoal<T> {
 
+    public AMNearestAttackableTargetGoal(Mob mob, Class<T> targetType, boolean mustSee) {
+        this(mob, targetType, mustSee, false, null);
+    }
+
+    public AMNearestAttackableTargetGoal(Mob mob, Class<T> targetType, boolean mustSee, boolean mustReach) {
+        this(mob, targetType, mustSee, mustReach, null);
+    }
+
+    public AMNearestAttackableTargetGoal(Mob mob, Class<T> targetType, boolean mustSee,
+            @Nullable Predicate<? super T> predicate) {
+        this(mob, targetType, mustSee, false, predicate);
+    }
+
     public AMNearestAttackableTargetGoal(Mob mob, Class<T> targetType, boolean mustSee, boolean mustReach,
-            @Nullable Predicate<LivingEntity> predicate) {
+            @Nullable Predicate<? super T> predicate) {
         this(mob, targetType, 10, mustSee, mustReach, predicate);
     }
 
+    @SuppressWarnings("unchecked")
     public AMNearestAttackableTargetGoal(Mob mob, Class<T> targetType, int randomInterval, boolean mustSee,
-            boolean mustReach, @Nullable Predicate<LivingEntity> predicate) {
+            boolean mustReach, @Nullable Predicate<? super T> predicate) {
         super(mob, targetType, randomInterval, mustSee, mustReach,
-                predicate == null ? null : (target, level) -> predicate.test(target));
+                predicate == null ? null : (target, level) -> predicate.test((T) target));
     }
 }

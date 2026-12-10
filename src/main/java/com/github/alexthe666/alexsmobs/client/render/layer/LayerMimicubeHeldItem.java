@@ -1,6 +1,6 @@
 package com.github.alexthe666.alexsmobs.client.render.layer;
 
-import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;import com.github.alexthe666.alexsmobs.client.render.AMRenderUtil;
 
 import com.github.alexthe666.alexsmobs.client.model.ModelMimicube;
 import com.github.alexthe666.alexsmobs.client.render.RenderMimicube;
@@ -44,7 +44,7 @@ public class LayerMimicubeHeldItem extends AMRenderLayer<EntityMimicube, ModelMi
             matrixStackIn.rotate(Axis.ZP.rotationDegrees(-10));
             matrixStackIn.rotate(Axis.XP.rotationDegrees(360 * rightSwap));
             matrixStackIn.rotate(Axis.XP.rotationDegrees(-40 * attackprogress));
-            this.renderItemStack(itemRight, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, rightSwap > 0 ? (int) (-100 * rightSwap) : packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), matrixStackIn, entitylivingbaseIn.level(), 0);
+            this.renderItemStack(itemRight, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, rightSwap > 0 ? (int) (-100 * rightSwap) : packedLightIn, AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0.0F), matrixStackIn, entitylivingbaseIn.level(), 0);
             matrixStackIn.popPose();
         }
         if (!itemLeft.isEmpty()) {
@@ -61,7 +61,7 @@ public class LayerMimicubeHeldItem extends AMRenderLayer<EntityMimicube, ModelMi
             }
             matrixStackIn.rotate(Axis.ZP.rotationDegrees(10));
             matrixStackIn.rotate(Axis.XP.rotationDegrees(360 * leftSwap));
-            this.renderItemStack(itemLeft, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, leftSwap > 0 ? (int) (-100 * leftSwap) : packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), matrixStackIn, entitylivingbaseIn.level(), 0);
+            this.renderItemStack(itemLeft, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, leftSwap > 0 ? (int) (-100 * leftSwap) : packedLightIn, AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0.0F), matrixStackIn, entitylivingbaseIn.level(), 0);
             matrixStackIn.popPose();
         }
     }

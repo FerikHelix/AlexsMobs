@@ -72,8 +72,10 @@ public class TileEntityTransmutationTable  extends BlockEntity {
     @Override
     public void loadAdditional(net.minecraft.world.level.storage.ValueInput tag) {
         super.loadAdditional(tag);
-        totalTransmuteCount = tag.getIntOr("TotalCount", 0);
-        ListTag list = tag.getListOrEmpty("PlayerTransmutationData");
+        CompoundTag compound = AMValueIO.toCompound(tag);
+        var registries = this.level != null ? this.level.registryAccess() : null;
+        totalTransmuteCount = compound.getIntOr("TotalCount", 0);
+        ListTag list = compound.getListOrEmpty("PlayerTransmutationData");
         if(!list.isEmpty()){
             for(int i = 0; i < list.size(); ++i) {
                 CompoundTag compoundtag = list.getCompoundOrEmpty(i);
@@ -84,8 +86,8 @@ public class TileEntityTransmutationTable  extends BlockEntity {
             }
         }
         for(int i = 0; i < 3; i++){
-            if(tag.contains("Possibility" + i)){
-                possiblities[i] = AMValueIO.parseItem(registries, tag.getCompound("Possibility" + i));
+            if(compound.contains("Possibility" + i)){
+                possiblities[i] = AMValueIO.parseItem(registries, compound.getCompound("Possibility" + i).orElseGet(CompoundTag::new));
             }
         }
 
@@ -94,7 +96,9 @@ public class TileEntityTransmutationTable  extends BlockEntity {
     @Override
     protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput tag) {
         super.saveAdditional(tag);
-        tag.putInt("TotalCount", totalTransmuteCount);
+        CompoundTag compound = new CompoundTag();
+        var registries = this.level != null ? this.level.registryAccess() : null;
+        compound.putInt("TotalCount", totalTransmuteCount);
         ListTag list = new ListTag();
         for(Map.Entry<UUID, TransmutationData> entry : playerToData.entrySet()){
             CompoundTag innerTag = new CompoundTag();
@@ -102,12 +106,13 @@ public class TileEntityTransmutationTable  extends BlockEntity {
             innerTag.put("TransmutationData", entry.getValue().saveAsNBT(registries));
             list.add(innerTag);
         }
-        tag.put("PlayerTransmutationData", list);
+        compound.put("PlayerTransmutationData", list);
         for(int i = 0; i < 3; i++){
             if(possiblities[i] != null && !possiblities[i].isEmpty()){
-                tag.put("Possibility" + i, possiblities[i].save(registries));
+                compound.put("Possibility" + i, AMValueIO.saveItem(registries, possiblities[i]));
             }
         }
+        AMValueIO.store(tag, compound);
     }
 
 

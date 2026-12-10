@@ -155,7 +155,7 @@ public class RenderBananaSlug extends AMMobRenderer<EntityBananaSlug, ModelBanan
             if (alpha > 0) {
                 VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.entityTranslucent(TEXTURE_SLIME));
                 this.getParentModel().renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn,
-                        LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F),
+                        AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0.0F),
                         AMColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
             }
         }

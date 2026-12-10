@@ -21,7 +21,7 @@ public class TendonWhipUtil {
         if (!enchanted.level().isClientSide()) {
             PacketDistributor.sendToPlayersTrackingEntityAndSelf(enchanted, new PropertiesMessage("CitadelTagUpdate", tag, enchanted.getId()));
         } else {
-            PacketDistributor.sendToServer(new PropertiesMessage("CitadelTagUpdate", tag, enchanted.getId()));
+            net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new PropertiesMessage("CitadelTagUpdate", tag, enchanted.getId()));
         }
     }
 
@@ -31,7 +31,7 @@ public class TendonWhipUtil {
             tag.remove(LAST_TENDON_UUID);
             tag.putInt(LAST_TENDON_ID, -1);
         } else {
-            tag.putUUID(LAST_TENDON_UUID, tendon.getUUID());
+            tag.putIntArray(LAST_TENDON_UUID, net.minecraft.core.UUIDUtil.uuidToIntArray(tendon.getUUID()));
             tag.putInt(LAST_TENDON_ID, tendon.getId());
         }
         sync(entity, tag);

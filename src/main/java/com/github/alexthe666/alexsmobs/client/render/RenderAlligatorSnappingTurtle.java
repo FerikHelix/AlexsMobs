@@ -52,7 +52,7 @@ public class RenderAlligatorSnappingTurtle
                 float mossAlpha = 0.15F * Math.clamp(entitylivingbaseIn.getMoss(), 0, 10);
                 VertexConsumer mossbuffer = bufferIn.getBuffer(AMRenderTypes.entityTranslucent(TEXTURE_MOSS));
                 this.getParentModel().renderToBufferCustom(matrixStackIn, mossbuffer, packedLightIn,
-                        LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0),
+                        AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0),
                         AMColorUtil.packColor(1.0F, 1.0F, 1.0F, Math.min(1.0F, mossAlpha)));
             }
         }

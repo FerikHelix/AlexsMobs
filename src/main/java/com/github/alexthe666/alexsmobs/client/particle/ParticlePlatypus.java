@@ -20,8 +20,8 @@ public class ParticlePlatypus extends SimpleAnimatedParticle {
         this.setSpriteFromAge(sprites);
     }
 
-    public int getLightColor(float p_189214_1_) {
-        int lvt_2_1_ = super.getLightColor(p_189214_1_);
+    public int getLightCoords(float p_189214_1_) {
+        int lvt_2_1_ = super.getLightCoords(p_189214_1_);
         int lvt_4_1_ = lvt_2_1_ >> 16 & 255;
         return 240 | lvt_4_1_ << 16;
     }

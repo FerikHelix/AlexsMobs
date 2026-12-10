@@ -3,9 +3,10 @@ package com.github.alexthe666.alexsmobs.client.render;
 import com.github.alexthe666.alexsmobs.entity.EntitySharkToothArrow;
 import net.minecraft.client.renderer.entity.ArrowRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.state.ArrowRenderState;
 import net.minecraft.resources.Identifier;
 
-public class RenderSharkToothArrow extends ArrowRenderer<EntitySharkToothArrow> {
+public class RenderSharkToothArrow extends ArrowRenderer<EntitySharkToothArrow, ArrowRenderState> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/shark_tooth_arrow.png");
 
     public RenderSharkToothArrow(EntityRendererProvider.Context renderManagerIn) {
@@ -13,7 +14,12 @@ public class RenderSharkToothArrow extends ArrowRenderer<EntitySharkToothArrow> 
     }
 
     @Override
-    public Identifier getTextureLocation(EntitySharkToothArrow entity) {
+    public ArrowRenderState createRenderState() {
+        return new ArrowRenderState();
+    }
+
+    @Override
+    public Identifier getTextureLocation(ArrowRenderState state) {
         return TEXTURE;
     }
 }

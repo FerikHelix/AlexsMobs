@@ -76,7 +76,6 @@ public class RenderCachalotEcho extends AMEntityRenderer<EntityCachalotEcho> {
         matrixStackIn.popPose();
     }
 
-    @Override
     public Identifier getTextureLocation(EntityCachalotEcho entity) {
         return TEXTURE_0;
     }

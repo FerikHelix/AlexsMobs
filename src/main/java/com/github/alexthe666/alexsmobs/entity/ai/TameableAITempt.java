@@ -21,7 +21,7 @@ public class TameableAITempt extends TemptGoal {
         super(tameable, speedIn, temptItemsIn, scaredByPlayerMovementIn);
         this.tameable = tameable;
         this.items = temptItemsIn;
-        this.targetingConditions = DEF.copy().selector(this::shouldFollowAM);
+        this.targetingConditions = DEF.copy().selector((target, level) -> this.shouldFollowAM(target));
     }
 
 

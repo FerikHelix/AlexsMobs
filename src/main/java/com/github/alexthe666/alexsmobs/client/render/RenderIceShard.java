@@ -76,7 +76,6 @@ public class RenderIceShard extends AMEntityRenderer<EntityIceShard> {
                 .setOverlay(OverlayTexture.NO_OVERLAY).setLight(p_229039_12_).setNormal(normal.x, normal.y, normal.z);
     }
 
-    @Override
     public Identifier getTextureLocation(EntityIceShard entity) {
         return TEXTURE;
     }

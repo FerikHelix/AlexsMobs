@@ -1,4 +1,5 @@
 package com.github.alexthe666.alexsmobs.client.render;
+import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
 
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
@@ -15,7 +16,7 @@ import net.minecraft.resources.Identifier;
 
 import javax.annotation.Nullable;
 
-public class RenderTarantulaHawk extends AMMobRenderer<EntityTarantulaHawk, EntityModel<EntityTarantulaHawk>> {
+public class RenderTarantulaHawk extends AMMobRenderer<EntityTarantulaHawk, AdvancedEntityModel<AMRenderState>> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/tarantula_hawk.png");
     private static final Identifier TEXTURE_ANGRY = Identifier.parse("alexsmobs:textures/entity/tarantula_hawk_angry.png");
     private static final Identifier TEXTURE_NETHER = Identifier.parse("alexsmobs:textures/entity/tarantula_hawk_nether.png");

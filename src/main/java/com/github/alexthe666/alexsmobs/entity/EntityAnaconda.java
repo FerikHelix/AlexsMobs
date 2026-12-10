@@ -438,9 +438,6 @@ public class EntityAnaconda extends Animal implements ISemiAquatic {
         return Mth.wrapDegrees(d0 + d1 * partialTicks);
     }
 
-    public float getScale() {
-        return this.isBaby() ? 0.75F : 1.0F;
-    }
 
     public boolean isPushable() {
         return !this.isStrangling();
@@ -483,7 +480,7 @@ public class EntityAnaconda extends Animal implements ISemiAquatic {
     private float calcPartRotation(int i) {
         final float f = 1 - (this.strangleProgress * 0.2F);
         final float strangleIntensity = (float) (Math.clamp(strangleTimer * 3, 0, 100F) * (1.0F + 0.2F * Math.sin(0.15F * strangleTimer)));
-        return (float) (40 * -Math.sin(this.walkDist * 3 - (i))) * f + this.strangleProgress * 0.2F * i * strangleIntensity;
+        return (float) (40 * -Math.sin(this.walkAnimation.position() * 3 - (i))) * f + this.strangleProgress * 0.2F * i * strangleIntensity;
     }
 
     @Nullable

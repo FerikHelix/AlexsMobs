@@ -94,13 +94,6 @@ public class EntityRattlesnake extends Animal implements IAnimatedEntity {
         return true;
     }
 
-    public boolean canBeAffected(MobEffectInstance potioneffectIn) {
-        if (potioneffectIn.is(MobEffects.POISON)) {
-            return false;
-        }
-        return super.canBeAffected(potioneffectIn);
-    }
-
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
@@ -286,7 +279,7 @@ public class EntityRattlesnake extends Animal implements IAnimatedEntity {
         }
     }
 
-    class ShortDistanceTarget extends NearestAttackableTargetGoal<Player> {
+    class ShortDistanceTarget extends AMNearestAttackableTargetGoal<Player> {
         public ShortDistanceTarget() {
             super(EntityRattlesnake.this, Player.class, 3, true, true, TARGETABLE_PREDICATE);
         }

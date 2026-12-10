@@ -125,12 +125,12 @@ public class EntityStraddler extends Monster implements IAnimatedEntity {
         this.targetSelector.addGoal(3, new AMNearestAttackableTargetGoal(this, AbstractVillager.class, true));
     }
 
-    protected void checkFallDamage(double p_184231_1_, boolean p_184231_3_, BlockState p_184231_4_, BlockPos p_184231_5_) {
-        this.checkInsideBlocks();
+    @Override
+    protected void checkFallDamage(boolean onGround, BlockState onState, BlockPos pos) {
         if (this.isInLava()) {
             this.fallDistance = 0.0F;
         } else {
-            super.checkFallDamage(p_184231_1_, p_184231_3_, p_184231_4_, p_184231_5_);
+            super.checkFallDamage(onGround, onState, pos);
         }
     }
 
@@ -157,7 +157,7 @@ public class EntityStraddler extends Monster implements IAnimatedEntity {
                     this.setDeltaMovement(this.getDeltaMovement().multiply(1, 0, 1));
                 }
                 this.setOnGround(true);
-            }else if (lvt_1_1_.isAbove(LiquidBlock.STABLE_SHAPE, this.blockPosition().below(), true) && !this.level().getFluidState(this.blockPosition().above()).is(FluidTags.LAVA)) {
+            }else if (lvt_1_1_.isAbove(this.getLiquidCollisionShape(), this.blockPosition().below(), true) && !this.level().getFluidState(this.blockPosition().above()).is(net.minecraft.world.level.material.Fluids.LAVA)) {
                 this.setOnGround(true);
             } else {
                 this.setDeltaMovement(0, Math.min((d1 - 0.5F), 1) * 0.2F, 0);
@@ -223,7 +223,7 @@ public class EntityStraddler extends Monster implements IAnimatedEntity {
     }
 
     public boolean canStandOnFluid(Fluid p_230285_1_) {
-        return p_230285_1_.is(FluidTags.LAVA);
+        return p_230285_1_ == net.minecraft.world.level.material.Fluids.LAVA;
     }
 
     public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
@@ -243,7 +243,6 @@ public class EntityStraddler extends Monster implements IAnimatedEntity {
     public void tick() {
         super.tick();
         this.floatStrider();
-        this.checkInsideBlocks();
         if (this.getAnimation() == ANIMATION_LAUNCH && this.isAlive()){
             if(this.getAnimationTick() == 2){
                 this.playSound(SoundEvents.CROSSBOW_LOADING_MIDDLE.value(), 2F, 1F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
@@ -311,10 +310,6 @@ public class EntityStraddler extends Monster implements IAnimatedEntity {
         protected PathFinder createPathFinder(int p_179679_1_) {
             this.nodeEvaluator = new WalkNodeEvaluator();
             return new PathFinder(this.nodeEvaluator, p_179679_1_);
-        }
-
-        protected boolean hasValidPathType(PathType p_230287_1_) {
-            return p_230287_1_ == PathType.LAVA || p_230287_1_ == PathType.DAMAGING || p_230287_1_ == PathType.DAMAGING || super.hasValidPathType(p_230287_1_);
         }
 
         public boolean isStableDestination(BlockPos pos) {

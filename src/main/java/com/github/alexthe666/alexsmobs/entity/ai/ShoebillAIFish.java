@@ -15,7 +15,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSet;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;
@@ -85,9 +84,8 @@ public class ShoebillAIFish extends Goal {
         double luck = 0D + bird.luckLevel * 0.5F;
         LootParams.Builder lootcontext$builder = new LootParams.Builder((ServerLevel) this.bird.level());
         lootcontext$builder.withLuck((float) luck); // Forge: add player & looted bird to LootContext
-        LootContextParamSet.Builder lootparameterset$builder = new LootContextParamSet.Builder();
         LootTable loottable = bird.level().getServer().reloadableRegistries().getLootTable(BuiltInLootTables.FISHING);
-        List<ItemStack> result = loottable.getRandomItems(lootcontext$builder.create(lootparameterset$builder.build()));
+        List<ItemStack> result = loottable.getRandomItems(lootcontext$builder.create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.FISHING));
         for (ItemStack itemstack : result) {
             ItemEntity item = new ItemEntity(this.bird.level(), this.bird.getX() + 0.5F, this.bird.getY(), this.bird.getZ(), itemstack);
             if (!this.bird.level().isClientSide()) {

@@ -384,7 +384,7 @@ public class EntityStradpole extends WaterAnimal implements Bucketable {
     }
 
     public boolean canStandOnFluid(Fluid p_230285_1_) {
-        return p_230285_1_.is(FluidTags.LAVA);
+        return p_230285_1_.builtInRegistryHolder().is(FluidTags.LAVA);
     }
 
     public void travel(Vec3 travelVector) {

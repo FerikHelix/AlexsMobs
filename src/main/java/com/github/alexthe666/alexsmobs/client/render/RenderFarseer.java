@@ -89,102 +89,36 @@ public class RenderFarseer extends AMMobRenderer<EntityFarseer, ModelFarseer> {
 
     public void render(EntityFarseer entityIn, float entityYaw, float partialTicks, PoseStack matrixStackIn,
             AMBufferSource bufferIn, int packedLightIn) {
-        
+
         LivingEntity laserTarget = entityIn.getLaserTarget();
         float faceCameraAmount = entityIn.getFacingCameraAmount(partialTicks);
         Quaternionf camera = this.entityRenderDispatcher.camera.rotation();
 
-        matrixStackIn.pushPose();
-        this.model.attackTime = this.getAttackAnim(entityIn, partialTicks);
-
-        boolean shouldSit = entityIn.isPassenger()
-                && (entityIn.getVehicle() != null && entityIn.getVehicle().shouldRiderSit());
-        this.model.riding = shouldSit;
-        this.model.young = entityIn.isBaby();
+        // eye / scars / afterimage passes under the same transform as the main model
+        // (the main model itself is rendered by the AMMobRenderer bridge)
         float f = Mth.rotLerp(partialTicks, entityIn.yBodyRotO, entityIn.yBodyRot);
-        float f1 = Mth.rotLerp(partialTicks, entityIn.yHeadRotO, entityIn.yHeadRot);
-        float f2 = f1 - f;
-        if (shouldSit && entityIn.getVehicle() instanceof LivingEntity) {
-            LivingEntity livingentity = (LivingEntity) entityIn.getVehicle();
-            f = Mth.rotLerp(partialTicks, livingentity.yBodyRotO, livingentity.yBodyRot);
-            f2 = f1 - f;
-            float f3 = Mth.wrapDegrees(f2);
-            if (f3 < -85.0F) {
-                f3 = -85.0F;
-            }
-
-            if (f3 >= 85.0F) {
-                f3 = 85.0F;
-            }
-
-            f = f1 - f3;
-            if (f3 * f3 > 2500.0F) {
-                f += f3 * 0.2F;
-            }
-
-            f2 = f1 - f;
-        }
-
-        float f6 = Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot());
-        if (entityIn.getPose() == Pose.SLEEPING) {
-            Direction direction = entityIn.getBedOrientation();
-            if (direction != null) {
-                float f4 = entityIn.getEyeHeight(Pose.STANDING) - 0.1F;
-                matrixStackIn.translate((float) (-direction.getStepX()) * f4, 0.0D,
-                        (float) (-direction.getStepZ()) * f4);
-            }
-        }
-
-        float f7 = this.getBob(entityIn, partialTicks);
+        AMRenderState state = new AMRenderState();
+        state.entity = entityIn;
+        state.bodyRot = f;
+        state.ageInTicks = entityIn.tickCount + partialTicks;
+        state.partialTick = partialTicks;
+        state.hasRedOverlay = entityIn.hurtTime > 0;
+        matrixStackIn.pushPose();
         if (faceCameraAmount != 0) {
             matrixStackIn.rotate(camera);
             matrixStackIn.rotate(Axis.YP.rotationDegrees(180.0F));
         }
-        this.setupRotations(entityIn, matrixStackIn, f7, f, partialTicks, partialTicks);
+        this.setupRotations(state, matrixStackIn, f, 1.0F);
         matrixStackIn.scale(-1.0F, -1.0F, 1.0F);
-        this.scale(entityIn, matrixStackIn, partialTicks);
         matrixStackIn.translate(0.0D, -1.501F, 0.0D);
-        float f8 = 0.0F;
-        float f5 = 0.0F;
-        if (!shouldSit && entityIn.isAlive()) {
-            f8 = entityIn.walkAnimation.position(partialTicks);
-            f5 = entityIn.walkAnimation.position() - entityIn.walkAnimation.speed() * (1.0F - partialTicks);
-            if (entityIn.isBaby()) {
-                f5 *= 3.0F;
-            }
-
-            if (f8 > 1.0F) {
-                f8 = 1.0F;
-            }
-        }
-
-        this.model.prepareMobModel(entityIn, f5, f8, partialTicks);
-        this.model.setupAnim(entityIn, f5, f8, f7, f2, f6);
-        Minecraft minecraft = Minecraft.getInstance();
-        boolean flag = this.isBodyVisible(entityIn);
-        boolean flag1 = !flag && !entityIn.isInvisibleTo(minecraft.player);
-        boolean flag2 = minecraft.shouldEntityAppearGlowing(entityIn);
-        RenderType rendertype = this.getRenderType(entityIn, flag, flag1, flag2);
-        EYE_MODEL.setupAnim(entityIn, f5, f8, f7, f2, f6);
-        SCARS_MODEL.setupAnim(entityIn, f5, f8, f7, f2, f6);
-        AFTERIMAGE_MODEL.setupAnim(entityIn, f5, f8, f7, f2, f6);
-        if (rendertype != null) {
-            float portalLevel = entityIn.getFarseerOpacity(partialTicks);
-            this.shadowRadius = 0.9F * portalLevel;
-            int i = getOverlayCoords(entityIn, 0.0F);
-            this.renderFarseerModel(matrixStackIn, bufferIn, rendertype, partialTicks, packedLightIn, i,
-                    flag1 ? 0.15F : Math.clamp(portalLevel, 0, 1), entityIn);
-        }
-        if (!entityIn.isSpectator()) {
-            for (RenderLayer layerrenderer : this.layers) {
-                layerrenderer.render(matrixStackIn, bufferIn, packedLightIn, entityIn, f5, f8, partialTicks, f7, f2,
-                        f6);
-            }
-        }
-
+        EYE_MODEL.setupAnim(state);
+        SCARS_MODEL.setupAnim(state);
+        AFTERIMAGE_MODEL.setupAnim(state);
+        int i = getOverlayCoords(state, 0.0F);
+        float portalLevel = entityIn.getFarseerOpacity(partialTicks);
+        this.renderFarseerModel(matrixStackIn, bufferIn, partialTicks, packedLightIn, i,
+                Math.clamp(portalLevel, 0, 1), entityIn);
         matrixStackIn.popPose();
-        this.renderNameTag(entityIn, entityIn.getDisplayName(), matrixStackIn, bufferIn, packedLightIn, partialTicks);
-        
 
         // emergence portal
         if (entityIn.getAnimation() == EntityFarseer.ANIMATION_EMERGE) {
@@ -254,7 +188,7 @@ public class RenderFarseer extends AMMobRenderer<EntityFarseer, ModelFarseer> {
 
     }
 
-    private void renderFarseerModel(PoseStack matrixStackIn, AMBufferSource source, RenderType defRenderType,
+    private void renderFarseerModel(PoseStack matrixStackIn, AMBufferSource source,
             float partialTicks, int packedLightIn, int overlayColors, float alphaIn, EntityFarseer entityIn) {
         // In 1.21, merged vertex consumers with different formats can cause issues
         // Render using just the textures without the static overlay effect
@@ -272,12 +206,6 @@ public class RenderFarseer extends AMMobRenderer<EntityFarseer, ModelFarseer> {
             SCARS_MODEL.renderToBufferCustom(matrixStackIn, staticyScars, packedLightIn, overlayColors,
                     AMColorUtil.packColor(1.0F, 1.0F, 1.0F, 0.3F));
         }
-        this.model.renderToBufferCustom(matrixStackIn, source.getBuffer(defRenderType), packedLightIn, overlayColors,
-                AMColorUtil.packColor(1.0F, 1.0F, 1.0F, alphaIn));
-
-        matrixStackIn.pushPose();
-        matrixStackIn.popPose();
-
         AFTERIMAGE_MODEL.eye.showModel = false;
         RenderType afterimage = RenderTypes.entityTranslucentEmissive(this.getTextureLocation(entityIn));
         Vec3 colorOffset = entityIn.getLatencyOffsetVec(10, partialTicks).scale(-0.2F)
@@ -381,15 +309,30 @@ public class RenderFarseer extends AMMobRenderer<EntityFarseer, ModelFarseer> {
 
     }
 
-    @Nullable
-    protected RenderType getRenderType(EntityFarseer farseer, boolean normal, boolean invis, boolean outline) {
+    @Override
+    public void extractRenderState(EntityFarseer entity, AMRenderState state, float partialTicks) {
+        super.extractRenderState(entity, state, partialTicks);
+        state.shadowRadius = 0.9F * entity.getFarseerOpacity(partialTicks);
+    }
+
+    @Override
+    protected int getModelTint(AMRenderState state) {
+        EntityFarseer farseer = (EntityFarseer) state.entity;
+        int alpha = (int) (Math.clamp(farseer.getFarseerOpacity(state.partialTick), 0.0F, 1.0F) * 255.0F);
+        return alpha << 24 | 0xFFFFFF;
+    }
+
+    @Override
+    protected RenderType getRenderType(AMRenderState state, boolean isBodyVisible, boolean forceTransparent,
+            boolean appearGlowing) {
+        EntityFarseer farseer = (EntityFarseer) state.entity;
         Identifier resourcelocation = this.getTextureLocation(farseer);
-        if (invis || farseer.getAnimation() == EntityFarseer.ANIMATION_EMERGE) {
+        if (forceTransparent || farseer.getAnimation() == EntityFarseer.ANIMATION_EMERGE) {
             return RenderTypes.entityTranslucentCull(resourcelocation);
-        } else if (normal) {
+        } else if (isBodyVisible) {
             return this.model.renderType(resourcelocation);
         } else {
-            return outline ? RenderTypes.outline(resourcelocation) : null;
+            return appearGlowing ? RenderTypes.outline(resourcelocation) : null;
         }
     }
 
@@ -409,7 +352,7 @@ public class RenderFarseer extends AMMobRenderer<EntityFarseer, ModelFarseer> {
             if (entitylivingbaseIn.getAnimation() == EntityFarseer.ANIMATION_EMERGE) {
                 VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.entityCutout(TEXTURE_CLAWS));
                 this.getParentModel().renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn,
-                        LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
+                        LivingEntityRenderer.getOverlayCoords(this.renderState, 0.0F), -1);
             }
 
         }

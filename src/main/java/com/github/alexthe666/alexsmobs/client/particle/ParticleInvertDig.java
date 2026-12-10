@@ -30,7 +30,7 @@ public class ParticleInvertDig extends SimpleAnimatedParticle {
         this.creator = world.getEntity((int) creatorId);
     }
 
-    public int getLightColor(float p_189214_1_) {
+    public int getLightCoords(float p_189214_1_) {
         return 240;
     }
 

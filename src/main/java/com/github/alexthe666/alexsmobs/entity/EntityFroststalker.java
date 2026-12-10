@@ -123,9 +123,13 @@ public class EntityFroststalker extends Animal implements IAnimatedEntity, ISemi
         return worldIn.getRawBrightness(pos, 0) > 8 && (worldIn.getBlockState(pos.below()).is(AMTagRegistry.FROSTSTALKER_SPAWNS) || worldIn.getBlockState(pos.below()).isSolid());
     }
 
-    @Nullable
-    protected ResourceKey<LootTable> getDefaultLootTable() {
-        return this.hasSpikes() ? SPIKED_LOOT : super.getDefaultLootTable();
+    @Override
+    protected void dropFromLootTable(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, boolean playerKilled) {
+        if (this.hasSpikes()) {
+            this.dropFromLootTable(level, source, playerKilled, SPIKED_LOOT);
+        } else {
+            super.dropFromLootTable(level, source, playerKilled);
+        }
     }
 
     public static AttributeSupplier.Builder bakeAttributes() {
@@ -176,8 +180,8 @@ public class EntityFroststalker extends Animal implements IAnimatedEntity, ISemi
         this.goalSelector.addGoal(9, new LookAtPlayerGoal(this, LivingEntity.class, 15.0F));
         this.goalSelector.addGoal(9, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, (new HurtByTargetGoal(this, EntityFroststalker.class)).setAlertOthers());
-        this.targetSelector.addGoal(2, new AMNearestAttackableTargetGoal(this, LivingEntity.class, 40, false, true, AMEntityRegistry.buildPredicateFromTag(AMTagRegistry.FROSTSTALKER_TARGETS)));
-        this.targetSelector.addGoal(3, new AMNearestAttackableTargetGoal(this, Player.class, 80, false, true, (livingEntity -> {
+        this.targetSelector.addGoal(2, new AMNearestAttackableTargetGoal<>(this, LivingEntity.class, 40, false, true, AMEntityRegistry.buildPredicateFromTag(AMTagRegistry.FROSTSTALKER_TARGETS)));
+        this.targetSelector.addGoal(3, new AMNearestAttackableTargetGoal<>(this, Player.class, 80, false, true, (livingEntity -> {
             return !livingEntity.getItemBySlot(EquipmentSlot.HEAD).is(AMItemRegistry.FROSTSTALKER_HELMET.get());
         })));
     }
@@ -305,10 +309,10 @@ public class EntityFroststalker extends Animal implements IAnimatedEntity, ISemi
 
         if (!this.level().isClientSide()) {
             if (this.tickCount % 200 == 0) {
-                if (isInWaterRainOrBubble() && !this.hasSpikes()) {
+                if (isInWaterOrRain() && !this.hasSpikes()) {
                     this.setSpiked(true);
                 }
-                if (this.isHotBiome() && !isInWaterRainOrBubble()) {
+                if (this.isHotBiome() && !isInWaterOrRain()) {
                     this.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 400));
                     if (random.nextInt(2) == 0 && !this.isInWaterOrRain()) {
                         this.setSpiked(false);
@@ -437,7 +441,7 @@ public class EntityFroststalker extends Animal implements IAnimatedEntity, ISemi
         } else {
             int i = Mth.floor(this.getX());
             int k = Mth.floor(this.getZ());
-            return this.level().getBiome(new BlockPos(i, 0, k)).is(BiomeTags.SNOW_GOLEM_MELTS);
+            return this.level().environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.SNOW_GOLEM_MELTS, new BlockPos(i, 0, k));
         }
     }
 

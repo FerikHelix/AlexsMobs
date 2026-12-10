@@ -49,8 +49,7 @@ public final class AMValueIO {
     public static CompoundTag saveItem(net.minecraft.core.HolderLookup.Provider registries, net.minecraft.world.item.ItemStack stack) {
         return net.minecraft.world.item.ItemStack.CODEC
                 .encodeStart(registries.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE), stack)
-                .result()
-                .orElseGet(CompoundTag::new);
+                .result().map(t -> (CompoundTag) t).orElseGet(CompoundTag::new);
     }
 
     /**
@@ -65,6 +64,21 @@ public final class AMValueIO {
      */
     public static CompoundTag toCompound(ValueInput input) {
         return input.read(com.mojang.serialization.MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new);
+    }
+
+    /**
+     * 26.4 removed {@code NbtUtils#writeBlockPos}/{@code readBlockPos}; use the BlockPos codec.
+     */
+    public static CompoundTag writeBlockPos(net.minecraft.core.BlockPos pos) {
+        return net.minecraft.core.BlockPos.CODEC
+                .encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, pos)
+                .result().map(t -> (CompoundTag) t).orElseGet(CompoundTag::new);
+    }
+
+    public static net.minecraft.core.BlockPos readBlockPos(CompoundTag tag, String name) {
+        return tag.getCompound(name)
+                .flatMap(t -> net.minecraft.core.BlockPos.CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE, t).result())
+                .orElse(net.minecraft.core.BlockPos.ZERO);
     }
 
     /**

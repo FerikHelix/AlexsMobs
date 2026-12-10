@@ -69,7 +69,7 @@ public class BlockLeafcutterAnthill extends BaseEntityBlock {
     }
 
     public BlockState playerWillDestroy(Level worldIn, BlockPos pos, BlockState state, Player player) {
-        if (!worldIn.isClientSide() && player.isCreative() && worldIn.getGameRules().get(GameRules.BLOCK_DROPS)) {
+        if (!worldIn.isClientSide() && player.isCreative() && worldIn instanceof net.minecraft.server.level.ServerLevel serverLevel && serverLevel.getGameRules().get(GameRules.BLOCK_DROPS)) {
             BlockEntity tileentity = worldIn.getBlockEntity(pos);
             if (tileentity instanceof TileEntityLeafcutterAnthill) {
                 TileEntityLeafcutterAnthill anthivetileentity = (TileEntityLeafcutterAnthill) tileentity;
@@ -81,7 +81,7 @@ public class BlockLeafcutterAnthill extends BaseEntityBlock {
                 if (flag) {
                     CompoundTag compoundnbt = new CompoundTag();
                     compoundnbt.put("Ants", anthivetileentity.getAnts());
-                    itemstack.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(compoundnbt));
+                    itemstack.set(DataComponents.BLOCK_ENTITY_DATA, net.minecraft.world.item.component.TypedEntityData.of(com.github.alexthe666.alexsmobs.tileentity.AMTileEntityRegistry.LEAFCUTTER_ANTHILL.get(), compoundnbt));
                 }
                 ItemEntity itementity = new ItemEntity(worldIn, pos.getX(), pos.getY(), pos.getZ(), itemstack);
                 itementity.setDefaultPickUpDelay();
@@ -106,8 +106,8 @@ public class BlockLeafcutterAnthill extends BaseEntityBlock {
         super.fallOn(worldIn, state, pos, entityIn, fallDistance);
     }
 
-    public void playerDestroy(Level worldIn, Player player, BlockPos pos, BlockState state, @Nullable BlockEntity te, ItemStack stack) {
-        super.playerDestroy((net.minecraft.server.level.ServerLevel) worldIn, player, pos, state, te, stack);
+    public void playerDestroy(net.minecraft.server.level.ServerLevel worldIn, net.minecraft.server.level.ServerPlayer player, BlockPos pos, BlockState state, @Nullable BlockEntity te, ItemStack stack) {
+        super.playerDestroy(worldIn, player, pos, state, te, stack);
         if (!worldIn.isClientSide() && te instanceof TileEntityLeafcutterAnthill) {
             TileEntityLeafcutterAnthill beehivetileentity = (TileEntityLeafcutterAnthill) te;
             if (stack.getEnchantmentLevel(worldIn.holderLookup(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH)) == 0) {

@@ -26,7 +26,6 @@ public class RenderTossedItem extends AMEntityRenderer<EntityTossedItem> {
         super(renderManager);
     }
 
-    @Override
     public Identifier getTextureLocation(EntityTossedItem entity) {
         return TextureAtlas.LOCATION_BLOCKS;
     }
@@ -54,8 +53,9 @@ public class RenderTossedItem extends AMEntityRenderer<EntityTossedItem> {
             matrixStackIn.scale(1F, 1F, 1F);
             matrixStackIn.rotate((new Quaternionf()).rotateZ(Maths.rad(-(entityIn.tickCount + partialTicks) * 30F)));
             matrixStackIn.translate(0, -0.15F, 0);
-            Minecraft.getInstance().getItemRenderer().renderStatic(entityIn.getItem(), ItemDisplayContext.GROUND,
-                    packedLightIn, OverlayTexture.NO_OVERLAY, matrixStackIn, bufferIn, entityIn.level(), 0);
+            net.minecraft.client.renderer.item.ItemStackRenderState itemState = new net.minecraft.client.renderer.item.ItemStackRenderState();
+            Minecraft.getInstance().getItemModelResolver().updateForTopItem(itemState, entityIn.getItem(), ItemDisplayContext.GROUND, entityIn.level(), null, 0);
+            itemState.submit(matrixStackIn, this.submitNodeCollector, packedLightIn, OverlayTexture.NO_OVERLAY, 0);
         }
         matrixStackIn.popPose();
     }

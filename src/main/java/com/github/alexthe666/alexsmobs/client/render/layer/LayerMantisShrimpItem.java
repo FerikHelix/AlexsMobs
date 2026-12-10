@@ -31,7 +31,7 @@ public class LayerMantisShrimpItem extends AMRenderLayer<EntityMantisShrimp, Mod
         matrixStackIn.pushPose();
         translateToHand(matrixStackIn, left);
         matrixStackIn.translate(left ? 0.075F : -0.075F, 0.45F, -0.125F);
-        if(!Minecraft.getInstance().getItemRenderer().getItemModelShaper().getItemModel(itemstack).isGui3d()){
+        if(!(itemstack.getItem() instanceof net.minecraft.world.item.BlockItem)){
             matrixStackIn.translate(0F, 0F, 0.05F);
             matrixStackIn.rotate(Axis.ZP.rotationDegrees(left ? -40F : 40F));
         }

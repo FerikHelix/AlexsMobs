@@ -78,12 +78,12 @@ public class EntityCachalotPart extends PartEntity<EntityCachalotWhale> {
     public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float amount) {
         if(this.level().isClientSide() && this.getParent() != null && // 26.4 isInvulnerableTo needs a ServerLevel; approximate with the invulnerable flag on the client
             !this.getParent().isInvulnerable()){
-            Identifier key = this.level().registryAccess().registry(Registries.DAMAGE_TYPE).get().getKey(source.type());
+            Identifier key = source.typeHolder().unwrapKey().map(k -> k.identifier()).orElse(null);
             if(key != null){
                 AlexsMobs.sendMSGToServer(new MessageHurtMultipart(this.getId(), this.getParent().getId(), amount, key.toString()));
             }
         }
-        return !this.isInvulnerableTo((net.minecraft.server.level.ServerLevel) this.level(), source) && this.getParent().attackEntityPartFrom(this, source, amount);
+        return !this.getParent().isInvulnerableTo((net.minecraft.server.level.ServerLevel) this.level(), source) && this.getParent().attackEntityPartFrom(this, source, amount);
     }
 
     public boolean is(Entity entityIn) {

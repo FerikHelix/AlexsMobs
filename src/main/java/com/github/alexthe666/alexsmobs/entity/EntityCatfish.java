@@ -72,14 +72,29 @@ import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
 
-public class EntityCatfish extends WaterAnimal implements Bucketable, ContainerListener {
+public class EntityCatfish extends WaterAnimal implements Bucketable {
+
+    // 26.4 removed the built-in CompoundTag entity data serializer; register a custom one.
+    private static final net.minecraft.network.syncher.EntityDataSerializer<CompoundTag> COMPOUND_TAG_SERIALIZER = registerCompoundTagSerializer();
+
+    private static net.minecraft.network.syncher.EntityDataSerializer<CompoundTag> registerCompoundTagSerializer() {
+        var serializer = net.minecraft.network.syncher.EntityDataSerializer.forValueType(
+                net.minecraft.network.codec.StreamCodec.of(
+                        (buf, tag) -> buf.writeNbt(tag),
+                        buf -> {
+                            CompoundTag read = buf.readNbt();
+                            return read == null ? new CompoundTag() : read;
+                        }));
+        EntityDataSerializers.registerSerializer(serializer);
+        return serializer;
+    }
 
     private static final EntityDataAccessor<Boolean> FROM_BUCKET = SynchedEntityData.defineId(EntityCatfish.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> CATFISH_SIZE = SynchedEntityData.defineId(EntityCatfish.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> SPIT_TIME = SynchedEntityData.defineId(EntityCatfish.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> HAS_SWALLOWED_ENTITY = SynchedEntityData.defineId(EntityCatfish.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<String> SWALLOWED_ENTITY_TYPE = SynchedEntityData.defineId(EntityCatfish.class, EntityDataSerializers.STRING);
-    private static final EntityDataAccessor<CompoundTag> SWALLOWED_ENTITY_DATA = SynchedEntityData.defineId(EntityCatfish.class, EntityDataSerializers.COMPOUND_TAG);
+    private static final EntityDataAccessor<CompoundTag> SWALLOWED_ENTITY_DATA = SynchedEntityData.defineId(EntityCatfish.class, COMPOUND_TAG_SERIALIZER);
     private static final EntityDimensions SMALL_SIZE = EntityDimensions.scalable(0.9F, 0.6F);
     private static final EntityDimensions MEDIUM_SIZE = EntityDimensions.scalable(1.25F, 0.9F);
     private static final EntityDimensions LARGE_SIZE = EntityDimensions.scalable(1.9F, 0.9F);
@@ -129,7 +144,6 @@ public class EntityCatfish extends WaterAnimal implements Bucketable, ContainerL
                 return EntityCatfish.this.isAlive() && EntityCatfish.this.portalProcess == null;
             }
         };
-        catfishInventory.addListener(this);
         if (animalchest != null) {
             int i = Math.min(animalchest.getContainerSize(), this.catfishInventory.getContainerSize());
             for (int j = 0; j < i; ++j) {
@@ -229,12 +243,15 @@ public class EntityCatfish extends WaterAnimal implements Bucketable, ContainerL
         }
     }
 
-    @Nullable
-    protected ResourceKey<LootTable> getDefaultLootTable() {
+    @Override
+    protected void dropFromLootTable(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, boolean playerKilled) {
         if (this.getCatfishSize() == 2) {
-            return LARGE_LOOT;
+            this.dropFromLootTable(level, source, playerKilled, LARGE_LOOT);
+        } else if (this.getCatfishSize() == 1) {
+            this.dropFromLootTable(level, source, playerKilled, MEDIUM_LOOT);
+        } else {
+            super.dropFromLootTable(level, source, playerKilled);
         }
-        return this.getCatfishSize() == 1 ? MEDIUM_LOOT : super.getDefaultLootTable();
     }
 
     public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) {
@@ -436,7 +453,7 @@ public class EntityCatfish extends WaterAnimal implements Bucketable, ContainerL
         this.setCatfishSize(random.nextFloat() < 0.35F ? 1 : 0);
         if (random.nextFloat() < 0.1F) {
             final Holder<Biome> holder = worldIn.getBiome(this.blockPosition());
-            if (holder.is(AMTagRegistry.SPAWNS_HUGE_CATFISH) || reason == EntitySpawnReason.SPAWN_EGG) {
+            if (holder.is(AMTagRegistry.SPAWNS_HUGE_CATFISH) || reason == EntitySpawnReason.SPAWN_ITEM_USE) {
                 this.setCatfishSize(2);
             }
         }
@@ -460,12 +477,7 @@ public class EntityCatfish extends WaterAnimal implements Bucketable, ContainerL
     }
 
     @Override
-    public void containerChanged(Container p_18983_) {
-
-    }
-
-    @Override
-    protected void pickUpItem(ItemEntity itemEntity) {
+    protected void pickUpItem(net.minecraft.server.level.ServerLevel level, ItemEntity itemEntity) {
         final ItemStack itemstack = itemEntity.getItem();
         if (this.getCatfishSize() != 2 && !isFull() && this.catfishInventory != null && this.catfishInventory.addItem(itemstack).isEmpty()) {
             this.onItemPickup(itemEntity);
@@ -508,8 +520,8 @@ public class EntityCatfish extends WaterAnimal implements Bucketable, ContainerL
             this.playSound(SoundEvents.GENERIC_EAT, this.getSoundVolume(), this.getVoicePitch());
             return true;
         }
-        if (this.getCatfishSize() < 2 && entity instanceof final ItemEntity item) {
-            this.pickUpItem(item);
+        if (this.getCatfishSize() < 2 && entity instanceof final ItemEntity item && this.level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            this.pickUpItem(serverLevel, item);
         }
         return false;
     }

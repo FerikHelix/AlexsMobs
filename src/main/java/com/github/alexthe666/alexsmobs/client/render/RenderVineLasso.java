@@ -177,7 +177,6 @@ public class RenderVineLasso extends AMEntityRenderer<EntityVineLasso> {
                 .setLight(k);
     }
 
-    @Override
     public Identifier getTextureLocation(EntityVineLasso entity) {
         return TEXTURE;
     }

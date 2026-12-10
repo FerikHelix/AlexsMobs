@@ -19,8 +19,13 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
 
 public class RecipeMimicreamRepair extends CustomRecipe {
-    public RecipeMimicreamRepair(CraftingBookCategory category) {
-        super(category);
+
+    private static final RecipeMimicreamRepair INSTANCE = new RecipeMimicreamRepair();
+    public static final RecipeSerializer<RecipeMimicreamRepair> SERIALIZER = new RecipeSerializer<>(
+            com.mojang.serialization.MapCodec.unit(INSTANCE),
+            net.minecraft.network.codec.StreamCodec.unit(INSTANCE));
+
+    public RecipeMimicreamRepair() {
     }
 
     /**
@@ -57,7 +62,7 @@ public class RecipeMimicreamRepair extends CustomRecipe {
     /**
      * Returns an Item that is the result of this recipe
      */
-    public ItemStack assemble(CraftingInput inv, HolderLookup.Provider registries) {
+    public ItemStack assemble(CraftingInput inv) {
         ItemStack damageableStack = ItemStack.EMPTY;
         int mimicreamCount = 0;
 
@@ -96,8 +101,8 @@ public class RecipeMimicreamRepair extends CustomRecipe {
         }
     }
 
-    public NonNullList<ItemStack> getRemainingItems(CraftingContainer inv) {
-        NonNullList<ItemStack> nonnulllist = NonNullList.withSize(inv.getContainerSize(), ItemStack.EMPTY);
+    public NonNullList<ItemStack> getRemainingItems(CraftingInput inv) {
+        NonNullList<ItemStack> nonnulllist = NonNullList.withSize(inv.size(), ItemStack.EMPTY);
 
         for (int i = 0; i < nonnulllist.size(); ++i) {
             ItemStack itemstack = inv.getItem(i);
@@ -114,14 +119,7 @@ public class RecipeMimicreamRepair extends CustomRecipe {
         return nonnulllist;
     }
 
-    public RecipeSerializer<?> getSerializer() {
-        return AMRecipeRegistry.MIMICREAM_RECIPE.get();
-    }
-
-    /**
-     * Used to determine if this recipe can fit in a grid of the given width/height
-     */
-    public boolean canCraftInDimensions(int width, int height) {
-        return width >= 3 && height >= 3;
+    public RecipeSerializer<RecipeMimicreamRepair> getSerializer() {
+        return SERIALIZER;
     }
 }

@@ -331,7 +331,7 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
                 if (this.getMainHandItem().is(AMTagRegistry.ELEPHANT_TAMEABLES) && !this.isTame() && (!isTusked() || isBaby()) && blossomThrowerUUID != null) {
                     if (random.nextInt(3) == 0) {
                         this.setTame(true, true);
-                        this.setOwnerUUID(blossomThrowerUUID);
+                        this.setOwnerReference(net.minecraft.world.entity.EntityReference.of(blossomThrowerUUID));
                         Player player = this.level().getPlayerByUUID(blossomThrowerUUID);
                         if (player != null) {
                             this.tame(player);
@@ -686,13 +686,6 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
         AMValueIO.store(output, compound);
     }
 
-    public boolean canBeAffected(MobEffectInstance potioneffectIn) {
-        if (potioneffectIn.is(MobEffects.WITHER)) {
-            return false;
-        }
-        return super.canBeAffected(potioneffectIn);
-    }
-
     public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
         CompoundTag compound = AMValueIO.toCompound(input);
         super.readAdditionalSaveData(input);
@@ -968,7 +961,10 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
         return (double) this.getBbHeight() - (0.2F * scale) - scale * ((double) (0.1F * Mth.cos(f1 * 1.4F) * 1.4F * f));
     }
 
-    public boolean isAlliedTo(Entity entityIn) {
+    protected boolean considersEntityAsAlly(Entity entityIn) {
+        if (entityIn == null) {
+            return false;
+        }
         if (this.isTame()) {
             LivingEntity livingentity = this.getOwner();
             if (entityIn == livingentity) {
@@ -982,7 +978,7 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
             }
         }
 
-        return super.isAlliedTo(entityIn);
+        return super.considersEntityAsAlly(entityIn);
     }
 
     public void travel(Vec3 vec3d) {

@@ -32,7 +32,7 @@ public class RockyChestplateUtil {
         if (!roller.level().isClientSide()) {
             PacketDistributor.sendToPlayersTrackingEntityAndSelf(roller, new PropertiesMessage("CitadelPatreonConfig", lassoedTag, roller.getId()));
         } else {
-            PacketDistributor.sendToServer(new PropertiesMessage("CitadelPatreonConfig", lassoedTag, roller.getId()));
+            net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new PropertiesMessage("CitadelPatreonConfig", lassoedTag, roller.getId()));
         }
     }
 

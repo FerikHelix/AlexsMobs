@@ -18,7 +18,6 @@ import net.minecraft.client.model.geom.ModelLayers;
 import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.component.DataComponents;
@@ -41,7 +40,7 @@ public class LayerMimicubeHelmet extends AMRenderLayer<EntityMimicube, ModelMimi
     public LayerMimicubeHelmet(RenderMimicube render, EntityRendererProvider.Context renderManagerIn) {
         super(render);
         this.renderer = render;
-        defaultBipedModel = new HumanoidModel(renderManagerIn.bakeLayer(ModelLayers.ARMOR_STAND_OUTER_ARMOR));
+        defaultBipedModel = new HumanoidModel(renderManagerIn.bakeLayer(ModelLayers.ARMOR_STAND_ARMOR.head()));
     }
 
     public static Identifier getArmorResource(net.minecraft.world.entity.Entity entity, ItemStack stack,
@@ -91,10 +90,8 @@ public class LayerMimicubeHelmet extends AMRenderLayer<EntityMimicube, ModelMimi
     private void renderArmor(EntityMimicube entity, PoseStack matrixStackIn, AMBufferSource bufferIn,
             int packedLightIn, boolean glintIn, HumanoidModel modelIn, float red, float green, float blue,
             Identifier armorResource, boolean notAVanillaModel) {
-        VertexConsumer ivertexbuilder = ItemRenderer.getFoilBuffer(bufferIn,
-                RenderTypes.entityCutout(armorResource), false, glintIn);
+        VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.entityCutout(armorResource));
         if (notAVanillaModel) {
-            renderer.getModel().copyPropertiesTo(modelIn);
             modelIn.body.y = 0;
             modelIn.head.setPos(0.0F, 1.0F, 0.0F);
             modelIn.hat.y = 0;
@@ -104,11 +101,22 @@ public class LayerMimicubeHelmet extends AMRenderLayer<EntityMimicube, ModelMimi
             modelIn.head.x = renderer.getModel().body.rotationPointX;
             modelIn.head.y = renderer.getModel().body.rotationPointY;
             modelIn.head.z = renderer.getModel().body.rotationPointZ;
-            modelIn.hat.copyFrom(modelIn.head);
-            modelIn.body.copyFrom(modelIn.head);
+            copyPartPose(modelIn.hat, modelIn.head);
+            copyPartPose(modelIn.body, modelIn.head);
         }
-        modelIn.renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY,
+        modelIn.renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY,
                 AMColorUtil.packColor(red, green, blue, 1.0F));
+    }
+
+    private static void copyPartPose(net.minecraft.client.model.geom.ModelPart target,
+            net.minecraft.client.model.geom.ModelPart source) {
+        target.x = source.x;
+        target.y = source.y;
+        target.z = source.z;
+        target.xRot = source.xRot;
+        target.yRot = source.yRot;
+        target.zRot = source.zRot;
+        target.visible = source.visible;
     }
 
     protected void setModelSlotVisible(HumanoidModel p_188359_1_, EquipmentSlot slotIn) {
@@ -135,7 +143,7 @@ public class LayerMimicubeHelmet extends AMRenderLayer<EntityMimicube, ModelMimi
     }
 
     protected void setModelVisible(HumanoidModel model) {
-        model.setAllVisible(false);
+        model.allParts().forEach(part -> ((net.minecraft.client.model.geom.ModelPart) part).visible = false);
 
     }
 

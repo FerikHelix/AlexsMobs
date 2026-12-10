@@ -53,7 +53,6 @@ public class EntityGiantSquidPart extends PartEntity<EntityGiantSquid> implement
         return false;
     }
 
-    @Override
     public Vec3 getLeashOffset() {
         return new Vec3(0.0D, (double)this.getEyeHeight() * 0.15F, (double)(this.getBbWidth() * 0.1F));
     }
@@ -94,7 +93,7 @@ public class EntityGiantSquidPart extends PartEntity<EntityGiantSquid> implement
             !this.getParent().isInvulnerable() && !collisionOnly){
             AlexsMobs.sendMSGToServer(new MessageHurtMultipart(this.getId(), this.getParent().getId(), amount, source.getMsgId()));
         }
-        return !collisionOnly && !this.isInvulnerableTo((net.minecraft.server.level.ServerLevel) this.level(), source) && this.getParent().attackEntityPartFrom(this, source, amount);
+        return !collisionOnly && !this.getParent().isInvulnerableTo((net.minecraft.server.level.ServerLevel) this.level(), source) && this.getParent().attackEntityPartFrom(this, source, amount);
     }
 
     public boolean is(Entity entityIn) {

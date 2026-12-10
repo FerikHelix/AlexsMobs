@@ -63,18 +63,15 @@ public class MessageHurtMultipart implements CustomPacketPayload {
             if (player != null && player.level() != null) {
                 Entity part = player.level().getEntity(message.part);
                 Entity parent = player.level().getEntity(message.parent);
-                Registry<DamageType> registry = player.level().registryAccess().registry(Registries.DAMAGE_TYPE).get();
-                DamageType dmg = registry.get(Identifier.parse(message.damageType));
-                if (dmg != null) {
-                    Holder<DamageType> holder = registry.getHolder(registry.getId(dmg)).orElse(null);
-                    if (holder != null) {
-                        DamageSource source = new DamageSource(registry.getHolder(registry.getId(dmg)).get());
-                        if (part instanceof IHurtableMultipart && parent instanceof LivingEntity) {
-                            ((IHurtableMultipart) part).onAttackedFromServer((LivingEntity) parent, message.damage, source);
-                        }
-                        if (part == null && parent != null && parent.isMultipartEntity()) {
-                            parent.hurtServer((net.minecraft.server.level.ServerLevel) parent.level(), source, message.damage);
-                        }
+                var lookup = player.level().registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE);
+                var holder = lookup.get(net.minecraft.resources.ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.parse(message.damageType))).orElse(null);
+                if (holder != null) {
+                    DamageSource source = new DamageSource(holder);
+                    if (part instanceof IHurtableMultipart && parent instanceof LivingEntity) {
+                        ((IHurtableMultipart) part).onAttackedFromServer((LivingEntity) parent, message.damage, source);
+                    }
+                    if (part == null && parent != null && parent.isMultipartEntity()) {
+                        parent.hurtServer((ServerLevel) parent.level(), source, message.damage);
                     }
                 }
             }

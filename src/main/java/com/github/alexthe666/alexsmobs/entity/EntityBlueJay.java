@@ -356,7 +356,10 @@ public class EntityBlueJay extends Animal implements ITargetsDroppedItems{
         return position;
     }
 
-    public boolean isAlliedTo(Entity entityIn) {
+    protected boolean considersEntityAsAlly(Entity entityIn) {
+        if (entityIn == null) {
+            return false;
+        }
         if(this.getRaccoonUUID() != null){
             if(entityIn instanceof EntityRaccoon && this.getRaccoonUUID().equals(entityIn.getUUID())) {
                 return true;
@@ -367,7 +370,7 @@ public class EntityBlueJay extends Animal implements ITargetsDroppedItems{
                 }
             }
         }
-        return super.isAlliedTo(entityIn);
+        return super.considersEntityAsAlly(entityIn);
     }
 
     public Vec3 getBlockGrounding(Vec3 fleePos) {

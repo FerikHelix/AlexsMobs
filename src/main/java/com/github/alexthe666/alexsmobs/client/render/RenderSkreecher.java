@@ -44,7 +44,7 @@ public class RenderSkreecher extends AMMobRenderer<EntitySkreecher, ModelSkreech
             VertexConsumer scorch = bufferIn.getBuffer(AMRenderTypes.getEyesAlphaEnabled(TEXTURE_GLOW));
             float alpha = (float) Math.sin((entitylivingbaseIn.tickCount + partialTicks) * 0.1F) * 0.35F + 0.5F;
             this.getParentModel().renderToBufferCustom(matrixStackIn, scorch, 240,
-                    LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0),
+                    AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0),
                     AMColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
         }
     }

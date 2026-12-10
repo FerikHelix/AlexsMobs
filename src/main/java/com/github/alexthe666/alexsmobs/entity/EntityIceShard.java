@@ -101,7 +101,7 @@ public class EntityIceShard extends Entity {
     protected void onEntityHit(EntityHitResult p_213868_1_) {
         Entity entity = this.getOwner();
         if (entity instanceof LivingEntity && p_213868_1_.getEntity() != getOwner() && !(p_213868_1_.getEntity() instanceof EntityFroststalker)) {
-            p_213868_1_.getEntity().hurtServer((net.minecraft.server.level.ServerLevel) getEntity().level(), damageSources().mobProjectile(this, (LivingEntity) entity), 2.0F + random.nextFloat() * 3.0F);
+            p_213868_1_.getEntity().hurtServer((net.minecraft.server.level.ServerLevel) this.level(), damageSources().mobProjectile(this, (LivingEntity) entity), 2.0F + random.nextFloat() * 3.0F);
         }
     }
 
@@ -110,6 +110,11 @@ public class EntityIceShard extends Entity {
         if (!this.level().isClientSide()) {
             this.remove(RemovalReason.DISCARDED);
         }
+    }
+
+    @Override
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, float amount) {
+        return false;
     }
 
     @Override

@@ -82,7 +82,7 @@ public class EntityCombJelly extends WaterAnimal implements Bucketable {
     }
 
     private static boolean isLightLevelOk(BlockPos pos, ServerLevelAccessor iServerWorld) {
-        float time = iServerWorld.getTimeOfDay(1.0F);
+        float time = iServerWorld instanceof Level level ? (float) ((level.getOverworldClockTime() % 24000L) / 24000.0F) : 0.0F;
         int light = iServerWorld.getMaxLocalRawBrightness(pos);
         return light <= 4 && time > 0.27F && time <= 0.8F;
     }

@@ -42,12 +42,12 @@ public class AMBlockItem extends BlockItem implements CustomTabBehavior {
     public void onDestroyed(ItemEntity p_150700_) {
         if (this.blockSupplier.get() instanceof ShulkerBoxBlock) {
             ItemStack itemstack = p_150700_.getItem();
-            CustomData customData = itemstack.getOrDefault(DataComponents.BLOCK_ENTITY_DATA, CustomData.EMPTY);
-            CompoundTag compoundtag = customData.copyTag();
+            var typedData = itemstack.get(DataComponents.BLOCK_ENTITY_DATA);
+            CompoundTag compoundtag = typedData == null ? null : typedData.copyTagWithoutId();
             if (compoundtag != null && compoundtag.contains("Items")) {
                 ListTag listtag = compoundtag.getListOrEmpty("Items");
                 ItemUtils.onContainerDestroyed(p_150700_, listtag.stream().map(CompoundTag.class::cast)
-                        .map(tag -> ItemStack.parse(p_150700_.registryAccess(), tag).orElse(ItemStack.EMPTY)).toList());
+                        .map(tag -> com.github.alexthe666.alexsmobs.entity.util.AMValueIO.parseItem(p_150700_.registryAccess(), tag)));
             }
         }
     }

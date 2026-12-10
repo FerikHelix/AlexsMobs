@@ -48,7 +48,7 @@ public class MonsterAIWalkThroughHallsOfStructure extends RandomStrollGoal {
     @Nullable
     protected Vec3 getPosition() {
         StructureStart start = getNearestStructure(mob.blockPosition());
-        if(start != null && start.isValid() && errorCooldown <= 0){
+        if(start != null && start.canBeReferenced() && errorCooldown <= 0){
             List<StructurePiece> pieces = start.getPieces();
                 List<BlockPos> validPieceCenters = new ArrayList<>();
                 for(StructurePiece piece : pieces){
@@ -80,7 +80,7 @@ public class MonsterAIWalkThroughHallsOfStructure extends RandomStrollGoal {
         ServerLevel serverlevel = (ServerLevel)this.mob.level();
         try{
             StructureStart start = serverlevel.structureManager().getStructureWithPieceAt(pos, structureTagKey);
-            if(start.isValid()){
+            if(start.canBeReferenced()){
                 return start;
             }else{
                 BlockPos nearestOf = serverlevel.findNearestMapStructure(structureTagKey, pos, (int)(this.maximumDistance / 16), false);

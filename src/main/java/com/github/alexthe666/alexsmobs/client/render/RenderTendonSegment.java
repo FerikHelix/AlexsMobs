@@ -10,7 +10,8 @@ import com.github.alexthe666.alexsmobs.misc.AMBlockPos;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.world.level.LightLayer;
 import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
@@ -97,7 +98,7 @@ public class RenderTendonSegment extends AMEntityRenderer<EntityTendonSegment> {
         float f3 = 0;
         if(mob instanceof Player && segment.isCreator(mob)){
             Player player = (Player) mob;
-            float f = player.getAttackAnim(partialTicks);
+            float f = player.getSwingAnimation(partialTicks);
             float f1 = Mth.sin(Mth.sqrt(f) * Mth.PI);
             float f2 = Mth.lerp(partialTicks, player.yBodyRotO, player.yBodyRot) * Mth.DEG_TO_RAD;
             int i = player.getMainArm() == HumanoidArm.RIGHT ? 1 : -1;
@@ -110,7 +111,7 @@ public class RenderTendonSegment extends AMEntityRenderer<EntityTendonSegment> {
             }
             if ((this.entityRenderDispatcher.options == null || this.entityRenderDispatcher.options.getCameraType().isFirstPerson()) && player == Minecraft.getInstance().player) {
                 double d7 = 960.0D / (double)this.entityRenderDispatcher.options.fov().get().intValue();
-                Vec3 vec3 = this.entityRenderDispatcher.camera.getNearPlane().getPointOnPlane((float) i * 0.6F, -1);
+                Vec3 vec3 = this.entityRenderDispatcher.camera.getNearPlane(this.entityRenderDispatcher.options.fov().get().floatValue()).getPointOnPlane((float) i * 0.6F, -1);
                 vec3 = vec3.scale(d7);
                 vec3 = vec3.yRot(f1 * 0.25F);
                 vec3 = vec3.xRot(-f1 * 0.35F);
@@ -137,8 +138,8 @@ public class RenderTendonSegment extends AMEntityRenderer<EntityTendonSegment> {
     private int getLightColor(Entity head, Vec3 vec3) {
         BlockPos blockpos = AMBlockPos.fromVec3(vec3);
         if(head.level().hasChunkAt(blockpos)){
-            int i = LevelRenderer.getLightColor(head.level(), blockpos);
-            int j = LevelRenderer.getLightColor(head.level(), blockpos.above());
+            int i = LightCoordsUtil.pack(head.level().getBrightness(LightLayer.BLOCK, blockpos), head.level().getBrightness(LightLayer.SKY, blockpos));
+            int j = LightCoordsUtil.pack(head.level().getBrightness(LightLayer.BLOCK, blockpos.above()), head.level().getBrightness(LightLayer.SKY, blockpos.above()));
             int k = i & 255;
             int l = j & 255;
             int i1 = i >> 16 & 255;
@@ -149,7 +150,6 @@ public class RenderTendonSegment extends AMEntityRenderer<EntityTendonSegment> {
         }
     }
 
-    @Override
     public Identifier getTextureLocation(EntityTendonSegment entity) {
         return null;
     }

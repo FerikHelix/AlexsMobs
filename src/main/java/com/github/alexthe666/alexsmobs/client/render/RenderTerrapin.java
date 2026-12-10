@@ -93,9 +93,9 @@ public class RenderTerrapin extends AMMobRenderer<EntityTerrapin, ModelTerrapin>
 
         public void render(PoseStack matrixStackIn, AMBufferSource buffer, int packedLightIn, EntityTerrapin turtle, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
             if(turtle.getTurtleType() == TerrapinTypes.OVERLAY && !turtle.isKoopa()){
-                Identifier tex = layer == 0 ? this.getTextureLocation(turtle) : layer == 1 ? SHELL_TEXTURES[turtle.getShellType() % SHELL_TEXTURES.length] : SKIN_PATTERN_TEXTURES[turtle.getSkinType() % SKIN_PATTERN_TEXTURES.length];
+                Identifier tex = layer == 0 ? (turtle.isKoopa() ? TerrapinTypes.KOOPA.getTexture() : turtle.getTurtleType().getTexture()) : layer == 1 ? SHELL_TEXTURES[turtle.getShellType() % SHELL_TEXTURES.length] : SKIN_PATTERN_TEXTURES[turtle.getSkinType() % SKIN_PATTERN_TEXTURES.length];
                 int color = layer == 0 ? turtle.getTurtleColor() : layer == 1 ? turtle.getShellColor() : turtle.getSkinColor();
-                renderColoredCutoutModel(getParentModel(), tex, matrixStackIn, buffer, packedLightIn, turtle, color | 0xFF000000);
+                renderColoredCutoutModel(this.getParentModel(), tex, matrixStackIn, this.submitNodeCollector, packedLightIn, this.renderState, color | 0xFF000000, 1);
             }
         }
     }

@@ -230,7 +230,10 @@ public class EntityTarantulaHawk extends TamableAnimal implements IFollower {
         this.bredBuryFlag = compound.getBooleanOr("BreedFlag", false);
     }
 
-    public boolean isAlliedTo(Entity entityIn) {
+    protected boolean considersEntityAsAlly(Entity entityIn) {
+        if (entityIn == null) {
+            return false;
+        }
         if (this.isTame()) {
             LivingEntity livingentity = this.getOwner();
             if (entityIn == livingentity) {
@@ -244,7 +247,7 @@ public class EntityTarantulaHawk extends TamableAnimal implements IFollower {
             }
         }
 
-        return super.isAlliedTo(entityIn);
+        return super.considersEntityAsAlly(entityIn);
     }
 
     public float getFlyAngle() {

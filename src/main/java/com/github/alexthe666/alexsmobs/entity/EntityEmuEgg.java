@@ -18,11 +18,11 @@ public class EntityEmuEgg extends ThrowableItemProjectile {
     }
 
     public EntityEmuEgg(Level worldIn, LivingEntity throwerIn) {
-        super(AMEntityRegistry.EMU_EGG.get(), throwerIn, worldIn);
+        super(AMEntityRegistry.EMU_EGG.get(), throwerIn, worldIn, new net.minecraft.world.item.ItemStack(AMItemRegistry.EMU_EGG.get()));
     }
 
     public EntityEmuEgg(Level worldIn, double x, double y, double z) {
-        super(AMEntityRegistry.EMU_EGG.get(), x, y, z, worldIn);
+        super(AMEntityRegistry.EMU_EGG.get(), x, y, z, worldIn, new net.minecraft.world.item.ItemStack(AMItemRegistry.EMU_EGG.get()));
     }
 
     @OnlyIn(Dist.CLIENT)

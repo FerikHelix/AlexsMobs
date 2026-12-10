@@ -21,6 +21,7 @@ public abstract class AMRenderLayer<T extends LivingEntity, M extends AdvancedEn
 
     private final RenderLayerParent<AMRenderState, M> parent;
     protected SubmitNodeCollector submitNodeCollector;
+    protected AMRenderState renderState;
 
     public AMRenderLayer(RenderLayerParent<AMRenderState, M> parent) {
         super(parent);
@@ -31,6 +32,7 @@ public abstract class AMRenderLayer<T extends LivingEntity, M extends AdvancedEn
     public void submit(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords, AMRenderState state,
             float yRot, float xRot) {
         this.submitNodeCollector = collector;
+        this.renderState = state;
         AMSubmitBufferSource buffer = new AMSubmitBufferSource(collector);
         this.getParentModel().young = state.isBaby;
         this.getParentModel().setupAnim(state);

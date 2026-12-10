@@ -100,6 +100,7 @@ public class ModelUnderminerDwarf extends AdvancedEntityModel<AMRenderState> {
         From here on out copied from HumanoidModel
      */
     public void setupHumanoidAnims(EntityUnderminer entityIn, float p_102867_, float p_102868_, float p_102869_, float p_102870_, float p_102871_) {
+        final float attackTime = entityIn.getSwingAnimation(net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false));
         boolean flag = entityIn.getFallFlyingTicks() > 4;
         boolean flag1 = entityIn.isVisuallySwimming();
         this.head.rotateAngleY = p_102870_ * Mth.DEG_TO_RAD;
@@ -135,7 +136,7 @@ public class ModelUnderminerDwarf extends AdvancedEntityModel<AMRenderState> {
         this.leftLeg.rotateAngleY = 0.0F;
         this.rightLeg.rotateAngleZ = 0.0F;
         this.leftLeg.rotateAngleZ = 0.0F;
-        if (this.riding) {
+        if (entityIn.isPassenger()) {
             this.rightArm.rotateAngleX += (-(float)Math.PI / 5F);
             this.leftArm.rotateAngleX += (-(float)Math.PI / 5F);
             this.rightLeg.rotateAngleX = -1.4137167F;
@@ -187,8 +188,8 @@ public class ModelUnderminerDwarf extends AdvancedEntityModel<AMRenderState> {
         if (this.swimAmount > 0.0F) {
             final float f5 = p_102867_ % 26.0F;
             HumanoidArm humanoidarm = this.getAttackArm(entityIn);
-            final float f1 = humanoidarm == HumanoidArm.RIGHT && this.attackTime > 0.0F ? 0.0F : this.swimAmount;
-            final float f2 = humanoidarm == HumanoidArm.LEFT && this.attackTime > 0.0F ? 0.0F : this.swimAmount;
+            final float f1 = humanoidarm == HumanoidArm.RIGHT && attackTime > 0.0F ? 0.0F : this.swimAmount;
+            final float f2 = humanoidarm == HumanoidArm.LEFT && attackTime > 0.0F ? 0.0F : this.swimAmount;
             if (!entityIn.isUsingItem()) {
                 if (f5 < 14.0F) {
                     this.leftArm.rotateAngleX = this.rotlerpRad(f2, this.leftArm.rotateAngleX, 0.0F);
@@ -234,7 +235,7 @@ public class ModelUnderminerDwarf extends AdvancedEntityModel<AMRenderState> {
                 this.rightArm.rotateAngleX = this.rightArm.rotateAngleX * 0.5F - ((float)Math.PI / 10F);
                 this.rightArm.rotateAngleY = 0.0F;
                 break;
-            case THROW_SPEAR:
+            case SPEAR:
                 this.rightArm.rotateAngleX = this.rightArm.rotateAngleX * 0.5F - Mth.PI;
                 this.rightArm.rotateAngleY = 0.0F;
                 break;
@@ -271,7 +272,7 @@ public class ModelUnderminerDwarf extends AdvancedEntityModel<AMRenderState> {
                 this.leftArm.rotateAngleX = this.leftArm.rotateAngleX * 0.5F - ((float)Math.PI / 10F);
                 this.leftArm.rotateAngleY = 0.0F;
                 break;
-            case THROW_SPEAR:
+            case SPEAR:
                 this.leftArm.rotateAngleX = this.leftArm.rotateAngleX * 0.5F - Mth.PI;
                 this.leftArm.rotateAngleY = 0.0F;
                 break;
@@ -297,10 +298,11 @@ public class ModelUnderminerDwarf extends AdvancedEntityModel<AMRenderState> {
     }
 
     protected void setupAttackAnimation(EntityUnderminer p_102858_, float p_102859_) {
-        if (!(this.attackTime <= 0.0F)) {
+        final float attackTime = p_102858_.getSwingAnimation(net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false));
+        if (!(attackTime <= 0.0F)) {
             HumanoidArm humanoidarm = this.getAttackArm(p_102858_);
             AdvancedModelBox modelpart = this.getArm(humanoidarm);
-            float f = this.attackTime;
+            float f = attackTime;
             this.body.rotateAngleY = Mth.sin(Mth.sqrt(f) * Mth.TWO_PI) * 0.2F;
             if (humanoidarm == HumanoidArm.LEFT) {
                 this.body.rotateAngleY *= -1.0F;
@@ -309,15 +311,15 @@ public class ModelUnderminerDwarf extends AdvancedEntityModel<AMRenderState> {
             this.leftLeg.rotateAngleY -= this.body.rotateAngleY;
             this.rightLeg.rotateAngleY -= this.body.rotateAngleY;
             this.leftArm.rotateAngleX += this.body.rotateAngleY;
-            f = 1.0F - this.attackTime;
+            f = 1.0F - attackTime;
             f *= f;
             f *= f;
             f = 1.0F - f;
             final float f1 = Mth.sin(f * Mth.PI);
-            final float f2 = Mth.sin(this.attackTime * Mth.PI) * -(this.head.rotateAngleX - 0.7F) * 0.75F;
+            final float f2 = Mth.sin(attackTime * Mth.PI) * -(this.head.rotateAngleX - 0.7F) * 0.75F;
             modelpart.rotateAngleX -= f1 * 1.2F + f2;
             modelpart.rotateAngleY += this.body.rotateAngleY * 2.0F;
-            modelpart.rotateAngleZ += Mth.sin(this.attackTime * Mth.PI) * -0.4F;
+            modelpart.rotateAngleZ += Mth.sin(attackTime * Mth.PI) * -0.4F;
         }
     }
 
@@ -353,6 +355,7 @@ public class ModelUnderminerDwarf extends AdvancedEntityModel<AMRenderState> {
 
     private HumanoidArm getAttackArm(EntityUnderminer p_102857_) {
         HumanoidArm humanoidarm = p_102857_.getMainArm();
-        return p_102857_.swingingArm == InteractionHand.MAIN_HAND ? humanoidarm : humanoidarm.getOpposite();
+        var swing = p_102857_.getCurrentSwing();
+        return swing != null && swing.hand() == InteractionHand.OFF_HAND ? humanoidarm.getOpposite() : humanoidarm;
     }
 }

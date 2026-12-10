@@ -1,40 +1,34 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
 import com.github.alexthe666.alexsmobs.config.AMConfig;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.renderer.block.LiquidBlockRenderer;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.FluidRenderer;
+import net.minecraft.client.renderer.block.FluidStateModelSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
-import net.neoforged.neoforge.client.model.pipeline.VertexConsumerWrapper;
 
 /**
  * A custom fluid renderer that applies transparency to lava when the player has the LAVA_VISION effect.
- * Uses VertexConsumerWrapper to modify the alpha value of the vanilla lava rendering.
+ * Wraps the 26.4 {@link FluidRenderer.Output} to rewrite the tint alpha for lava quads.
  */
-public class LavaVisionFluidRenderer extends LiquidBlockRenderer {
+public class LavaVisionFluidRenderer extends FluidRenderer {
+
+    public LavaVisionFluidRenderer(FluidStateModelSet fluidModels) {
+        super(fluidModels);
+    }
 
     @Override
-    public void tesselate(BlockAndTintGetter lightReaderIn, BlockPos posIn, VertexConsumer vertexBuilderIn,
-            BlockState blockstateIn, FluidState fluidStateIn) {
-        // Only apply transparency to lava
-        if (fluidStateIn.is(FluidTags.LAVA)) {
-            final float alpha = (float) AMConfig.lavaOpacity;
-            // Wrap the vertex consumer to modify the alpha value
-            VertexConsumer wrappedConsumer = new VertexConsumerWrapper(vertexBuilderIn) {
-                @Override
-                public VertexConsumer setColor(int r, int g, int b, int a) {
-                    // Apply custom alpha from config
-                    return super.setColor(r, g, b, (int)(alpha * 255));
-                }
-            };
-            // Use the vanilla renderer with our wrapped consumer
-            super.tesselate(lightReaderIn, posIn, wrappedConsumer, blockstateIn, fluidStateIn);
+    public void tesselate(BlockAndTintGetter level, BlockPos pos, FluidRenderer.Output output,
+            BlockState blockState, FluidState fluidState) {
+        if (fluidState.is(FluidTags.LAVA)) {
+            int alpha = (int) ((float) AMConfig.lavaOpacity * 255.0F) << 24;
+            FluidRenderer.Output wrapped = (layer, x, y, z, quad, tintColor, brightness, lightCoords) ->
+                    output.put(layer, x, y, z, quad, (tintColor & 0x00FFFFFF) | alpha, brightness, lightCoords);
+            super.tesselate(level, pos, wrapped, blockState, fluidState);
         } else {
-            // For non-lava fluids, use the default rendering
-            super.tesselate(lightReaderIn, posIn, vertexBuilderIn, blockstateIn, fluidStateIn);
+            super.tesselate(level, pos, output, blockState, fluidState);
         }
     }
 }

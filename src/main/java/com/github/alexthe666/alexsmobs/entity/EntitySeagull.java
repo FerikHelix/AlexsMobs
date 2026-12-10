@@ -413,7 +413,7 @@ public class EntitySeagull extends Animal implements ITargetsDroppedItems {
 
     public void setDataFromTreasureMap(Player player){
         boolean flag = false;
-        for(ItemStack map : player.getHandSlots()){
+        for(ItemStack map : java.util.List.of(player.getMainHandItem(), player.getOffhandItem())){
             if(map.getItem() == Items.FILLED_MAP || map.getItem() == Items.MAP){
                 MapDecorations decorations = map.get(DataComponents.MAP_DECORATIONS);
                 if(decorations != null && !decorations.decorations().isEmpty()){

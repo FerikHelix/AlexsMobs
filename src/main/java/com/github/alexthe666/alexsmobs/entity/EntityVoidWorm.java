@@ -83,7 +83,7 @@ public class EntityVoidWorm extends Monster {
     private static final EntityDataAccessor<Float> SPEEDMOD = SynchedEntityData.defineId(EntityVoidWorm.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Boolean> SPLITTER = SynchedEntityData.defineId(EntityVoidWorm.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> PORTAL_TICKS = SynchedEntityData.defineId(EntityVoidWorm.class, EntityDataSerializers.INT);
-    private final ServerBossEvent bossInfo = (ServerBossEvent) (new ServerBossEvent(this.getDisplayName(), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS)).setDarkenScreen(true);
+    private final ServerBossEvent bossInfo = (ServerBossEvent) (new ServerBossEvent(this.getUUID(), this.getDisplayName(), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS)).setDarkenScreen(true);
     public float prevWormAngle;
     public float prevJawProgress;
     public float jawProgress;
@@ -135,9 +135,13 @@ public class EntityVoidWorm extends Monster {
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, AMConfig.voidWormMaxHealth).add(Attributes.ARMOR, 4.0D).add(Attributes.FOLLOW_RANGE, 256.0D).add(Attributes.MOVEMENT_SPEED, 0.3F).add(Attributes.ATTACK_DAMAGE, 5).add(Attributes.STEP_HEIGHT, 1.0D);
     }
 
-    @Nullable
-    protected ResourceKey<LootTable> getDefaultLootTable() {
-        return this.isSplitter() ? SPLITTER_LOOT : super.getDefaultLootTable();
+    @Override
+    protected void dropFromLootTable(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, boolean playerKilled) {
+        if (this.isSplitter()) {
+            this.dropFromLootTable(level, source, playerKilled, SPLITTER_LOOT);
+        } else {
+            super.dropFromLootTable(level, source, playerKilled);
+        }
     }
 
     public void kill() {
@@ -153,7 +157,6 @@ public class EntityVoidWorm extends Monster {
        }
     }
 
-    @Override
     public ItemEntity spawnAtLocation(ItemStack stack) {
         ItemEntity itementity = this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), stack, 0.0F);
         if (itementity != null) {
@@ -359,7 +362,7 @@ public class EntityVoidWorm extends Monster {
                         scale = scale * 0.85F;
                     }
                     EntityVoidWormPart part = new EntityVoidWormPart(AMEntityRegistry.VOID_WORM_PART.get(), partParent,  1.0F + (scale * (tail ? 0.65F : 0.3F)) + (i == 0 ? 0.8F : 0), 180, i == 0 ? -0.0F : i == segments - tailstart ? -0.3F : 0);
-                    part.setInvulnerable(partParent.isInvulnerable());
+                    part.setPermanentlyInvulnerable(partParent.isInvulnerable());
                     part.setParent(partParent);
                     if (updatePostSummon) {
                         part.setPortalTicks(i * 2);
@@ -418,9 +421,9 @@ public class EntityVoidWorm extends Monster {
             // In 1.21, getLootingLevel is removed from CommonHooks, use EnchantmentHelper directly if needed
             this.captureDrops(new java.util.ArrayList<>());
 
-            final boolean flag = this.lastHurtByPlayerTime > 0;
+            final boolean flag = this.lastHurtByPlayerMemoryTime > 0;
             if (this.shouldDropLoot((net.minecraft.server.level.ServerLevel) this.level()) && ((net.minecraft.server.level.ServerLevel) this.level()).getGameRules().get(GameRules.MOB_DROPS)) {
-                this.dropFromLootTable(source, flag);
+                this.dropFromLootTable((net.minecraft.server.level.ServerLevel) this.level(), source, flag);
                 // dropCustomDeathLoot takes ServerLevel in 1.21
                 if (this.level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
                     this.dropCustomDeathLoot(serverLevel, source, flag);
@@ -429,13 +432,13 @@ public class EntityVoidWorm extends Monster {
             this.dropEquipment((net.minecraft.server.level.ServerLevel) this.level());
             // dropExperience takes an Entity parameter in 1.21
             if (entity != null) {
-                this.dropExperience(entity);
+                this.dropExperience((net.minecraft.server.level.ServerLevel) this.level(), entity);
             }
 
             Collection<ItemEntity> drops = captureDrops(null);
 
             // In 1.21, onLivingDrops takes 4 params: (entity, source, drops, recentlyHit)
-            if (!net.neoforged.neoforge.common.CommonHooks.onLivingDrops(this, source, drops, lastHurtByPlayerTime > 0)){
+            if (!net.neoforged.neoforge.common.CommonHooks.onLivingDrops(this, source, drops, this.lastHurtByPlayerMemoryTime > 0)){
                 if(!drops.isEmpty()){
                     this.placeDropsSafely(drops);
                 }
@@ -644,7 +647,7 @@ public class EntityVoidWorm extends Monster {
             EntityVoidPortal portal = AMEntityRegistry.VOID_PORTAL.get().create(level(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
             portal.setPos(vec.x, vec.y, vec.z);
             Vec3 dirVec = vec.subtract(this.position());
-            Direction dir = Direction.getNearest(dirVec.x, dirVec.y, dirVec.z);
+            Direction dir = Direction.getApproximateNearest(dirVec.x, dirVec.y, dirVec.z);
             portal.setAttachmentFacing(dir);
             portal.setLifespan(10000);
             if (!this.level().isClientSide()) {
@@ -757,9 +760,9 @@ public class EntityVoidWorm extends Monster {
         return position;
     }
 
-    public boolean isAlliedTo(Entity entityIn) {
-        return super.isAlliedTo(entityIn) || this.getSplitFromUUID() != null && this.getSplitFromUUID().equals(entityIn.getUUID()) ||
-                entityIn instanceof EntityVoidWorm && ((EntityVoidWorm) entityIn).getSplitFromUUID() != null && ((EntityVoidWorm) entityIn).getSplitFromUUID().equals(entityIn.getUUID());
+    protected boolean considersEntityAsAlly(Entity entityIn) {
+        return super.considersEntityAsAlly(entityIn) || (entityIn != null && (this.getSplitFromUUID() != null && this.getSplitFromUUID().equals(entityIn.getUUID()) ||
+                entityIn instanceof EntityVoidWorm && ((EntityVoidWorm) entityIn).getSplitFromUUID() != null && ((EntityVoidWorm) entityIn).getSplitFromUUID().equals(entityIn.getUUID())));
     }
 
     private void spit(Vec3 shotAt, boolean portal) {

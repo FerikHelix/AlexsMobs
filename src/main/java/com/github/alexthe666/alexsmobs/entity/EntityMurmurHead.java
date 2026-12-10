@@ -339,8 +339,11 @@ public class EntityMurmurHead extends Monster {
         this.yHair += d1 * 0.25D;
     }
 
-    public boolean isAlliedTo(Entity entity) {
-        return this.getBodyId() != null && entity.getUUID().equals(this.getBodyId()) || super.isAlliedTo(entity);
+    protected boolean considersEntityAsAlly(Entity entity) {
+        if (entity == null) {
+            return false;
+        }
+        return this.getBodyId() != null && entity.getUUID().equals(this.getBodyId()) || super.considersEntityAsAlly(entity);
     }
 
     public void playAmbientSound() {

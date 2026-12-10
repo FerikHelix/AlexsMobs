@@ -44,6 +44,27 @@ public class RenderRaccoon extends AMMobRenderer<EntityRaccoon, ModelRaccoon> {
             super(renderRaccoon);
         }
 
+        private static int getTextureDiffuseColor(DyeColor dyeColor) {
+            return switch (dyeColor) {
+                case WHITE -> 0xF9FFFE;
+                case ORANGE -> 0xF9801D;
+                case MAGENTA -> 0xC74EBD;
+                case LIGHT_BLUE -> 0x3AB3DA;
+                case YELLOW -> 0xFED83D;
+                case LIME -> 0x80C71F;
+                case PINK -> 0xF38BAA;
+                case GRAY -> 0x474F52;
+                case LIGHT_GRAY -> 0x9D9D97;
+                case CYAN -> 0x169C9C;
+                case PURPLE -> 0x8932B8;
+                case BLUE -> 0x3C44AA;
+                case BROWN -> 0x835432;
+                case GREEN -> 0x5E7C16;
+                case RED -> 0xB02E26;
+                case BLACK -> 0x1D1D21;
+            };
+        }
+
         public void render(PoseStack p_225628_1_, AMBufferSource p_225628_2_, int p_225628_3_, EntityRaccoon raccoon,
                 float p_225628_5_, float p_225628_6_, float p_225628_7_, float p_225628_8_, float p_225628_9_,
                 float p_225628_10_) {
@@ -57,8 +78,8 @@ public class RenderRaccoon extends AMMobRenderer<EntityRaccoon, ModelRaccoon> {
                     int lvt_17_1_ = lvt_15_1_ % lvt_16_1_;
                     int lvt_18_1_ = (lvt_15_1_ + 1) % lvt_16_1_;
                     float lvt_19_1_ = ((float) (raccoon.tickCount % 25) + p_225628_7_) / 25.0F;
-                    int color1 = DyeColor.byId(lvt_17_1_).getTextureDiffuseColor();
-                    int color2 = DyeColor.byId(lvt_18_1_).getTextureDiffuseColor();
+                    int color1 = getTextureDiffuseColor(DyeColor.byId(lvt_17_1_));
+                    int color2 = getTextureDiffuseColor(DyeColor.byId(lvt_18_1_));
                     float r1 = (float)(color1 >> 16 & 255) / 255.0F;
                     float g1 = (float)(color1 >> 8 & 255) / 255.0F;
                     float b1 = (float)(color1 & 255) / 255.0F;
@@ -69,7 +90,7 @@ public class RenderRaccoon extends AMMobRenderer<EntityRaccoon, ModelRaccoon> {
                     lvt_12_2_ = g1 * (1.0F - lvt_19_1_) + g2 * lvt_19_1_;
                     lvt_13_2_ = b1 * (1.0F - lvt_19_1_) + b2 * lvt_19_1_;
                 } else {
-                    int color = raccoon.getColor().getTextureDiffuseColor();
+                    int color = getTextureDiffuseColor(raccoon.getColor());
                     lvt_11_2_ = (float)(color >> 16 & 255) / 255.0F;
                     lvt_12_2_ = (float)(color >> 8 & 255) / 255.0F;
                     lvt_13_2_ = (float)(color & 255) / 255.0F;

@@ -206,7 +206,7 @@ public class EntityRoadrunner extends Animal {
 
     protected void playStepSound(BlockPos pos, BlockState blockIn) {
         if(!this.isMeep()){
-            this.playSound(SoundEvents.CHICKEN_STEP, 0.15F, 1.0F);
+            SoundEvents.BABY_CHICKEN_SOUND_SET.stepSound().ifPresent(s -> this.playSound(s, 0.15F, 1.0F));
         }
     }
 

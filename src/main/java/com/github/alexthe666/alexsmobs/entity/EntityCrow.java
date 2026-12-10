@@ -140,7 +140,10 @@ public class EntityCrow extends TamableAnimal implements ITargetsDroppedItems {
         return isBrightEnoughToSpawn(worldIn, pos);
     }
 
-    public boolean isAlliedTo(Entity entityIn) {
+    protected boolean considersEntityAsAlly(Entity entityIn) {
+        if (entityIn == null) {
+            return false;
+        }
         if (this.isTame()) {
             LivingEntity livingentity = this.getOwner();
             if (entityIn == livingentity) {
@@ -154,7 +157,7 @@ public class EntityCrow extends TamableAnimal implements ITargetsDroppedItems {
             }
         }
 
-        return super.isAlliedTo(entityIn);
+        return super.considersEntityAsAlly(entityIn);
     }
 
     private void switchNavigator(boolean onLand) {
@@ -340,7 +343,7 @@ public class EntityCrow extends TamableAnimal implements ITargetsDroppedItems {
                     if (getRandom().nextFloat() < 0.3F) {
                         this.setTame(true, true);
                         this.setCommand(1);
-                        this.setOwnerUUID(this.seedThrowerID);
+                        this.setOwnerReference(net.minecraft.world.entity.EntityReference.of(this.seedThrowerID));
                         final Player player = level().getPlayerByUUID(seedThrowerID);
                         if (player instanceof final ServerPlayer serverPlayer) {
                             CriteriaTriggers.TAME_ANIMAL.trigger(serverPlayer, this);

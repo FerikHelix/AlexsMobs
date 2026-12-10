@@ -39,6 +39,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
+import com.github.alexthe666.alexsmobs.entity.ai.FollowBoatGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
@@ -377,7 +378,7 @@ public class EntityFrilledShark extends WaterAnimal implements IAnimatedEntity, 
             double speed = 1.0F;
             if (EntityFrilledShark.this.distanceTo(target) < 10) {
                 if (EntityFrilledShark.this.distanceTo(target) < 1.9D) {
-                    EntityFrilledShark.this.doHurtTarget((net.minecraft.server.level.ServerLevel) this.level(), target);
+                    EntityFrilledShark.this.doHurtTarget((net.minecraft.server.level.ServerLevel) EntityFrilledShark.this.level(), target);
                     speed = 0.8F;
                 } else {
                     speed = 0.6F;
@@ -385,7 +386,7 @@ public class EntityFrilledShark extends WaterAnimal implements IAnimatedEntity, 
                     if (target instanceof Squid) {
                         Vec3 mouth = EntityFrilledShark.this.position();
                         float squidSpeed = 0.07F;
-                        ((Squid) target).setMovementVector((float) (mouth.x - target.getX()) * squidSpeed, (float) (mouth.y - target.getEyeY()) * squidSpeed, (float) (mouth.z - target.getZ()) * squidSpeed);
+                        target.setDeltaMovement(new Vec3((mouth.x - target.getX()) * squidSpeed, (mouth.y - target.getEyeY()) * squidSpeed, (mouth.z - target.getZ()) * squidSpeed));
                         EntityFrilledShark.this.level().broadcastEntityEvent(EntityFrilledShark.this, (byte) 68);
                     }
                 }

@@ -34,7 +34,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.entity.PartEntity;
-import org.antlr.v4.runtime.misc.Triple;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -173,7 +172,7 @@ public class EntityVoidPortal extends Entity {
 
     private void teleportEntityFromDimension(Entity entity, ServerLevel endpointWorld, BlockPos endpoint, boolean b) {
         if (entity instanceof ServerPlayer) {
-            ServerEvents.teleportPlayers.add(new Triple<>((ServerPlayer)entity, endpointWorld, endpoint));
+            ServerEvents.teleportPlayers.add(new ServerEvents.TeleportRequest((ServerPlayer) entity, endpointWorld, endpoint));
             if(this.getSisterId() == null){
                 createAndSetSister(endpointWorld, Direction.DOWN);
             }
@@ -281,6 +280,11 @@ public class EntityVoidPortal extends Entity {
     }
 
     @Override
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, float amount) {
+        return false;
+    }
+
+    @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(ATTACHED_FACE, Direction.DOWN);
         builder.define(LIFESPAN, 300);
@@ -329,7 +333,7 @@ public class EntityVoidPortal extends Entity {
             compound.putIntArray("SisterUUID", net.minecraft.core.UUIDUtil.uuidToIntArray(this.getSisterId()));
         }
         if(this.exitDimension != null){
-            Identifier.CODEC.encodeStart(NbtOps.INSTANCE, this.exitDimension.location()).resultOrPartial(AlexsMobs.LOGGER::error).ifPresent((p_241148_1_) -> {
+            Identifier.CODEC.encodeStart(NbtOps.INSTANCE, this.exitDimension.identifier()).resultOrPartial(AlexsMobs.LOGGER::error).ifPresent((p_241148_1_) -> {
                 compound.put("ExitDimension", p_241148_1_);
             });
         }

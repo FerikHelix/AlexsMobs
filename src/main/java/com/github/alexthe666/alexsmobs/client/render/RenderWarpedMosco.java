@@ -43,7 +43,7 @@ public class RenderWarpedMosco extends AMMobRenderer<EntityWarpedMosco, ModelWar
             VertexConsumer ivertexbuilder = bufferIn.getBuffer(AMRenderTypes.getEyesFlickering(TEXTURE_EYES, 0));
             float alpha = 0.5F + (Mth.cos(ageInTicks * 0.2F) + 1F) * 0.2F;
             this.getParentModel().renderToBufferCustom(matrixStackIn, ivertexbuilder, 240,
-                    LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F),
+                    AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0.0F),
                     AMColorUtil.packColor(0.5F, 1.0F, 1.0F, alpha));
 
         }

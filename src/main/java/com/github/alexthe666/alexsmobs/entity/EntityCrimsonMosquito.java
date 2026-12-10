@@ -147,12 +147,15 @@ public class EntityCrimsonMosquito extends Monster {
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 10.0D).add(Attributes.FOLLOW_RANGE, 32.0D).add(Attributes.ARMOR, 0.0D).add(Attributes.ATTACK_DAMAGE, 5.0D).add(Attributes.MOVEMENT_SPEED, 0.25F);
     }
 
-    @Nullable
-    protected ResourceKey<LootTable> getDefaultLootTable() {
+    @Override
+    protected void dropFromLootTable(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, boolean playerKilled) {
         if (this.getBloodLevel() > 0) {
-            return this.isFromFly() ? FROM_FLY_FULL_LOOT : FULL_LOOT;
+            this.dropFromLootTable(level, source, playerKilled, this.isFromFly() ? FROM_FLY_FULL_LOOT : FULL_LOOT);
+        } else if (this.isFromFly()) {
+            this.dropFromLootTable(level, source, playerKilled, FROM_FLY_LOOT);
+        } else {
+            super.dropFromLootTable(level, source, playerKilled);
         }
-        return this.isFromFly() ? FROM_FLY_LOOT : super.getDefaultLootTable();
     }
 
     @Override
@@ -611,7 +614,10 @@ public class EntityCrimsonMosquito extends Monster {
         Item item = itemstack.getItem();
         InteractionResult type = super.mobInteract(player, hand);
         if (item == AMItemRegistry.WARPED_MIXTURE.get() && !this.isSick()) {
-            this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), item.getCraftingRemainingItem(itemstack));
+            var craftingRemainder = item.getCraftingRemainder();
+            if (craftingRemainder != null) {
+                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), craftingRemainder.create());
+            }
             if (!player.isCreative()) {
                 itemstack.shrink(1);
             }
@@ -802,7 +808,7 @@ public class EntityCrimsonMosquito extends Monster {
             if (parentEntity.getTarget() != null) {
                 this.parentEntity.getMoveControl().setWantedPosition(parentEntity.getTarget().getX(), parentEntity.getTarget().getY(), parentEntity.getTarget().getZ(), 1.0D);
                 if (parentEntity.getBoundingBox().inflate(0.3F, 0.3F, 0.3F).intersects(parentEntity.getTarget().getBoundingBox()) && !isBittenByMosquito(parentEntity.getTarget()) && parentEntity.drinkTime == 0) {
-                    parentEntity.startRiding(parentEntity.getTarget(), true);
+                    parentEntity.startRiding(parentEntity.getTarget(), true, false);
                     if (!parentEntity.level().isClientSide()) {
                         AlexsMobs.sendMSGToAll(new MessageMosquitoMountPlayer(parentEntity.getId(), parentEntity.getTarget().getId()));
                     }

@@ -43,9 +43,10 @@ public class BlockBananaSlugSlime extends HalfTransparentBlock {
         return SHAPE;
     }
 
-    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+    @Override
+    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, net.minecraft.world.entity.InsideBlockEffectApplier effectApplier, boolean isPrecise) {
         entity.setDeltaMovement(entity.getDeltaMovement().scale(0.8));
-        super.entityInside(state, level, pos, entity);
+        super.entityInside(state, level, pos, entity, effectApplier, isPrecise);
     }
 
     @Override
@@ -73,7 +74,8 @@ public class BlockBananaSlugSlime extends HalfTransparentBlock {
         }
     }
 
-    public void neighborChanged(BlockState p_56801_, Level p_56802_, BlockPos p_56803_, Block p_56804_, BlockPos p_56805_, boolean p_56806_) {
+    @Override
+    protected void neighborChanged(BlockState p_56801_, Level p_56802_, BlockPos p_56803_, Block p_56804_, @org.jetbrains.annotations.Nullable net.minecraft.world.level.redstone.Orientation p_56805_, boolean p_56806_) {
         this.tryAbsorbWater(p_56802_, p_56803_);
         super.neighborChanged(p_56801_, p_56802_, p_56803_, p_56804_, p_56805_, p_56806_);
     }
@@ -85,17 +87,19 @@ public class BlockBananaSlugSlime extends HalfTransparentBlock {
         }
     }
 
+    private record PosDepth(BlockPos pos, int depth) {    }
+
     private boolean removeWaterBreadthFirstSearch(Level level, BlockPos pos) {
-        Queue<Tuple<BlockPos, Integer>> queue = Lists.newLinkedList();
-        queue.add(Pair.of(pos, 0));
+        Queue<PosDepth> queue = Lists.newLinkedList();
+        queue.add(new PosDepth(pos, 0));
         int i = 0;
         int fullBlocks = 0;
         FluidState lastFluidState = null;
         while (!queue.isEmpty()) {
-            Tuple<BlockPos, Integer> tuple = queue.poll();
-            BlockPos blockpos = tuple.getFirst();
+            PosDepth tuple = queue.poll();
+            BlockPos blockpos = tuple.pos();
             BlockState state = level.getBlockState(blockpos);
-            int j = tuple.getSecond();
+            int j = tuple.depth();
             if (!state.getFluidState().isEmpty()) {
                 fullBlocks++;
                 if (state.getBlock() instanceof BucketPickup) {
@@ -111,7 +115,7 @@ public class BlockBananaSlugSlime extends HalfTransparentBlock {
                 BlockPos blockpos1 = blockpos.relative(direction);
                 BlockState blockstate = level.getBlockState(blockpos1);
                 FluidState fluidstate = level.getFluidState(blockpos1);
-                if (lastFluidState != null && !fluidstate.isEmpty() && lastFluidState.getFluidType() != fluidstate.getFluidType()) {
+                if (lastFluidState != null && !fluidstate.isEmpty() && lastFluidState.getType() != fluidstate.getType()) {
                     continue;
                 }
                 if (blockstate.getBlock() instanceof SimpleWaterloggedBlock) {
@@ -122,7 +126,7 @@ public class BlockBananaSlugSlime extends HalfTransparentBlock {
                     fullBlocks++;
                     level.setBlockAndUpdate(blockpos1, blockstate.setValue(BlockStateProperties.WATERLOGGED, false));
                     if (j < MAX_FLUID_SPREAD) {
-                        queue.add(Pair.of(blockpos1, j + 1));
+                        queue.add(new PosDepth(blockpos1, j + 1));
                     }
                 } else if (blockstate.getBlock() instanceof BucketPickup) {
                     if (!fluidstate.isEmpty()) {
@@ -135,7 +139,7 @@ public class BlockBananaSlugSlime extends HalfTransparentBlock {
                         level.setBlockAndUpdate(blockpos, AMBlockRegistry.CRYSTALIZED_BANANA_SLUG_MUCUS.get().defaultBlockState());
                     }
                     if (j < MAX_FLUID_SPREAD) {
-                        queue.add(Pair.of(blockpos1, j + 1));
+                        queue.add(new PosDepth(blockpos1, j + 1));
                     }
                 } else if (blockstate.getBlock() instanceof LiquidBlock) {
                     if (!fluidstate.isEmpty()) {
@@ -147,7 +151,7 @@ public class BlockBananaSlugSlime extends HalfTransparentBlock {
                         fullBlocks++;
                     }
                     if (j < MAX_FLUID_SPREAD) {
-                        queue.add(Pair.of(blockpos1, j + 1));
+                        queue.add(new PosDepth(blockpos1, j + 1));
                     }
                 }
             }

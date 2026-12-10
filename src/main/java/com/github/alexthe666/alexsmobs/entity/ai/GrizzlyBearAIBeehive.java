@@ -110,7 +110,7 @@ public class GrizzlyBearAIBeehive extends MoveToBlockGoal {
                     }
                     double d0 = 15;
                     for (Bee bee : bear.level().getEntitiesOfClass(Bee.class, new AABB((double) blockPos.getX() - d0, (double) blockPos.getY() - d0, (double) blockPos.getZ() - d0, (double) blockPos.getX() + d0, (double) blockPos.getY() + d0, (double) blockPos.getZ() + d0))) {
-                        bee.setRemainingPersistentAngerTime(100);
+                        bee.setTimeToRemainAngry(100);
                         bee.setTarget(bear);
                         bee.setStayOutOfHiveCountdown(400);
                     }

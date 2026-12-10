@@ -96,7 +96,7 @@ public class EntityRainFrog extends Animal implements ITargetsDroppedItems,IDanc
 
     public static boolean canRainFrogSpawn(EntityType animal, LevelAccessor worldIn, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
         boolean spawnBlock = worldIn.getBlockState(pos.below()).is(AMTagRegistry.RAIN_FROG_SPAWNS);
-        return spawnBlock && worldIn.getLevelData() != null && (worldIn.getLevelData().isThundering() || worldIn.getLevelData().isRaining());
+        return spawnBlock && worldIn instanceof net.minecraft.world.level.Level level && (level.isThundering() || level.isRaining());
     }
 
     public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
@@ -231,7 +231,7 @@ public class EntityRainFrog extends Animal implements ITargetsDroppedItems,IDanc
         if (this.getDanceTime() > 0) {
             this.setBurrowed(false);
             this.setDanceTime(this.getDanceTime() - 1);
-            if(this.getDanceTime() == 1 && weatherCooldown <= 0 && level().getGameRules().get(GameRules.WEATHER_CYCLE)){
+            if(this.getDanceTime() == 1 && weatherCooldown <= 0 && this.level() instanceof ServerLevel serverLevel && serverLevel.getGameRules().get(GameRules.ADVANCE_WEATHER)){
                 changeWeather();
             }
         }
@@ -369,10 +369,19 @@ public class EntityRainFrog extends Animal implements ITargetsDroppedItems,IDanc
             type = random.nextInt(1) + 1;
         }
         if(this.level() instanceof ServerLevel serverLevel){
+            var weatherData = serverLevel.getWeatherData();
             if(type == 0){
-                serverLevel.setWeatherParameters(time, 0, false, false);
+                weatherData.setClearWeatherTime(time);
+                weatherData.setRainTime(0);
+                weatherData.setThunderTime(0);
+                weatherData.setRaining(false);
+                weatherData.setThundering(false);
             }else {
-                serverLevel.setWeatherParameters(0, time, true, type == 2);
+                weatherData.setClearWeatherTime(0);
+                weatherData.setRainTime(time);
+                weatherData.setThunderTime(type == 2 ? time : 0);
+                weatherData.setRaining(true);
+                weatherData.setThundering(type == 2);
             }
         }
         weatherCooldown = time + 24000;

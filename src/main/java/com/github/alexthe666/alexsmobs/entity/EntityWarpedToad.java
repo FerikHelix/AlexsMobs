@@ -275,7 +275,10 @@ public class EntityWarpedToad extends TamableAnimal implements ITargetsDroppedIt
     }
 
 
-    public boolean isAlliedTo(Entity entityIn) {
+    protected boolean considersEntityAsAlly(Entity entityIn) {
+        if (entityIn == null) {
+            return false;
+        }
         if (this.isTame()) {
             LivingEntity livingentity = this.getOwner();
             if (entityIn == livingentity) {
@@ -289,7 +292,7 @@ public class EntityWarpedToad extends TamableAnimal implements ITargetsDroppedIt
             }
         }
 
-        return super.isAlliedTo(entityIn);
+        return super.considersEntityAsAlly(entityIn);
     }
 
     public boolean canSpawnSprintParticle() {

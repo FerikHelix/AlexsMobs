@@ -242,7 +242,10 @@ public class EntityTasmanianDevil extends Animal implements IAnimatedEntity, ITa
         if (itemstack.is(AMTagRegistry.TASMANIAN_DEVIL_HOWLING_FOODS) && this.getAnimation() != ANIMATION_HOWL) {
             this.gameEvent(GameEvent.EAT);
             this.playSound(SoundEvents.FOX_EAT, this.getSoundVolume(), this.getVoicePitch());
-            this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), item.getCraftingRemainingItem(itemstack));
+            var craftingRemainder = item.getCraftingRemainder();
+            if (craftingRemainder != null) {
+                this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), craftingRemainder.create());
+            }
             if (!player.isCreative()) {
                 itemstack.shrink(1);
             }

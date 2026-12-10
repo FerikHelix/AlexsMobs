@@ -52,16 +52,19 @@ public class RenderEnderiophage extends AMMobRenderer<EntityEnderiophage, ModelE
         return entity.getVariant() == 2 ? TEXTURE_NETHER : entity.getVariant() == 1 ? TEXTURE_OVERWORLD : TEXTURE;
     }
 
-    static class EnderiophageEyesLayer extends EyesLayer<EntityEnderiophage, ModelEnderiophage> {
+    static class EnderiophageEyesLayer extends EyesLayer<AMRenderState, ModelEnderiophage> {
 
         public EnderiophageEyesLayer(RenderEnderiophage p_i50928_1_) {
             super(p_i50928_1_);
         }
 
 
-        public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn, EntityEnderiophage entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-            VertexConsumer ivertexbuilder = bufferIn.getBuffer(this.getRenderType(entitylivingbaseIn));
-            this.getParentModel().renderToBufferCustom(matrixStackIn, ivertexbuilder, 15728640, OverlayTexture.NO_OVERLAY, -1);
+        @Override
+        public void submit(PoseStack poseStack, net.minecraft.client.renderer.SubmitNodeCollector submitNodeCollector,
+                int lightCoords, AMRenderState state, float yRot, float xRot) {
+            EntityEnderiophage entity = (EntityEnderiophage) state.entity;
+            submitNodeCollector.order(1).submitModel(this.getParentModel(), state, poseStack,
+                    this.getRenderType(entity), lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
         }
 
         @Override

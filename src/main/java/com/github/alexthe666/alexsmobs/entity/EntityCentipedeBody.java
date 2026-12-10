@@ -172,11 +172,6 @@ public class EntityCentipedeBody extends Mob implements IHurtableMultipart {
     }
 
     @Override
-    public boolean is(net.minecraft.world.entity.Entity entity) {
-        return this == entity || this.getParent() == entity;
-    }
-
-    @Override
     public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float damage) {
         final Entity parent = getParent();
         final boolean prev = parent != null && parent.hurtServer((net.minecraft.server.level.ServerLevel) parent.level(), source, damage * this.damageMultiplier);
@@ -199,9 +194,9 @@ public class EntityCentipedeBody extends Mob implements IHurtableMultipart {
         }
     }
 
-    public boolean startRiding(Entity entityIn) {
+    public boolean startRiding(Entity entityIn, boolean force, boolean sendEventAndTriggers) {
         if(!(entityIn instanceof AbstractMinecart || entityIn instanceof Boat)){
-            return super.startRiding(entityIn);
+            return super.startRiding(entityIn, force, sendEventAndTriggers);
         }
         return false;
     }

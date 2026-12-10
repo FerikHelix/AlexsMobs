@@ -91,7 +91,7 @@ public class RenderSunbird extends AMMobRenderer<EntitySunbird, ModelSunbird> {
             VertexConsumer scorch = bufferIn.getBuffer(AMRenderTypes.getEyesAlphaEnabled(TEXTURE_GLOW));
             float alpha = entitylivingbaseIn.getScorchProgress(partialTicks);
             this.getParentModel().renderToBufferCustom(matrixStackIn, scorch, 240,
-                    LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0), AMColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
+                    AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0), AMColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
         }
     }
 }

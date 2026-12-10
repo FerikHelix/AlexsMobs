@@ -60,7 +60,7 @@ public class RenderMurmurHead extends AMMobRenderer<EntityMurmurHead, ModelMurmu
             Vec3 moveDownFrom = bottom.subtract(top);
             Vec3 moveUpTowards = top.subtract(bottom);
             RenderType renderType = RenderTypes.entityCutout(getTextureLocation(head));
-            int overlayCoords = getOverlayCoords(head, this.getWhiteOverlayProgress(head, partialTicks));
+            int overlayCoords = AMRenderUtil.getOverlayCoords(head, 0.0F);
             matrixStackIn.translate(moveDownFrom.x, moveDownFrom.y - 0.5F, moveDownFrom.z);
             Vec3 currentNeckButt = Vec3.ZERO;
             int segmentCount = 0;
@@ -101,8 +101,8 @@ public class RenderMurmurHead extends AMMobRenderer<EntityMurmurHead, ModelMurmu
     private int getLightColor(EntityMurmurHead head, Vec3 vec3) {
         BlockPos blockpos = AMBlockPos.fromVec3(vec3);
         if(head.level().hasChunkAt(blockpos)){
-            int i = LevelRenderer.getLightColor(head.level(), blockpos);
-            int j = LevelRenderer.getLightColor(head.level(), blockpos.above());
+            int i = net.minecraft.util.LightCoordsUtil.getLightCoords(head.level(), blockpos);
+            int j = net.minecraft.util.LightCoordsUtil.getLightCoords(head.level(), blockpos.above());
             int k = i & 255;
             int l = j & 255;
             int i1 = i >> 16 & 255;

@@ -473,7 +473,10 @@ public class EntityMantisShrimp extends TamableAnimal implements ISemiAquatic, I
         }
     }
 
-    public boolean isAlliedTo(Entity entityIn) {
+    protected boolean considersEntityAsAlly(Entity entityIn) {
+        if (entityIn == null) {
+            return false;
+        }
         if (this.isTame()) {
             LivingEntity livingentity = this.getOwner();
             if (entityIn == livingentity) {
@@ -487,7 +490,7 @@ public class EntityMantisShrimp extends TamableAnimal implements ISemiAquatic, I
             }
         }
 
-        return super.isAlliedTo(entityIn);
+        return super.considersEntityAsAlly(entityIn);
     }
 
     private void updateEyes() {
@@ -558,7 +561,7 @@ public class EntityMantisShrimp extends TamableAnimal implements ISemiAquatic, I
     @Nullable
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, EntitySpawnReason reason, @Nullable SpawnGroupData spawnDataIn) {
         int i;
-        if(reason == EntitySpawnReason.SPAWN_EGG){
+        if(reason == EntitySpawnReason.SPAWN_ITEM_USE){
             i = this.getRandom().nextInt(4);
         }else if(worldIn.getBiome(this.blockPosition()).is(AMTagRegistry.SPAWNS_WHITE_MANTIS_SHRIMP)){
             i = 3;

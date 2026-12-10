@@ -28,7 +28,7 @@ public class SquidGrappleUtil {
                 hook.setWithdrawing(true);
             }
         }
-        tag.putUUID(indexStr, newHookUUID);
+        tag.putIntArray(indexStr, net.minecraft.core.UUIDUtil.uuidToIntArray(newHookUUID));
         CitadelEntityData.setCitadelTag(entity, tag);
         return index;
     }

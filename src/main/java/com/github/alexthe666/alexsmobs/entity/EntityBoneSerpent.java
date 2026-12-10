@@ -107,13 +107,6 @@ public class EntityBoneSerpent extends Monster {
         return 256;
     }
 
-    public boolean canBeAffected(MobEffectInstance potioneffectIn) {
-        if (potioneffectIn.is(MobEffects.WITHER)) {
-            return false;
-        }
-        return super.canBeAffected(potioneffectIn);
-    }
-
     public float getWalkTargetValue(BlockPos pos, LevelReader worldIn) {
         if (worldIn.getBlockState(pos).getFluidState().is(FluidTags.WATER) || worldIn.getBlockState(pos).getFluidState().is(FluidTags.LAVA)) {
             return 10.0F;

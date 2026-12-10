@@ -254,16 +254,10 @@ public class EntityUnderminer extends PathfinderMob {
         this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(AMItemRegistry.GHOSTLY_PICKAXE.get()));
     }
 
-    protected float getEquipmentDropChance(EquipmentSlot slot) {
-        if(slot == EquipmentSlot.MAINHAND){
-            return 0.5F;
-        }
-        return super.getEquipmentDropChance(slot);
-    }
-
     @Nullable
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficultyInstance, EntitySpawnReason mobSpawnType, @Nullable SpawnGroupData spawnData) {
         spawnData = super.finalizeSpawn(level, difficultyInstance, mobSpawnType, spawnData);
+        this.setDropChance(EquipmentSlot.MAINHAND, 0.5F);
         RandomSource randomsource = level.getRandom();
         this.populateDefaultEquipmentSlots(randomsource, difficultyInstance);
         if(random.nextFloat() < 0.3F){
@@ -355,7 +349,7 @@ public class EntityUnderminer extends PathfinderMob {
             this.resetStackTime = 2000 + random.nextInt(1200);
             this.mineCooldown = 0;
         }else{
-            super.pickUpItem(itemEntity);
+            super.pickUpItem((net.minecraft.server.level.ServerLevel) this.level(), itemEntity);
         }
 
     }
@@ -434,7 +428,6 @@ public class EntityUnderminer extends PathfinderMob {
     }
 
     public void aiStep() {
-        this.updateSwingTime();
         super.aiStep();
     }
 

@@ -170,9 +170,13 @@ public class EntityLaviathan extends Animal implements ISemiAquatic, IHerdPanic 
         return AMSoundRegistry.LAVIATHAN_HURT.get();
     }
 
-    @Nullable
-    protected ResourceKey<LootTable> getDefaultLootTable() {
-        return this.isObsidian() ? OBSIDIAN_LOOT : super.getDefaultLootTable();
+    @Override
+    protected void dropFromLootTable(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, boolean playerKilled) {
+        if (this.isObsidian()) {
+            this.dropFromLootTable(level, source, playerKilled, OBSIDIAN_LOOT);
+        } else {
+            super.dropFromLootTable(level, source, playerKilled);
+        }
     }
 
     public static AttributeSupplier.Builder bakeAttributes() {
@@ -421,11 +425,6 @@ public class EntityLaviathan extends Animal implements ISemiAquatic, IHerdPanic 
         this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 6.0F));
     }
 
-    @Override
-    public boolean canBeRiddenUnderFluidType(FluidType type, Entity rider) {
-        return true;
-    }
-
     protected float getBlockSpeedFactor() {
         return shouldSwim() || false /* onSoulSpeedBlock removed */ ? 1.0F : super.getBlockSpeedFactor();
     }
@@ -485,11 +484,6 @@ public class EntityLaviathan extends Animal implements ISemiAquatic, IHerdPanic 
         return (float) (this.getAttributeValue(Attributes.MOVEMENT_SPEED));
     }
 
-    @Override
-    public double getFluidMotionScale(FluidType type) {
-        return type == NeoForgeMod.WATER_TYPE.value() || type == NeoForgeMod.LAVA_TYPE.value() ? 1.0F : super.getFluidMotionScale(type);
-    }
-
     public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float amount) {
         boolean prev = super.hurtServer(level, source, amount);
         if (prev && source.getEntity() != null) {
@@ -514,7 +508,7 @@ public class EntityLaviathan extends Animal implements ISemiAquatic, IHerdPanic 
 
     public void travel(Vec3 travelVector) {
         boolean liquid = this.isInLava() || this.isInWater();
-        if (this.isControlledByLocalInstance() && liquid) {
+        if (this.getControllingPassenger() instanceof net.minecraft.world.entity.player.Player controllingPlayer && controllingPlayer.isLocalPlayer() && liquid) {
             this.moveRelative(this.getSpeed(), travelVector);
             this.move(MoverType.SELF, this.getDeltaMovement());
             this.setDeltaMovement(this.getDeltaMovement().scale(isVehicle() ? 0.5D : 0.9D));
@@ -531,7 +525,7 @@ public class EntityLaviathan extends Animal implements ISemiAquatic, IHerdPanic 
         float f1 = (float) Mth.length(this.getX() - this.lastX, 0, this.getZ() - this.lastZ);
         float walkSpeed = 4.0F;
         float f2 = Math.min(f1 * walkSpeed, 1.0F);
-        walkAnimation.update(f2, 0.4F);
+        walkAnimation.update(f2, 0.4F, this.isBaby() ? 3.0F : 1.0F);
     }
 
     public int getMaxHeadXRot() {

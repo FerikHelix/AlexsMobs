@@ -88,7 +88,7 @@ public class RenderBaldEagle extends AMMobRenderer<EntityBaldEagle, ModelBaldEag
         public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn, EntityBaldEagle entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
             if (entitylivingbaseIn.hasCap()) {
                 VertexConsumer lead = bufferIn.getBuffer(RenderTypes.entityTranslucent(TEXTURE_CAP));
-                this.getParentModel().renderToBufferCustom(matrixStackIn, lead, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0), -1);
+                this.getParentModel().renderToBufferCustom(matrixStackIn, lead, packedLightIn, AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0), -1);
             }
         }
     }

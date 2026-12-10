@@ -286,7 +286,7 @@ public class EntityCosmaw extends TamableAnimal implements ITargetsDroppedItems,
                     if (getRandom().nextFloat() < 0.3F) {
                         this.setTame(true, true);
                         this.setCommand(1);
-                        this.setOwnerUUID(this.fishThrowerID);
+                        this.setOwnerReference(net.minecraft.world.entity.EntityReference.of(this.fishThrowerID));
                         Player player = level().getPlayerByUUID(fishThrowerID);
                         if (player instanceof ServerPlayer) {
                             CriteriaTriggers.TAME_ANIMAL.trigger((ServerPlayer) player, this);
@@ -398,7 +398,10 @@ public class EntityCosmaw extends TamableAnimal implements ITargetsDroppedItems,
         return new DirectPathNavigator(this, level, 0.5F);
     }
 
-    public boolean isAlliedTo(Entity entityIn) {
+    protected boolean considersEntityAsAlly(Entity entityIn) {
+        if (entityIn == null) {
+            return false;
+        }
         if (this.isTame()) {
             final LivingEntity livingentity = this.getOwner();
             if (entityIn == livingentity) {
@@ -411,7 +414,7 @@ public class EntityCosmaw extends TamableAnimal implements ITargetsDroppedItems,
                 return livingentity.isAlliedTo(entityIn);
             }
         }
-        return super.isAlliedTo(entityIn);
+        return super.considersEntityAsAlly(entityIn);
     }
 
     @Nullable
@@ -604,7 +607,7 @@ public class EntityCosmaw extends TamableAnimal implements ITargetsDroppedItems,
 
         public void tick() {
             if (EntityCosmaw.this.distanceTo(EntityCosmaw.this.getTarget()) < 3D * (EntityCosmaw.this.isBaby() ? 0.5F : 1)) {
-                EntityCosmaw.this.doHurtTarget((net.minecraft.server.level.ServerLevel) this.level(), EntityCosmaw.this.getTarget());
+                EntityCosmaw.this.doHurtTarget((net.minecraft.server.level.ServerLevel) EntityCosmaw.this.level(), EntityCosmaw.this.getTarget());
             } else {
                 EntityCosmaw.this.getNavigation().moveTo(EntityCosmaw.this.getTarget(), 1);
             }

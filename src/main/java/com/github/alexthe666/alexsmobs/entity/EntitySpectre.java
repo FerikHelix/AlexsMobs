@@ -189,7 +189,6 @@ public class EntitySpectre extends Animal {
         this.setCardinalInt(2 + random.nextInt(3));
     }
 
-    @Override
     public boolean isFlying() {
         return true;
     }

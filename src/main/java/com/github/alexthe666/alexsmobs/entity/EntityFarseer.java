@@ -504,7 +504,7 @@ public class EntityFarseer extends Monster implements IAnimatedEntity {
     }
 
     public void travel(Vec3 vec3) {
-        if (this.isEffectiveAi() || this.isControlledByLocalInstance()) {
+        if (this.isEffectiveAi() || this.getControllingPassenger() instanceof net.minecraft.world.entity.player.Player controllingPlayer && controllingPlayer.isLocalPlayer()) {
             if (this.isInWater()) {
                 this.moveRelative(0.02F, vec3);
                 this.move(MoverType.SELF, this.getDeltaMovement());

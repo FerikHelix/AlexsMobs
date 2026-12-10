@@ -63,13 +63,11 @@ public class AlexsMobs {
         modEventBus.addListener(this::onModConfigEvent);
         modEventBus.addListener(this::setupEntityModelLayers);
         modEventBus.addListener(this::registerPayloads);
-        NeoForge.EVENT_BUS.addListener(AMEffectRegistry::registerBrewingRecipes);
         
         // Register all deferred registers
         AMBlockRegistry.DEF_REG.register(modEventBus);
         AMEntityRegistry.DEF_REG.register(modEventBus);
         AMItemRegistry.DEF_REG.register(modEventBus);
-        AMArmorMaterial.ARMOR_MATERIALS.register(modEventBus);
         AMTileEntityRegistry.DEF_REG.register(modEventBus);
         AMPointOfInterestRegistry.DEF_REG.register(modEventBus);
         AMFeatureRegistry.DEF_REG.register(modEventBus);
@@ -92,7 +90,7 @@ public class AlexsMobs {
         AMMobSpawnStructureModifier.STRUCTURE_MODIFIER_SERIALIZERS.register(modEventBus);
         
         // Register config
-        modContainer.registerConfig(ModConfig.Type.COMMON, ConfigHolder.COMMON_SPEC, "alexsmobs.toml");
+        modContainer.registerConfig(ModConfig.Type.SYNCED, ConfigHolder.COMMON_SPEC, "alexsmobs.toml");
         
         PROXY.init();
         // ServerEvents is already registered via @EventBusSubscriber annotation
@@ -155,7 +153,7 @@ public class AlexsMobs {
     }
 
     public static <MSG extends CustomPacketPayload> void sendMSGToServer(MSG message) {
-        PacketDistributor.sendToServer(message);
+        net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(message);
     }
 
     public static <MSG extends CustomPacketPayload> void sendMSGToAll(MSG message) {
@@ -185,7 +183,7 @@ public class AlexsMobs {
 
     // Safe dist proxy helper - uses Supplier to avoid loading client classes on dedicated server
     private static <T> T unsafeRunForDist(Supplier<Supplier<T>> clientTarget, Supplier<Supplier<T>> serverTarget) {
-        return switch (FMLEnvironment.dist) {
+        return switch (FMLEnvironment.getDist()) {
             case CLIENT -> clientTarget.get().get();
             case DEDICATED_SERVER -> serverTarget.get().get();
         };

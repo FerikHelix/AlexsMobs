@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:brewing",
+  "input": {"item": "alexsmobs:komodo_spit_bottle"},
+  "reagent": {"item": "alexsmobs:centipede_leg"},
+  "output": {"id": "alexsmobs:poison_bottle"}
+}

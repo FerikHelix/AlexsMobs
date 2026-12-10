@@ -16,7 +16,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
@@ -220,7 +219,7 @@ public class RenderMungus extends AMMobRenderer<EntityMungus, ModelMungus> {
                 VertexConsumer beam = bufferIn.getBuffer(AMRenderTypes.getGhost(TEXTURE_BEAM_OVERLAY));
                 float beamAlpha = 0.75F + (Mth.cos(ageInTicks * 1) + 1F) * 0.125F;
                 this.getParentModel().renderToBufferCustom(matrixStackIn, beam, 240,
-                        LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0),
+                        AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0),
                         AMColorUtil.packColor(1.0F, 1.0F, 1.0F, beamAlpha));
             }
             String s = ChatFormatting.stripFormatting(entitylivingbaseIn.getName().getString());
@@ -245,12 +244,11 @@ public class RenderMungus extends AMMobRenderer<EntityMungus, ModelMungus> {
         public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn,
                 EntityMungus entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks,
                 float ageInTicks, float netHeadYaw, float headPitch) {
-            BlockRenderDispatcher blockrendererdispatcher = Minecraft.getInstance().getBlockRenderer();
             BlockState blockstate = entitylivingbaseIn.getMushroomState();
             if (blockstate == null) {
                 return;
             }
-            int i = LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F);
+            int i = AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0.0F);
             boolean altOrder = entitylivingbaseIn.isAltOrderMushroom();
             int mushroomCount = entitylivingbaseIn.getMushroomCount();
             matrixStackIn.pushPose();
@@ -265,7 +263,7 @@ public class RenderMungus extends AMMobRenderer<EntityMungus, ModelMungus> {
                 matrixStackIn.translate(0.2F, -1.4F, 0.15D);
                 matrixStackIn.scale(-1.0F, -1.0F, 1.0F);
                 matrixStackIn.translate(-0.5D, -0.5D, -0.5D);
-                blockrendererdispatcher.renderSingleBlock(blockstate, matrixStackIn, bufferIn, packedLightIn, i);
+                renderBlockState(blockstate, matrixStackIn, packedLightIn, i);
                 matrixStackIn.popPose();
             }
             if (mushroomCount == 1 && altOrder || mushroomCount >= 2) {
@@ -273,7 +271,7 @@ public class RenderMungus extends AMMobRenderer<EntityMungus, ModelMungus> {
                 matrixStackIn.translate(-0.2F, -1.5F, -0.2D);
                 matrixStackIn.scale(-1.0F, -1.0F, 1.0F);
                 matrixStackIn.translate(-0.5D, -0.5D, -0.5D);
-                blockrendererdispatcher.renderSingleBlock(blockstate, matrixStackIn, bufferIn, packedLightIn, i);
+                renderBlockState(blockstate, matrixStackIn, packedLightIn, i);
                 matrixStackIn.popPose();
             }
             if (mushroomCount >= 3) {
@@ -282,7 +280,7 @@ public class RenderMungus extends AMMobRenderer<EntityMungus, ModelMungus> {
                 matrixStackIn.rotate(Axis.ZP.rotationDegrees(90F));
                 matrixStackIn.scale(-1.0F, -1.0F, 1.0F);
                 matrixStackIn.translate(-0.5D, -0.5D, -0.5D);
-                blockrendererdispatcher.renderSingleBlock(blockstate, matrixStackIn, bufferIn, packedLightIn, i);
+                renderBlockState(blockstate, matrixStackIn, packedLightIn, i);
                 matrixStackIn.popPose();
             }
             if (mushroomCount >= 4) {
@@ -291,7 +289,7 @@ public class RenderMungus extends AMMobRenderer<EntityMungus, ModelMungus> {
                 matrixStackIn.rotate(Axis.ZP.rotationDegrees(-60F));
                 matrixStackIn.scale(-1.0F, -1.0F, 1.0F);
                 matrixStackIn.translate(-0.5D, -0.5D, -0.5D);
-                blockrendererdispatcher.renderSingleBlock(blockstate, matrixStackIn, bufferIn, packedLightIn, i);
+                renderBlockState(blockstate, matrixStackIn, packedLightIn, i);
                 matrixStackIn.popPose();
             }
             if (mushroomCount >= 5) {
@@ -300,12 +298,19 @@ public class RenderMungus extends AMMobRenderer<EntityMungus, ModelMungus> {
                 matrixStackIn.rotate(Axis.ZP.rotationDegrees(-100F));
                 matrixStackIn.scale(-1.0F, -1.0F, 1.0F);
                 matrixStackIn.translate(-0.5D, -0.5D, -0.5D);
-                blockrendererdispatcher.renderSingleBlock(blockstate, matrixStackIn, bufferIn, packedLightIn, i);
+                renderBlockState(blockstate, matrixStackIn, packedLightIn, i);
                 matrixStackIn.popPose();
             }
             matrixStackIn.popPose();
             matrixStackIn.popPose();
 
+        }
+
+        private void renderBlockState(BlockState state, PoseStack poseStack, int lightCoords, int overlayCoords) {
+            net.minecraft.client.renderer.block.BlockModelRenderState blockModel = new net.minecraft.client.renderer.block.BlockModelRenderState();
+            new net.minecraft.client.renderer.block.BlockModelResolver(Minecraft.getInstance().getModelManager())
+                    .update(blockModel, state, net.minecraft.client.renderer.block.model.BlockDisplayContext.create());
+            blockModel.submit(poseStack, this.submitNodeCollector, lightCoords, overlayCoords, 0);
         }
 
         protected void translateToBody(PoseStack matrixStack) {

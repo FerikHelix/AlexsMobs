@@ -209,7 +209,7 @@ public class SnowLeopardAIMelee extends Goal {
                 }
 
                 lvt_25_2_ = AMBlockPos.fromCoords((double) lvt_22_1_ + creature.getX(), (double) lvt_23_1_ + creature.getY(), (double) lvt_24_1_ + creature.getZ());
-                if (lvt_25_2_.getY() >= 0 && lvt_25_2_.getY() <= creature.level().getMaxY() + 1 && (!lvt_15_2_ || leopard.isWithinRestriction(lvt_25_2_)) && (!p_226339_12_ || lvt_13_1_.isStableDestination(lvt_25_2_))) {
+                if (lvt_25_2_.getY() >= 0 && lvt_25_2_.getY() <= creature.level().getMaxY() + 1 && (!lvt_15_2_ || leopard.isWithinHome(lvt_25_2_)) && (!p_226339_12_ || lvt_13_1_.isStableDestination(lvt_25_2_))) {
                     if (p_226339_9_) {
                         lvt_25_2_ = moveUpToAboveSolid(lvt_25_2_, lvt_14_1_.nextInt(p_226339_10_ + 1) + p_226339_11_, creature.level().getMaxY() + 1, (p_226341_1_) -> {
                             return creature.level().getBlockState(p_226341_1_).isSolid();

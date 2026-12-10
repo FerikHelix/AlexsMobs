@@ -1,6 +1,8 @@
 package com.github.alexthe666.alexsmobs.client.render.layer;
 
 import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+import com.github.alexthe666.alexsmobs.client.render.AMRenderUtil;
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
 
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
@@ -10,32 +12,29 @@ import com.github.alexthe666.alexsmobs.client.render.AMColorUtil;
 import com.github.alexthe666.alexsmobs.client.render.AMRenderTypes;
 import com.github.alexthe666.alexsmobs.client.render.misc.VoidWormMetadataSection;
 import com.github.alexthe666.alexsmobs.entity.EntityVoidWormPart;
+import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import it.unimi.dsi.fastutil.objects.Object2BooleanMap;
 import it.unimi.dsi.fastutil.objects.Object2BooleanOpenHashMap;
-import net.minecraft.client.model.EntityModel;
 import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.LivingEntity;
 
-public abstract class LayerVoidWormGlow<T extends LivingEntity> extends AMRenderLayer<T, EntityModel<T>> {
+public abstract class LayerVoidWormGlow<T extends LivingEntity, M extends AdvancedEntityModel<AMRenderState>> extends AMRenderLayer<T, M> {
 
     private final ResourceManager resourceManager;
     private final Object2BooleanMap<Identifier> mcmetaData;
-    private EntityModel<T> layerModel;
-    private final EntityModel bodyModel = new ModelVoidWormBody(1.001F);
-    private final EntityModel tailModel = new ModelVoidWormTail(1.001F);
+    private AdvancedEntityModel<AMRenderState> layerModel;
+    private final AdvancedEntityModel<AMRenderState> bodyModel = new ModelVoidWormBody(1.001F);
+    private final AdvancedEntityModel<AMRenderState> tailModel = new ModelVoidWormTail(1.001F);
 
-    public LayerVoidWormGlow(RenderLayerParent<T, EntityModel<T>> renderer, ResourceManager resourceManager,
-            EntityModel<T> layerModel) {
+    public LayerVoidWormGlow(RenderLayerParent<AMRenderState, M> renderer, ResourceManager resourceManager,
+            AdvancedEntityModel<AMRenderState> layerModel) {
         super(renderer);
         this.resourceManager = resourceManager;
         this.mcmetaData = new Object2BooleanOpenHashMap<>();
@@ -53,13 +52,13 @@ public abstract class LayerVoidWormGlow<T extends LivingEntity> extends AMRender
                 if (worm instanceof EntityVoidWormPart body) {
                     this.layerModel = body.isTail() ? tailModel : bodyModel;
                 }
-                this.layerModel.setupAnim(worm, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+                this.layerModel.setupAnim(this.renderState);
                 VertexConsumer consumer = AMRenderTypes.createMergedVertexConsumer(bufferIn.getBuffer(AMRenderTypes.VOID_WORM_PORTAL_OVERLAY), bufferIn.getBuffer(RenderTypes.entityCutout(texture)));
                 this.layerModel.renderToBufferCustom(matrixStackIn, consumer, 240, OverlayTexture.NO_OVERLAY, -1);
             } else {
                 float f = getAlpha(worm);
                 this.getParentModel().renderToBufferCustom(matrixStackIn, bufferIn.getBuffer(RenderTypes.eyes(texture)), 240,
-                        LivingEntityRenderer.getOverlayCoords(worm, 1.0F), AMColorUtil.packColor(1.0F, 1.0F, 1.0F, f));
+                        AMRenderUtil.getOverlayCoords(worm, 1.0F), AMColorUtil.packColor(1.0F, 1.0F, 1.0F, f));
             }
         }
     }
@@ -72,7 +71,7 @@ public abstract class LayerVoidWormGlow<T extends LivingEntity> extends AMRender
 
     private boolean isSpecialRenderer(Identifier resourceLocation) {
         if (mcmetaData.containsKey(resourceLocation)) {
-            return mcmetaData.getBooleanOr(resourceLocation, false);
+            return mcmetaData.get(resourceLocation);
         }
         if (this.resourceManager.getResource(resourceLocation).isPresent()) {
             Resource resource = this.resourceManager.getResource(resourceLocation).get();

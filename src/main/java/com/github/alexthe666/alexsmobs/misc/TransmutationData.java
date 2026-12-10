@@ -78,7 +78,7 @@ public class TransmutationData {
                 continue; // Cannot encode empty ItemStack in 1.21+
             }
             CompoundTag tag = new CompoundTag();
-            tag.put("Item", stack.save(registries));
+            tag.put("Item", AMValueIO.saveItem(registries, stack));
             tag.putDouble("Weight", entry.getDoubleValue());
             listTag.add(tag);
         }

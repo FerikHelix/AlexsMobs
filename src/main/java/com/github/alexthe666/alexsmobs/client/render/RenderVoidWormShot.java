@@ -26,7 +26,6 @@ public class RenderVoidWormShot extends AMEntityRenderer<EntityVoidWormShot> {
         super(renderManager);
     }
 
-    @Override
     public Identifier getTextureLocation(EntityVoidWormShot entity) {
         return TEXTURE;
     }

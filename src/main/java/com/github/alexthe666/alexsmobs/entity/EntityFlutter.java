@@ -410,12 +410,12 @@ public class EntityFlutter extends TamableAnimal implements IFollower {
                 this.level().broadcastEntityEvent(this, (byte) 6);
             }
             return InteractionResult.SUCCESS;
-        } else if (!isTame() && itemstack.is(ItemTags.FLOWERS)) {
+        } else if (!isTame() && itemstack.is(net.minecraft.tags.BlockItemTags.FLOWERS.item())) {
             this.gameEvent(GameEvent.ENTITY_INTERACT);
             this.playSound(AMSoundRegistry.FLUTTER_NO.get(), this.getSoundVolume(), this.getVoicePitch());
             this.entityData.set(SHAKING_HEAD_TICKS, 20);
         }
-        if (isTame() && itemstack.is(ItemTags.FLOWERS) && this.getHealth() < this.getMaxHealth()) {
+        if (isTame() && itemstack.is(net.minecraft.tags.BlockItemTags.FLOWERS.item()) && this.getHealth() < this.getMaxHealth()) {
             this.usePlayerItem(player, hand, itemstack);
             this.gameEvent(GameEvent.EAT);
             this.playSound(SoundEvents.GENERIC_EAT, this.getSoundVolume(), this.getVoicePitch());
@@ -423,7 +423,7 @@ public class EntityFlutter extends TamableAnimal implements IFollower {
             return InteractionResult.SUCCESS;
         }
         InteractionResult interactionresult = itemstack.interactLivingEntity(player, this, hand);
-        if (interactionresult != InteractionResult.SUCCESS && type != InteractionResult.SUCCESS && isTame() && isOwnedBy(player) && !isFood(itemstack) && !itemstack.is(ItemTags.FLOWERS)) {
+        if (interactionresult != InteractionResult.SUCCESS && type != InteractionResult.SUCCESS && isTame() && isOwnedBy(player) && !isFood(itemstack) && !itemstack.is(net.minecraft.tags.BlockItemTags.FLOWERS.item())) {
             if (item == Items.FLOWER_POT && !this.isPotted()) {
                 this.setPotted(true);
                 return InteractionResult.SUCCESS;
@@ -490,7 +490,10 @@ public class EntityFlutter extends TamableAnimal implements IFollower {
         }
     }
 
-    public boolean isAlliedTo(Entity entityIn) {
+    protected boolean considersEntityAsAlly(Entity entityIn) {
+        if (entityIn == null) {
+            return false;
+        }
         if (this.isTame()) {
             LivingEntity livingentity = this.getOwner();
             if (entityIn == livingentity) {
@@ -503,7 +506,7 @@ public class EntityFlutter extends TamableAnimal implements IFollower {
                 return livingentity.isAlliedTo(entityIn);
             }
         }
-        return super.isAlliedTo(entityIn);
+        return super.considersEntityAsAlly(entityIn);
     }
 
     public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
@@ -634,7 +637,7 @@ public class EntityFlutter extends TamableAnimal implements IFollower {
     }
 
     public boolean canEatFlower(ItemStack stack) {
-        return !hasEatenFlower(stack) && stack.is(ItemTags.FLOWERS);
+        return !hasEatenFlower(stack) && stack.is(net.minecraft.tags.BlockItemTags.FLOWERS.item());
     }
 
     private void setupShooting() {

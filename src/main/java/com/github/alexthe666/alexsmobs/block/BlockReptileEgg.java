@@ -154,16 +154,12 @@ public class BlockReptileEgg extends Block {
     }
 
     private boolean canGrow(Level worldIn) {
-        float f = worldIn.getTimeOfDay(1.0F);
-        if ((double) f < 0.8D && (double) f > 0.65D) {
-            return true;
-        } else {
-            return worldIn.getRandom().nextInt(15) == 0;
-        }
+        float chance = worldIn.environmentAttributes().getDimensionValue(net.minecraft.world.attribute.EnvironmentAttributes.TURTLE_EGG_HATCH_CHANCE);
+        return chance > 0.0F && worldIn.getRandom().nextFloat() < chance;
     }
 
-    public void playerDestroy(Level worldIn, Player player, BlockPos pos, BlockState state, @Nullable BlockEntity te, ItemStack stack) {
-        super.playerDestroy((net.minecraft.server.level.ServerLevel) worldIn, player, pos, state, te, stack);
+    public void playerDestroy(net.minecraft.server.level.ServerLevel worldIn, net.minecraft.server.level.ServerPlayer player, BlockPos pos, BlockState state, @Nullable BlockEntity te, ItemStack stack) {
+        super.playerDestroy(worldIn, player, pos, state, te, stack);
         this.removeOneEgg(worldIn, pos, state);
     }
 

@@ -43,7 +43,7 @@ public class MessageInteractMultipart implements CustomPacketPayload {
             if (player != null && player.level() != null) {
                 Entity parent = player.level().getEntity(message.parent);
                 if (player.distanceTo(parent) < 20 && parent instanceof Mob) {
-                    player.interactOn(parent, message.offhand ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
+                    player.interactOn(parent, message.offhand ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND, parent.position());
                 }
             }
         });

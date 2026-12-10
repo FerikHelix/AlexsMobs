@@ -62,10 +62,10 @@ public class MessageMungusBiomeChange implements CustomPacketPayload {
             Player player = context.player();
             if (player != null && player.level() != null) {
                 Entity entity = player.level().getEntity(message.mungusID);
-                Registry<Biome> registry = player.level().registryAccess().registryOrThrow(Registries.BIOME);
-                Biome biome = registry.get(Identifier.parse(message.biomeOption));
-                ResourceKey<Biome> resourceKey = registry.getResourceKey(biome).orElse(null);
-                Holder<Biome> holder = resourceKey != null ? registry.getHolder(resourceKey).orElse(null) : null;
+                var biomeLookup = player.level().registryAccess().lookupOrThrow(Registries.BIOME);
+                ResourceKey<Biome> resourceKey = ResourceKey.create(Registries.BIOME, Identifier.parse(message.biomeOption));
+                Holder<Biome> holder = biomeLookup.get(resourceKey).orElse(null);
+                Biome biome = holder != null ? holder.value() : null;
                 if (AMConfig.mungusBiomeTransformationType == 2) {
                     if (entity instanceof EntityMungus && entity.distanceToSqr(message.posX, entity.getY(), message.posZ) < 1000 && biome != null && holder != null) {
                         LevelChunk chunk = player.level().getChunkAt(new BlockPos(message.posX, 0, message.posZ));

@@ -49,7 +49,7 @@ public class RenderSpectre extends AMMobRenderer<EntitySpectre, ModelSpectre> {
         return ((float) Math.sin((entityIn.tickCount + partialTicks) * 0.1F) + 1.5F) * 0.1F + 0.5F;
     }
 
-    static class SpectreEyesLayer extends EyesLayer<EntitySpectre, ModelSpectre> {
+    static class SpectreEyesLayer extends EyesLayer<AMRenderState, ModelSpectre> {
 
         public SpectreEyesLayer(RenderSpectre p_i50928_1_) {
             super(p_i50928_1_);
@@ -71,12 +71,12 @@ public class RenderSpectre extends AMMobRenderer<EntitySpectre, ModelSpectre> {
                 float ageInTicks, float netHeadYaw, float headPitch) {
             VertexConsumer lvt_11_1_ = bufferIn.getBuffer(this.getRenderType());
             this.getParentModel().renderToBufferCustom(matrixStackIn, lvt_11_1_, 15728640,
-                    LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0),
+                    AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0),
                     AMColorUtil.packColor(1.0F, 1.0F, 1.0F, getAlphaForRender(entitylivingbaseIn, partialTicks)));
             if (entitylivingbaseIn.isLeashed()) {
                 VertexConsumer lead = bufferIn.getBuffer(AMRenderTypes.entityCutoutNoCull(TEXTURE_LEAD));
                 this.getParentModel().renderToBufferCustom(matrixStackIn, lead, 15728640,
-                        LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0), -1);
+                        AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0), -1);
             }
         }
 

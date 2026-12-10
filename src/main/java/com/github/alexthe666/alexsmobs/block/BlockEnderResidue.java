@@ -26,7 +26,7 @@ public class BlockEnderResidue extends TransparentBlock {
     public static final BooleanProperty SLOW_DECAY = BooleanProperty.create("slow_decay");
 
     public BlockEnderResidue() {
-        super(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).noOcclusion().hasPostProcess((i, j, k) -> true).emissiveRendering((i, j, k) -> true).lightLevel((i) -> 3).strength(0.2F).sound(BlockSoundSets.AMETHYST).randomTicks().noOcclusion());
+        super(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).noOcclusion().emissiveRendering((state) -> true).lightLevel((i) -> 3).strength(0.2F).sound(BlockSoundSets.AMETHYST_BLOCK).randomTicks().noOcclusion());
         this.registerDefaultState(this.stateDefinition.any().setValue(AGE, Integer.valueOf(0)).setValue(SLOW_DECAY, false));
     }
 
@@ -61,7 +61,7 @@ public class BlockEnderResidue extends TransparentBlock {
         }
     }
 
-    public void neighborChanged(BlockState p_53579_, Level p_53580_, BlockPos p_53581_, Block p_53582_, BlockPos p_53583_, boolean p_53584_) {
+    protected void neighborChanged(BlockState p_53579_, Level p_53580_, BlockPos p_53581_, Block p_53582_, @org.jetbrains.annotations.Nullable net.minecraft.world.level.redstone.Orientation p_53583_, boolean p_53584_) {
         super.neighborChanged(p_53579_, p_53580_, p_53581_, p_53582_, p_53583_, p_53584_);
     }
 

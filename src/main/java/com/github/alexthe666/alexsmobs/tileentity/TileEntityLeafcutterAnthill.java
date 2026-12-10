@@ -383,7 +383,8 @@ public class TileEntityLeafcutterAnthill extends BlockEntity {
         super.loadAdditional(nbt);
         this.ants.clear();
         this.leafFeedings = nbt.getIntOr("LeafFeedings", 0);
-        ListTag listnbt = nbt.getListOrEmpty("Ants");
+        CompoundTag tag = com.github.alexthe666.alexsmobs.entity.util.AMValueIO.toCompound(nbt);
+        ListTag listnbt = tag.getListOrEmpty("Ants");
 
         for (int i = 0; i < listnbt.size(); ++i) {
             CompoundTag compoundnbt = listnbt.getCompoundOrEmpty(i);
@@ -416,8 +417,10 @@ public class TileEntityLeafcutterAnthill extends BlockEntity {
     @Override
     public void saveAdditional(net.minecraft.world.level.storage.ValueOutput compound) {
         super.saveAdditional(compound);
-        compound.put("Ants", this.getAnts());
-        compound.putInt("LeafFeedings", leafFeedings);
+        CompoundTag out = new CompoundTag();
+        out.put("Ants", this.getAnts());
+        out.putInt("LeafFeedings", leafFeedings);
+        com.github.alexthe666.alexsmobs.entity.util.AMValueIO.store(compound, out);
     }
 
     static class Ant {

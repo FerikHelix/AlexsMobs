@@ -1,4 +1,5 @@
 package com.github.alexthe666.alexsmobs.client.render;
+import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
 
 import com.github.alexthe666.alexsmobs.client.model.ModelFlutter;
 import com.github.alexthe666.alexsmobs.client.model.ModelFlutterPotted;
@@ -10,7 +11,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class RenderFlutter extends AMMobRenderer<EntityFlutter, EntityModel<EntityFlutter>> {
+public class RenderFlutter extends AMMobRenderer<EntityFlutter, AdvancedEntityModel<AMRenderState>> {
     private static final Identifier TEXTURE = Identifier.parse("alexsmobs:textures/entity/flutter.png");
     private static final Identifier TEXTURE_EYES = Identifier.parse("alexsmobs:textures/entity/flutter_eyes.png");
     private final ModelFlutter modelFlutter = new ModelFlutter();

@@ -1,6 +1,6 @@
 package com.github.alexthe666.alexsmobs.client.render.layer;
 
-import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;import com.github.alexthe666.alexsmobs.client.render.AMRenderUtil;
 
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
@@ -41,7 +41,7 @@ public class LayerTigerEyes  extends AMRenderLayer<EntityTiger, ModelTiger> {
             }
             if (brightness < 7 || tiger.getRemainingPersistentAngerTime() > 0) {
                 VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.eyes(tiger.getRemainingPersistentAngerTime() > 0 ? TEXTURE_ANGRY : tiger.isWhite() ? TEXTURE_WHITE : TEXTURE));
-                this.getParentModel().renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn, LivingEntityRenderer.getOverlayCoords(tiger, 0.0F), -1);
+                this.getParentModel().renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn, AMRenderUtil.getOverlayCoords(tiger, 0.0F), -1);
             }
         }
     }

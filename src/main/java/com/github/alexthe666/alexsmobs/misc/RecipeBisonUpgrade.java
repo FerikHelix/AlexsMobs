@@ -15,8 +15,12 @@ import net.minecraft.world.level.Level;
 
 public class RecipeBisonUpgrade extends CustomRecipe {
 
-    public RecipeBisonUpgrade(CraftingBookCategory category) {
-        super(category);
+    private static final RecipeBisonUpgrade INSTANCE = new RecipeBisonUpgrade();
+    public static final RecipeSerializer<RecipeBisonUpgrade> SERIALIZER = new RecipeSerializer<>(
+            com.mojang.serialization.MapCodec.unit(INSTANCE),
+            net.minecraft.network.codec.StreamCodec.unit(INSTANCE));
+
+    public RecipeBisonUpgrade() {
     }
 
 
@@ -57,17 +61,12 @@ public class RecipeBisonUpgrade extends CustomRecipe {
     }
 
     @Override
-    public ItemStack assemble(CraftingInput container, HolderLookup.Provider registries) {
+    public ItemStack assemble(CraftingInput container) {
         return createBoots(container);
     }
 
     @Override
-    public boolean canCraftInDimensions(int x, int y) {
-        return x * y >= 2;
-    }
-
-    @Override
-    public RecipeSerializer<?> getSerializer() {
-        return AMRecipeRegistry.BISON_UPGRADE.get();
+    public RecipeSerializer<RecipeBisonUpgrade> getSerializer() {
+        return SERIALIZER;
     }
 }

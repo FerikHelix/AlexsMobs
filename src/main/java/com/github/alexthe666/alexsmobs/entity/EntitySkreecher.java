@@ -144,7 +144,7 @@ public class EntitySkreecher extends Monster {
         return AMSoundRegistry.SKREECHER_HURT.get();
     }
 
-    public boolean hurt(DamageSource source, float value){
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float value){
         this.setClinging(false);
         this.setClapping(false);
         clingCooldown = 200 + random.nextInt(200);
@@ -178,7 +178,7 @@ public class EntitySkreecher extends Monster {
             float gap = Math.max(technicalDistToCeiling - this.getDistanceToCeiling(), 0F);
             if(this.isClinging()){
                 this.setNoGravity(true);
-                if (technicalDistToCeiling > MAX_DIST_TO_CEILING || !isAlive() || clingCooldown > 0 || this.isInFluidType()) {
+                if (technicalDistToCeiling > MAX_DIST_TO_CEILING || !isAlive() || clingCooldown > 0 || this.isInWater()) {
                     this.setClinging(false);
                 }
                 float goal = Math.min(technicalDistToCeiling, MAX_DIST_TO_CEILING);
@@ -402,7 +402,7 @@ public class EntitySkreecher extends Monster {
     }
 
     public void travel(Vec3 travelVector) {
-        if (this.isEffectiveAi() && this.isClinging() && !this.isInFluidType()) {
+        if (this.isEffectiveAi() && this.isClinging() && !this.isInWater()) {
             this.moveRelative(this.getSpeed(), travelVector);
             this.move(MoverType.SELF, this.getDeltaMovement());
             this.setDeltaMovement(this.getDeltaMovement().scale(0.75D));

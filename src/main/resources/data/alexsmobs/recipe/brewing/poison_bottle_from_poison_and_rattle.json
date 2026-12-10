@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:brewing",
+  "input": {"item": "minecraft:potion", "potion_contents": {"potions": "minecraft:poison"}},
+  "reagent": {"item": "alexsmobs:rattlesnake_rattle"},
+  "output": {"id": "alexsmobs:poison_bottle"}
+}

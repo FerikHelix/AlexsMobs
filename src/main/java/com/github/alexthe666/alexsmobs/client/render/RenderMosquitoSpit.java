@@ -17,11 +17,11 @@ import net.minecraft.world.entity.projectile.LlamaSpit;
 public class RenderMosquitoSpit extends AMEntityRenderer<EntityMosquitoSpit> {
     private static final Identifier SPIT_TEXTURE = Identifier
             .parse("alexsmobs:textures/entity/mosquito_spit.png");
-    private final LlamaSpitModel<LlamaSpit> model;
+    private final LlamaSpitModel model;
 
     public RenderMosquitoSpit(EntityRendererProvider.Context renderManagerIn) {
         super(renderManagerIn);
-        this.model = new LlamaSpitModel<>(renderManagerIn.bakeLayer(ModelLayers.LLAMA_SPIT));
+        this.model = new LlamaSpitModel(renderManagerIn.bakeLayer(ModelLayers.LLAMA_SPIT));
     }
 
     public void render(EntityMosquitoSpit entityIn, float entityYaw, float partialTicks, PoseStack matrixStackIn,
@@ -32,7 +32,7 @@ public class RenderMosquitoSpit extends AMEntityRenderer<EntityMosquitoSpit> {
                 .rotate(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 90.0F));
         matrixStackIn.rotate(Axis.ZP.rotationDegrees(Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot())));
         VertexConsumer ivertexbuilder = bufferIn.getBuffer(this.model.renderType(SPIT_TEXTURE));
-        this.model.renderToBufferCustom(matrixStackIn, ivertexbuilder, 240, OverlayTexture.NO_OVERLAY, -1);
+        this.model.renderToBuffer(matrixStackIn, ivertexbuilder, 240, OverlayTexture.NO_OVERLAY, -1);
         matrixStackIn.popPose();
         super.render(entityIn, entityYaw, partialTicks, matrixStackIn, bufferIn, packedLightIn);
     }

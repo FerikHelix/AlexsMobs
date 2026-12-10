@@ -213,7 +213,7 @@ public class EntityTiger extends Animal implements ICustomCollisions, IAnimatedE
         if (this.isStealth()) {
             return 0.2D;
         }
-        return super.getVisibilityPercent(lookingEntity);
+        return super.getVisibilityPercent((net.minecraft.server.level.ServerLevel) this.level(), lookingEntity);
     }
 
     public boolean isFood(ItemStack stack) {
@@ -297,12 +297,26 @@ public class EntityTiger extends Animal implements ICustomCollisions, IAnimatedE
         this.entityData.set(ANGER_TIME, time);
     }
 
-    public UUID getPersistentAngerTarget() {
-        return this.lastHurtBy;
+    @Override
+    public long getPersistentAngerEndTime() {
+        int remaining = this.getRemainingPersistentAngerTime();
+        return remaining <= 0 ? NeutralMob.NO_ANGER_END_TIME : this.level().getGameTime() + remaining;
     }
 
-    public void setPersistentAngerTarget(@Nullable UUID target) {
-        this.lastHurtBy = target;
+    @Override
+    public void setPersistentAngerEndTime(long endTime) {
+        int remaining = (int) Math.max(0, endTime - this.level().getGameTime());
+        this.setRemainingPersistentAngerTime(endTime <= 0 ? 0 : remaining);
+    }
+
+    @Override
+    public net.minecraft.world.entity.EntityReference<LivingEntity> getPersistentAngerTarget() {
+        return this.lastHurtBy == null ? null : net.minecraft.world.entity.EntityReference.of(this.lastHurtBy);
+    }
+
+    @Override
+    public void setPersistentAngerTarget(@Nullable net.minecraft.world.entity.EntityReference<LivingEntity> target) {
+        this.lastHurtBy = target == null ? null : target.getUUID();
     }
 
     public void startPersistentAngerTimer() {
@@ -688,7 +702,7 @@ public class EntityTiger extends Animal implements ICustomCollisions, IAnimatedE
         }
     }
 
-    class AttackPlayerGoal extends NearestAttackableTargetGoal<Player> {
+    class AttackPlayerGoal extends AMNearestAttackableTargetGoal<Player> {
 
         public AttackPlayerGoal() {
             super(EntityTiger.this, Player.class, 100, false, true, NO_BLESSING_EFFECT);

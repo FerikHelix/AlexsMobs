@@ -52,7 +52,7 @@ public class RenderStraddler extends AMMobRenderer<EntityStraddler, ModelStraddl
                 VertexConsumer ivertexbuilder = bufferIn
                         .getBuffer(RenderTypes.entityTranslucent(RenderStradpole.TEXTURE));
                 STRADPOLE_MODEL.renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn,
-                        LivingEntityRenderer.getOverlayCoords(straddler, 0.0F), -1);
+                        AMRenderUtil.getOverlayCoords(straddler, 0.0F), -1);
                 matrixStackIn.popPose();
             }
         }

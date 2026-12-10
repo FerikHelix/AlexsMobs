@@ -85,7 +85,7 @@ public class ItemGhostlyPickaxe extends Item {
         }
     }
 
-    public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, @Nullable net.minecraft.world.entity.EquipmentSlot equipmentSlot) {
+    public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, net.minecraft.world.entity.EquipmentSlot equipmentSlot) {
         super.inventoryTick(stack, level, entity, equipmentSlot);
         if(entity instanceof Player){
             Player player = (Player) entity;

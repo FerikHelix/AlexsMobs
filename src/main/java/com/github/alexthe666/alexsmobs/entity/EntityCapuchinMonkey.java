@@ -169,7 +169,10 @@ public class EntityCapuchinMonkey extends TamableAnimal implements IAnimatedEnti
         return AMSoundRegistry.CAPUCHIN_MONKEY_HURT.get();
     }
 
-    public boolean isAlliedTo(Entity entityIn) {
+    protected boolean considersEntityAsAlly(Entity entityIn) {
+        if (entityIn == null) {
+            return false;
+        }
         if (this.isTame()) {
             LivingEntity livingentity = this.getOwner();
             if (entityIn == livingentity) {
@@ -183,7 +186,7 @@ public class EntityCapuchinMonkey extends TamableAnimal implements IAnimatedEnti
             }
         }
 
-        return super.isAlliedTo(entityIn);
+        return super.considersEntityAsAlly(entityIn);
     }
 
     public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
@@ -537,7 +540,7 @@ public class EntityCapuchinMonkey extends TamableAnimal implements IAnimatedEnti
         if (e.getItem().is(AMTagRegistry.CAPUCHIN_MONKEY_TAMEABLES) && itemThrower != null && !this.isTame()) {
             if (getRandom().nextInt(5) == 0) {
                 this.setTame(true, true);
-                this.setOwnerUUID(itemThrower.getUUID());
+                this.setOwnerReference(net.minecraft.world.entity.EntityReference.of(itemThrower.getUUID()));
                 this.level().broadcastEntityEvent(this, (byte) 7);
             } else {
                 this.level().broadcastEntityEvent(this, (byte) 6);

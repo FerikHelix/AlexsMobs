@@ -41,7 +41,7 @@ public class MenuTransmutationTable extends AbstractContainerMenu {
         this.table = table;
         this.player = player;
         this.access = access;
-        this.addSlot(transmuteSlot = new Slot(this.container, 0, 83, 83) {
+        this.addSlot(transmuteSlot = new Slot(this.container, 0, 83, 83, Slot.Section.INPUT) {
             public boolean mayPlace(ItemStack stack) {
                 Identifier name = BuiltInRegistries.ITEM.getKey(stack.getItem());
                 return stack.getMaxStackSize() > 1 && (name == null || !AMConfig.transmutationBlacklist.contains(name.toString()));
@@ -49,12 +49,12 @@ public class MenuTransmutationTable extends AbstractContainerMenu {
         });
         for (int i = 0; i < 3; ++i) {
             for (int j = 0; j < 9; ++j) {
-                this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 119 + i * 18));
+                this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 119 + i * 18, Slot.Section.INVENTORY));
             }
         }
 
         for (int k = 0; k < 9; ++k) {
-            this.addSlot(new Slot(inventory, k, 8 + k * 18, 177));
+            this.addSlot(new Slot(inventory, k, 8 + k * 18, 177, Slot.Section.HOTBAR));
         }
         if(table != null && player != null){
             if(!table.hasPossibilities()){

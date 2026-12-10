@@ -372,7 +372,6 @@ public class EntityDevilsHolePupfish extends WaterAnimal implements Bucketable {
     protected void playStepSound(BlockPos pos, BlockState state) {
     }
 
-    @Override
     public boolean isFlying() {
         return false;
     }

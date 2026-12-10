@@ -22,7 +22,6 @@ public class RenderPollenBall extends AMEntityRenderer<EntityPollenBall> {
         super(renderManager);
     }
 
-    @Override
     public Identifier getTextureLocation(EntityPollenBall entity) {
         return TEXTURE;
     }

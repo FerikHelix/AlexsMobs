@@ -33,7 +33,10 @@ public class RenderFart extends AMEntityRenderer<EntityFart> {
                 .rotate(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 180.0F));
         matrixStackIn.rotate(Axis.XP.rotationDegrees(Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot())));
         VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.entityTranslucent(FART_TEXTURE));
-        MODEL.setupAnim(entityIn, 0.0F, 0.0F, partialTicks, 0.0F, 0.0F);
+        AMRenderState fartState = new AMRenderState();
+        fartState.entity = entityIn;
+        fartState.ageInTicks = partialTicks;
+        MODEL.setupAnim(fartState);
         MODEL.renderToBufferCustom(matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY,
                 AMColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
         matrixStackIn.popPose();

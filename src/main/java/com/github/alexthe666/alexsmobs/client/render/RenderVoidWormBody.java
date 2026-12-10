@@ -17,7 +17,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
 
-public class RenderVoidWormBody extends AMLivingEntityRenderer<EntityVoidWormPart, EntityModel<EntityVoidWormPart>> {
+public class RenderVoidWormBody extends AMLivingEntityRenderer<EntityVoidWormPart, com.github.alexthe666.citadel.client.model.AdvancedEntityModel<AMRenderState>> {
     private static final Identifier TEXTURE_BODY = Identifier.parse("alexsmobs:textures/entity/void_worm/void_worm_body.png");
     private static final Identifier TEXTURE_BODY_HURT = Identifier.parse("alexsmobs:textures/entity/void_worm/void_worm_body_hurt.png");
     private static final Identifier TEXTURE_BODY_GLOW = Identifier.parse("alexsmobs:textures/entity/void_worm/void_worm_body_glow.png");
@@ -74,12 +74,15 @@ public class RenderVoidWormBody extends AMLivingEntityRenderer<EntityVoidWormPar
 
     }
 
-    protected void scale(EntityVoidWormPart entitylivingbaseIn, PoseStack matrixStackIn, float partialTickTime) {
-        this.model = entitylivingbaseIn.isTail() ? tailModel : bodyModel;
-        matrixStackIn.scale(entitylivingbaseIn.getWormScale(), entitylivingbaseIn.getWormScale(), entitylivingbaseIn.getWormScale());
+    @Override
+    protected void scale(AMRenderState state, PoseStack matrixStackIn) {
+        EntityVoidWormPart part = (EntityVoidWormPart) state.entity;
+        this.model = part.isTail() ? tailModel : bodyModel;
+        matrixStackIn.scale(part.getWormScale(), part.getWormScale(), part.getWormScale());
     }
 
-    protected boolean shouldShowName(EntityVoidWormPart entity) {
-        return super.shouldShowName(entity) && (entity.shouldShowName() || entity.hasCustomName() && entity == this.entityRenderDispatcher.crosshairPickEntity);
+    @Override
+    protected boolean shouldShowName(EntityVoidWormPart entity, double distanceToCameraSq) {
+        return super.shouldShowName(entity, distanceToCameraSq) && (entity.shouldShowName() || entity.hasCustomName() && entity == this.entityRenderDispatcher.crosshairPickEntity);
     }
 }

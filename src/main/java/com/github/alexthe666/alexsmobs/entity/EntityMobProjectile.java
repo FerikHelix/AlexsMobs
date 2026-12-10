@@ -55,6 +55,11 @@ public abstract class EntityMobProjectile extends Entity {
     }
 
     @Override
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, float amount) {
+        return false;
+    }
+
+    @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
 
     }
@@ -93,7 +98,7 @@ public abstract class EntityMobProjectile extends Entity {
     protected void onEntityHit(EntityHitResult result) {
         Entity entity = this.getShooter();
         if (entity instanceof LivingEntity) {
-            boolean b = result.getEntity().hurtServer((net.minecraft.server.level.ServerLevel) getEntity().level(), damageSources().mobProjectile(this, (LivingEntity) entity), this.getDamage());
+            boolean b = result.getEntity().hurtServer((net.minecraft.server.level.ServerLevel) this.level(), damageSources().mobProjectile(this, (LivingEntity) entity), this.getDamage());
 
         }
         this.remove(RemovalReason.DISCARDED);

@@ -1,6 +1,6 @@
 package com.github.alexthe666.alexsmobs.client.render.layer;
 
-import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;
+import com.github.alexthe666.alexsmobs.client.render.AMRenderLayer;import com.github.alexthe666.alexsmobs.client.render.AMRenderUtil;
 
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
@@ -35,7 +35,7 @@ public class LayerWarpedToadGlow extends AMRenderLayer<EntityWarpedToad, ModelWa
                     AMRenderTypes.getEyesFlickering(entitylivingbaseIn.isBlinking() ? TEXTURE_BLINKING : TEXTURE, 0));
             final float alpha = 0.75F + (Mth.cos(ageInTicks * 0.2F) + 1F) * 0.125F;
             this.getParentModel().renderToBufferCustom(matrixStackIn, ivertexbuilder, 240,
-                    LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F),
+                    AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0.0F),
                     AMColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
         }
     }

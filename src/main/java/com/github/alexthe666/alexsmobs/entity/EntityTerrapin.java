@@ -437,7 +437,7 @@ public class EntityTerrapin extends Animal implements ISemiAquatic, Bucketable {
     }
 
     public boolean canBeCollidedWith() {
-        return this.isInWater() ? super.canBeCollidedWith() : this.isAlive();
+        return this.isInWater() ? super.canBeCollidedWith(this) : this.isAlive();
     }
 
     private void spinFor(int time) {

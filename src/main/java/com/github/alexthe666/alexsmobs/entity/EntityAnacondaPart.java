@@ -284,10 +284,6 @@ public class EntityAnacondaPart extends LivingEntity implements IHurtableMultipa
         }
     }
 
-    @Override
-    public Iterable<ItemStack> getArmorSlots() {
-        return ImmutableList.of();
-    }
 
     @Override
     public ItemStack getItemBySlot(EquipmentSlot slotIn) {
@@ -383,11 +379,6 @@ public class EntityAnacondaPart extends LivingEntity implements IHurtableMultipa
         }
         this.setPartType(AnacondaPartIndex.fromOrdinal(compound.getIntOr("BodyModel", 0)));
         this.setBodyIndex(compound.getIntOr("BodyIndex", 0));
-    }
-
-    @Override
-    public boolean is(net.minecraft.world.entity.Entity entity) {
-        return this == entity || this.getParent() == entity;
     }
 
     @Override

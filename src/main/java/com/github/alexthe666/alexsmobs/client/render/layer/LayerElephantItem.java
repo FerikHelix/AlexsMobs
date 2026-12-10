@@ -34,7 +34,7 @@ public class LayerElephantItem extends AMRenderLayer<EntityElephant, ModelElepha
         matrixStackIn.translate(-0.0, 1.0F, 0.15F);
         matrixStackIn.rotate(Axis.XP.rotationDegrees(180F));
         matrixStackIn.scale(1.3F, 1.3F, 1.3F);
-        if(Minecraft.getInstance().getItemRenderer().getItemModelShaper().getItemModel(itemstack).isGui3d()){
+        if(itemstack.getItem() instanceof net.minecraft.world.item.BlockItem){
             matrixStackIn.translate(-0.05F, -0.1F, -0.15F);
             matrixStackIn.scale(2, 2, 2);
         }

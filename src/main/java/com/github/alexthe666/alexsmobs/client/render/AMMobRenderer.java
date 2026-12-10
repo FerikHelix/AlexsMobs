@@ -9,6 +9,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -52,9 +53,17 @@ public abstract class AMMobRenderer<T extends Mob, M extends AdvancedEntityModel
 
         if (this.shouldRenderLayers(state) && !this.layers.isEmpty()) {
             this.model.setupAnim(state);
+            poseStack.pushPose();
+            float layerScale = state.scale;
+            poseStack.scale(layerScale, layerScale, layerScale);
+            this.setupRotations(state, poseStack, state.bodyRot, layerScale);
+            poseStack.scale(-1.0F, -1.0F, 1.0F);
+            this.scale(state, poseStack);
+            poseStack.translate(0.0F, -1.501F, 0.0F);
             for (RenderLayer<AMRenderState, M> layer : this.layers) {
                 layer.submit(poseStack, collector, state.lightCoords, state, state.yRot, state.xRot);
             }
+            poseStack.popPose();
         }
 
         AMSubmitBufferSource extraBuffer = new AMSubmitBufferSource(collector);
@@ -93,6 +102,38 @@ public abstract class AMMobRenderer<T extends Mob, M extends AdvancedEntityModel
 
     public void render(T entity, float entityYaw, float partialTicks, PoseStack poseStack, AMBufferSource buffer,
             int packedLight) {
+    }
+
+    /**
+     * Legacy 1.20-style scale hook. Subclasses that still override
+     * {@code scale(entity, poseStack, partialTicks)} keep working through this adapter;
+     * subclasses overriding the 26.4 {@code scale(state, poseStack)} bypass it.
+     */
+    @Override
+    protected void scale(AMRenderState state, PoseStack poseStack) {
+        this.scale((T) state.entity, poseStack, state.partialTick);
+    }
+
+    protected void scale(T entity, PoseStack poseStack, float partialTicks) {
+    }
+
+    @Override
+    protected RenderType getRenderType(AMRenderState state, boolean isBodyVisible, boolean forceTransparent,
+            boolean appearGlowing) {
+        return this.getRenderType((T) state.entity, isBodyVisible, forceTransparent, appearGlowing);
+    }
+
+    /** Legacy 1.20-style render-type hook mirroring the vanilla default. */
+    protected RenderType getRenderType(T entity, boolean isBodyVisible, boolean forceTransparent,
+            boolean appearGlowing) {
+        Identifier texture = this.getTextureLocation(entity);
+        if (forceTransparent) {
+            return RenderTypes.entityTranslucentCull(texture);
+        } else if (isBodyVisible) {
+            return this.model.renderType(texture);
+        } else {
+            return appearGlowing ? RenderTypes.outline(texture) : null;
+        }
     }
 
     @Override

@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.resources.Identifier;
 
-public class RenderBoneSerpentPart extends AMLivingEntityRenderer<EntityBoneSerpentPart, AdvancedEntityModel<EntityBoneSerpentPart>> {
+public class RenderBoneSerpentPart extends AMLivingEntityRenderer<EntityBoneSerpentPart, AdvancedEntityModel<AMRenderState>> {
     private static final Identifier TEXTURE_BODY = Identifier.parse("alexsmobs:textures/entity/bone_serpent_mid.png");
     private static final Identifier TEXTURE_TAIL = Identifier.parse("alexsmobs:textures/entity/bone_serpent_tail.png");
     private final ModelBoneSerpentBody bodyModel = new ModelBoneSerpentBody();
@@ -19,13 +19,15 @@ public class RenderBoneSerpentPart extends AMLivingEntityRenderer<EntityBoneSerp
         super(renderManagerIn, new ModelBoneSerpentBody(), 0.3F);
     }
 
-    protected boolean shouldShowName(EntityBoneSerpentPart entity) {
-        return super.shouldShowName(entity) && (entity.shouldShowName() || entity.hasCustomName() && entity == this.entityRenderDispatcher.crosshairPickEntity);
+    @Override
+    protected boolean shouldShowName(EntityBoneSerpentPart entity, double distanceToCameraSq) {
+        return super.shouldShowName(entity, distanceToCameraSq) && (entity.shouldShowName() || entity.hasCustomName() && entity == this.entityRenderDispatcher.crosshairPickEntity);
     }
 
-    protected void scale(EntityBoneSerpentPart entitylivingbaseIn, PoseStack matrixStackIn, float partialTickTime) {
-        this.model = entitylivingbaseIn.isTail() ? tailModel : bodyModel;
-      //  matrixStackIn.scale(1.2F, 1.2F, 1.2F);
+    @Override
+    protected void scale(AMRenderState state, PoseStack matrixStackIn) {
+        EntityBoneSerpentPart part = (EntityBoneSerpentPart) state.entity;
+        this.model = part.isTail() ? tailModel : bodyModel;
     }
 
 

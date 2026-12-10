@@ -28,7 +28,7 @@ public class FlyingFishBootsUtil {
         if (!entity.level().isClientSide()) {
             PacketDistributor.sendToPlayersTrackingEntityAndSelf(entity, new PropertiesMessage("CitadelPatreonConfig", lassoedTag, entity.getId()));
         } else {
-            PacketDistributor.sendToServer(new PropertiesMessage("CitadelPatreonConfig", lassoedTag, entity.getId()));
+            net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new PropertiesMessage("CitadelPatreonConfig", lassoedTag, entity.getId()));
         }
     }
 

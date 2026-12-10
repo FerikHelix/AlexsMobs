@@ -54,7 +54,6 @@ public class CapsidRecipe {
                         Identifier tagLoc = Identifier.parse(obj.get("tag").getAsString());
                         TagKey<Item> tagKey = TagKey.create(Registries.ITEM, tagLoc);
                         result.tags.add(tagKey);
-                        result.ingredients.add(Ingredient.EMPTY); // Placeholder
                         continue;
                     } else if (obj.has("item")) {
                         Identifier itemLoc = Identifier.parse(obj.get("item").getAsString());
@@ -66,8 +65,8 @@ public class CapsidRecipe {
                 }
                 
                 // Fallback to codec parsing
-                Ingredient ingredient = Ingredient.CODEC.parse(JsonOps.INSTANCE, element).result().orElse(Ingredient.EMPTY);
-                if (!ingredient.isEmpty()) {
+                Ingredient ingredient = Ingredient.CODEC.parse(JsonOps.INSTANCE, element).result().orElse(null);
+                if (ingredient != null && !ingredient.isEmpty()) {
                     result.ingredients.add(ingredient);
                 } else {
                     AlexsMobs.LOGGER.error("Failed to parse ingredient at index {} in recipe: Result was empty. JSON: {}", i, element);
@@ -138,7 +137,7 @@ public class CapsidRecipe {
         @Override
         public CapsidRecipe deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
             JsonObject jsonobject = json.getAsJsonObject();
-            int time = JsonUtils.getIntOr(jsonobject, "time", 0);
+            int time = jsonobject.has("time") ? jsonobject.get("time").getAsInt() : 0;
             ItemStack result = ItemStack.EMPTY;
             if (jsonobject.has("result")) {
                 // In 1.21, use ItemStack.CODEC for parsing

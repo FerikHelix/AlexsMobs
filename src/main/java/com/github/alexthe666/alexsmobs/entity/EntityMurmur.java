@@ -82,8 +82,11 @@ public class EntityMurmur extends Monster implements ISemiAquatic {
         return AMEntityRegistry.rollSpawn(AMConfig.murmurSpawnRolls, this.getRandom(), spawnReasonIn) && super.checkSpawnRules(worldIn, spawnReasonIn);
     }
 
-    public boolean isAlliedTo(Entity entity) {
-        return this.getHeadUUID() != null && entity.getUUID().equals(this.getHeadUUID()) || super.isAlliedTo(entity);
+    protected boolean considersEntityAsAlly(Entity entity) {
+        if (entity == null) {
+            return false;
+        }
+        return this.getHeadUUID() != null && entity.getUUID().equals(this.getHeadUUID()) || super.considersEntityAsAlly(entity);
     }
 
     // getStandingEyeHeight removed in 1.21 - eye height now defined in EntityDimensions
