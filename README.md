@@ -50,6 +50,8 @@ Stable release of the 26.4 port. Current checks:
 - Attribute audit (`scripts/attribute_audit.py`, run as part of
   `check` in `gradlew build`) and the summon-all GameTest
   (`gradlew.bat runGameTestServer`) pass for all 96 LivingEntity types.
+  A second GameTest covers wandering-trader spawn-weight gates,
+  dispenser projectiles, and Mungus biome transform/revert.
 - Parity audit against 1.20 (`scripts/parity_audit.py`): no missing
   registry IDs, assets, language keys, config keys, or data paths,
   apart from 2 documented exceptions. Results are in
@@ -57,6 +59,34 @@ Stable release of the 26.4 port. Current checks:
 - A clean build produces `build/libs/alexsmobs-1.22.10.jar`.
 
 Some visual approximations remain open. See Known limitations below.
+
+## What changed in 1.22.10
+
+- Villager (Fisherman) and wandering trader offers are ported as
+  datapack trades, including the `wanderingTraderOffers` master
+  switch and per-mob spawn-weight gates (cockroach, blobfish,
+  crocodile), filtered at generation time by config.
+- Dispensers fire the custom projectiles (ancient dart, shark tooth
+  arrow, cockroach ootheca, emu egg, enderiophage rocket) through a
+  datapack `alexsmobs:shoot_entity` dispense behaviour; fish buckets
+  dispense back to a plain bucket. Composter accepts banana, banana
+  peel, acacia blossom, and gongylidia.
+- Mungus type-2 biome transformation writes chunk section biomes
+  (persisting across restarts) and the revert path now sends the
+  client sync packet as well.
+- Lava Vision makes lava translucent at the configured opacity
+  (`lavaVisionOpacity`) only while the effect is active, via an
+  effect-gated custom fluid renderer installed by client mixin.
+- Spawn eggs use an owned template model with constant base/spot
+  tints matching the 1.20 colours.
+- Eight advancement icons render their `citadel:fancy_item` custom
+  displays, restored with the `citadel:custom_render_display`
+  component in Citadel 2.7.2.
+- Animal Dictionary: fixed a crash on open (preview entities had no
+  entity ID), invisible page text (ARGB alpha), and index-page lag
+  (render states are now cached per game tick).
+- Fixed a client crash when an orca dries out and an explosion crash
+  in Mungus with no mushroom state.
 
 ## What changed in the 26.4 port
 
