@@ -175,7 +175,7 @@ public class EntityTerrapin extends Animal implements ISemiAquatic, Bucketable {
             if (this.isAlive() && spinCounter > 5 && !this.isBaby()) {
                 for (Entity entity : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.3F))) {
                     if (!isAlliedTo(entity) && !(entity instanceof EntityTerrapin)) {
-                        entity.hurt(this.damageSources().mobAttack(lastLauncher == null ? this : lastLauncher), 4.0F + random.nextFloat() * 4.0F);
+                        entity.hurtServer((net.minecraft.server.level.ServerLevel) entity.level(), this.damageSources().mobAttack(lastLauncher == null ? this : lastLauncher), 4.0F + random.nextFloat() * 4.0F);
                     }
                 }
             }

@@ -403,3 +403,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - ServerEvents imports for the moved animal packages plus `Triple`/`AddReloadListenerEvent`.- Compiler errors: **2,190** (from 2,202).
 
+
+## Update: twenty-seventh pass
+
+- Remaining `hurt` calls routed through `hurtServer` and grief/destroy hooks given a `ServerLevel`.- Compiler errors: **2,164** (from 2,190).
+

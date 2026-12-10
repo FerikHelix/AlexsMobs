@@ -396,7 +396,7 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
                 target.knockback(1F, target.getX() - this.getX(), target.getZ() - this.getZ(), this.damageSources().generic(), 0.0F);
                 target.needsSync = true;
                 target.setDeltaMovement(target.getDeltaMovement().add(0, 0.7F, 0));
-                target.hurt(this.damageSources().mobAttack(this), 2.4F * (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
+                target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), this.damageSources().mobAttack(this), 2.4F * (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
                 launch(target, true);
                 this.charging = false;
                 this.chargeCooldown = 400;
@@ -406,11 +406,11 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
                 target.knockback(1F, target.getX() - this.getX(), target.getZ() - this.getZ(), this.damageSources().generic(), 0.0F);
                 target.setDeltaMovement(target.getDeltaMovement().add(0, 0.3F, 0));
                 launch(target, false);
-                target.hurt(this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
+                target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
             }
             if (dist < 4.5D + maxAttackMod && this.getAnimation() == ANIMATION_STOMP && this.getAnimationTick() == 17) {
                 target.knockback(0.3F, target.getX() - this.getX(), target.getZ() - this.getZ(), this.damageSources().generic(), 0.0F);
-                target.hurt(this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
+                target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
             }
         }
         if (!this.level().isClientSide() && this.getTarget() == null && this.getControllingPassenger() == null) {
@@ -434,7 +434,7 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
         if (this.isAlive() && charging) {
             for (Entity entity : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(1.0D))) {
                 if (!(this.isTame() && isAlliedTo(entity)) && !(!this.isTame() && entity instanceof EntityElephant) && entity != this) {
-                    entity.hurt(this.damageSources().mobAttack(this), 8.0F + random.nextFloat() * 8.0F);
+                    entity.hurtServer((net.minecraft.server.level.ServerLevel) entity.level(), this.damageSources().mobAttack(this), 8.0F + random.nextFloat() * 8.0F);
                     launch(entity, true);
                 }
             }

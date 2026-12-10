@@ -266,7 +266,7 @@ public class EntityCosmaw extends TamableAnimal implements ITargetsDroppedItems,
                     if (this.getTarget() instanceof EntityCosmicCod && !this.isTame()) {
                         // death loot is type-driven in 26.4; nothing to suppress per-instance
                     }
-                    this.getTarget().hurt(this.damageSources().mobAttack(this), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
+                    this.getTarget().hurtServer((net.minecraft.server.level.ServerLevel) this.getTarget().level(), this.damageSources().mobAttack(this), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
                 }
                 this.entityData.set(ATTACK_TICK, this.entityData.get(ATTACK_TICK) - 1);
             }

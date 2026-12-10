@@ -41,7 +41,7 @@ public class EffectDebilitatingSting extends MobEffect {
     public boolean applyEffectTick(net.minecraft.server.level.ServerLevel level, LivingEntity entity, int amplifier) {
         if (!entity.getType().builtInRegistryHolder().is(net.minecraft.tags.EntityTypeTags.ARTHROPOD)) {
             if (entity.getHealth() > entity.getMaxHealth() * 0.5F) {
-                entity.hurt(entity.damageSources().magic(), 1.0F);
+                entity.hurtServer((net.minecraft.server.level.ServerLevel) entity.level(), entity.damageSources().magic(), 1.0F);
             }
         } else {
             boolean suf = isEntityInsideOpaqueBlock(entity);
@@ -55,7 +55,7 @@ public class EffectDebilitatingSting extends MobEffect {
                 entity.setDeltaMovement(new Vec3(0, -1, 0));
             }
             if (lastDuration == 1) {
-                entity.hurt(entity.damageSources().magic(), (amplifier + 1) * 30);
+                entity.hurtServer((net.minecraft.server.level.ServerLevel) entity.level(), entity.damageSources().magic(), (amplifier + 1) * 30);
                 if (amplifier > 0) {
                     BlockPos surface = entity.blockPosition();
                     while (!entity.level().isEmptyBlock(surface) && surface.getY() < 256) {

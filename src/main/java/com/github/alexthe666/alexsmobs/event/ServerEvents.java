@@ -595,7 +595,7 @@ public class ServerEvents {
                 }
                 if (player.getItemBySlot(EquipmentSlot.HEAD).getItem() == AMItemRegistry.SPIKED_TURTLE_SHELL.get()) {
                     if (attacker.distanceTo(player) < attacker.getBbWidth() + player.getBbWidth() + 0.5F) {
-                        attacker.hurt(attacker.damageSources().thorns(player), 1F);
+                        attacker.hurtServer((net.minecraft.server.level.ServerLevel) attacker.level(), attacker.damageSources().thorns(player), 1F);
                         attacker.knockback(0.5F, Mth.sin((attacker.getYRot() + 180) * Mth.DEG_TO_RAD),
                                 -Mth.cos((attacker.getYRot() + 180) * Mth.DEG_TO_RAD));
                     }

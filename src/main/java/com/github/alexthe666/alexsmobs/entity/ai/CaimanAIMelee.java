@@ -41,7 +41,7 @@ public class CaimanAIMelee extends Goal {
             if(dist < bbWidth + 2F){
                if(grabTime >= 0){
                    if(grabTime % 25 == 0){
-                       target.hurt(caiman.isTame() ? caiman.damageSources().drown() : caiman.damageSources().mobAttack(caiman), (float) caiman.getAttributeValue(Attributes.ATTACK_DAMAGE));
+                       target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), caiman.isTame() ? caiman.damageSources().drown() : caiman.damageSources().mobAttack(caiman), (float) caiman.getAttributeValue(Attributes.ATTACK_DAMAGE));
                    }
                    grabTime++;
                    Vec3 shakePreyPos = caiman.getShakePreyPos();

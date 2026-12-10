@@ -238,7 +238,7 @@ public class EntityGeladaMonkey extends Animal implements IAnimatedEntity, IHerd
                         dmg = 0;
                     }
                 }
-                this.getTarget().hurt(this.damageSources().mobAttack(this), dmg);
+                this.getTarget().hurtServer((net.minecraft.server.level.ServerLevel) this.getTarget().level(), this.damageSources().mobAttack(this), dmg);
             }
             if (this.getTarget() != null && this.getTarget().isAlive()) {
                 this.setAggro(true);

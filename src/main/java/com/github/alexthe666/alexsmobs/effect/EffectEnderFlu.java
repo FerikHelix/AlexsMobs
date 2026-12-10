@@ -18,7 +18,7 @@ public class EffectEnderFlu extends MobEffect {
     public boolean applyEffectTick(net.minecraft.server.level.ServerLevel level, LivingEntity entity, int amplifier) {
         if (lastDuration == 1) {
             int phages = amplifier + 1;
-            entity.hurt(entity.damageSources().magic(), phages * 10);
+            entity.hurtServer((net.minecraft.server.level.ServerLevel) entity.level(), entity.damageSources().magic(), phages * 10);
             for (int i = 0; i < phages; i++) {
                 EntityEnderiophage phage = AMEntityRegistry.ENDERIOPHAGE.get().create(entity.level(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
                 phage.copyPosition(entity);

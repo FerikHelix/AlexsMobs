@@ -563,7 +563,7 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
                 this.setMoistness(this.getMoistness() - 1);
                 if (this.getMoistness() <= 0 && moistureAttackTime-- <= 0) {
                     this.setOrderedToSit(false);
-                    this.hurt(damageSources().dryOut(), random.nextInt(2) == 0 ? 1.0F : 0F);
+                    this.hurtServer((net.minecraft.server.level.ServerLevel) this.level(), damageSources().dryOut(), random.nextInt(2) == 0 ? 1.0F : 0F);
                     moistureAttackTime = 20;
                 }
             }
@@ -612,7 +612,7 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
                     this.level().addParticle(ParticleTypes.BUBBLE, this.getX() + d0 * d4, this.getEyeY() + d1 * d4, this.getZ() + d2 * d4, 0.0D, 0.0D, 0.0D);
                 }
                 if (guardianLaserTime == 30) {
-                    livingentity.hurt(this.damageSources().mobAttack(this), 5);
+                    livingentity.hurtServer((net.minecraft.server.level.ServerLevel) livingentity.level(), this.damageSources().mobAttack(this), 5);
                     guardianLaserTime = 0;
                     this.entityData.set(UPGRADED_LASER_ENTITY_ID, -1);
                 }
@@ -830,7 +830,7 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
             this.setAirSupply(p_209207_1_ - 1);
             if (this.getAirSupply() == -20) {
                 this.setAirSupply(0);
-                this.hurt(damageSources().dryOut(), 2.0F);
+                this.hurtServer((net.minecraft.server.level.ServerLevel) this.level(), damageSources().dryOut(), 2.0F);
             }
         } else {
             this.setAirSupply(1200);
@@ -1245,13 +1245,13 @@ public class EntityMimicOctopus extends TamableAnimal implements ISemiAquatic, I
                     if (EntityMimicOctopus.this.isUpgraded() && EntityMimicOctopus.this.transProgress >= 5.0F) {
                         if (EntityMimicOctopus.this.getMimicState() == MimicState.PUFFERFISH) {
                             if (EntityMimicOctopus.this.getBoundingBox().expandTowards(2, 1.3, 2).intersects(target.getBoundingBox())) {
-                                target.hurt(EntityMimicOctopus.this.damageSources().mobAttack(EntityMimicOctopus.this), 4);
+                                target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), EntityMimicOctopus.this.damageSources().mobAttack(EntityMimicOctopus.this), 4);
                                 target.addEffect(new MobEffectInstance(MobEffects.POISON, 400, 2));
                             }
                         }
                         if (EntityMimicOctopus.this.getMimicState() == MimicState.GUARDIAN) {
                             if (EntityMimicOctopus.this.getBoundingBox().expandTowards(1, 1, 1).intersects(target.getBoundingBox())) {
-                                target.hurt(EntityMimicOctopus.this.damageSources().mobAttack(EntityMimicOctopus.this), 1);
+                                target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), EntityMimicOctopus.this.damageSources().mobAttack(EntityMimicOctopus.this), 1);
                             }
                             EntityMimicOctopus.this.entityData.set(UPGRADED_LASER_ENTITY_ID, target.getId());
                         }

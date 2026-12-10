@@ -449,7 +449,7 @@ public class EntityRaccoon extends TamableAnimal implements IAnimatedEntity, IFo
             float f1 = this.getYRot() * Mth.DEG_TO_RAD;
             this.setDeltaMovement(this.getDeltaMovement().add((double) (-Mth.sin(f1) * -0.06F), 0.0D, (double) (Mth.cos(f1) * -0.06F)));
             this.getTarget().knockback(0.35F, getTarget().getX() - this.getX(), getTarget().getZ() - this.getZ(), this.damageSources().generic(), 0.0F);
-            this.getTarget().hurt(this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
+            this.getTarget().hurtServer((net.minecraft.server.level.ServerLevel) this.getTarget().level(), this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
         }
         if (stealCooldown > 0) {
             stealCooldown--;
@@ -808,7 +808,7 @@ public class EntityRaccoon extends TamableAnimal implements IAnimatedEntity, IFo
                                     fleeTime = 60 + random.nextInt(60);
                                     raccoon.getNavigation().stop();
                                     lookForWaterBeforeEatingTimer = 120 + random.nextInt(60);
-                                    target.hurt(damageSources().generic(), 0);
+                                    target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), damageSources().generic(), 0);
                                     raccoon.stealCooldown = 24000 + random.nextInt(48000);
                                 }
                             }

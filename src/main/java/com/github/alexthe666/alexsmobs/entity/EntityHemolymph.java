@@ -108,7 +108,7 @@ public class EntityHemolymph extends Entity {
     protected void onEntityHit(EntityHitResult p_213868_1_) {
         Entity entity = this.getOwner();
         if (entity instanceof LivingEntity) {
-            p_213868_1_.getEntity().hurt(damageSources().mobProjectile(this, (LivingEntity) entity), 7.0F);
+            p_213868_1_.getEntity().hurtServer((net.minecraft.server.level.ServerLevel) getEntity().level(), damageSources().mobProjectile(this, (LivingEntity) entity), 7.0F);
         }
     }
 

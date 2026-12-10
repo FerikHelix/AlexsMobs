@@ -415,7 +415,7 @@ public class EntityTiger extends Animal implements ICustomCollisions, IAnimatedE
                 target.setDeltaMovement(minus);
                 target.needsSync = true;
                 if (holdTime % 20 == 0) {
-                    target.hurt(this.damageSources().mobAttack(this), 5 + this.getRandom().nextInt(2));
+                    target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), this.damageSources().mobAttack(this), 5 + this.getRandom().nextInt(2));
                 }
                 if(target.distanceTo(this) > 8.0F){
                     this.setHolding(false);
@@ -653,7 +653,7 @@ public class EntityTiger extends Animal implements ICustomCollisions, IAnimatedE
                     tiger.setAnimation(tiger.getRandom().nextBoolean() ? ANIMATION_PAW_L : ANIMATION_PAW_R);
                 }
                 if (dist < 4 + target.getBbWidth() && (tiger.getAnimation() == ANIMATION_PAW_L || tiger.getAnimation() == ANIMATION_PAW_R) && tiger.getAnimationTick() == 8) {
-                    target.hurt(tiger.damageSources().mobAttack(tiger), 7 + tiger.getRandom().nextInt(5));
+                    target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), tiger.damageSources().mobAttack(tiger), 7 + tiger.getRandom().nextInt(5));
                 }
                 if (tiger.getAnimation() == ANIMATION_LEAP) {
                     tiger.getNavigation().stop();
@@ -668,7 +668,7 @@ public class EntityTiger extends Animal implements ICustomCollisions, IAnimatedE
                         this.tiger.setDeltaMovement(vector3d1.x, vector3d1.y + 0.3F + 0.1F * Math.clamp(target.getEyeY() - this.tiger.getY(), 0, 2), vector3d1.z);
                     }
                     if (dist < target.getBbWidth() + 3 && tiger.getAnimationTick() >= 15) {
-                        target.hurt(tiger.damageSources().mobAttack(tiger), 2);
+                        target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), tiger.damageSources().mobAttack(tiger), 2);
                         tiger.setRunning(false);
                         tiger.setStealth(false);
                         tiger.setHolding(true);

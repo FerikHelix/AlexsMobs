@@ -600,7 +600,7 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
         final int attackTick = this.entityData.get(ATTACK_TICK);
         if (attackTick > 0) {
             if (attackTick == 2 && this.getTarget() != null && this.distanceTo(this.getTarget()) < this.getTarget().getBbWidth() + 2D) {
-                this.getTarget().hurt(this.damageSources().mobAttack(this), 2);
+                this.getTarget().hurtServer((net.minecraft.server.level.ServerLevel) this.getTarget().level(), this.damageSources().mobAttack(this), 2);
             }
             this.entityData.set(ATTACK_TICK, this.entityData.get(ATTACK_TICK) - 1);
             if (attackProgress < 5F) {
@@ -738,7 +738,7 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
             moveFunc.accept(passenger, this.getX() + extraX, this.getY() - 0.3F + extraY + passenger.getBbHeight() * 0.3F, this.getZ() + extraZ);
             passengerTimer++;
             if (this.isAlive() && passengerTimer > 0 && passengerTimer % 40 == 0) {
-                passenger.hurt(this.damageSources().mobAttack(this), 1);
+                passenger.hurtServer((net.minecraft.server.level.ServerLevel) passenger.level(), this.damageSources().mobAttack(this), 1);
             }
         }
     }
@@ -826,7 +826,7 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
                 this.setTackling(true);
                 if (this.distanceTo(over) <= over.getBbWidth() + 2D) {
                     final float speedDamage = (float) Math.ceil(Math.clamp(this.getDeltaMovement().length() + 0.2, 0, 1.2D) * 3.333);
-                    over.hurt(this.damageSources().mobAttack(this), 5 + speedDamage + random.nextInt(2));
+                    over.hurtServer((net.minecraft.server.level.ServerLevel) over.level(), this.damageSources().mobAttack(this), 5 + speedDamage + random.nextInt(2));
                     tackleCapCooldown = 22;
                 }
             }
@@ -1170,7 +1170,7 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
                             target.setPos(eagle.getX() + extraX, eagle.getY() - 0.4F + target.getBbHeight() * 0.45F, eagle.getZ() + extraZ);
                             target.startRiding(eagle, true, true);
                         } else {
-                            target.hurt(eagle.damageSources().mobAttack(eagle), 5);
+                            target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), eagle.damageSources().mobAttack(eagle), 5);
                             eagle.setFlying(false);
                             eagle.orbitPos = target.blockPosition().above(2);
                             circleTime = 0;

@@ -176,19 +176,19 @@ public class EntityDropBear extends Monster implements IAnimatedEntity {
                     if (this.getAnimation() == ANIMATION_BITE) {
                         final float yRotRad = this.getYRot() * Mth.DEG_TO_RAD;
                         attackTarget.knockback(0.5F, Mth.sin(yRotRad), -Mth.cos(yRotRad), this.damageSources().generic(), 0.0F);
-                        this.getTarget().hurt(this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
+                        this.getTarget().hurtServer((net.minecraft.server.level.ServerLevel) this.getTarget().level(), this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
                     }
                 } else if (this.getAnimationTick() == 9) {
                     if (this.getAnimation() == ANIMATION_SWIPE_L) {
                         final float rot = getYRot() + 90;
                         final float rotRad = rot * Mth.DEG_TO_RAD;
                         attackTarget.knockback(0.5F, Mth.sin(rotRad), -Mth.cos(rotRad), this.damageSources().generic(), 0.0F);
-                        this.getTarget().hurt(this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
+                        this.getTarget().hurtServer((net.minecraft.server.level.ServerLevel) this.getTarget().level(), this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
                     } else if (this.getAnimation() == ANIMATION_SWIPE_R) {
                         final float rot = getYRot() - 90;
                         final float rotRad = rot * Mth.DEG_TO_RAD;
                         attackTarget.knockback(0.5F, Mth.sin(rotRad), -Mth.cos(rotRad), this.damageSources().generic(), 0.0F);
-                        this.getTarget().hurt(this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
+                        this.getTarget().hurtServer((net.minecraft.server.level.ServerLevel) this.getTarget().level(), this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
                     }
                 }
             }
@@ -315,7 +315,7 @@ public class EntityDropBear extends Monster implements IAnimatedEntity {
             level().broadcastEntityEvent(this, (byte) 39);
             for (Entity entity : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(2.5D))) {
                 if (!isAlliedTo(entity) && !(entity instanceof EntityDropBear) && entity != this) {
-                    entity.hurt(this.damageSources().mobAttack(this), 2.0F + random.nextFloat() * 5F);
+                    entity.hurtServer((net.minecraft.server.level.ServerLevel) entity.level(), this.damageSources().mobAttack(this), 2.0F + random.nextFloat() * 5F);
                     launch(entity, true);
                 }
             }

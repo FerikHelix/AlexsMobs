@@ -689,7 +689,7 @@ public class EntityLaviathan extends Animal implements ISemiAquatic, IHerdPanic 
             for (EntityCrimsonMosquito entity : this.level().getEntitiesOfClass(EntityCrimsonMosquito.class, this.headPart.getBoundingBox().inflate(1.0D), HEALTHY_MOSQUITOES)) {
                 startBiting = true;
                 if (this.biteProgress == 5.0F) {
-                    entity.hurt(this.damageSources().mobAttack(this), 1000);
+                    entity.hurtServer((net.minecraft.server.level.ServerLevel) entity.level(), this.damageSources().mobAttack(this), 1000);
                     entity.setShrink(true);
                     this.setChillTime(0);
                 }

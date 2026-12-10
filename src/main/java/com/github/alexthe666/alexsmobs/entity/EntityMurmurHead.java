@@ -491,7 +491,7 @@ public class EntityMurmurHead extends Monster {
                     if(dist < 1.5F && EntityMurmurHead.this.hasLineOfSight(target)){
                         EntityMurmurHead.this.playSound(AMSoundRegistry.MURMUR_ATTACK.get(), EntityMurmurHead.this.getSoundVolume(), EntityMurmurHead.this.getVoicePitch());
                         biteCooldown = 5 + EntityMurmurHead.this.getRandom().nextInt(15);
-                        target.hurt(EntityMurmurHead.this.damageSources().mobAttack(EntityMurmurHead.this), 5.0F);
+                        target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), EntityMurmurHead.this.damageSources().mobAttack(EntityMurmurHead.this), 5.0F);
                     }
                 }else{
                     EntityMurmurHead.this.setPulledIn(true);

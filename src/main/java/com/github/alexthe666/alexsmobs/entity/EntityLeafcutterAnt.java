@@ -346,7 +346,7 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
             if (attackTarget != null && distanceTo(attackTarget) < attackTarget.getBbWidth() + this.getBbWidth() + 1 && this.hasLineOfSight(attackTarget)) {
                 if (this.getAnimation() == ANIMATION_BITE && this.getAnimationTick() == 6) {
                     float damage = (float) ((int) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
-                    attackTarget.hurt(this.damageSources().mobAttack(this), damage);
+                    attackTarget.hurtServer((net.minecraft.server.level.ServerLevel) attackTarget.level(), this.damageSources().mobAttack(this), damage);
                 }
             }
         }

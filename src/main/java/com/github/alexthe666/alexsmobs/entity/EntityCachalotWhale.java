@@ -618,7 +618,7 @@ public class EntityCachalotWhale extends Animal {
                         }
                     }
                     if (grabTime % 20 == 0 && grabTime > 30) {
-                        this.getTarget().hurt(this.damageSources().mobAttack(this), 4 + random.nextInt(4));
+                        this.getTarget().hurtServer((net.minecraft.server.level.ServerLevel) this.getTarget().level(), this.damageSources().mobAttack(this), 4 + random.nextInt(4));
                     }
                     if (grabTime > 300) {
                         this.setGrabbing(false);
@@ -693,7 +693,7 @@ public class EntityCachalotWhale extends Animal {
                                         this.setGrabbing(true);
                                         this.setHoldingSquidLeft(random.nextBoolean());
                                     } else {
-                                        target.hurt(this.damageSources().mobAttack(this), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
+                                        target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), this.damageSources().mobAttack(this), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
                                     }
                                     this.setCharging(false);
                                     if (target.getVehicle() instanceof final Boat boat) {
@@ -704,7 +704,7 @@ public class EntityCachalotWhale extends Animal {
                                             this.spawnAtLocation((net.minecraft.server.level.ServerLevel) this.level(), Items.STICK);
                                         }
                                         target.removeVehicle();
-                                        boat.hurt(this.damageSources().mobAttack(this), 1000);
+                                        boat.hurtServer((net.minecraft.server.level.ServerLevel) boat.level(), this.damageSources().mobAttack(this), 1000);
                                         boat.remove(RemovalReason.DISCARDED);
                                     }
                                     chargeCooldown = target instanceof Player ? 30 : 100;

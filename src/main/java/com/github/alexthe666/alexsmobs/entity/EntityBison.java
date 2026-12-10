@@ -253,7 +253,7 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
                             dmg += 3;
                             this.setCharging(false);
                         }
-                        attackTarget.hurt(this.damageSources().mobAttack(this), dmg);
+                        attackTarget.hurtServer((net.minecraft.server.level.ServerLevel) attackTarget.level(), this.damageSources().mobAttack(this), dmg);
                     }
                 } else if (!this.isCharging()) {
                     final Animation animation = this.getAnimation();

@@ -437,7 +437,7 @@ public class EntityWarpedToad extends TamableAnimal implements ITargetsDroppedIt
                     if (entityIn instanceof EntityCrimsonMosquito) {
                         damage = Float.MAX_VALUE;
                     }
-                    entityIn.hurt(this.damageSources().mobAttack(this), damage);
+                    entityIn.hurtServer((net.minecraft.server.level.ServerLevel) entityIn.level(), this.damageSources().mobAttack(this), damage);
                 }
             }
 

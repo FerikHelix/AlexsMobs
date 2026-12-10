@@ -271,7 +271,7 @@ public class EntityGiantSquid extends WaterAnimal {
             if(!this.level().isClientSide() && target != null){
                 this.entityData.set(GRAB_ENTITY, target.getId());
                 if (holdTime % 20 == 0 && holdTime > 30) {
-                    target.hurt(this.damageSources().mobAttack(this), 3 + random.nextInt(5));
+                    target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), this.damageSources().mobAttack(this), 3 + random.nextInt(5));
                 }
             }
             if (target != null && target.isAlive()) {
@@ -628,7 +628,7 @@ public class EntityGiantSquid extends WaterAnimal {
         resetCapturedStateIn = 25;
         if (random.nextInt(13) == 0) {
             spawnInk();
-            whale.hurt(this.damageSources().mobAttack(this), 4 + random.nextInt(4));
+            whale.hurtServer((net.minecraft.server.level.ServerLevel) whale.level(), this.damageSources().mobAttack(this), 4 + random.nextInt(4));
             if (random.nextFloat() <= 0.3F) {
                 this.setCaptured(false);
                 if(random.nextFloat() < 0.2F){

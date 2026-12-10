@@ -169,7 +169,7 @@ public class EntityRattlesnake extends Animal implements IAnimatedEntity {
             if (this.getAnimationTick() == 8 && target != null && this.distanceTo(target) < 2D) {
                 final boolean meepMeep = target instanceof EntityRoadrunner;
                 final int f = isBaby() ? 2 : 1;
-                target.hurt(this.damageSources().mobAttack(this), meepMeep ? 1.0F : f * (float) getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
+                target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), this.damageSources().mobAttack(this), meepMeep ? 1.0F : f * (float) getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
                 if (!meepMeep) {
                     target.addEffect(new MobEffectInstance(MobEffects.POISON, 300, f * 2));
                 }

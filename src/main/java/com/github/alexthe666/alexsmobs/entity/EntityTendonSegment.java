@@ -110,7 +110,7 @@ public class EntityTendonSegment  extends Entity {
                         hasTouched = true;
                         Entity entity = getCreatorEntity();
                         if(entity instanceof LivingEntity){
-                            if(current != creator && current.hurt(damageSources().mobProjectile(this, (LivingEntity)entity), (float) getDamageFor((LivingEntity)creator, (LivingEntity)entity))){
+                            if(current != creator && current.hurtServer((net.minecraft.server.level.ServerLevel) current.level(), damageSources().mobProjectile(this, (LivingEntity)entity), (float) getDamageFor((LivingEntity)creator, (LivingEntity)entity))){
                                 // doEnchantDamageEffects removed in 1.21 - enchantment effects are handled automatically
                             }
                         }

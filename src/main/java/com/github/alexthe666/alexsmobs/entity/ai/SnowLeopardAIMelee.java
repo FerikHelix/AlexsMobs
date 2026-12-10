@@ -116,7 +116,7 @@ public class SnowLeopardAIMelee extends Goal {
                 leopard.lookAt(target, 180F, 10F);
                 leopard.yBodyRot = leopard.getYRot();
                 if (this.leopard.distanceTo(target) < 3F && this.leopard.hasLineOfSight(target)) {
-                    target.hurt(this.leopard.damageSources().mobAttack(leopard), (float) (leopard.getAttribute(Attributes.ATTACK_DAMAGE).getValue() * 2.5F));
+                    target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), this.leopard.damageSources().mobAttack(leopard), (float) (leopard.getAttribute(Attributes.ATTACK_DAMAGE).getValue() * 2.5F));
                     this.stalk = false;
                     this.secondPartOfLeap = false;
                 }else if (leopard.onGround() && jumpCooldown == 0) {

@@ -53,7 +53,7 @@ public class BlueJayAIMelee extends Goal {
         if(target != null){
             if(blueJay.distanceTo(target) < 3){
                 blueJay.peck();
-                target.hurt(target.damageSources().generic(), 1);
+                target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), target.damageSources().generic(), 1);
                 stop();
             }
             if(circlingTime > maxCircleTime){

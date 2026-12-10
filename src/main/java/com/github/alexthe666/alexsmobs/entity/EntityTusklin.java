@@ -407,7 +407,7 @@ public class EntityTusklin extends Animal implements IAnimatedEntity {
             if (this.isAlive() && ridingTime > 0 && this.getDeltaMovement().horizontalDistanceSqr() > 0.1D) {
                 for (Entity entity : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(1.0D))) {
                     if (!(entity instanceof EntityTusklin) && !entity.isPassengerOfSameVehicle(this)) {
-                        entity.hurt(this.damageSources().mobAttack(this), 4F + random.nextFloat() * 3.0F);
+                        entity.hurtServer((net.minecraft.server.level.ServerLevel) entity.level(), this.damageSources().mobAttack(this), 4F + random.nextFloat() * 3.0F);
                         if (entity.onGround()) {
                             double d0 = entity.getX() - this.getX();
                             double d1 = entity.getZ() - this.getZ();
@@ -421,15 +421,15 @@ public class EntityTusklin extends Animal implements IAnimatedEntity {
             }
             if (this.getTarget() != null && this.hasLineOfSight(this.getTarget()) && distanceTo(this.getTarget()) < this.getTarget().getBbWidth() + this.getBbWidth() + 1.8F) {
                 if (this.getAnimation() == ANIMATION_FLING && this.getAnimationTick() == 6) {
-                    this.getTarget().hurt(this.damageSources().mobAttack(this), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
+                    this.getTarget().hurtServer((net.minecraft.server.level.ServerLevel) this.getTarget().level(), this.damageSources().mobAttack(this), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
                     knockbackTarget(this.getTarget(), 0.9F, 0F);
                 }
                 if ((this.getAnimation() == ANIMATION_GORE_L) && this.getAnimationTick() == 6) {
-                    this.getTarget().hurt(this.damageSources().mobAttack(this), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
+                    this.getTarget().hurtServer((net.minecraft.server.level.ServerLevel) this.getTarget().level(), this.damageSources().mobAttack(this), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
                     knockbackTarget(this.getTarget(), 0.5F, -90F);
                 }
                 if ((this.getAnimation() == ANIMATION_GORE_R) && this.getAnimationTick() == 6) {
-                    this.getTarget().hurt(this.damageSources().mobAttack(this), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
+                    this.getTarget().hurtServer((net.minecraft.server.level.ServerLevel) this.getTarget().level(), this.damageSources().mobAttack(this), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
                     knockbackTarget(this.getTarget(), 0.5F, 90F);
                 }
             }

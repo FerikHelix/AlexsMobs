@@ -230,7 +230,7 @@ public class EntityBunfungus extends PathfinderMob implements IAnimatedEntity {
                             if ((entity == target || entity instanceof Monster) && !entity.getType().builtInRegistryHolder().is(AMTagRegistry.BUNFUNGUS_IGNORE_AOE_ATTACKS)) {
                                 flag = true;
                                 launch(entity);
-                                entity.hurt(this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
+                                entity.hurtServer((net.minecraft.server.level.ServerLevel) entity.level(), this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
                             }
                         }
                     } else if (dist < 2.5D && this.getAnimation() == ANIMATION_SLAM) {
@@ -238,7 +238,7 @@ public class EntityBunfungus extends PathfinderMob implements IAnimatedEntity {
                             if ((entity == target || entity instanceof Monster) && !entity.getType().builtInRegistryHolder().is(AMTagRegistry.BUNFUNGUS_IGNORE_AOE_ATTACKS)) {
                                 flag = true;
                                 entity.knockback(0.2F, entity.getX() - this.getX(), entity.getZ() - this.getZ(), this.damageSources().generic(), 0.0F);
-                                entity.hurt(this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
+                                entity.hurtServer((net.minecraft.server.level.ServerLevel) entity.level(), this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
                             }
                         }
                     }

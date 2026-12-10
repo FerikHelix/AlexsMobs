@@ -293,7 +293,7 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
                 }
                 if (player.isInWall()) {
                     this.ejectPassengers();
-                    this.hurt(damageSources().generic(), 100);
+                    this.hurtServer((net.minecraft.server.level.ServerLevel) this.level(), damageSources().generic(), 100);
                 }
             }else{
                 rideForTicks = 0;

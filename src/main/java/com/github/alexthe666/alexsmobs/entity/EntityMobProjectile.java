@@ -93,7 +93,7 @@ public abstract class EntityMobProjectile extends Entity {
     protected void onEntityHit(EntityHitResult result) {
         Entity entity = this.getShooter();
         if (entity instanceof LivingEntity) {
-            boolean b = result.getEntity().hurt(damageSources().mobProjectile(this, (LivingEntity) entity), this.getDamage());
+            boolean b = result.getEntity().hurtServer((net.minecraft.server.level.ServerLevel) getEntity().level(), damageSources().mobProjectile(this, (LivingEntity) entity), this.getDamage());
 
         }
         this.remove(RemovalReason.DISCARDED);

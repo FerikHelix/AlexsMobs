@@ -248,7 +248,7 @@ public class EntityEnderiophage extends Animal implements Enemy {
                         if (target.getHealth() > target.getMaxHealth() * 0.2F) {
                             dmg = 6F;
                         }
-                        if ((target.getHealth() < 1.5D || mount.hurt(this.damageSources().mobAttack(this), dmg)) && mount instanceof LivingEntity) {
+                        if ((target.getHealth() < 1.5D || mount.hurtServer((net.minecraft.server.level.ServerLevel) mount.level(), this.damageSources().mobAttack(this), dmg)) && mount instanceof LivingEntity) {
                             dismountCooldown = 100;
                             if (mount instanceof Enderman) {
                                 this.setMissingEye(false);

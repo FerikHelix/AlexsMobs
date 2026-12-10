@@ -312,7 +312,7 @@ public class EntityMantisShrimp extends TamableAnimal implements ISemiAquatic, I
                 if (this.getMoistness() <= 0 && moistureAttackTime-- <= 0) {
                     this.setCommand(0);
                     this.setOrderedToSit(false);
-                    this.hurt(damageSources().dryOut(), random.nextInt(2) == 0 ? 1.0F : 0F);
+                    this.hurtServer((net.minecraft.server.level.ServerLevel) this.level(), damageSources().dryOut(), random.nextInt(2) == 0 ? 1.0F : 0F);
                     moistureAttackTime = 20;
                 }
             }
@@ -444,7 +444,7 @@ public class EntityMantisShrimp extends TamableAnimal implements ISemiAquatic, I
                 if (!this.getTarget().isInWater()) {
                     this.getTarget().igniteForSeconds(2);
                 }
-                this.getTarget().hurt(this.damageSources().mobAttack(this), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
+                this.getTarget().hurtServer((net.minecraft.server.level.ServerLevel) this.getTarget().level(), this.damageSources().mobAttack(this), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
             }
             if(punchProgress == 1){
                 this.playSound(AMSoundRegistry.MANTIS_SHRIMP_SNAP.get(), this.getVoicePitch(), this.getSoundVolume());

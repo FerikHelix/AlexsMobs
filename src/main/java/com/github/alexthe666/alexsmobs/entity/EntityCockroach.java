@@ -395,7 +395,7 @@ public class EntityCockroach extends Animal implements Shearable, net.neoforged.
 
     @Override
     public void shear(SoundSource category) {
-        this.hurt(damageSources().generic(), 0F);
+        this.hurtServer((net.minecraft.server.level.ServerLevel) this.level(), damageSources().generic(), 0F);
         level().playSound(null, this, SoundEvents.SHEEP_SHEAR, category, 1.0F, 1.0F);
         this.gameEvent(GameEvent.ENTITY_INTERACT);
         this.setHeadless(true);
@@ -408,7 +408,7 @@ public class EntityCockroach extends Animal implements Shearable, net.neoforged.
             level().playSound(null, this, SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, 1.0F, 1.0F);
         }
         this.gameEvent(GameEvent.ENTITY_INTERACT);
-        this.hurt(damageSources().generic(), 0F);
+        this.hurtServer((net.minecraft.server.level.ServerLevel) this.level(), damageSources().generic(), 0F);
         if (!level().isClientSide()) {
             for (int i = 0; i < 3; i++) {
                 ((ServerLevel) this.level()).sendParticles(ParticleTypes.SNEEZE, this.getRandomX(0.52F), this.getY(1D), this.getRandomZ(0.52F), 1, 0.0D, 0.0D, 0.0D, 0.0D);

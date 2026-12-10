@@ -250,7 +250,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
             } else {
                 this.setMoistness(this.getMoistness() - 1);
                 if (this.getMoistness() <= 0) {
-                    this.hurt(damageSources().dryOut(), 1.0F);
+                    this.hurtServer((net.minecraft.server.level.ServerLevel) this.level(), damageSources().dryOut(), 1.0F);
                 }
 
                 if (this.onGround()) {
@@ -282,7 +282,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
                 if(attackTarget instanceof Drowned || attackTarget instanceof Guardian){
                     damage *= 2F;
                 }
-                boolean flag = attackTarget.hurt(this.damageSources().mobAttack(this), damage);
+                boolean flag = attackTarget.hurtServer((net.minecraft.server.level.ServerLevel) attackTarget.level(), this.damageSources().mobAttack(this), damage);
                 if (flag) {
                     // doEnchantDamageEffects removed in 1.21
                     this.playSound(SoundEvents.DOLPHIN_ATTACK, 1.0F, 1.0F);
@@ -293,7 +293,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
                 if(attackTarget instanceof Drowned || attackTarget instanceof Guardian){
                     damage *= 2F;
                 }
-                boolean flag = attackTarget.hurt(this.damageSources().mobAttack(this), damage);
+                boolean flag = attackTarget.hurtServer((net.minecraft.server.level.ServerLevel) attackTarget.level(), this.damageSources().mobAttack(this), damage);
                 if (flag) {
                     // doEnchantDamageEffects removed in 1.21
                     this.playSound(SoundEvents.DOLPHIN_ATTACK, 1.0F, 1.0F);
@@ -415,7 +415,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
     }
 
     public void onJumpHit(LivingEntity entityIn) {
-        boolean flag = entityIn.hurt(this.damageSources().mobAttack(this), (float) ((int) this.getAttributeValue(Attributes.ATTACK_DAMAGE)));
+        boolean flag = entityIn.hurtServer((net.minecraft.server.level.ServerLevel) entityIn.level(), this.damageSources().mobAttack(this), (float) ((int) this.getAttributeValue(Attributes.ATTACK_DAMAGE)));
         if (flag) {
             // doEnchantDamageEffects removed in 1.21
             this.playSound(SoundEvents.DOLPHIN_ATTACK, 1.0F, 1.0F);

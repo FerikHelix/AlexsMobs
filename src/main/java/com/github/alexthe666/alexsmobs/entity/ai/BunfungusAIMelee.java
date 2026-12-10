@@ -38,7 +38,7 @@ public class BunfungusAIMelee extends Goal {
         if(dist < 2.0D){
             if(hasJumped){
                 if(!chungus.onGround()){
-                    chungus.getTarget().hurt(chungus.damageSources().mobAttack(chungus), 10);
+                    chungus.getTarget().hurtServer((net.minecraft.server.level.ServerLevel) chungus.getTarget().level(), chungus.damageSources().mobAttack(chungus), 10);
                 }
                 hasJumped = false;
             }else{

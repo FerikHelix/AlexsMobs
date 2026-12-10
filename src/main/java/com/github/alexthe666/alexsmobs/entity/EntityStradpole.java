@@ -339,7 +339,7 @@ public class EntityStradpole extends WaterAnimal implements Bucketable {
         Entity entity = this.getParent();
         if (entity instanceof LivingEntity && !this.level().isClientSide() && raytraceresult.getEntity() instanceof LivingEntity target) {
             if(!target.isBlocking()){
-                target.hurt(damageSources().mobProjectile(this, (LivingEntity)entity), 3.0F);
+                target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), damageSources().mobProjectile(this, (LivingEntity)entity), 3.0F);
                 target.knockback(0.7F, entity.getX() - this.getX(), entity.getZ() - this.getZ(), this.damageSources().generic(), 0.0F);
             }else{
                 if (this.getTarget() instanceof Player) {

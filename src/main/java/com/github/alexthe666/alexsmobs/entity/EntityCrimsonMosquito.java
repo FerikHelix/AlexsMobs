@@ -265,7 +265,7 @@ public class EntityCrimsonMosquito extends Monster {
                     if (!this.level().isClientSide()) {
                         if (drinkTime % 20 == 0 && this.isAlive()) {
                             final boolean mungus = AMConfig.warpedMoscoTransformation && mount instanceof EntityMungus && ((EntityMungus) mount).isWarpedMoscoReady();
-                            if (mount.hurt(this.damageSources().mobAttack(this), mungus ? 7F : 2.0F)) {
+                            if (mount.hurtServer((net.minecraft.server.level.ServerLevel) mount.level(), this.damageSources().mobAttack(this), mungus ? 7F : 2.0F)) {
                                 if (mungus) {
                                     ((EntityMungus) mount).disableExplosion();
                                 }

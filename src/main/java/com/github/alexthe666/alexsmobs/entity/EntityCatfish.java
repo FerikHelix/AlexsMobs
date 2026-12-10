@@ -646,7 +646,7 @@ public class EntityCatfish extends WaterAnimal implements Bucketable, ContainerL
                 food.setDeltaMovement(food.getDeltaMovement().add(delta));
                 if (catfish.distanceTo(food) < eatDist) {
                     if (food instanceof Player) {
-                        food.hurt(catfish.damageSources().mobAttack(catfish), 12000);
+                        food.hurtServer((net.minecraft.server.level.ServerLevel) food.level(), catfish.damageSources().mobAttack(catfish), 12000);
                     } else if (catfish.swallowEntity(food)) {
                         catfish.gameEvent(GameEvent.EAT);
                         catfish.playSound(SoundEvents.GENERIC_EAT, catfish.getSoundVolume(), catfish.getVoicePitch());

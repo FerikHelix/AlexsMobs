@@ -338,7 +338,7 @@ public class EntityFarseer extends Monster implements IAnimatedEntity {
                         isStriking[i] = false;
                         this.level().broadcastEntityEvent(this, (byte) (44 + i));
                         if (target != null && distanceTo(target) <= 4F) {
-                            target.hurt(this.damageSources().mobAttack(this), 5 + random.nextInt(5));
+                            target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), this.damageSources().mobAttack(this), 5 + random.nextInt(5));
                         }
                     }
                 }
@@ -650,7 +650,7 @@ public class EntityFarseer extends Monster implements IAnimatedEntity {
                         laserUseTime = 0;
                         if (canLaserHit) {
                             float healthTenth = target.getMaxHealth() * 0.1F;
-                            if(target.hurt(AMDamageTypes.causeFarseerDamage(EntityFarseer.this), random.nextInt(2) + Math.max(6, healthTenth)) && !target.isAlive()){
+                            if(target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), AMDamageTypes.causeFarseerDamage(EntityFarseer.this), random.nextInt(2) + Math.max(6, healthTenth)) && !target.isAlive()){
                                 AlexsMobs.sendMSGToAll(new MessageSendVisualFlagFromServer(target.getId(), 87));
                             }
                             timeSinceLastSuccessfulAttack = 0;

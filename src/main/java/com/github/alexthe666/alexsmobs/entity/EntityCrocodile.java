@@ -336,7 +336,7 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
                             this.setStunTicks(25 + random.nextInt(20));
                         }
                     } else {
-                        this.getTarget().hurt(this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
+                        this.getTarget().hurtServer((net.minecraft.server.level.ServerLevel) this.getTarget().level(), this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
                     }
                     this.playSound(AMSoundRegistry.CROCODILE_BITE.get(), this.getSoundVolume(), this.getVoicePitch());
 
@@ -348,7 +348,7 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
                         this.setAnimation(ANIMATION_DEATHROLL);
                     }
                     if (this.getAnimation() == ANIMATION_DEATHROLL && this.getAnimationTick() % 10 == 0 && this.distanceTo(this.getTarget()) < 5D) {
-                        this.getTarget().hurt(this.damageSources().mobAttack(this), 5);
+                        this.getTarget().hurtServer((net.minecraft.server.level.ServerLevel) this.getTarget().level(), this.damageSources().mobAttack(this), 5);
                     }
                 }
             }
@@ -441,7 +441,7 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
             passenger.setPos(this.getX() + extraX, this.getY() + 0.1F, this.getZ() + extraZ);
             passengerTimer++;
             if (this.isAlive() && passengerTimer > 0 && passengerTimer % 40 == 0) {
-                passenger.hurt(this.damageSources().mobAttack(this), 2);
+                passenger.hurtServer((net.minecraft.server.level.ServerLevel) passenger.level(), this.damageSources().mobAttack(this), 2);
             }
         }
     }

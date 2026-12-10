@@ -102,7 +102,7 @@ public class FroststalkerAIMelee extends Goal {
                 }
             }
             if (froststalker.isTackling() && froststalker.distanceTo(target) <= froststalker.getBbWidth() + target.getBbWidth() + 1.1F && froststalker.hasLineOfSight(target)) {
-                target.hurt(froststalker.damageSources().mobAttack(froststalker), (float) froststalker.getAttributeValue(Attributes.ATTACK_DAMAGE));
+                target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), froststalker.damageSources().mobAttack(froststalker), (float) froststalker.getAttributeValue(Attributes.ATTACK_DAMAGE));
                 start();
             }
             if (!flag) {

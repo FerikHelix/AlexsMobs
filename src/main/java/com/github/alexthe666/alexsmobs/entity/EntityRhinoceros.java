@@ -373,7 +373,7 @@ public class EntityRhinoceros extends Animal implements IAnimatedEntity {
     private void attackWithPotion(LivingEntity target, float dmg) {
         Holder<MobEffect> potionHolder = this.getPotionEffectHolder();
 
-        target.hurt(this.damageSources().mobAttack(this), dmg);
+        target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), this.damageSources().mobAttack(this), dmg);
         if(potionHolder != null){
             MobEffectInstance instance = new MobEffectInstance(potionHolder, this.getPotionDuration(), this.getPotionLevel());
             if (!target.hasEffect(potionHolder) && target.addEffect(instance)) {

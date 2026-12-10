@@ -142,7 +142,7 @@ public class EntityRockyRoller extends Monster implements ICustomCollisions {
             if (this.isAngry() && this.isAlive()) {
                 for (Entity entity : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.3F))) {
                     if (!isAlliedTo(entity) && entity != this) {
-                        entity.hurt(this.damageSources().mobAttack(this), (isTarget(entity) ? 5.0F : 2.0F) + random.nextFloat() * 2.0F);
+                        entity.hurtServer((net.minecraft.server.level.ServerLevel) entity.level(), this.damageSources().mobAttack(this), (isTarget(entity) ? 5.0F : 2.0F) + random.nextFloat() * 2.0F);
                         launch(entity, isTarget(entity));
                         if (isTarget(entity)) {
                             maxRollTime = rollCounter + 10;
@@ -325,7 +325,7 @@ public class EntityRockyRoller extends Monster implements ICustomCollisions {
     public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource dmg, float amount) {
         if (!this.isMoving() && !dmg.is(DamageTypes.MAGIC) && dmg.getDirectEntity() instanceof LivingEntity livingentity && !(livingentity instanceof EntityRockyRoller)) {
             if (!dmg.is(DamageTypes.EXPLOSION) && !livingentity.hurtMarked) {
-                livingentity.hurt(damageSources().thorns(this), 2.0F);
+                livingentity.hurtServer((net.minecraft.server.level.ServerLevel) livingentity.level(), damageSources().thorns(this), 2.0F);
             }
         }
         return super.hurtServer(level, dmg, amount);

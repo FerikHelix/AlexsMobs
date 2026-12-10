@@ -367,7 +367,7 @@ public class EntityFly extends Animal {
                 if(EntityFly.this.distanceToSqr(targetEntity) < 3.0F){
                     if(targetEntity instanceof LivingEntity && ((LivingEntity) targetEntity).getHealth() > 2D){
                         if(cooldown == 0){
-                            targetEntity.hurt(damageSources().generic(), 1);
+                            targetEntity.hurtServer((net.minecraft.server.level.ServerLevel) targetEntity.level(), damageSources().generic(), 1);
                             cooldown = 100;
                         }
                     }else{

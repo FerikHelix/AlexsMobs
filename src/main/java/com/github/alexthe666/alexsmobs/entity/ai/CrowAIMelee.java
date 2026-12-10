@@ -51,9 +51,9 @@ public class CrowAIMelee extends Goal {
                 if(crow.distanceTo(target) < 2){
                     crow.peck();
                     if(target.getType().builtInRegistryHolder().is(net.minecraft.tags.EntityTypeTags.UNDEAD)){
-                        target.hurt(target.damageSources().generic(), 4);
+                        target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), target.damageSources().generic(), 4);
                     }else{
-                        target.hurt(target.damageSources().generic(), 1);
+                        target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), target.damageSources().generic(), 1);
                     }
 
                     stop();

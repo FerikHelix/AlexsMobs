@@ -763,7 +763,7 @@ public class EntityPotoo extends Animal implements IFalconry {
                         biteCooldown = 10;
                     }
                     if (EntityPotoo.this.mouthProgress >= 4.5F) {
-                        entity.hurt(EntityPotoo.this.damageSources().mobAttack(EntityPotoo.this), 2);
+                        entity.hurtServer((net.minecraft.server.level.ServerLevel) entity.level(), EntityPotoo.this.damageSources().mobAttack(EntityPotoo.this), 2);
                         if (entity.getBbWidth() <= 0.5F) {
                             entity.remove(RemovalReason.KILLED);
                         }
