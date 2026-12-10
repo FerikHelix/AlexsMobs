@@ -1,0 +1,108 @@
+# Release workflow: builds Citadel (from the FerikHelix/Citadel
+# neoforge-26.4 branch) and Alex's Mobs from source, then publishes
+# both jars as assets on a GitHub Release.
+#
+# Triggered by pushing a v* tag (e.g. v26.4-1.22.9) or manually via
+# workflow_dispatch (enter the tag to release; it is created pointing
+# at the dispatched commit if it does not exist yet).
+
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to create/use (e.g. v26.4-1.22.9)"
+        required: true
+        type: string
+      citadel_ref:
+        description: "Citadel branch/ref to build (FerikHelix/Citadel)"
+        required: false
+        default: "neoforge-26.4"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish release
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Determine release tag
+        id: tag
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.tag }}"
+          else
+            TAG="${{ github.ref_name }}"
+          fi
+          if ! printf '%s' "$TAG" | grep -Eq '^v[0-9A-Za-z][0-9A-Za-z._-]*$'; then
+            echo "Invalid release tag: $TAG (expected like v26.4-1.22.9)" >&2
+            exit 1
+          fi
+          echo "value=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Releasing $TAG"
+
+      - name: Check out Alex's Mobs
+        uses: actions/checkout@v4
+
+      - name: Check out Citadel (sibling)
+        uses: actions/checkout@v4
+        with:
+          repository: FerikHelix/Citadel
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.citadel_ref || 'neoforge-26.4' }}
+          path: Citadel
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Gradle (with cache)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Citadel
+        working-directory: Citadel
+        shell: bash
+        run: |
+          chmod +x gradlew
+          ./gradlew build --stacktrace
+
+      # PYTHON=python3: the attribute audit (wired into `check`) shells
+      # out to $PYTHON; ubuntu runners only guarantee python3, not python.
+      - name: Build Alex's Mobs
+        shell: bash
+        env:
+          PYTHON: python3
+        run: |
+          chmod +x gradlew
+          ./gradlew build --stacktrace
+
+      - name: Stage release assets
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp build/libs/alexsmobs-1.22.9.jar dist/
+          cp Citadel/build/libs/citadel-26.4-2.7.1.jar dist/
+          ls -lh dist
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.value }}
+          target_commitish: ${{ github.sha }}
+          name: "Alex's Mobs ${{ steps.tag.outputs.value }} for Minecraft 26.4"
+          body_path: .github/release-notes.md
+          draft: false
+          prerelease: false
+          fail_on_unmatched_files: true
+          files: |
+            dist/alexsmobs-1.22.9.jar
+            dist/citadel-26.4-2.7.1.jar
