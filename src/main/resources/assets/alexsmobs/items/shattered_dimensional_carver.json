@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "alexsmobs:am_itemstack_model",
+    "base": "alexsmobs:item/shattered_dimensional_carver",
+    "model": {}
+  }
+}

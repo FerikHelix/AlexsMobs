@@ -44,7 +44,7 @@ public class LayerMimicubeHeldItem extends AMRenderLayer<EntityMimicube, ModelMi
             matrixStackIn.rotate(Axis.ZP.rotationDegrees(-10));
             matrixStackIn.rotate(Axis.XP.rotationDegrees(360 * rightSwap));
             matrixStackIn.rotate(Axis.XP.rotationDegrees(-40 * attackprogress));
-            Minecraft.getInstance().getItemRenderer().renderStatic(itemRight, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, rightSwap > 0 ? (int) (-100 * rightSwap) : packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), matrixStackIn, bufferIn, entitylivingbaseIn.level(), 0);
+            this.renderItemStack(itemRight, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, rightSwap > 0 ? (int) (-100 * rightSwap) : packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), matrixStackIn, entitylivingbaseIn.level(), 0);
             matrixStackIn.popPose();
         }
         if (!itemLeft.isEmpty()) {
@@ -61,7 +61,7 @@ public class LayerMimicubeHeldItem extends AMRenderLayer<EntityMimicube, ModelMi
             }
             matrixStackIn.rotate(Axis.ZP.rotationDegrees(10));
             matrixStackIn.rotate(Axis.XP.rotationDegrees(360 * leftSwap));
-            Minecraft.getInstance().getItemRenderer().renderStatic(itemLeft, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, leftSwap > 0 ? (int) (-100 * leftSwap) : packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), matrixStackIn, bufferIn, entitylivingbaseIn.level(), 0);
+            this.renderItemStack(itemLeft, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, leftSwap > 0 ? (int) (-100 * leftSwap) : packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), matrixStackIn, entitylivingbaseIn.level(), 0);
             matrixStackIn.popPose();
         }
     }

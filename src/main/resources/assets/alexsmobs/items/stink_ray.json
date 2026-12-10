@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "alexsmobs:am_itemstack_model",
+    "base": "alexsmobs:item/stink_ray",
+    "model": {}
+  }
+}

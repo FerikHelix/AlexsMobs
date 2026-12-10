@@ -96,8 +96,4 @@ public class ItemVineLasso extends Item {
         return f;
     }
 
-    @Override
-    public void initializeClient(java.util.function.Consumer<IClientItemExtensions> consumer) {
-        consumer.accept((IClientItemExtensions) AlexsMobs.PROXY.getISTERProperties());
-    }
 }

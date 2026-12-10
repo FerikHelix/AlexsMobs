@@ -1,7 +1,5 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-
 import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.github.alexthe666.alexsmobs.block.AMBlockRegistry;
 import com.github.alexthe666.alexsmobs.client.model.*;
@@ -10,25 +8,26 @@ import com.github.alexthe666.alexsmobs.item.AMItemRegistry;
 import com.github.alexthe666.alexsmobs.item.ItemStinkRay;
 import com.github.alexthe666.alexsmobs.item.ItemTabIcon;
 import com.github.alexthe666.alexsmobs.item.ItemVineLasso;
+import com.github.alexthe666.citadel.client.model.basic.BasicEntityModel;
 import com.google.common.collect.Lists;
-import com.mojang.blaze3d.platform.Lighting;
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.math.Axis;
-import net.minecraft.util.Util;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.MouseHandler;
-import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
-import com.github.alexthe666.alexsmobs.client.render.AMBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
-import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.special.SpecialModelRenderer;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Util;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -38,20 +37,31 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import org.joml.Quaternionf;
+import org.joml.Vector3f;
+import org.joml.Vector3fc;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 
-public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
+/**
+ * 26.4 replacement for the old BEWLR: a {@link SpecialModelRenderer} driven by a custom
+ * {@code alexsmobs:am_itemstack_model} item model so the display context (hand/gui/ground)
+ * is available alongside the stack.
+ */
+public class AMItemstackRenderer implements SpecialModelRenderer<AMItemstackRenderer.Args> {
+
+    public record Args(ItemStack stack, ItemDisplayContext context, Level level, int seed) {
+    }
 
     public static int ticksExisted = 0;
     private static final ModelShieldOfTheDeep SHIELD_OF_THE_DEEP_MODEL = new ModelShieldOfTheDeep();
     private static final Identifier SHIELD_OF_THE_DEEP_TEXTURE = Identifier
             .parse("alexsmobs:textures/armor/shield_of_the_deep.png");
-    private static final ModelMysteriousWorm MYTERIOUS_WORM_MODEL = new ModelMysteriousWorm();
-    private static final Identifier MYTERIOUS_WORM_TEXTURE = Identifier
+    private static final ModelMysteriousWorm MYSTERIOUS_WORM_MODEL = new ModelMysteriousWorm();
+    private static final Identifier MYSTERIOUS_WORM_TEXTURE = Identifier
             .parse("alexsmobs:textures/item/mysterious_worm_model.png");
     private static final ModelEndPirateAnchor ANCHOR_MODEL = new ModelEndPirateAnchor();
     private static final Identifier ANCHOR_TEXTURE = Identifier
@@ -73,17 +83,16 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
     private static List<ItemStack> DIMENSIONAL_CARVER_SHARDS;
 
     private final Map<String, Entity> renderedEntites = new HashMap<>();
-    private final List<EntityType> blockedRenderEntities = new ArrayList<>();
+    private final List<EntityType<?>> blockedRenderEntities = new ArrayList<>();
 
     public AMItemstackRenderer() {
-        super(null, null);
     }
 
     public static void incrementTick() {
         ticksExisted++;
     }
 
-    private static float getScaleFor(EntityType type, List<Pair<EntityType, Float>> mobIcons) {
+    private static float getScaleFor(EntityType<?> type, List<Pair<EntityType, Float>> mobIcons) {
         for (Pair<EntityType, Float> pair : mobIcons) {
             if (pair.getFirst() == type) {
                 return pair.getSecond();
@@ -122,7 +131,39 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
         return DIMENSIONAL_CARVER_SHARDS;
     }
 
-    public static void drawEntityOnScreen(PoseStack matrixstack, int posX, int posY, float scale, boolean follow,
+    @Override
+    public Args extractArgument(ItemStack stack) {
+        return new Args(stack, ItemDisplayContext.NONE, Minecraft.getInstance().level, 0);
+    }
+
+    @Override
+    public void getExtents(Consumer<Vector3fc> output) {
+        for (float x : new float[]{-1.0F, 2.0F}) {
+            for (float y : new float[]{-1.0F, 2.0F}) {
+                for (float z : new float[]{-1.0F, 2.0F}) {
+                    output.accept(new Vector3f(x, y, z));
+                }
+            }
+        }
+    }
+
+    private static void submitModel(SubmitNodeCollector collector, PoseStack poseStack, RenderType renderType,
+            BasicEntityModel<?> model, int light, int overlay) {
+        collector.submitCustomGeometry(poseStack, renderType, (pose, buffer) -> {
+            PoseStack stack = new PoseStack();
+            stack.mulPose(pose.pose());
+            model.renderToBufferCustom(stack, buffer, light, overlay, -1);
+        });
+    }
+
+    private static void renderSubItem(SubmitNodeCollector collector, PoseStack poseStack, ItemStack stack,
+            ItemDisplayContext context, int light, int overlay, Level level, int seed) {
+        ItemStackRenderState state = new ItemStackRenderState();
+        Minecraft.getInstance().getItemModelResolver().updateForTopItem(state, stack, context, level, null, seed);
+        state.submit(poseStack, collector, light, overlay, 0);
+    }
+
+    public static void drawEntityOnScreen(SubmitNodeCollector collector, PoseStack matrixstack, int posX, int posY, float scale, boolean follow,
             double xRot, double yRot, double zRot, float mouseX, float mouseY, Entity entity) {
         float f = (float) Math.atan(-mouseX / 40.0F);
         float f1 = (float) Math.atan(mouseY / 40.0F);
@@ -160,16 +201,12 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
         matrixstack.rotate(Axis.ZP.rotationDegrees((float) zRot));
         EntityRenderDispatcher entityrenderdispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
         quaternion1.conjugate();
-        entityrenderdispatcher.overrideCameraOrientation(quaternion1);
-        entityrenderdispatcher.setRenderShadow(false);
-        AMBufferSource.BufferSource AMBufferSource$buffersource = Minecraft.getInstance().renderBuffers()
-                .bufferSource();
-        RenderSystem.runAsFancy(() -> {
-            entityrenderdispatcher.render(entity, 0.0D, 0.0D, 0.0D, 0.0F, partialTicksForRender, matrixstack,
-                    AMBufferSource$buffersource, 15728880);
-        });
-        AMBufferSource$buffersource.endBatch();
-        entityrenderdispatcher.setRenderShadow(true);
+        EntityRenderState renderState = entityrenderdispatcher.extractEntity(entity, partialTicksForRender);
+        renderState.shadowRadius = 0.0F;
+        renderState.shadowPieces.clear();
+        CameraRenderState camera = new CameraRenderState();
+        camera.orientation = new Quaternionf(quaternion1);
+        entityrenderdispatcher.submit(renderState, camera, 0.0D, 0.0D, 0.0D, matrixstack, collector);
         entity.setYRot(0.0F);
         entity.setXRot(0.0F);
         if (entity instanceof LivingEntity) {
@@ -177,188 +214,165 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
             ((LivingEntity) entity).yHeadRotO = 0.0F;
             ((LivingEntity) entity).yHeadRot = 0.0F;
         }
-        RenderSystem.applyModelViewMatrix();
-        Lighting.setupFor3DItems();
+    }
+
+    private static boolean isHandContext(ItemDisplayContext context) {
+        return context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND
+                || context == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND
+                || context == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND
+                || context == ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
     }
 
     @Override
-    public void renderByItem(ItemStack itemStackIn, ItemDisplayContext transformType, PoseStack matrixStackIn,
-            AMBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
+    public void submit(Args arg, PoseStack poseStack, SubmitNodeCollector collector, int lightCoords,
+            int overlayCoords, boolean hasFoil, int outlineColor) {
+        if (arg == null || arg.stack() == null || arg.stack().isEmpty()) {
+            return;
+        }
+        ItemStack itemStackIn = arg.stack();
+        ItemDisplayContext transformType = arg.context();
+        Level level = arg.level();
         int tick;
         if (Minecraft.getInstance().player == null || Minecraft.getInstance().isPaused()) {
             tick = ticksExisted;
         } else {
             tick = Minecraft.getInstance().player.tickCount;
         }
-        Level level = Minecraft.getInstance().level;
         if (itemStackIn.getItem() == AMItemRegistry.SHIELD_OF_THE_DEEP.get()) {
-            matrixStackIn.pushPose();
-            matrixStackIn.translate(0.4F, -0.75F, 0.5F);
-            matrixStackIn.rotate(Axis.YP.rotationDegrees(-180));
-            VertexConsumer vertexconsumer = ItemRenderer.getFoilBufferDirect(bufferIn,
-                    RenderTypes.armorCutoutNoCull(SHIELD_OF_THE_DEEP_TEXTURE), false, itemStackIn.hasFoil());
-            SHIELD_OF_THE_DEEP_MODEL.renderToBufferCustom(matrixStackIn, vertexconsumer, combinedLightIn, combinedOverlayIn, -1);
-            matrixStackIn.popPose();
+            poseStack.pushPose();
+            poseStack.translate(0.4F, -0.75F, 0.5F);
+            poseStack.rotate(Axis.YP.rotationDegrees(-180));
+            RenderType shieldType = hasFoil
+                    ? RenderTypes.armorCutoutNoCullGlint(SHIELD_OF_THE_DEEP_TEXTURE)
+                    : RenderTypes.armorCutoutNoCull(SHIELD_OF_THE_DEEP_TEXTURE);
+            submitModel(collector, poseStack, shieldType, SHIELD_OF_THE_DEEP_MODEL, lightCoords, overlayCoords);
+            poseStack.popPose();
         }
         if (itemStackIn.getItem() == AMItemRegistry.MYSTERIOUS_WORM.get()) {
-            matrixStackIn.pushPose();
-            matrixStackIn.translate(0, -2F, 0);
-            matrixStackIn.rotate(Axis.YP.rotationDegrees(-180));
-            MYTERIOUS_WORM_MODEL.animateStack(itemStackIn);
-            MYTERIOUS_WORM_MODEL.renderToBufferCustom(matrixStackIn,
-                    bufferIn.getBuffer(RenderTypes.entityCutout(MYTERIOUS_WORM_TEXTURE)), combinedLightIn,
-                    combinedOverlayIn, -1);
-            matrixStackIn.popPose();
+            poseStack.pushPose();
+            poseStack.translate(0, -2F, 0);
+            poseStack.rotate(Axis.YP.rotationDegrees(-180));
+            MYSTERIOUS_WORM_MODEL.animateStack(itemStackIn);
+            submitModel(collector, poseStack, RenderTypes.entityCutout(MYSTERIOUS_WORM_TEXTURE), MYSTERIOUS_WORM_MODEL, lightCoords, overlayCoords);
+            poseStack.popPose();
         }
         if (itemStackIn.getItem() == AMItemRegistry.FALCONRY_GLOVE.get()) {
-            matrixStackIn.translate(0.5F, 0.5f, 0.5f);
-            if (transformType == ItemDisplayContext.THIRD_PERSON_LEFT_HAND
-                    || transformType == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND
-                    || transformType == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND
-                    || transformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND) {
-                Minecraft.getInstance().getItemRenderer().renderStatic(
-                        new ItemStack(AMItemRegistry.FALCONRY_GLOVE_HAND.get()), transformType, combinedLightIn,
-                        combinedOverlayIn, matrixStackIn, bufferIn, level, 0);
+            poseStack.translate(0.5F, 0.5f, 0.5f);
+            if (isHandContext(transformType)) {
+                renderSubItem(collector, poseStack, new ItemStack(AMItemRegistry.FALCONRY_GLOVE_HAND.get()), transformType, lightCoords,
+                        overlayCoords, level, arg.seed());
             } else {
-                Minecraft.getInstance().getItemRenderer().renderStatic(
-                        new ItemStack(AMItemRegistry.FALCONRY_GLOVE_INVENTORY.get()), transformType,
-                        transformType == ItemDisplayContext.GROUND ? combinedLightIn : 240, combinedOverlayIn,
-                        matrixStackIn, bufferIn, level, 0);
+                renderSubItem(collector, poseStack, new ItemStack(AMItemRegistry.FALCONRY_GLOVE_INVENTORY.get()), transformType,
+                        transformType == ItemDisplayContext.GROUND ? lightCoords : 240, overlayCoords, level, arg.seed());
             }
         }
         if (itemStackIn.getItem() == AMItemRegistry.VINE_LASSO.get()) {
-            matrixStackIn.translate(0.5F, 0.5f, 0.5f);
-            if (transformType == ItemDisplayContext.THIRD_PERSON_LEFT_HAND
-                    || transformType == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND
-                    || transformType == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND
-                    || transformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND) {
+            poseStack.translate(0.5F, 0.5f, 0.5f);
+            if (isHandContext(transformType)) {
                 if (ItemVineLasso.isItemInUse(itemStackIn)) {
                     if (transformType.firstPerson()) {
-                        matrixStackIn.translate(
+                        poseStack.translate(
                                 transformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND ? -0.3F : 0.3F, 0.0f, -0.5f);
                     }
-                    matrixStackIn.rotate(Axis.YP
+                    poseStack.rotate(Axis.YP
                             .rotation(tick + Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false)));
                 }
-                Minecraft.getInstance().getItemRenderer().renderStatic(
-                        new ItemStack(AMItemRegistry.VINE_LASSO_HAND.get()), transformType, combinedLightIn,
-                        combinedOverlayIn, matrixStackIn, bufferIn, level, 0);
+                renderSubItem(collector, poseStack, new ItemStack(AMItemRegistry.VINE_LASSO_HAND.get()), transformType, lightCoords,
+                        overlayCoords, level, arg.seed());
             } else {
-                Minecraft.getInstance().getItemRenderer().renderStatic(
-                        new ItemStack(AMItemRegistry.VINE_LASSO_INVENTORY.get()), transformType,
-                        transformType == ItemDisplayContext.GROUND ? combinedLightIn : 240, combinedOverlayIn,
-                        matrixStackIn, bufferIn, level, 0);
+                renderSubItem(collector, poseStack, new ItemStack(AMItemRegistry.VINE_LASSO_INVENTORY.get()), transformType,
+                        transformType == ItemDisplayContext.GROUND ? lightCoords : 240, overlayCoords, level, arg.seed());
             }
         }
         if (itemStackIn.getItem() == AMItemRegistry.SKELEWAG_SWORD.get()) {
-            matrixStackIn.translate(0.5F, 0.5f, 0.5f);
+            poseStack.translate(0.5F, 0.5f, 0.5f);
             ItemStack spriteItem = new ItemStack(AMItemRegistry.SKELEWAG_SWORD_INVENTORY.get());
             ItemStack handItem = new ItemStack(AMItemRegistry.SKELEWAG_SWORD_HAND.get());
             spriteItem.applyComponents(itemStackIn.getComponents());
             handItem.applyComponents(itemStackIn.getComponents());
-            if (transformType == ItemDisplayContext.THIRD_PERSON_LEFT_HAND
-                    || transformType == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND
-                    || transformType == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND
-                    || transformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND) {
-                Minecraft.getInstance().getItemRenderer().renderStatic(handItem, transformType, combinedLightIn,
-                        combinedOverlayIn, matrixStackIn, bufferIn, level, 0);
+            if (isHandContext(transformType)) {
+                renderSubItem(collector, poseStack, handItem, transformType, lightCoords,
+                        overlayCoords, level, arg.seed());
             } else {
-                Minecraft.getInstance().getItemRenderer().renderStatic(spriteItem, transformType,
-                        transformType == ItemDisplayContext.GROUND ? combinedLightIn : 240, combinedOverlayIn,
-                        matrixStackIn, bufferIn, level, 0);
+                renderSubItem(collector, poseStack, spriteItem, transformType,
+                        transformType == ItemDisplayContext.GROUND ? lightCoords : 240, overlayCoords, level, arg.seed());
             }
         }
         if (itemStackIn.getItem() == AMBlockRegistry.TRANSMUTATION_TABLE.get().asItem()) {
-            matrixStackIn.pushPose();
-            matrixStackIn.translate(0.5F, 1.6F, 0.5F);
-            matrixStackIn.rotate(Axis.XP.rotationDegrees(-180));
+            poseStack.pushPose();
+            poseStack.translate(0.5F, 1.6F, 0.5F);
+            poseStack.rotate(Axis.XP.rotationDegrees(-180));
             TRANSMUTATION_TABLE_MODEL.resetToDefaultPose();
-            TRANSMUTATION_TABLE_MODEL.renderToBufferCustom(matrixStackIn,
-                    bufferIn.getBuffer(RenderTypes.entityCutout(TRANSMUTATION_TABLE_TEXTURE)), combinedLightIn,
-                    combinedOverlayIn, -1);
-            TRANSMUTATION_TABLE_MODEL.renderToBufferCustom(matrixStackIn,
-                    bufferIn.getBuffer(RenderTypes.entityTranslucentEmissive(TRANSMUTATION_TABLE_GLOW_TEXTURE)),
-                    combinedLightIn, combinedOverlayIn, -1);
+            submitModel(collector, poseStack, RenderTypes.entityCutout(TRANSMUTATION_TABLE_TEXTURE), TRANSMUTATION_TABLE_MODEL, lightCoords, overlayCoords);
+            submitModel(collector, poseStack, RenderTypes.entityTranslucentEmissive(TRANSMUTATION_TABLE_GLOW_TEXTURE),
+                    TRANSMUTATION_TABLE_MODEL, lightCoords, overlayCoords);
             TRANSMUTATION_TABLE_OVERLAY_MODEL.resetToDefaultPose();
-            VertexConsumer staticyOverlay = bufferIn.getBuffer(RenderTypes.eyes(TRANSMUTATION_TABLE_OVERLAY));
-            TRANSMUTATION_TABLE_OVERLAY_MODEL.renderToBufferCustom(matrixStackIn, staticyOverlay, combinedLightIn,
-                    combinedOverlayIn, -1);
-            matrixStackIn.popPose();
+            submitModel(collector, poseStack, RenderTypes.eyes(TRANSMUTATION_TABLE_OVERLAY), TRANSMUTATION_TABLE_OVERLAY_MODEL, lightCoords, overlayCoords);
+            poseStack.popPose();
         }
         if (itemStackIn.getItem() == AMItemRegistry.SHATTERED_DIMENSIONAL_CARVER.get()) {
-            matrixStackIn.translate(0.5F, 0.5f, 0.5f);
+            poseStack.translate(0.5F, 0.5f, 0.5f);
             float f = tick + Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
             List<ItemStack> shards = getDimensionalCarverShards();
-            matrixStackIn.pushPose();
+            poseStack.pushPose();
             if (transformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND) {
-                matrixStackIn.translate(-0.2F, 0, 0);
-                matrixStackIn.scale(1.3F, 1.3F, 1.3F);
-                matrixStackIn.rotate(Axis.YP.rotationDegrees(180));
-                matrixStackIn.rotate(Axis.XP.rotationDegrees(60));
+                poseStack.translate(-0.2F, 0, 0);
+                poseStack.scale(1.3F, 1.3F, 1.3F);
+                poseStack.rotate(Axis.YP.rotationDegrees(180));
+                poseStack.rotate(Axis.XP.rotationDegrees(60));
             }
             for (int i = 0; i < shards.size(); i++) {
-                matrixStackIn.pushPose();
+                poseStack.pushPose();
                 ItemStack shard = shards.get(i);
-                matrixStackIn.translate((float) Math.sin(f * 0.15F + i * 1F) * 0.035F,
+                poseStack.translate((float) Math.sin(f * 0.15F + i * 1F) * 0.035F,
                         -(float) Math.cos(f * 0.15F + i * 1F) * 0.035F,
                         (float) Math.cos(f * 0.15F + i * 0.5F + Math.PI / 2F) * 0.025F);
-                Minecraft.getInstance().getItemRenderer().renderStatic(shard, transformType,
-                        transformType == ItemDisplayContext.GROUND ? combinedLightIn : 240, combinedOverlayIn,
-                        matrixStackIn, bufferIn, level, 0);
-                matrixStackIn.popPose();
+                renderSubItem(collector, poseStack, shard, transformType,
+                        transformType == ItemDisplayContext.GROUND ? lightCoords : 240, overlayCoords, level, arg.seed());
+                poseStack.popPose();
             }
-            matrixStackIn.popPose();
+            poseStack.popPose();
         }
         if (itemStackIn.getItem() == AMItemRegistry.STINK_RAY.get()) {
-            matrixStackIn.translate(0.5F, 0.5f, 0.5f);
+            poseStack.translate(0.5F, 0.5f, 0.5f);
             ItemStack hand = new ItemStack(ItemStinkRay.isUsable(itemStackIn) ? AMItemRegistry.STINK_RAY_HAND.get()
                     : AMItemRegistry.STINK_RAY_EMPTY_HAND.get());
             ItemStack inventory = new ItemStack(
                     ItemStinkRay.isUsable(itemStackIn) ? AMItemRegistry.STINK_RAY_INVENTORY.get()
                             : AMItemRegistry.STINK_RAY_EMPTY_INVENTORY.get());
-            if (transformType == ItemDisplayContext.THIRD_PERSON_LEFT_HAND
-                    || transformType == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND
-                    || transformType == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND
-                    || transformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND) {
-                Minecraft.getInstance().getItemRenderer().renderStatic(hand, transformType, combinedLightIn,
-                        combinedOverlayIn, matrixStackIn, bufferIn, level, 0);
+            if (isHandContext(transformType)) {
+                renderSubItem(collector, poseStack, hand, transformType, lightCoords,
+                        overlayCoords, level, arg.seed());
             } else {
-                Minecraft.getInstance().getItemRenderer().renderStatic(inventory, transformType,
-                        transformType == ItemDisplayContext.GROUND ? combinedLightIn : 240, combinedOverlayIn,
-                        matrixStackIn, bufferIn, level, 0);
+                renderSubItem(collector, poseStack, inventory, transformType,
+                        transformType == ItemDisplayContext.GROUND ? lightCoords : 240, overlayCoords, level, arg.seed());
             }
         }
         // End Pirate item rendering
-        if(itemStackIn.getItem() == AMBlockRegistry.END_PIRATE_ANCHOR.get().asItem()){
-            matrixStackIn.pushPose();
-            matrixStackIn.translate(1F, 0F, 0);
-            matrixStackIn.rotate(Axis.XP.rotationDegrees(-180));
-            matrixStackIn.scale(0.75F, 0.75F, 0.75F);
+        if (itemStackIn.getItem() == AMBlockRegistry.END_PIRATE_ANCHOR.get().asItem()) {
+            poseStack.pushPose();
+            poseStack.translate(1F, 0F, 0);
+            poseStack.rotate(Axis.XP.rotationDegrees(-180));
+            poseStack.scale(0.75F, 0.75F, 0.75F);
             ANCHOR_MODEL.animateStack(itemStackIn);
-            ANCHOR_MODEL.renderToBufferCustom(matrixStackIn,
-                bufferIn.getBuffer(RenderTypes.entityCutout(ANCHOR_TEXTURE)),
-                combinedLightIn, combinedOverlayIn, -1);
-            matrixStackIn.popPose();
+            submitModel(collector, poseStack, RenderTypes.entityCutout(ANCHOR_TEXTURE), ANCHOR_MODEL, lightCoords, overlayCoords);
+            poseStack.popPose();
         }
-        if(itemStackIn.getItem() == AMBlockRegistry.END_PIRATE_ANCHOR_WINCH.get().asItem()){
-            matrixStackIn.pushPose();
-            matrixStackIn.translate(1, -1F, 0);
-            matrixStackIn.rotate(Axis.YP.rotationDegrees(-180));
+        if (itemStackIn.getItem() == AMBlockRegistry.END_PIRATE_ANCHOR_WINCH.get().asItem()) {
+            poseStack.pushPose();
+            poseStack.translate(1, -1F, 0);
+            poseStack.rotate(Axis.YP.rotationDegrees(-180));
             WINCH_MODEL.animateStack(itemStackIn);
-            WINCH_MODEL.renderToBufferCustom(matrixStackIn,
-                bufferIn.getBuffer(RenderTypes.entityCutout(WINCH_TEXTURE)),
-                combinedLightIn, combinedOverlayIn, -1);
-            matrixStackIn.popPose();
+            submitModel(collector, poseStack, RenderTypes.entityCutout(WINCH_TEXTURE), WINCH_MODEL, lightCoords, overlayCoords);
+            poseStack.popPose();
         }
-        if(itemStackIn.getItem() == AMBlockRegistry.END_PIRATE_SHIP_WHEEL.get().asItem()){
-            matrixStackIn.pushPose();
-            matrixStackIn.rotate(Axis.XP.rotationDegrees(-90));
-            matrixStackIn.scale(0.8F, 0.8F, 0.8F);
+        if (itemStackIn.getItem() == AMBlockRegistry.END_PIRATE_SHIP_WHEEL.get().asItem()) {
+            poseStack.pushPose();
+            poseStack.rotate(Axis.XP.rotationDegrees(-90));
+            poseStack.scale(0.8F, 0.8F, 0.8F);
             SHIP_WHEEL_MODEL.resetToDefaultPose();
-            SHIP_WHEEL_MODEL.renderToBufferCustom(matrixStackIn,
-                bufferIn.getBuffer(RenderTypes.entityCutout(SHIP_WHEEL_TEXTURE)),
-                combinedLightIn, combinedOverlayIn, -1);
-            matrixStackIn.popPose();
+            submitModel(collector, poseStack, RenderTypes.entityCutout(SHIP_WHEEL_TEXTURE), SHIP_WHEEL_MODEL, lightCoords, overlayCoords);
+            poseStack.popPose();
         }
         if (itemStackIn.getItem() == AMItemRegistry.TAB_ICON.get()) {
             Entity fakeEntity = null;
@@ -371,7 +385,7 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
                     CompoundTag tag = itemStackIn.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
                     flags = tag.getIntOr("DisplayMobFlags", 0);
                     String index = ItemTabIcon.getCustomDisplayEntityString(itemStackIn);
-                    EntityType local = ItemTabIcon.getEntityType(tag);
+                    EntityType<?> local = ItemTabIcon.getEntityType(tag);
                     scale = getScaleFor(local, mobIcons);
                     if (tag.getFloatOr("DisplayMobScale", 0F) > 0) {
                         scale = tag.getFloatOr("DisplayMobScale", 0F);
@@ -392,7 +406,7 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
                         fakeEntity = this.renderedEntites.get(local.getDescriptionId());
                     }
                 } else {
-                    EntityType type = mobIcons.get(entityIndex).getFirst();
+                    EntityType<?> type = mobIcons.get(entityIndex).getFirst();
                     scale = mobIcons.get(entityIndex).getSecond();
                     if (type != null) {
                         if (this.renderedEntites.get(type.getDescriptionId()) == null
@@ -417,8 +431,8 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
 
             if (fakeEntity instanceof EntityCockroach) {
                 if (flags == 99) {
-                    matrixStackIn.translate(0, 0.25F, 0);
-                    matrixStackIn.rotate(Axis.XP.rotationDegrees(-80));
+                    poseStack.translate(0, 0.25F, 0);
+                    poseStack.rotate(Axis.XP.rotationDegrees(-80));
                     ((EntityCockroach) fakeEntity).setMaracas(true);
                 } else {
                     ((EntityCockroach) fakeEntity).setMaracas(false);
@@ -444,43 +458,42 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
                 }
             }
             if (fakeEntity instanceof EntityVoidWorm) {
-                matrixStackIn.translate(0, 0.5F, 0);
+                poseStack.translate(0, 0.5F, 0);
             }
             if (fakeEntity instanceof EntityMimicOctopus) {
-                matrixStackIn.translate(0, 0.5F, 0);
+                poseStack.translate(0, 0.5F, 0);
             }
             if (fakeEntity instanceof EntityLaviathan) {
                 RenderLaviathan.renderWithoutShaking = true;
-                matrixStackIn.translate(0, 0.3F, 0);
+                poseStack.translate(0, 0.3F, 0);
             }
             if (fakeEntity instanceof EntityCosmaw) {
-                matrixStackIn.translate(0, 0.2F, 0);
+                poseStack.translate(0, 0.2F, 0);
             }
             if (fakeEntity instanceof EntityGiantSquid) {
-                matrixStackIn.translate(0, 0.5F, 0.3F);
+                poseStack.translate(0, 0.5F, 0.3F);
             }
             if (fakeEntity instanceof EntityUnderminer) {
                 RenderUnderminer.renderWithPickaxe = true;
             }
             if (fakeEntity instanceof EntityMurmur) {
                 RenderMurmurBody.renderWithHead = true;
-                matrixStackIn.translate(0, -0.2F, 0);
+                poseStack.translate(0, -0.2F, 0);
             }
             if (fakeEntity != null) {
-                MouseHandler mouseHelper = Minecraft.getInstance().mouseHandler;
-                double mouseX = (mouseHelper.xpos() * (double) Minecraft.getInstance().getWindow().getGuiScaledWidth())
-                        / (double) Minecraft.getInstance().getWindow().getGuiScaledWidth();
-                double mouseY = mouseHelper.ypos() * (double) Minecraft.getInstance().getWindow().getGuiScaledHeight()
-                        / (double) Minecraft.getInstance().getWindow().getGuiScaledHeight();
-                matrixStackIn.translate(0.5F, 0F, 0);
-                matrixStackIn.rotate(Axis.XP.rotationDegrees(180F));
-                matrixStackIn.rotate(Axis.YP.rotationDegrees(180F));
+                // 26.4 exposes no raw mouse position outside GuiGraphicsExtractor; the tab icon
+                // entity no longer follows the cursor in GUI contexts.
+                double mouseX = 0;
+                double mouseY = 0;
+                poseStack.translate(0.5F, 0F, 0);
+                poseStack.rotate(Axis.XP.rotationDegrees(180F));
+                poseStack.rotate(Axis.YP.rotationDegrees(180F));
                 if (transformType != ItemDisplayContext.GUI) {
                     mouseX = 0;
                     mouseY = 0;
                 }
                 try {
-                    drawEntityOnScreen(matrixStackIn, 0, 0, scale, true, 0, -45, 0, (float) mouseX, (float) mouseY,
+                    drawEntityOnScreen(collector, poseStack, 0, 0, scale, true, 0, -45, 0, (float) mouseX, (float) mouseY,
                             fakeEntity);
                 } catch (Exception e) {
 
@@ -498,4 +511,17 @@ public class AMItemstackRenderer extends BlockEntityWithoutLevelRenderer {
         }
     }
 
+    public record Unbaked() implements SpecialModelRenderer.Unbaked<AMItemstackRenderer.Args> {
+        public static final MapCodec<AMItemstackRenderer.Unbaked> MAP_CODEC = MapCodec.unit(AMItemstackRenderer.Unbaked::new);
+
+        @Override
+        public MapCodec<AMItemstackRenderer.Unbaked> type() {
+            return MAP_CODEC;
+        }
+
+        @Override
+        public AMItemstackRenderer bake(SpecialModelRenderer.BakingContext context) {
+            return new AMItemstackRenderer();
+        }
+    }
 }

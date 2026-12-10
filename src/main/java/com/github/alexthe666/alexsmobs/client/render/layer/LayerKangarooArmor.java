@@ -9,6 +9,7 @@ import com.github.alexthe666.alexsmobs.client.render.AMColorUtil;
 import com.github.alexthe666.alexsmobs.client.render.RenderKangaroo;
 import com.github.alexthe666.alexsmobs.entity.EntityKangaroo;
 import com.github.alexthe666.alexsmobs.item.AMItemRegistry;
+import com.github.alexthe666.alexsmobs.item.AMItemUtil;
 import com.google.common.collect.Maps;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -49,21 +50,7 @@ public class LayerKangarooArmor extends AMRenderLayer<EntityKangaroo, ModelKanga
 
     public static Identifier getArmorResource(net.minecraft.world.entity.Entity entity, ItemStack stack,
             EquipmentSlot slot, @javax.annotation.Nullable String type) {
-        ArmorItem item = (ArmorItem) stack.getItem();
-        Identifier materialName = item.getMaterial().unwrapKey().get().location();
-        String domain = materialName.getNamespace();
-        String texture = materialName.getPath();
-        String s1 = String.format("%s:textures/models/armor/%s_layer_%d%s.png", domain, texture, (1),
-                type == null ? "" : String.format("_%s", type));
-
-        Identifier resourcelocation = ARMOR_TEXTURE_RES_MAP.get(s1);
-
-        if (resourcelocation == null) {
-            resourcelocation = Identifier.parse(s1);
-            ARMOR_TEXTURE_RES_MAP.put(s1, resourcelocation);
-        }
-
-        return resourcelocation;
+        return AMItemUtil.armorTexture(stack, type);
     }
 
     public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn, EntityKangaroo roo,
@@ -87,8 +74,7 @@ public class LayerKangarooArmor extends AMRenderLayer<EntityKangaroo, ModelKanga
             {
                 matrixStackIn.pushPose();
                 ItemStack itemstack = roo.getItemBySlot(EquipmentSlot.HEAD);
-                if (itemstack.getItem() instanceof ArmorItem) {
-                    ArmorItem armoritem = (ArmorItem) itemstack.getItem();
+                if (AMItemUtil.isArmorForSlot(itemstack, EquipmentSlot.HEAD)) {
                     if (itemstack.canEquip(EquipmentSlot.HEAD, roo)) {
                         HumanoidModel a = defaultBipedModel;
                         a = getArmorModelHook(roo, itemstack, EquipmentSlot.HEAD, a);
@@ -124,17 +110,15 @@ public class LayerKangarooArmor extends AMRenderLayer<EntityKangaroo, ModelKanga
                     matrixStackIn.rotate((new Quaternionf()).rotateX(Mth.PI));
                     matrixStackIn.rotate((new Quaternionf()).rotateY(Mth.PI));
                     matrixStackIn.scale(1.0F, 1.0F, 1.0F);
-                    Minecraft.getInstance().getItemRenderer().renderStatic(itemstack, ItemDisplayContext.FIXED,
-                            packedLightIn, OverlayTexture.NO_OVERLAY, matrixStackIn, bufferIn, roo.level(), 0);
+                    this.renderItemStack(itemstack, ItemDisplayContext.FIXED,
+                            packedLightIn, OverlayTexture.NO_OVERLAY, matrixStackIn, roo.level(), 0);
                 }
                 matrixStackIn.popPose();
             }
             {
                 matrixStackIn.pushPose();
                 ItemStack itemstack = roo.getItemBySlot(EquipmentSlot.CHEST);
-                if (itemstack.getItem() instanceof ArmorItem) {
-                    ArmorItem armoritem = (ArmorItem) itemstack.getItem();
-                    if (armoritem.getEquipmentSlot() == EquipmentSlot.CHEST) {
+                if (AMItemUtil.isArmorForSlot(itemstack, EquipmentSlot.CHEST)) {
                         HumanoidModel a = defaultBipedModel;
                         a = getArmorModelHook(roo, itemstack, EquipmentSlot.CHEST, a);
                         boolean notAVanillaModel = a != defaultBipedModel;
@@ -158,8 +142,6 @@ public class LayerKangarooArmor extends AMRenderLayer<EntityKangaroo, ModelKanga
                             renderChestplate(roo, matrixStackIn, bufferIn, clampedLight, flag1, a, 1.0F, 1.0F, 1.0F,
                                     getArmorResource(roo, itemstack, EquipmentSlot.CHEST, null), notAVanillaModel);
                         }
-
-                    }
                 }
                 matrixStackIn.popPose();
             }

@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "alexsmobs:am_itemstack_model",
+    "base": "alexsmobs:item/shield_of_the_deep",
+    "model": {}
+  }
+}

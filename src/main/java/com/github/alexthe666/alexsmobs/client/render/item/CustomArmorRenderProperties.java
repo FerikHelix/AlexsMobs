@@ -4,9 +4,8 @@ import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.github.alexthe666.alexsmobs.client.model.layered.*;
 import com.github.alexthe666.alexsmobs.item.AMItemRegistry;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.client.model.Model;
+import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
@@ -46,47 +45,47 @@ public class CustomArmorRenderProperties implements IClientItemExtensions {
     }
 
     @Override
-    public HumanoidModel<?> getHumanoidArmorModel(LivingEntity entityLiving, ItemStack itemStack, EquipmentSlot armorSlot, HumanoidModel<?> _default) {
-        if(!init){
+    public Model getHumanoidArmorModel(ItemStack itemStack, EquipmentClientInfo.LayerType layerType, Model original) {
+        if (!init) {
             initializeModels();
         }
         final var item = itemStack.getItem();
-        if(item == AMItemRegistry.TARANTULA_HAWK_ELYTRA.get()){
-            return ELYTRA_MODEL.withAnimations(entityLiving);
+        if (item == AMItemRegistry.TARANTULA_HAWK_ELYTRA.get()) {
+            return ELYTRA_MODEL;
         }
-        if(item == AMItemRegistry.ROADDRUNNER_BOOTS.get()){
+        if (item == AMItemRegistry.ROADDRUNNER_BOOTS.get()) {
             return ROADRUNNER_BOOTS_MODEL;
         }
-        if(item == AMItemRegistry.MOOSE_HEADGEAR.get()){
+        if (item == AMItemRegistry.MOOSE_HEADGEAR.get()) {
             return MOOSE_HEADGEAR_MODEL;
         }
-        if(item == AMItemRegistry.FRONTIER_CAP.get()){
-            return FRONTIER_CAP_MODEL.withAnimations(entityLiving);
+        if (item == AMItemRegistry.FRONTIER_CAP.get()) {
+            return FRONTIER_CAP_MODEL;
         }
-        if(item == AMItemRegistry.FEDORA.get()){
+        if (item == AMItemRegistry.FEDORA.get()) {
             return FEDORA_MODEL;
         }
-        if(item == AMItemRegistry.SPIKED_TURTLE_SHELL.get()){
+        if (item == AMItemRegistry.SPIKED_TURTLE_SHELL.get()) {
             return SPIKED_TURTLE_SHELL_MODEL;
         }
-        if(item == AMItemRegistry.SOMBRERO.get()){
+        if (item == AMItemRegistry.SOMBRERO.get()) {
             return AlexsMobs.isAprilFools() ? SOMBRERO_GOOFY_FASHION_MODEL : SOMBRERO_MODEL;
         }
-        if(item == AMItemRegistry.FROSTSTALKER_HELMET.get()){
+        if (item == AMItemRegistry.FROSTSTALKER_HELMET.get()) {
             return FROSTSTALKER_HELMET_MODEL;
         }
-        if(item == AMItemRegistry.ROCKY_CHESTPLATE.get()){
+        if (item == AMItemRegistry.ROCKY_CHESTPLATE.get()) {
             return ROCKY_CHESTPLATE_MODEL;
         }
-        if(item == AMItemRegistry.FLYING_FISH_BOOTS.get()){
-            return FLYING_FISH_BOOTS_MODEL.withAnimations(entityLiving);
+        if (item == AMItemRegistry.FLYING_FISH_BOOTS.get()) {
+            return FLYING_FISH_BOOTS_MODEL;
         }
-        if(item == AMItemRegistry.NOVELTY_HAT.get()){
+        if (item == AMItemRegistry.NOVELTY_HAT.get()) {
             return NOVELTY_HAT_MODEL;
         }
-        if(item == AMItemRegistry.UNSETTLING_KIMONO.get()){
+        if (item == AMItemRegistry.UNSETTLING_KIMONO.get()) {
             return UNSETTLING_KIMONO_MODEL;
         }
-        return _default;
+        return original;
     }
 }

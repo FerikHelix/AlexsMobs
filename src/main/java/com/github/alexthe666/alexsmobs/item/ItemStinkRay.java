@@ -126,8 +126,4 @@ public class ItemStinkRay extends Item {
         return !ItemStack.isSameItem(oldStack, newStack);
     }
 
-    @Override
-    public void initializeClient(java.util.function.Consumer<IClientItemExtensions> consumer) {
-        consumer.accept((IClientItemExtensions) AlexsMobs.PROXY.getISTERProperties());
-    }
 }

@@ -22,10 +22,6 @@ public class ItemMysteriousWorm extends Item {
         super(props);
     }
 
-    @Override
-    public void initializeClient(java.util.function.Consumer<IClientItemExtensions> consumer) {
-        consumer.accept((IClientItemExtensions) AlexsMobs.PROXY.getISTERProperties());
-    }
 
     public boolean onEntityItemUpdate(ItemStack stack, ItemEntity entity) {
         if(AMConfig.voidWormSummonable){

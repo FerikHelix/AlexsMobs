@@ -53,7 +53,7 @@ public class AMArmorMaterial {
         defenseMap.put(ArmorType.BODY, damageReduction[1]);
         ResourceKey<EquipmentAsset> assetId = ResourceKey.create(EQUIPMENT_ASSET_REGISTRY, AlexsMobs.prefix(name));
         this.material = new ArmorMaterial(durability, defenseMap, enchantability, sound, toughness, knockbackResist,
-            ItemTags.IRON_INGOT, assetId);
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, AlexsMobs.prefix("repairs_" + name + "_armor")), assetId);
     }
 
     public int getDurabilityForType(ArmorType type) {

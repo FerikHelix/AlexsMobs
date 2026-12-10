@@ -45,7 +45,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -334,7 +333,7 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
                 return InteractionResult.SUCCESS;
             }
 
-            if (item instanceof ShovelItem && this.isSnowy()) {
+            if (com.github.alexthe666.alexsmobs.item.AMItemUtil.isShovel(itemstack) && this.isSnowy()) {
                 this.permSnow = false;
                 if (!player.isCreative()) {
                     if (itemstack.isDamageableItem()) itemstack.setDamageValue(itemstack.getDamageValue() + 1);

@@ -28,10 +28,6 @@ public class ItemTabIcon extends ItemInventoryOnly {
                 .getStringOr("DisplayEntityType", "");
     }
 
-    @Override
-    public void initializeClient(java.util.function.Consumer<IClientItemExtensions> consumer) {
-        consumer.accept((IClientItemExtensions) AlexsMobs.PROXY.getISTERProperties());
-    }
 
     @Nullable
     public static EntityType getEntityType(@Nullable CompoundTag tag) {

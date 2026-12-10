@@ -1,6 +1,10 @@
 package com.github.alexthe666.alexsmobs;
 
 import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.renderer.item.ItemModel;
+import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.client.particle.ParticleResources;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
@@ -16,7 +20,6 @@ import com.github.alexthe666.alexsmobs.client.gui.GUIAnimalDictionary;
 import com.github.alexthe666.alexsmobs.client.gui.GUITransmutationTable;
 import com.github.alexthe666.alexsmobs.client.particle.*;
 import com.github.alexthe666.alexsmobs.client.render.*;
-import com.github.alexthe666.alexsmobs.client.render.item.AMItemRenderProperties;
 import com.github.alexthe666.alexsmobs.client.render.item.CustomArmorRenderProperties;
 import com.github.alexthe666.alexsmobs.client.render.tile.RenderCapsid;
 import com.github.alexthe666.alexsmobs.client.render.tile.RenderEndPirateAnchor;
@@ -56,6 +59,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.world.level.material.Fluids;
@@ -87,6 +91,15 @@ public class ClientProxy extends CommonProxy {
             AlexsMobs.MODID);
     public static final DeferredClientRegister.ParticleProviders PARTICLE_PROVIDERS = new DeferredClientRegister.ParticleProviders(
             AlexsMobs.MODID);
+    public static final DeferredClientRegister<MapCodec<? extends SpecialModelRenderer.Unbaked<?>>, MapCodec<? extends SpecialModelRenderer.Unbaked<?>>> SPECIAL_MODEL_RENDERERS = new DeferredClientRegister<>(
+            ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, AlexsMobs.MODID);
+    public static final DeferredClientRegister<MapCodec<? extends ItemModel.Unbaked>, MapCodec<? extends ItemModel.Unbaked>> ITEM_MODELS = new DeferredClientRegister<>(
+            ClientRegistries.ITEM_MODEL_TYPE, AlexsMobs.MODID);
+
+    static {
+        SPECIAL_MODEL_RENDERERS.register("am_itemstack", () -> AMItemstackRenderer.Unbaked.MAP_CODEC);
+        ITEM_MODELS.register("am_itemstack_model", () -> com.github.alexthe666.alexsmobs.client.render.item.AMItemModel.Unbaked.MAP_CODEC);
+    }
 
     public void init() {
         IEventBus bus = net.neoforged.fml.ModLoadingContext.get().getActiveContainer().getEventBus();
@@ -97,7 +110,27 @@ public class ClientProxy extends CommonProxy {
         BLOCK_ENTITY_RENDERERS.register(bus);
         MENU_SCREENS.register(bus);
         PARTICLE_PROVIDERS.register(bus);
+        SPECIAL_MODEL_RENDERERS.register(bus);
+        ITEM_MODELS.register(bus);
         bus.addListener(ClientLayerRegistry::onAddLayers);
+        bus.addListener(ClientProxy::registerClientExtensions);
+    }
+
+    private static void registerClientExtensions(RegisterClientExtensionsEvent event) {
+        CustomArmorRenderProperties armorProperties = new CustomArmorRenderProperties();
+        event.registerItem(armorProperties,
+                AMItemRegistry.TARANTULA_HAWK_ELYTRA,
+                AMItemRegistry.ROADDRUNNER_BOOTS,
+                AMItemRegistry.MOOSE_HEADGEAR,
+                AMItemRegistry.FRONTIER_CAP,
+                AMItemRegistry.FEDORA,
+                AMItemRegistry.SPIKED_TURTLE_SHELL,
+                AMItemRegistry.SOMBRERO,
+                AMItemRegistry.FROSTSTALKER_HELMET,
+                AMItemRegistry.ROCKY_CHESTPLATE,
+                AMItemRegistry.FLYING_FISH_BOOTS,
+                AMItemRegistry.NOVELTY_HAT,
+                AMItemRegistry.UNSETTLING_KIMONO);
     }
 
     private void registerParticleProviders() {
@@ -394,11 +427,6 @@ public class ClientProxy extends CommonProxy {
     // Empty method - kept for potential future use
     @OnlyIn(Dist.CLIENT)
     public void onRegisterEntityRenders(EntityRenderersEvent.RegisterLayerDefinitions event) {
-    }
-
-    @Override
-    public Object getISTERProperties() {
-        return new AMItemRenderProperties();
     }
 
     @Override

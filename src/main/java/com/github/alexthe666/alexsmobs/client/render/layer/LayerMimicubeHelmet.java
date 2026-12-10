@@ -8,6 +8,7 @@ import com.github.alexthe666.alexsmobs.client.model.ModelMimicube;
 import com.github.alexthe666.alexsmobs.client.render.AMColorUtil;
 import com.github.alexthe666.alexsmobs.client.render.RenderMimicube;
 import com.github.alexthe666.alexsmobs.entity.EntityMimicube;
+import com.github.alexthe666.alexsmobs.item.AMItemUtil;
 import com.google.common.collect.Maps;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -45,21 +46,7 @@ public class LayerMimicubeHelmet extends AMRenderLayer<EntityMimicube, ModelMimi
 
     public static Identifier getArmorResource(net.minecraft.world.entity.Entity entity, ItemStack stack,
             EquipmentSlot slot, @javax.annotation.Nullable String type) {
-        ArmorItem item = (ArmorItem) stack.getItem();
-        Identifier materialName = item.getMaterial().unwrapKey().get().location();
-        String domain = materialName.getNamespace();
-        String texture = materialName.getPath();
-        String s1 = String.format("%s:textures/models/armor/%s_layer_%d%s.png", domain, texture, (1),
-                type == null ? "" : String.format("_%s", type));
-
-        Identifier resourcelocation = ARMOR_TEXTURE_RES_MAP.get(s1);
-
-        if (resourcelocation == null) {
-            resourcelocation = Identifier.parse(s1);
-            ARMOR_TEXTURE_RES_MAP.put(s1, resourcelocation);
-        }
-
-        return resourcelocation;
+        return AMItemUtil.armorTexture(stack, type);
     }
 
     public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn, EntityMimicube cube,
@@ -68,9 +55,7 @@ public class LayerMimicubeHelmet extends AMRenderLayer<EntityMimicube, ModelMimi
         matrixStackIn.pushPose();
         ItemStack itemstack = cube.getItemBySlot(EquipmentSlot.HEAD);
         float helmetSwap = Mth.lerp(partialTicks, cube.prevHelmetSwapProgress, cube.helmetSwapProgress) * 0.2F;
-        if (itemstack.getItem() instanceof ArmorItem) {
-            ArmorItem armoritem = (ArmorItem) itemstack.getItem();
-            if (armoritem.getEquipmentSlot() == EquipmentSlot.HEAD) {
+        if (AMItemUtil.isArmorForSlot(itemstack, EquipmentSlot.HEAD)) {
                 HumanoidModel a = defaultBipedModel;
                 a = getArmorModelHook(cube, itemstack, EquipmentSlot.HEAD, a);
                 boolean notAVanillaModel = a != defaultBipedModel;
@@ -99,8 +84,6 @@ public class LayerMimicubeHelmet extends AMRenderLayer<EntityMimicube, ModelMimi
                     renderArmor(cube, matrixStackIn, bufferIn, clampedLight, flag1, a, 1.0F, 1.0F, 1.0F,
                             getArmorResource(cube, itemstack, EquipmentSlot.HEAD, null), notAVanillaModel);
                 }
-
-            }
         }
         matrixStackIn.popPose();
     }

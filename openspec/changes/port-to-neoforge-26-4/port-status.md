@@ -426,3 +426,20 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 - `AMWorldData` is now a codec-based `SavedDataType` (`SavedDataStorage.computeIfAbsent(TYPE)`); `ResourceKey#location()` became `identifier()`, and the missing `EntityTypes` import in `BeachedCachalotWhaleSpawner` was restored.
 - Compiler errors: **2,071** (from 2,120). The `world` package itself is error-free.
 
+## Update: thirty-first pass (client item pipeline)
+
+- `AMItemstackRenderer` is now a `SpecialModelRenderer<Args>` plus a custom `AMItemModel` item model (`alexsmobs:am_itemstack_model`, registered under `ClientRegistries.ITEM_MODEL_TYPE`) that forwards the display context/level/seed; both types are registered through `DeferredClientRegister` in `ClientProxy`.
+- Sub-items render through `ItemModelResolver` + `ItemStackRenderState#submit`; the tab-icon entity renders through `EntityRenderDispatcher#extractEntity/#submit` (no more `MultiBufferSource`/`ItemRenderer`).
+- Removed the BEWLR plumbing: `AMItemRenderProperties`, `getISTERProperties()`, and the ten `initializeClient` overrides. Custom armor models register through `RegisterClientExtensionsEvent` in `ClientProxy.init`.
+- `GhostlyPickaxeBakedModel` deleted (accepted debt: the pickaxe renders as a plain handheld item).
+- Generated `assets/alexsmobs/items/*.json` definitions for all 301 `models/item` entries; the twelve custom-rendered items use `am_itemstack_model`, the rest use `minecraft:model`.
+- `AMRenderLayer#renderItemStack` helper replaces `ItemRenderer#renderStatic` in the kangaroo armor and mimicube held-item layers.
+
+## Update: thirty-second pass (armor and tool items)
+
+- `ArmorItem` checks became `AMItemUtil.isArmorForSlot` (data-driven `EQUIPPABLE` component); legacy armor texture paths derive from the equippable asset id.
+- `ShovelItem` instanceof checks became `ItemTags.SHOVELS` checks; the tendon whip joined the swords tag.
+- `ItemTarantulaHawkElytra` gained the `GLIDER` component and uses `LivingEntity.canGlideUsing`.
+- `AMArmorMaterial` repair tags are per-material `alexsmobs:repairs_<name>_armor` tag keys (tag JSON is a data-parity follow-up).
+- Compiler errors: **1,892** (from 2,071).
+

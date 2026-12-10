@@ -836,16 +836,15 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
                     if (stack.getItem().canEquip(stack, EquipmentSlot.HEAD, this)  && !this.isBaby() && helmetIndex == -1) {
                         helmetIndex = i;
                     }
-                    if (stack.getItem() instanceof ArmorItem && !this.isBaby()) {
-                        ArmorItem armorItem = (ArmorItem) stack.getItem();
-                        if (armorItem.getEquipmentSlot() == EquipmentSlot.HEAD) {
+                    if (!this.isBaby() && (com.github.alexthe666.alexsmobs.item.AMItemUtil.isArmorForSlot(stack, EquipmentSlot.HEAD) || com.github.alexthe666.alexsmobs.item.AMItemUtil.isArmorForSlot(stack, EquipmentSlot.CHEST))) {
+                        if (com.github.alexthe666.alexsmobs.item.AMItemUtil.isArmorForSlot(stack, EquipmentSlot.HEAD)) {
                             double prot = getProtectionForItem(stack, EquipmentSlot.HEAD);
                             if (prot > 0 && prot > helmetArmor) {
                                 helmetArmor = prot;
                                 helmetIndex = i;
                             }
                         }
-                        if (armorItem.getEquipmentSlot() == EquipmentSlot.CHEST) {
+                        if (com.github.alexthe666.alexsmobs.item.AMItemUtil.isArmorForSlot(stack, EquipmentSlot.CHEST)) {
                             double prot = getProtectionForItem(stack, EquipmentSlot.CHEST);
                             if (prot > 0 && prot > chestplateArmor) {
                                 chestplateArmor = prot;
