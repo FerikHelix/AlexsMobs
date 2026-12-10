@@ -1,19 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "citadel:fancy_item",
-      "components": {
-        "citadel:custom_render_display": {
-          "item": {
-            "id": "alexsmobs:pocket_sand"
-          },
-          "bob": false,
-          "zoom": true,
-          "spin": false,
-          "shake": false,
-          "scale": 1.0
-        }
-      }
+      "id": "alexsmobs:pocket_sand"
     },
     "title": {
       "translate": "advancements.alexsmobs.pocket_sand.title"

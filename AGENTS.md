@@ -1,74 +1,158 @@
 # AGENTS.md
 
-Forge 1.20.1 mod (Java 17) adding 80+ mobs. Single Gradle module; Java lives under
-`src/main/java/com/github/alexthe666/alexsmobs`, resources under `src/main/resources`.
-No tests, CI, lint, or formatter configs exist.
+NeoForge 26.4 mod (Minecraft 26.4, Java 25) adding 80+ mobs. Single Gradle module;
+Java lives under `src/main/java/com/github/alexthe666/alexsmobs`, resources under
+`src/main/resources`, and the mod metadata template under `src/main/templates`
+(expanded into `neoforge.mods.toml` at build time). No tests, CI, lint, or formatter
+configs exist. The 26.4 port is tracked in
+`openspec/changes/port-to-neoforge-26-4/` (`tasks.md`, `port-status.md`).
 
 ## Build and verify
 
+- Toolchain: JDK 25, Gradle wrapper 9.9.3, ModDevGradle 2.0.150, NeoForge
+  `26.4.0.0-beta` (`neo_version` in `gradle.properties`), official Mojang mappings
+  (Parchment has no 26.4 build yet). The default shell `java` may be 21 — set
+  `JAVA_HOME` to a JDK 25 install explicitly before any Gradle command.
+- **Build order matters:** Citadel is a sibling checkout (`../Citadel`, branch
+  `neoforge-26.4`) and this build depends on its jar directly:
+  `implementation files('../Citadel/build/libs/citadel-26.4-2.7.1.jar')`. Build it
+  first (`..\Citadel\gradlew.bat -p ..\Citadel build`), then this project. A stale
+  or missing Citadel jar surfaces as confusing compile errors long after the fact.
 - Windows: `gradlew.bat build`, `gradlew.bat runClient`, `gradlew.bat runServer`.
-  Unix: `./gradlew ...` (wrapper is Gradle 8.1.1).
-- First build downloads NeoForge 47.1.65 and Citadel from CurseMaven; it needs network
-  access and takes several minutes. `gradle.properties` intentionally disables the Gradle
-  daemon and caps the heap at 3 GB.
-- There is no test source set, so compiling via `build` is the only automated check.
-  Verify behavior in `runClient` (e.g. `/summon alexsmobs:<entity_id>`).
-- `runData` is declared, but there are no `GatherDataEvent` providers. Every JSON under
-  `src/main/resources` is hand-written, and `src/generated/resources` is empty.
-- `build` produces `build/libs/alexsmobs-<version>.jar`. The version is duplicated in
-  `build.gradle` (`version = ...`) and `src/main/resources/META-INF/mods.toml`; bump both.
+  Unix: `./gradlew ...`. First build downloads Minecraft/NeoForge artifacts; it
+  needs network access and takes several minutes. `gradle.properties` disables the
+  Gradle daemon and caps the heap at 3 GB.
+- `build` produces `build/libs/alexsmobs-<version>.jar`. The version is duplicated
+  in `build.gradle` (`version = ...`) and `gradle.properties` (`mod_version`);
+  bump both. `neoforge.mods.toml` is generated from
+  `src/main/templates/META-INF/neoforge.mods.toml` — do not edit a checked-in copy.
+- There is no test source set, so `build` is the only automated compile check.
+  Verify behavior in `runClient`/`runServer` (e.g. `/summon alexsmobs:<entity_id>`;
+  the server smoke test during the port drove summons and loot rolls over RCON
+  with `enable-rcon=true` in the gitignored `run/server.properties`).
+- `runData` is declared, but there are no `GatherDataEvent` providers. Every JSON
+  under `src/main/resources` is hand-written; `src/generated/resources` is empty.
+- Parity audit: `python scripts/parity_audit.py` compares registry IDs, asset
+  paths, language keys, config keys, and normalized data paths against the `1.20`
+  ref and must PASS (documented exceptions only) after any data/registry change.
+  Recorded results: `openspec/changes/port-to-neoforge-26-4/parity-audit-results.md`.
 
-## Toolchain gotchas
+## Toolchain gotchas (26.4)
 
-- This is not ForgeGradle: the build uses the NeoForged Gradle plugin 6 with
-  `mappings channel: 'official'`. Code uses Mojang names (`level()`, `getX()`, `Mth`,
-  `RandomSource`), not MCP names (`world`, `posX`, `MathHelper`).
-- Citadel (`com.github.alexthe666.citadel`, runtime >= 2.6.0) is a required library mod,
-  but its source is not in this repo. Animation and model bases come from Citadel:
-  `IAnimatedEntity`, `Animation.create(ticks)`,
+- This is not ForgeGradle: the build uses ModDevGradle 2.0.150. Code uses Mojang
+  names (`level()`, `getX()`, `Mth`, `RandomSource`), not MCP names.
+- Every block/item `Properties` must carry an id (`Properties.setId(...)`), or
+  registration throws at runtime. Items go through
+  `AMItemRegistry.itemProps(name, props)` (and `withItemId` for constructors that
+  build their own properties, e.g. `ItemModArmor`); blocks through
+  `AMBlockRegistry.blockProps` / `withBlockId` (the ThreadLocal context the
+  block constructors read). Do not call `.get()` on a `DeferredHolder` inside a
+  registered object's constructor.
+- `DeferredHolder.get()` throws `Trying to access unbound value` before registry
+  binding. `ClientProxy.init()` runs during mod construction, so renderer/menu/
+  particle registration must pass holders (or suppliers deferring `.get()`), never
+  bound values — see the `registerRenderer`/`spriteParticle` helpers in
+  `ClientProxy`. Handlers that need bound objects belong in lifecycle events.
+- Abstract event classes reject listeners: `RenderLevelStageEvent` →
+  `AfterSky`/`AfterOpaqueBlocks`/... subclasses; `ClientTickEvent.Pre`/`Post`
+  likewise. Register on the concrete subclass.
+- Bidirectional payloads need both handlers:
+  `playBidirectional(type, codec, serverHandler, clientHandler)`. The
+  single-handler overload registers no client handler and fails client load
+  validation. Side-agnostic message handlers (they operate on
+  `context.player()`) can be passed for both directions.
+- Custom entity-data serializers must be registered in
+  `NeoForgeRegistries.ENTITY_DATA_SERIALIZERS` (`AMEntityDataSerializers` holds
+  `OPTIONAL_UUID`/`COMPOUND_TAG`); do not hand out `EntityDataAccessor`s backed by
+  unregistered serializers.
+- Tag-backed ingredients must not resolve tags in static fields (registries are
+  not ready during class init). Resolve lazily at first use; `AMIngredientUtil.of`
+  falls back to `HolderSet.emptyNamed` for empty ingredients instead of throwing.
+- Biome spawns: `MobSpawnSettingsBuilder.getSpawner(category)` returns `null`
+  for absent categories. Use `addSpawn(type, category, weight, count)` (88 sites
+  in `AMWorldRegistry`).
+- Citadel (`com.github.alexthe666.citadel`, runtime >= 2.7.1) is a required
+  library mod whose source is the sibling checkout, not this repo. Animation and
+  model bases come from Citadel: `IAnimatedEntity`, `Animation.create(ticks)`,
   `AnimationHandler.INSTANCE.updateAnimations(this)`, `AdvancedEntityModel`,
-  `AdvancedModelBox`.
-- `build.gradle` wires `citadel.mixins.json` / `citadel.refmap.json` for Citadel's mixins,
-  but this repo has no `@Mixin` classes or mixin config of its own. Do not add mixins
-  expecting that config/refmap to include them; use the access transformer instead:
-  `src/main/resources/META-INF/accesstransformer.cfg` (entries use SRG `f_*`/`m_*` names
-  even with official dev mappings).
+  `AdvancedModelBox`. Citadel's entity tag (`CitadelEntityData`) is a syncable
+  data attachment in 26.4, behind the unchanged `ICitadelDataEntity` API.
+- This repo does have mixins now: `src/main/resources/alexsmobs.mixins.json`
+  (`AbstractArrowAccessor`, `MixinBlock`, `MixinBrewingStandBlockEntity`, declared
+  from the mods.toml template). Prefer the access transformer
+  (`src/main/resources/META-INF/accesstransformer.cfg`, SRG `f_*`/`m_*` names)
+  when a mixin is avoidable. Citadel's mixins ship inside the Citadel jar.
 
 ## Wiring
 
-- `AlexsMobs.java` is the entrypoint. It registers the network channel, config
-  (`ConfigHolder.COMMON_SPEC`, with `AMConfig.bake` on config load), events, and every
-  `DeferredRegister`.
-- Client code is split through `DistExecutor` (`ClientProxy` vs `CommonProxy`). Keep
-  client-only imports out of common classes: `ClientProxy.clientInit()` registers every
-  entity renderer imperatively with `EntityRenderers.register(...)`. There is no
-  `EntityRenderersEvent.RegisterRenderers` usage; `AMModelLayers` only handles armor/player
-  layer definitions.
-- `AMEntityRegistry` holds entity types, attributes (`initializeAttributes` →
-  `event.put`), and spawn placements. Other registries are the `AM*Registry` classes in
+- `AlexsMobs.java` is the entrypoint. It registers every `DeferredRegister` on the
+  mod bus, the config (`ConfigHolder.COMMON_SPEC`, `AMConfig.bake` on config
+  load), payload handlers (`registerPayloads` on `RegisterPayloadHandlersEvent`),
+  and events.
+- Client code is split through `unsafeRunForDist` (`ClientProxy` vs
+  `CommonProxy`). Keep client-only imports out of common classes.
+  `ClientProxy.init()` registers `DeferredClientRegister`s (entity/block-entity
+  renderers, menu screens, particle providers, special/item model renderers) and
+  client listeners; `ClientProxy.clientInit()` puts `ClientEvents` on the game
+  bus. There is no `EntityRenderersEvent.RegisterRenderers` usage;
+  `AMModelLayers` only handles armor/player layer definitions.
+- `AMEntityRegistry` is an `@EventBusSubscriber` holding entity types, attributes
+  (`initializeAttributes` → `event.put`), and spawn placements
+  (`registerSpawnPlacements`). Other registries are the `AM*Registry` classes in
   their feature packages.
 - Mob spawning is not configured per-mob in JSON. A mob needs a `Pair` in
-  `config/BiomeConfig`, a `SpawnBiomeData` in `config/DefaultBiomes`, weight/rolls fields in
-  `AMConfig` (default field, `bake()` assignment, and `CommonConfig` spec), plus a branch in
-  `world/AMWorldRegistry.addBiomeSpawns` (or `modifyStructure` for structure spawns).
-  Sparse-spawn gating belongs in the entity's `checkSpawnRules`, which returns
+  `config/BiomeConfig`, a `SpawnBiomeData` in `config/DefaultBiomes`, weight/rolls
+  fields in `AMConfig` (default field, `bake()` assignment, and `CommonConfig`
+  spec), plus a branch in `world/AMWorldRegistry.addBiomeSpawns` (or
+  `modifyStructure` for structure spawns). Structure spawns are activated by the
+  datapack file `data/alexsmobs/neoforge/structure_modifier/am_mob_spawns.json`
+  (`alexsmobs:am_structure_spawns`). Sparse-spawn gating belongs in the entity's
+  `checkSpawnRules`, which returns
   `AMEntityRegistry.rollSpawn(AMConfig.<mob>SpawnRolls, ...)`.
+- Loot modifiers are folder-scanned by 26.4's `LootModifierManager` from
+  `data/alexsmobs/loot_modifiers/*.json` — no index file. Condition objects use
+  the `"type"` discriminator (e.g. `neoforge:loot_table_id`).
 
 ## Adding a mob
 
 `AMEntityRegistry` (type + spawn placement + attributes) → entity class and AI
-(`entity/ai`) → model (`client/model`) + renderer (`client/render`) → renderer registration
-in `ClientProxy.clientInit` → spawn egg in `AMItemRegistry` → sounds in `AMSoundRegistry`,
-`assets/alexsmobs/sounds.json`, and `.ogg` files → spawn config (above) → loot table at
-`data/alexsmobs/loot_tables/entities/<id>.json` → `assets/alexsmobs/lang/en_us.json`
-(entity/item names, sound subtitles, advancements) → advancement JSON if applicable
-(the creative tab auto-collects every item in `AMItemRegistry`).
+(`entity/ai`) → model (`client/model`) + renderer (`client/render`) → renderer
+registration via `ClientProxy.registerRenderer(holder, ...)` in
+`registerClientRenderers` → spawn egg in `AMItemRegistry` (through `itemProps`)
+→ sounds in `AMSoundRegistry`, `assets/alexsmobs/sounds.json`, and `.ogg` files →
+spawn config (above) → loot table at
+`data/alexsmobs/loot_table/entities/<id>.json` (26.4 singular layout) →
+`assets/alexsmobs/lang/en_us.json` (entity/item names, sound subtitles,
+advancements) → advancement JSON if applicable. For items with custom models also
+add `assets/alexsmobs/items/<id>.json` (26.4 item-model definition next to
+`models/item/<id>.json`). The creative tab auto-collects every item in
+`AMItemRegistry`.
 
-## Assets and data
+## Assets and data (26.4 layout)
 
 - Runtime content is under `src/main/resources/assets/alexsmobs` and
-  `src/main/resources/data/alexsmobs`; `data/forge` and `data/minecraft` hold tag and loot
-  overrides.
+  `src/main/resources/data/alexsmobs`. Datapack dirs are singular in 26.4:
+  `loot_table/`, `recipe/`, `advancement/`, `tags/`, `worldgen/feature/`, plus
+  `neoforge/` (structure modifiers) and `loot_modifiers/`. Recipes use string
+  ingredients (`"mod:item"`, `"#mod:tag"`); advancement entity conditions are
+  `minecraft:entity_properties` loot conditions with `minecraft:`-prefixed
+  predicate keys (`minecraft:entity_type`, `minecraft:flags`, ...).
+- `data/c`, `data/minecraft`, and `data/domesticationinnovation` hold common-tag,
+  vanilla-override, and integration data.
 - Runtime translations are `assets/alexsmobs/lang/*.json`. Root `zh_cn.json` and
-  `zh_tw.json` are partial out-of-src translation copies with fewer keys; do not edit them
-  for runtime text.
+  `zh_tw.json` are partial out-of-src translation copies with fewer keys; do not
+  edit them for runtime text.
+
+## Known port debts
+
+Documented in `openspec/changes/port-to-neoforge-26-4/port-status.md`; the ones
+that affect day-to-day work:
+
+- Villager/wandering-trader offers still need datapack trade JSON (no runtime
+  parity), and dispenser/composter behaviours still need data components.
+- Visual approximations: armor glint, Farseer/Tiger alpha, rainbow nameplate
+  layer on vanilla states, Underminer mining-crack overlay, baby-scale handling.
+- Removed Citadel features: patreon/Tetris rendering, post-effects, Tabula book
+  rendering, and server day-time tick-rate scaling (26.4 clock redesign).
+  Advancement icons that used `citadel:custom_render_display` now show the plain
+  inner item.

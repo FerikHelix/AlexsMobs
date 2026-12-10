@@ -1,9 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "alexsmobs:straddlite_block"
-    }
+    "alexsmobs:straddlite_block"
   ],
   "result": {
     "id": "alexsmobs:straddlite",

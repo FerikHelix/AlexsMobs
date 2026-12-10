@@ -41,7 +41,7 @@ import java.util.UUID;
 
 public class EntityMurmur extends Monster implements ISemiAquatic {
 
-    private static final EntityDataAccessor<Optional<UUID>> HEAD_UUID = SynchedEntityData.defineId(EntityMurmur.class, AMEntityDataSerializers.OPTIONAL_UUID);
+    private static final EntityDataAccessor<Optional<UUID>> HEAD_UUID = SynchedEntityData.defineId(EntityMurmur.class, AMEntityDataSerializers.OPTIONAL_UUID.get());
     private static final EntityDataAccessor<Integer> HEAD_ID = SynchedEntityData.defineId(EntityMurmur.class, EntityDataSerializers.INT);
     private boolean renderFakeHead = true;
 

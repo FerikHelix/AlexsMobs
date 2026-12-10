@@ -1,7 +1,7 @@
 {
   "type": "alexsmobs:banana_drop",
   "condition": {
-    "condition": "neoforge:loot_table_id",
+    "type": "neoforge:loot_table_id",
     "loot_table_id": "minecraft:blocks/jungle_leaves"
   }
 }

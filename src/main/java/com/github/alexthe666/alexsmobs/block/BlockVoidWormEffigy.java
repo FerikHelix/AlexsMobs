@@ -32,7 +32,7 @@ public class BlockVoidWormEffigy extends Block {
             Block.box(0.0D, 4.0D, 4.0D, 10.0D, 12.0D, 12.0D));
 
     public BlockVoidWormEffigy() {
-        super(Properties.of().mapColor(MapColor.COLOR_PINK).requiresCorrectToolForDrops().strength(1.5F));
+        super(AMBlockRegistry.blockProps(Properties.of().mapColor(MapColor.COLOR_PINK).requiresCorrectToolForDrops().strength(1.5F)));
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 

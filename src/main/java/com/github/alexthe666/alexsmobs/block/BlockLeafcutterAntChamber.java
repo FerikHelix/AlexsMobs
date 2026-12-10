@@ -37,7 +37,7 @@ public class BlockLeafcutterAntChamber extends Block {
     public static final IntegerProperty FUNGUS = IntegerProperty.create("fungus", 0, 5);
 
     public BlockLeafcutterAntChamber() {
-        super(BlockBehaviour.Properties.of().mapColor(MapColor.DIRT).sound(BlockSoundSets.GRAVEL).strength(1.3F).randomTicks());
+        super(AMBlockRegistry.blockProps(BlockBehaviour.Properties.of().mapColor(MapColor.DIRT).sound(BlockSoundSets.GRAVEL).strength(1.3F).randomTicks()));
         this.registerDefaultState(this.stateDefinition.any().setValue(FUNGUS, 0));
     }
 

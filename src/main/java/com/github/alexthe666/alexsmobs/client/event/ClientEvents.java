@@ -230,7 +230,7 @@ public class ClientEvents {
     }
 
     @SubscribeEvent
-    public void onRenderWorldLastEvent(RenderLevelStageEvent event) {
+    public void onRenderWorldLastEvent(RenderLevelStageEvent.AfterSky event) {
         if (Minecraft.getInstance().getCameraEntity() instanceof EntityBaldEagle) {
             EntityBaldEagle eagle = (EntityBaldEagle) Minecraft.getInstance().getCameraEntity();
             LocalPlayer playerEntity = Minecraft.getInstance().player;

@@ -29,7 +29,7 @@ public class BlockRainbowGlass extends TransparentBlock {
     public static final BooleanProperty SOUTH = BooleanProperty.create("south");
 
     protected BlockRainbowGlass() {
-        super(Properties.of().mapColor(MapColor.COLOR_PURPLE).friction(0.97F).strength(0.2F).lightLevel((i) -> 11).sound(BlockSoundSets.GLASS).noOcclusion().isValidSpawn(BlockRainbowGlass::noOption).isRedstoneConductor(BlockRainbowGlass::noOption).isSuffocating(BlockRainbowGlass::noOption).isViewBlocking(BlockRainbowGlass::noViewBlock).emissiveRendering(BlockRainbowGlass::yes));
+        super(AMBlockRegistry.blockProps(Properties.of().mapColor(MapColor.COLOR_PURPLE).friction(0.97F).strength(0.2F).lightLevel((i) -> 11).sound(BlockSoundSets.GLASS).noOcclusion().isValidSpawn(BlockRainbowGlass::noOption).isRedstoneConductor(BlockRainbowGlass::noOption).isSuffocating(BlockRainbowGlass::noOption).isViewBlocking(BlockRainbowGlass::noViewBlock).emissiveRendering(BlockRainbowGlass::yes)));
         this.registerDefaultState(this.stateDefinition.any().setValue(UP, Boolean.valueOf(false))
                 .setValue(DOWN, Boolean.valueOf(false))
                 .setValue(EAST, Boolean.valueOf(false))

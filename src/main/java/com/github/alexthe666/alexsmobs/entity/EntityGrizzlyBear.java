@@ -102,7 +102,6 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
     private int honeyedTime;
     @Nullable
     private UUID salmonThrowerID = null;
-    private static final Ingredient TEMPTATION_ITEMS = com.github.alexthe666.alexsmobs.misc.AMIngredientUtil.of(AMTagRegistry.GORILLA_FOODSTUFFS);
     public int timeUntilNextFur = this.random.nextInt(24000) + 24000;
     protected static final EntityDimensions STANDING_SIZE = EntityDimensions.scalable(1.7F,  2.75F);
     private boolean recalcSize = false;
@@ -228,7 +227,7 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
         this.goalSelector.addGoal(3, new GrizzlyBearAIAprilFools(this));
         this.goalSelector.addGoal(4, new EntityGrizzlyBear.MeleeAttackGoal());
         this.goalSelector.addGoal(4, new EntityGrizzlyBear.PanicGoal());
-        this.goalSelector.addGoal(5, new TameableAITempt(this, 1.1D, TEMPTATION_ITEMS, false));
+        this.goalSelector.addGoal(5, new TameableAITempt(this, 1.1D, com.github.alexthe666.alexsmobs.misc.AMIngredientUtil.of(AMTagRegistry.GORILLA_FOODSTUFFS), false));
         this.goalSelector.addGoal(5, new FollowParentGoal(this, 1.25D));
         this.goalSelector.addGoal(5, new GrizzlyBearAIBeehive(this));
         this.goalSelector.addGoal(6, new GrizzlyBearAIFleeBees(this, 14, 1D, 1D));

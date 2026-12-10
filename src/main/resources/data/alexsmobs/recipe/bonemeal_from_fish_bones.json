@@ -1,9 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "alexsmobs:fish_bones"
-    }
+    "alexsmobs:fish_bones"
   ],
   "result": {
     "id": "minecraft:bone_meal",

@@ -232,7 +232,10 @@ public class EntitySkelewag extends Monster implements IAnimatedEntity {
             drowned.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
             drowned.copyPosition(this);
             drowned.startRiding(this);
-            worldIn.addFreshEntityWithPassengers(drowned);
+            // Do not add the passenger here: the caller (EntityType.spawn / summon
+            // command / natural spawner) adds this entity with its passengers.
+            // Adding now registers this entity's UUID and makes that add fail
+            // with "duplicate UUIDs" on 26.4.
         }
         if(reason == EntitySpawnReason.STRUCTURE){
             this.setHomeTo(this.blockPosition(), 15);

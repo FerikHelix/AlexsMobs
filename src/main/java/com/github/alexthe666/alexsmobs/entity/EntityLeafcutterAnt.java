@@ -106,7 +106,6 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
     private int animationTick;
     private Animation currentAnimation;
     private boolean isUpsideDownNavigator;
-    private static final Ingredient TEMPTATION_ITEMS = com.github.alexthe666.alexsmobs.misc.AMIngredientUtil.of(AMTagRegistry.LEAFCUTTER_ANT_FOODSTUFFS);
     private int haveBabyCooldown = 0;
     public EntityLeafcutterAnt(EntityType type, Level world) {
         super(type, world);
@@ -159,7 +158,7 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, new ReturnToHiveGoal());
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0D, false));
-        this.goalSelector.addGoal(3, new TameableAITempt(this, 1.1D, TEMPTATION_ITEMS, false));
+        this.goalSelector.addGoal(3, new TameableAITempt(this, 1.1D, com.github.alexthe666.alexsmobs.misc.AMIngredientUtil.of(AMTagRegistry.LEAFCUTTER_ANT_FOODSTUFFS), false));
         this.goalSelector.addGoal(4, new LeafcutterAntAIFollowCaravan(this, 1D));
         this.goalSelector.addGoal(5, new LeafcutterAntAIForageLeaves(this));
         this.goalSelector.addGoal(6, new AnimalAIWanderRanged(this, 30, 1.0D, 25, 7));

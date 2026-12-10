@@ -38,7 +38,7 @@ public class BlockEndPirateFlag extends BaseEntityBlock {
     private static final VoxelShape AABB = Block.box(6, 0, 6, 10, 16, 10);
 
     public BlockEndPirateFlag() {
-        super(Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).noOcclusion().sound(BlockSoundSets.WOOD).strength(1F).lightLevel((i) -> 15).noCollision().requiresCorrectToolForDrops());
+        super(AMBlockRegistry.blockProps(Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).noOcclusion().sound(BlockSoundSets.WOOD).strength(1F).lightLevel((i) -> 15).noCollision().requiresCorrectToolForDrops()));
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 

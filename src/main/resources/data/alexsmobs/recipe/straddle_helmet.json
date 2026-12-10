@@ -6,12 +6,8 @@
     "L L"
   ],
   "key": {
-    "S": {
-      "item": "alexsmobs:straddlite"
-    },
-    "L": {
-      "item": "minecraft:string"
-    }
+    "S": "alexsmobs:straddlite",
+    "L": "minecraft:string"
   },
   "result": {
     "id": "alexsmobs:straddle_helmet",

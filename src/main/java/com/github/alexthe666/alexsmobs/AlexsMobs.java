@@ -81,6 +81,7 @@ public class AlexsMobs {
         AMBannerRegistry.DEF_REG.register(modEventBus);
         AMCreativeTabRegistry.DEF_REG.register(modEventBus);
         AMAdvancementTriggerRegistry.DEF_REG.register(modEventBus);
+        AMEntityDataSerializers.SERIALIZERS.register(modEventBus);
         
         // Biome modifiers
         AMMobSpawnBiomeModifier.BIOME_MODIFIER_SERIALIZERS.register(modEventBus);
@@ -128,22 +129,22 @@ public class AlexsMobs {
         registrar.playToServer(MessageSwingArm.TYPE, MessageSwingArm.CODEC, MessageSwingArm::handle);
         registrar.playToServer(MessageUpdateEagleControls.TYPE, MessageUpdateEagleControls.CODEC, MessageUpdateEagleControls::handle);
         // Bidirectional - sent from client (when player attacks multipart) and from server (sendMSGToAll for sync)
-        registrar.playBidirectional(MessageHurtMultipart.TYPE, MessageHurtMultipart.CODEC, MessageHurtMultipart::handle);
-        registrar.playBidirectional(MessageInteractMultipart.TYPE, MessageInteractMultipart.CODEC, MessageInteractMultipart::handle);
+        registrar.playBidirectional(MessageHurtMultipart.TYPE, MessageHurtMultipart.CODEC, MessageHurtMultipart::handle, MessageHurtMultipart::handle);
+        registrar.playBidirectional(MessageInteractMultipart.TYPE, MessageInteractMultipart.CODEC, MessageInteractMultipart::handle, MessageInteractMultipart::handle);
         registrar.playToServer(MessageTransmuteFromMenu.TYPE, MessageTransmuteFromMenu.CODEC, MessageTransmuteFromMenu::handle);
         
         // Server to Client messages
         registrar.playToClient(MessageCrowDismount.TYPE, MessageCrowDismount.CODEC, MessageCrowDismount::handle);
         registrar.playToClient(MessageCrowMountPlayer.TYPE, MessageCrowMountPlayer.CODEC, MessageCrowMountPlayer::handle);
         // Bidirectional - sent from client (falconry glove launch) and from server (sendMSGToAll for sync)
-        registrar.playBidirectional(MessageMosquitoDismount.TYPE, MessageMosquitoDismount.CODEC, MessageMosquitoDismount::handle);
+        registrar.playBidirectional(MessageMosquitoDismount.TYPE, MessageMosquitoDismount.CODEC, MessageMosquitoDismount::handle, MessageMosquitoDismount::handle);
         registrar.playToClient(MessageMosquitoMountPlayer.TYPE, MessageMosquitoMountPlayer.CODEC, MessageMosquitoMountPlayer::handle);
         registrar.playToClient(MessageKangarooEat.TYPE, MessageKangarooEat.CODEC, MessageKangarooEat::handle);
         registrar.playToClient(MessageKangarooInventorySync.TYPE, MessageKangarooInventorySync.CODEC, MessageKangarooInventorySync::handle);
         // Client to Server - sent from client when jukebox plays near dancing mobs (e.g., rain frog rain dance)
         registrar.playToServer(MessageStartDancing.TYPE, MessageStartDancing.CODEC, MessageStartDancing::handle);
         // Bidirectional - sent from client (falconry glove launch) and from server (sendMSGToAll for sync)
-        registrar.playBidirectional(MessageSyncEntityPos.TYPE, MessageSyncEntityPos.CODEC, MessageSyncEntityPos::handle);
+        registrar.playBidirectional(MessageSyncEntityPos.TYPE, MessageSyncEntityPos.CODEC, MessageSyncEntityPos::handle, MessageSyncEntityPos::handle);
         registrar.playToClient(MessageSendVisualFlagFromServer.TYPE, MessageSendVisualFlagFromServer.CODEC, MessageSendVisualFlagFromServer::handle);
         registrar.playToClient(MessageSetPupfishChunkOnClient.TYPE, MessageSetPupfishChunkOnClient.CODEC, MessageSetPupfishChunkOnClient::handle);
         registrar.playToClient(MessageTarantulaHawkSting.TYPE, MessageTarantulaHawkSting.CODEC, MessageTarantulaHawkSting::handle);

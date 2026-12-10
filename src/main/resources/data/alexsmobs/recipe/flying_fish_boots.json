@@ -5,12 +5,8 @@
     "F F"
   ],
   "key": {
-    "F": {
-      "item": "alexsmobs:flying_fish"
-    },
-    "S": {
-      "tag": "c:strings"
-    }
+    "F": "alexsmobs:flying_fish",
+    "S": "#c:strings"
   },
   "result": {
     "id": "alexsmobs:flying_fish_boots",

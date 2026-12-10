@@ -63,7 +63,6 @@ import java.util.function.Predicate;
 
 public class EntityKomodoDragon extends TamableAnimal implements ITargetsDroppedItems, IFollower {
 
-    private static final Ingredient TEMPTATION_ITEMS = com.github.alexthe666.alexsmobs.misc.AMIngredientUtil.of(AMTagRegistry.KOMODO_DRAGON_TAMEABLES);
     public int slaughterCooldown = 0;
     public int timeUntilSpit = this.random.nextInt(12000) + 24000;
     public float nextJostleAngleFromServer;
@@ -75,7 +74,7 @@ public class EntityKomodoDragon extends TamableAnimal implements ITargetsDropped
     private static final EntityDataAccessor<Integer> COMMAND = SynchedEntityData.defineId(EntityKomodoDragon.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> JOSTLING = SynchedEntityData.defineId(EntityKomodoDragon.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Float> JOSTLE_ANGLE = SynchedEntityData.defineId(EntityKomodoDragon.class, EntityDataSerializers.FLOAT);
-    private static final EntityDataAccessor<Optional<UUID>> JOSTLER_UUID = SynchedEntityData.defineId(EntityKomodoDragon.class, AMEntityDataSerializers.OPTIONAL_UUID);
+    private static final EntityDataAccessor<Optional<UUID>> JOSTLER_UUID = SynchedEntityData.defineId(EntityKomodoDragon.class, AMEntityDataSerializers.OPTIONAL_UUID.get());
     private static final EntityDataAccessor<Boolean> SADDLED = SynchedEntityData.defineId(EntityKomodoDragon.class, EntityDataSerializers.BOOLEAN);
     public float prevJostleAngle;
     public float prevJostleProgress;
@@ -122,7 +121,7 @@ public class EntityKomodoDragon extends TamableAnimal implements ITargetsDropped
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 2D, false));
         this.goalSelector.addGoal(3, new TameableAIFollowOwner(this, 1.2D, 6.0F, 3.0F, false));
         this.goalSelector.addGoal(4, new KomodoDragonAIJostle(this));
-        this.goalSelector.addGoal(5, new TameableAITempt(this, 1.1D, TEMPTATION_ITEMS, false));
+        this.goalSelector.addGoal(5, new TameableAITempt(this, 1.1D, com.github.alexthe666.alexsmobs.misc.AMIngredientUtil.of(AMTagRegistry.KOMODO_DRAGON_TAMEABLES), false));
         this.goalSelector.addGoal(5, new AnimalAIFleeAdult(this, 1.25D, 32));
         this.goalSelector.addGoal(6, new KomodoDragonAIBreed(this, 1.0D));
         this.goalSelector.addGoal(6, new RandomStrollGoal(this, 1D, 50));

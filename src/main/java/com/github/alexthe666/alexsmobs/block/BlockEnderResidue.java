@@ -26,7 +26,7 @@ public class BlockEnderResidue extends TransparentBlock {
     public static final BooleanProperty SLOW_DECAY = BooleanProperty.create("slow_decay");
 
     public BlockEnderResidue() {
-        super(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).noOcclusion().emissiveRendering((state) -> true).lightLevel((i) -> 3).strength(0.2F).sound(BlockSoundSets.AMETHYST_BLOCK).randomTicks().noOcclusion());
+        super(AMBlockRegistry.blockProps(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).noOcclusion().emissiveRendering((state) -> true).lightLevel((i) -> 3).strength(0.2F).sound(BlockSoundSets.AMETHYST_BLOCK).randomTicks().noOcclusion()));
         this.registerDefaultState(this.stateDefinition.any().setValue(AGE, Integer.valueOf(0)).setValue(SLOW_DECAY, false));
     }
 

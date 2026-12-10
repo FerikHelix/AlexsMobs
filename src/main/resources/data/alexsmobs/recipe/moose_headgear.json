@@ -5,15 +5,9 @@
     "S S"
   ],
   "key": {
-    "S": {
-      "tag": "c:strings"
-    },
-    "A": {
-      "item": "alexsmobs:moose_antler"
-    },
-    "I": {
-      "tag": "c:ingots/iron"
-    }
+    "S": "#c:strings",
+    "A": "alexsmobs:moose_antler",
+    "I": "#c:ingots/iron"
   },
   "result": {
     "id": "alexsmobs:moose_headgear",

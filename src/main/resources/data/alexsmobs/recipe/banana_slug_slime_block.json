@@ -6,9 +6,7 @@
     "FFF"
   ],
   "key": {
-    "F": {
-      "item": "alexsmobs:banana_slug_slime"
-    }
+    "F": "alexsmobs:banana_slug_slime"
   },
   "result": {
     "id": "alexsmobs:banana_slug_slime_block",

@@ -6,15 +6,9 @@
     "EPE"
   ],
   "key": {
-    "E": {
-      "item": "minecraft:ender_pearl"
-    },
-    "P": {
-      "item": "minecraft:purpur_block"
-    },
-    "B": {
-      "item": "alexsmobs:void_worm_beak"
-    }
+    "E": "minecraft:ender_pearl",
+    "P": "minecraft:purpur_block",
+    "B": "alexsmobs:void_worm_beak"
   },
   "result": {
     "id": "alexsmobs:void_worm_effigy",

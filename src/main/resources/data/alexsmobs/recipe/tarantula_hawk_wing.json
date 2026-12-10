@@ -6,9 +6,7 @@
     "FFF"
   ],
   "key": {
-    "F": {
-      "item": "alexsmobs:tarantula_hawk_wing_fragment"
-    }
+    "F": "alexsmobs:tarantula_hawk_wing_fragment"
   },
   "result": {
     "id": "alexsmobs:tarantula_hawk_wing",

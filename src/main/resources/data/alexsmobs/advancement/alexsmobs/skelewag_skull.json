@@ -1,19 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "citadel:fancy_item",
-      "components": {
-        "citadel:custom_render_display": {
-          "item": {
-            "id": "alexsmobs:skelewag_sword"
-          },
-          "bob": true,
-          "zoom": false,
-          "spin": false,
-          "shake": false,
-          "scale": 1.0
-        }
-      }
+      "id": "alexsmobs:skelewag_sword"
     },
     "title": {
       "translate": "advancements.alexsmobs.skelewag_skull.title"

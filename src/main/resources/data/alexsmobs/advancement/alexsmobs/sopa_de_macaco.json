@@ -1,19 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "citadel:fancy_item",
-      "components": {
-        "citadel:custom_render_display": {
-          "item": {
-            "id": "alexsmobs:sopa_de_macaco"
-          },
-          "bob": true,
-          "zoom": false,
-          "spin": false,
-          "shake": false,
-          "scale": 1.0
-        }
-      }
+      "id": "alexsmobs:sopa_de_macaco"
     },
     "title": {
       "translate": "advancements.alexsmobs.sopa_de_macaco.title"

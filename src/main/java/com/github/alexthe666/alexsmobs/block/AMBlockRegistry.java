@@ -10,6 +10,8 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.BlockGetter;
@@ -31,6 +33,30 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.function.Supplier;
 
 public class AMBlockRegistry {
+
+        // 26.4: BlockBehaviour.Properties must carry the registry id before the
+        // block is constructed (Block.<init> resolves drops/description from it).
+        // Block constructors build their properties internally, so the id is
+        // passed through a ThreadLocal set by registerBlockAndItem.
+        private static final ThreadLocal<Identifier> REGISTERING_BLOCK_ID = new ThreadLocal<>();
+
+        public static BlockBehaviour.Properties blockProps(BlockBehaviour.Properties properties) {
+                Identifier id = REGISTERING_BLOCK_ID.get();
+                if (id != null) {
+                        properties.setId(ResourceKey.create(Registries.BLOCK, id));
+                }
+                return properties;
+        }
+
+        static <T> T withBlockId(String name, Supplier<T> supplier) {
+                REGISTERING_BLOCK_ID.set(Identifier.fromNamespaceAndPath(AlexsMobs.MODID, name));
+                try {
+                        return supplier.get();
+                } finally {
+                        REGISTERING_BLOCK_ID.remove();
+                }
+        }
+
         public static final BlockBehaviour.Properties PURPUR_PLANKS_PROPERTIES = BlockBehaviour.Properties.of()
                         .mapColor(MapColor.COLOR_PINK).strength(0.5F, 1.0F).sound(BlockSoundSets.WOOD);
 
@@ -45,7 +71,7 @@ public class AMBlockRegistry {
         public static final DeferredHolder<Block, Block> GUSTMAKER = registerBlockAndItem("gustmaker",
                         () -> new BlockGustmaker());
         public static final DeferredHolder<Block, Block> STRADDLITE_BLOCK = registerBlockAndItem("straddlite_block",
-                        () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+                        () -> new Block(blockProps(BlockBehaviour.Properties.of()).mapColor(MapColor.METAL)
                                         .requiresCorrectToolForDrops()
                                         .strength(1.0F, 1200.0F).sound(BlockSoundSets.ANCIENT_DEBRIS)),
                         new Item.Properties().fireResistant(), false);
@@ -66,16 +92,16 @@ public class AMBlockRegistry {
         public static final DeferredHolder<Block, Block> RAINBOW_GLASS = registerBlockAndItem("rainbow_glass",
                         () -> new BlockRainbowGlass());
         public static final DeferredHolder<Block, Block> BISON_FUR_BLOCK = registerBlockAndItem("bison_fur_block",
-                        () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN)
+                        () -> new Block(blockProps(BlockBehaviour.Properties.of()).mapColor(MapColor.COLOR_BROWN)
                                         .strength(0.6F, 1.0F)
                                         .sound(BlockSoundSets.WOOL)));
         public static final DeferredHolder<Block, Block> BISON_CARPET = registerBlockAndItem("bison_carpet",
                         () -> new BlockBisonCarpet());
         public static final DeferredHolder<Block, Block> SAND_CIRCLE = registerBlockAndItem("sand_circle",
-                        () -> new SandCircleBlock(14406560, BlockBehaviour.Properties.ofFullCopy(Blocks.SAND)),
+                        () -> new SandCircleBlock(14406560, blockProps(BlockBehaviour.Properties.ofFullCopy(Blocks.SAND))),
                         new Item.Properties(), false);
         public static final DeferredHolder<Block, Block> RED_SAND_CIRCLE = registerBlockAndItem("red_sand_circle",
-                        () -> new SandCircleBlock(11098145, BlockBehaviour.Properties.ofFullCopy(Blocks.RED_SAND)),
+                        () -> new SandCircleBlock(11098145, blockProps(BlockBehaviour.Properties.ofFullCopy(Blocks.RED_SAND))),
                         new Item.Properties(), false);
         public static final DeferredHolder<Block, Block> ENDER_RESIDUE = registerBlockAndItem("ender_residue",
                         () -> new BlockEnderResidue());
@@ -86,7 +112,7 @@ public class AMBlockRegistry {
         public static final DeferredHolder<Block, Block> SCULK_BOOMER = registerBlockAndItem("sculk_boomer",
                         () -> new BlockSculkBoomer());
         public static final DeferredHolder<Block, Block> SKUNK_SPRAY = DEF_REG.register("skunk_spray",
-                        () -> new BlockSkunkSpray());
+                        () -> withBlockId("skunk_spray", () -> new BlockSkunkSpray()));
         public static final DeferredHolder<Block, Block> BANANA_SLUG_SLIME_BLOCK = registerBlockAndItem(
                         "banana_slug_slime_block", () -> new BlockBananaSlugSlime());
         public static final DeferredHolder<Block, Block> CRYSTALIZED_BANANA_SLUG_MUCUS = registerBlockAndItem(
@@ -97,18 +123,18 @@ public class AMBlockRegistry {
                         () -> new BlockTriopsEggs());
 
         public static final DeferredHolder<Block, Block> PURPUR_PLANKS = registerBlockAndItem("purpur_planks",
-                        () -> new Block(PURPUR_PLANKS_PROPERTIES));
+                        () -> new Block(blockProps(PURPUR_PLANKS_PROPERTIES)));
         public static final DeferredHolder<Block, Block> PURPUR_PLANKS_STAIRS = registerBlockAndItem(
                         "purpur_planks_stairs",
-                        () -> new StairBlock(PURPUR_PLANKS.get().defaultBlockState(), PURPUR_PLANKS_PROPERTIES));
+                        () -> new StairBlock(PURPUR_PLANKS.get().defaultBlockState(), blockProps(PURPUR_PLANKS_PROPERTIES)));
         public static final DeferredHolder<Block, Block> PURPUR_PLANKS_SLAB = registerBlockAndItem("purpur_planks_slab",
-                        () -> new SlabBlock(PURPUR_PLANKS_PROPERTIES));
+                        () -> new SlabBlock(blockProps(PURPUR_PLANKS_PROPERTIES)));
         public static final DeferredHolder<Block, Block> PURPUR_PLANKS_WALL = registerBlockAndItem("purpur_planks_wall",
-                        () -> new WallBlock(PURPUR_PLANKS_PROPERTIES));
+                        () -> new WallBlock(blockProps(PURPUR_PLANKS_PROPERTIES)));
         
         // End Pirate blocks
         public static final DeferredHolder<Block, Block> END_PIRATE_DOOR = registerBlockAndItem("end_pirate_door", () -> new BlockEndPirateDoor());
-        public static final DeferredHolder<Block, Block> END_PIRATE_TRAPDOOR = registerBlockAndItem("end_pirate_trapdoor", () -> new TrapDoorBlock(BlockSetType.STONE, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PURPLE).lightLevel((state) -> 3).strength(3.0F).sound(BlockSoundSets.GLASS).noOcclusion()));
+        public static final DeferredHolder<Block, Block> END_PIRATE_TRAPDOOR = registerBlockAndItem("end_pirate_trapdoor", () -> new TrapDoorBlock(BlockSetType.STONE, blockProps(BlockBehaviour.Properties.of()).mapColor(MapColor.TERRACOTTA_PURPLE).lightLevel((state) -> 3).strength(3.0F).sound(BlockSoundSets.GLASS).noOcclusion()));
         public static final DeferredHolder<Block, Block> END_PIRATE_ANCHOR = registerBlockAndItem("end_pirate_anchor", () -> new BlockEndPirateAnchor(), new Item.Properties(), true);
         public static final DeferredHolder<Block, Block> END_PIRATE_ANCHOR_WINCH = registerBlockAndItem("end_pirate_anchor_winch", () -> new BlockEndPirateAnchorWinch(), new Item.Properties(), true);
         public static final DeferredHolder<Block, Block> END_PIRATE_SHIP_WHEEL = registerBlockAndItem("end_pirate_ship_wheel", () -> new BlockEndPirateShipWheel(), new Item.Properties(), true);
@@ -122,7 +148,9 @@ public class AMBlockRegistry {
 
         public static DeferredHolder<Block, Block> registerBlockAndItem(String name, Supplier<Block> block,
                         Item.Properties blockItemProps, boolean specialRender) {
-                DeferredHolder<Block, Block> blockObj = DEF_REG.register(name, block);
+                DeferredHolder<Block, Block> blockObj = DEF_REG.register(name, () -> withBlockId(name, block));
+                blockItemProps.setId(ResourceKey.create(Registries.ITEM,
+                                Identifier.fromNamespaceAndPath(AlexsMobs.MODID, name)));
                 AMItemRegistry.DEF_REG.register(name,
                                 () -> specialRender ? new BlockItemAMRender(blockObj, blockItemProps)
                                                 : new AMBlockItem(blockObj, blockItemProps));

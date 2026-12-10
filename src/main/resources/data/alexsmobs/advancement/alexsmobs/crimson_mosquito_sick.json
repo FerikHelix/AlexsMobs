@@ -1,19 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "citadel:fancy_item",
-      "components": {
-        "citadel:custom_render_display": {
-          "item": {
-            "id": "minecraft:warped_fungus"
-          },
-          "bob": false,
-          "zoom": false,
-          "spin": false,
-          "shake": true,
-          "scale": 1.0
-        }
-      }
+      "id": "minecraft:warped_fungus"
     },
     "title": {
       "translate": "advancements.alexsmobs.crimson_mosquito_sick.title"

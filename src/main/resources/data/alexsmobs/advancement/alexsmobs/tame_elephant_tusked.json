@@ -23,8 +23,12 @@
       "trigger": "minecraft:tame_animal",
       "conditions": {
         "entity": {
-          "type": "alexsmobs:elephant",
-          "nbt": "{Tusked:true}"
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "alexsmobs:elephant",
+            "minecraft:nbt": "{Tusked:true}"
+          }
         }
       }
     }

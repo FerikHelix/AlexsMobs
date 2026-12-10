@@ -6,15 +6,9 @@
     " C "
   ],
   "key": {
-    "C": {
-      "item": "minecraft:copper_ingot"
-    },
-    "T": {
-      "item": "alexsmobs:lost_tentacle"
-    },
-    "B": {
-      "item": "minecraft:crossbow"
-    }
+    "C": "minecraft:copper_ingot",
+    "T": "alexsmobs:lost_tentacle",
+    "B": "minecraft:crossbow"
   },
   "result": {
     "id": "alexsmobs:squid_grapple",

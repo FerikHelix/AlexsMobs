@@ -1,13 +1,12 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": ["EES", "S  "],
+  "pattern": [
+    "EES",
+    "S  "
+  ],
   "key": {
-    "S": {
-      "item": "alexsmobs:straddlite"
-    },
-    "E": {
-      "item": "minecraft:saddle"
-    }
+    "S": "alexsmobs:straddlite",
+    "E": "minecraft:saddle"
   },
   "result": {
     "id": "alexsmobs:straddle_saddle",

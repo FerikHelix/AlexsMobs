@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "alexsmobs:dropbear_claw"
-    },
-    {
-      "item": "minecraft:flint"
-    }
+    "alexsmobs:dropbear_claw",
+    "minecraft:flint"
   ],
   "result": {
     "id": "minecraft:flint_and_steel",

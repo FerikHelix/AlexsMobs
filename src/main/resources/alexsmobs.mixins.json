@@ -7,8 +7,7 @@
   "mixins": [
     "AbstractArrowAccessor",
     "MixinBlock",
-    "MixinBrewingStandBlockEntity",
-    "NoiseBasedChunkGeneratorAccessor"
+    "MixinBrewingStandBlockEntity"
   ],
   "client": [],
   "injectors": {

@@ -16,7 +16,7 @@ public class ItemModArmor extends Item {
     private final ArmorType type;
 
     public ItemModArmor(AMArmorMaterial armorMaterial, ArmorType slot) {
-        super(new Item.Properties().humanoidArmor(armorMaterial.getMaterial(), slot));
+        super(AMItemRegistry.itemProps(new Item.Properties()).humanoidArmor(armorMaterial.getMaterial(), slot));
         this.amMaterial = armorMaterial;
         this.type = slot;
     }

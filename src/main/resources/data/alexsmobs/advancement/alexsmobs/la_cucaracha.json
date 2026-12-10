@@ -23,10 +23,16 @@
       "trigger": "minecraft:player_interacted_with_entity",
       "conditions": {
         "item": {
-          "items": ["alexsmobs:maraca"]
+          "items": [
+            "alexsmobs:maraca"
+          ]
         },
         "entity": {
-          "type": "alexsmobs:cockroach"
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "alexsmobs:cockroach"
+          }
         }
       }
     }

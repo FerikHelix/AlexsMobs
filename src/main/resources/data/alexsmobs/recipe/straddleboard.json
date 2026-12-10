@@ -6,12 +6,8 @@
     "NS "
   ],
   "key": {
-    "N": {
-      "tag": "c:ingots/netherite"
-    },
-    "S": {
-      "item": "alexsmobs:straddlite"
-    }
+    "N": "#c:ingots/netherite",
+    "S": "alexsmobs:straddlite"
   },
   "result": {
     "id": "alexsmobs:straddleboard",

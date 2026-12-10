@@ -1,8 +1,6 @@
 {
   "type": "minecraft:smelting",
-  "ingredient": {
-    "item": "alexsmobs:emu_egg"
-  },
+  "ingredient": "alexsmobs:emu_egg",
   "result": {
     "id": "alexsmobs:boiled_emu_egg"
   },

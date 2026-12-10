@@ -47,7 +47,7 @@ public class BlockReptileEgg extends Block {
     private final DeferredHolder<EntityType<?>, ? extends EntityType<?>> births;
 
     public BlockReptileEgg(DeferredHolder<EntityType<?>, ? extends EntityType<?>> births) {
-        super(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.5F).sound(BlockSoundSets.METAL).randomTicks().noOcclusion());
+        super(AMBlockRegistry.blockProps(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.5F).sound(BlockSoundSets.METAL).randomTicks().noOcclusion()));
         this.registerDefaultState(this.stateDefinition.any().setValue(HATCH, Integer.valueOf(0)).setValue(EGGS, Integer.valueOf(1)));
         this.births = births;
     }

@@ -31,7 +31,7 @@ public class BlockSculkBoomer extends BaseEntityBlock {
     public static final BooleanProperty OPEN = BooleanProperty.create("open");
 
     protected BlockSculkBoomer() {
-        super(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(3.0F, 12.0F).sound(BlockSoundSets.SCULK_CATALYST));
+        super(AMBlockRegistry.blockProps(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(3.0F, 12.0F).sound(BlockSoundSets.SCULK_CATALYST)));
         this.registerDefaultState(this.stateDefinition.any().setValue(OPEN, false).setValue(POWERED, false));
     }
 

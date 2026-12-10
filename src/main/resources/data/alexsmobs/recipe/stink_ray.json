@@ -6,15 +6,9 @@
     "I  "
   ],
   "key": {
-    "S": {
-      "item": "alexsmobs:stink_bottle"
-    },
-    "I": {
-      "tag": "c:ingots/iron"
-    },
-    "H": {
-      "item": "minecraft:hopper"
-    }
+    "S": "alexsmobs:stink_bottle",
+    "I": "#c:ingots/iron",
+    "H": "minecraft:hopper"
   },
   "result": {
     "id": "alexsmobs:stink_ray",

@@ -6,15 +6,9 @@
     "EIE"
   ],
   "key": {
-    "C": {
-      "item": "alexsmobs:capsid"
-    },
-    "E": {
-      "item": "minecraft:end_stone"
-    },
-    "I": {
-      "tag": "c:nuggets/iron"
-    }
+    "C": "alexsmobs:capsid",
+    "E": "minecraft:end_stone",
+    "I": "#c:nuggets/iron"
   },
   "result": {
     "id": "alexsmobs:enderiophage_rocket",

@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:fishing_rod"
-    },
-    {
-      "item": "minecraft:chorus_fruit"
-    }
+    "minecraft:fishing_rod",
+    "minecraft:chorus_fruit"
   ],
   "result": {
     "id": "alexsmobs:chorus_on_a_stick",

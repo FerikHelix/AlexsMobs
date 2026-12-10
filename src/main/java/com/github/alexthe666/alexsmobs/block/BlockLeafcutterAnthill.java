@@ -45,7 +45,7 @@ public class BlockLeafcutterAnthill extends BaseEntityBlock {
 
 
     public BlockLeafcutterAnthill() {
-        super(BlockBehaviour.Properties.of().sound(BlockSoundSets.GRAVEL).strength(0.75F));
+        super(AMBlockRegistry.blockProps(BlockBehaviour.Properties.of().sound(BlockSoundSets.GRAVEL).strength(0.75F)));
     }
 
     @Override

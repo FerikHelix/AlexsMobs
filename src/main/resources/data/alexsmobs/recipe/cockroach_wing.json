@@ -6,9 +6,7 @@
     "FFF"
   ],
   "key": {
-    "F": {
-      "item": "alexsmobs:cockroach_wing_fragment"
-    }
+    "F": "alexsmobs:cockroach_wing_fragment"
   },
   "result": {
     "id": "alexsmobs:cockroach_wing",

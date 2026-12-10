@@ -6,9 +6,7 @@
     "SSS"
   ],
   "key": {
-    "S": {
-      "item": "alexsmobs:crocodile_scute"
-    }
+    "S": "alexsmobs:crocodile_scute"
   },
   "result": {
     "id": "alexsmobs:crocodile_chestplate",

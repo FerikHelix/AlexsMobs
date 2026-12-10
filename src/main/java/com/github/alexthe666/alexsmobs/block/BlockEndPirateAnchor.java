@@ -44,7 +44,7 @@ public class BlockEndPirateAnchor extends BaseEntityBlock implements AMSpecialRe
     protected static final VoxelShape CHAIN_AABB = Block.box(4.0D, 0.0D, 4.0D, 12.0D, 16.0D, 12.0D);
 
     protected BlockEndPirateAnchor() {
-        super(Properties.of().mapColor(MapColor.COLOR_BLACK).friction(0.97F).strength(10.0F).lightLevel((i) -> 6).sound(BlockSoundSets.STONE).noOcclusion());
+        super(AMBlockRegistry.blockProps(Properties.of().mapColor(MapColor.COLOR_BLACK).friction(0.97F).strength(10.0F).lightLevel((i) -> 6).sound(BlockSoundSets.STONE).noOcclusion()));
         this.registerDefaultState(this.stateDefinition.any().setValue(EASTORWEST, Boolean.valueOf(false)).setValue(PIECE, PieceType.ANCHOR));
     }
 

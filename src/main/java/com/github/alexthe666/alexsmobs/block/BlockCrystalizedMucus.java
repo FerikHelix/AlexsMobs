@@ -30,7 +30,7 @@ public class BlockCrystalizedMucus extends TransparentBlock {
     private static final int TICK_DELAY = 1;
 
     protected BlockCrystalizedMucus() {
-        super(Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.1F).sound(BlockSoundSets.GLASS).noOcclusion().isSuffocating((s, s1, s2) -> false).isViewBlocking((s, s1, s2, aabb) -> false));
+        super(AMBlockRegistry.blockProps(Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.1F).sound(BlockSoundSets.GLASS).noOcclusion().isSuffocating((s, s1, s2) -> false).isViewBlocking((s, s1, s2, aabb) -> false)));
         this.registerDefaultState(this.stateDefinition.any().setValue(DISTANCE, Integer.valueOf(7)).setValue(PERSISTENT, Boolean.valueOf(false)));
     }
 

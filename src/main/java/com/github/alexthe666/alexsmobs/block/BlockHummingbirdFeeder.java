@@ -48,7 +48,7 @@ public class BlockHummingbirdFeeder extends Block {
     private static final VoxelShape AABB_HANGING = Block.box(4, 0, 4, 12, 16, 12);
 
     public BlockHummingbirdFeeder() {
-        super(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).sound(BlockSoundSets.LANTERN).strength(0.5F).randomTicks().noOcclusion());
+        super(AMBlockRegistry.blockProps(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).sound(BlockSoundSets.LANTERN).strength(0.5F).randomTicks().noOcclusion()));
         this.registerDefaultState(this.stateDefinition.any().setValue(CONTENTS, 0).setValue(HANGING, false));
     }
 

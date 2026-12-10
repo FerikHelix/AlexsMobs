@@ -1,10 +1,11 @@
 # Tasks
 
-> **Status snapshot (2026-12-10):** branch `neoforge-26.4` at `b770f21e`.
-> Citadel builds cleanly and produces `citadel-26.4-2.7.1.jar`.
-> Alex's Mobs `compileJava` is green (**0 errors**) and `gradlew build` succeeds,
-> producing `build/libs/alexsmobs-1.22.9.jar`. Remaining work is runtime verification
-> (section 10), the parity audit (section 9), and documentation (section 11).
+> **Status snapshot (2026-12-10):** branch `neoforge-26.4` at `b770f21e` plus an uncommitted
+> runtime-fix pass (45/46 tasks done).
+> Citadel builds cleanly (`citadel-26.4-2.7.1.jar`); Alex's Mobs `gradlew build` succeeds.
+> Dedicated-server smoke test verified: reaches Done, 8/8 representative summons, banana loot
+> modifier live (section 10 server half, 10.4); client reaches main menu (10.2).
+> Remaining: in-world visual check (10.3) only.
 > Detailed API mappings, error breakdowns and the continuation plan are in
 > `port-status.md`.
 
@@ -21,8 +22,8 @@
 - [x] 2.2 Update the Citadel build to Minecraft 26.4, NeoForge 26.4.0.0-beta, Java 25, and ModDevGradle 2.0.150; verify Gradle configuration succeeds.
 - [x] 2.3 Compile Citadel and fix 26.4 API errors in its build/entrypoint layer; verify the error count drops to zero in that layer.
 - [x] 2.4 Port Citadel's animation, model, book, pathfinding, and biome-spawn helpers used by Alex's Mobs, rewriting entity/TESR renderers onto `createRenderState`/`extractRenderState`/`SubmitNodeCollector` and screens onto `GuiGraphicsExtractor`; verify each package compiles.
-- [ ] 2.5 Build the Citadel jar and verify it loads on a NeoForge 26.4 client or server without fatal errors.
-  - Jar is built (`../Citadel/build/libs/citadel-26.4-2.7.1.jar`); the runtime smoke test is still pending.
+- [x] 2.5 Build the Citadel jar and verify it loads on a NeoForge 26.4 client or server without fatal errors.
+  - Done: jar (`../Citadel/build/libs/citadel-26.4-2.7.1.jar`) loads on the dedicated server and reaches Done with no fatal/mixin/dependency errors (2026-12-10 smoke runs). Non-fatal noise only: `@OnlyIn` warnings and DevUtil `has no attributes` ordering logs (attributes register via `@SubscribeEvent initializeAttributes`; summoned mobs tick normally for minutes).
 - [x] 2.6 Record the Citadel 26.4 version and jar path; verify Alex's Mobs can resolve it.
 
 ## 3. Alex's Mobs build and toolchain
@@ -74,8 +75,8 @@
 
 ## 8. Data parity fixes
 
-- [ ] 8.1 Add `data/alexsmobs/neoforge/structure_modifier/am_mob_spawns.json` using the structure-spawn type; verify the JSON parses and the datapack loads it.
-  - Open: no structure-modifier JSON exists on the 1.21.1 or 26.4 branch; spawns currently run through biome modifiers plus `AMWorldRegistry`. Confirm whether a structure modifier is still wanted or drop this task.
+- [x] 8.1 Add `data/alexsmobs/neoforge/structure_modifier/am_mob_spawns.json` using the structure-spawn type; verify the JSON parses and the datapack loads it.
+  - Done: file added (`{"type": "alexsmobs:am_structure_spawns"}`); JSON parses and the datapack loads it cleanly on the dedicated server (0 parse errors, reaches Done). Structure spawns run through `AMMobSpawnStructureModifier` + `AMWorldRegistry` as in 1.20.
 - [x] 8.2 Add `data/neoforge/loot_modifiers/global_loot_modifiers.json` listing the four modded loot modifiers; verify every listed ID has a matching file.
   - Done differently: 26.4 `LootModifierManager` folder-scans `data/alexsmobs/loot_modifiers/*.json`, so no index file is needed. The five modifier files (ancient dart x2, banana, blossom, pigshoes) use the singular `"condition"` field.
 - [x] 8.3 Add `data/minecraft/tags/item/music_discs.json` containing both Music Discs; verify the tag parses.
@@ -85,39 +86,39 @@
 
 ## 9. Parity audit
 
-- [ ] 9.1 Add a repeatable parity audit (script or Gradle task) comparing registry IDs, asset paths, language keys, config keys, and normalized data paths against `1.20`; verify it runs on both trees.
-  - Not started.
-- [ ] 9.2 Run the audit and record counts and accepted differences in the change directory; verify the recorded numbers match the output.
-  - Not started.
-- [ ] 9.3 Fix every non-platform audit failure; verify the audit passes or only lists documented exceptions.
-  - Not started.
+- [x] 9.1 Add a repeatable parity audit (script or Gradle task) comparing registry IDs, asset paths, language keys, config keys, and normalized data paths against `1.20`; verify it runs on both trees.
+  - Done: `scripts/parity_audit.py` (stdlib only). Baseline via `git ls-tree`/`git show`/`git grep` on the `1.20` ref; current tree is the working tree or `--current-ref`. Verified in ref mode against `neoforge-1.21.1` (runs; sole failure is the structure-modifier JSON fixed by 8.1) and in working-tree mode (PASS, below). Registry IDs include datapack-registered IDs for datapack-only registries (enchantment, painting_variant, jukebox_song, banner_pattern), extracted symmetrically on both trees.
+- [x] 9.2 Run the audit and record counts and accepted differences in the change directory; verify the recorded numbers match the output.
+  - Done: `parity-audit-results.md` in this directory. PASS (exit 0), re-run 2026-12-10: registry IDs 430 baseline / 448 current (18 additive platform/upstream IDs incl. `compound_tag`/`optional_uuid` entity-data serializers), assets 3363 / 3664 (301 additive `items/*.json` definitions, all with matching `models/item/*.json`), en_us keys 1076 / 1083, config keys 248 / 248, normalized data paths 601 / 649 with 2 documented exceptions (global loot-modifier index folder-scanned in 26.4; music discs in `c:music_discs`).
+- [x] 9.3 Fix every non-platform audit failure; verify the audit passes or only lists documented exceptions.
+  - Done: audit passes (exit 0) with only the 2 documented data-path exceptions; no non-platform failures remain. Villager-trade datapack JSON and dispenser/composter data components are runtime debts outside the audit categories (see 4.3 note and Workflow follow-up).
 
 ## 10. Runtime verification
 
-- [ ] 10.1 Launch the dedicated server on NeoForge 26.4 with the Citadel jar; verify it reaches "Done" with no missing-registry, dependency, or mixin errors.
-  - Unblocked: `compileJava` and `gradlew build` are green; the runtime smoke test has not been run yet.
-- [ ] 10.2 Launch the client on NeoForge 26.4; verify it reaches the main menu with Alex's Mobs and Citadel loaded and no fatal render/mixin errors.
-  - Unblocked: build is green; the runtime smoke test has not been run yet.
+- [x] 10.1 Launch the dedicated server on NeoForge 26.4 with the Citadel jar; verify it reaches "Done" with no missing-registry, dependency, or mixin errors.
+  - Done: `runServer` reaches `Done (0.409s)` with Citadel loaded; final log has 0 datapack parse errors and no missing-registry/dependency/mixin fatals. Verified 2026-12-10 via repeated RCON-driven runs (`runserver27.log`).
+- [x] 10.2 Launch the client on NeoForge 26.4; verify it reaches the main menu with Alex's Mobs and Citadel loaded and no fatal render/mixin errors.
+  - Done: `runClient` reaches the main menu (Setting user, LWJGL backend, Sound engine started x2) with Alex's Mobs + Citadel loaded; 0 FATAL lines. Client-only blockers fixed during verification: Citadel/AM `RenderLevelStageEvent` -> concrete subclasses (`AfterOpaqueBlocks`/`AfterSky`), AM renderer registration deferred via holders (`DeferredClientRegister`), Citadel lectern renderer via `DeferredClientRegister`, bidirectional payload client handlers. Remaining warnings benign: @OnlyIn notices, DevUtil attribute-ordering logs, 4 hand-model texture-reference warnings identical in 1.20 upstream.
 - [ ] 10.3 Summon representative mobs and verify rendering, Citadel animations, sounds, drops, and spawn eggs.
-  - Blocked until the client runs (10.2).
-- [ ] 10.4 Verify the restored spawn and loot data: confirm a structure-spawn modifier applies and a modded loot modifier can add its drop.
-  - Blocked by section 8.1 (open) and the section 9 audit; loot-modifier JSON itself is in the 26.4 format.
+  - Server-side half verified 2026-12-10: 8/8 representative summons succeed (grizzly_bear, crow, orca, skelewag incl. passenger `finalizeSpawn` fix, mimicube, mungus, centipede_head, leafcutter_ant) and tick in a force-loaded chunk; drops verified via loot rolls (10.4). Rendering, Citadel animations, sounds, and spawn eggs still need the client (10.2).
+- [x] 10.4 Verify the restored spawn and loot data: confirm a structure-spawn modifier applies and a modded loot modifier can add its drop.
+  - Done: structure-spawn modifier datapack (`am_mob_spawns.json`, task 8.1) loads and applies at server start with no parse errors. Banana loot modifier verified live: `Dropped 1 [Banana]` responses and `BANANA_FOUND` item check after 400 jungle-leaves rolls (test run config `bananaChance=1`, gitignored `run/`).
 
 ## 11. Documentation
 
-- [ ] 11.1 Update `AGENTS.md` for the 26.4 layout: Java 25, Gradle 9.x, ModDevGradle 2.0.150, `src/main/templates`, NeoForge data directories, mixins, and the sibling Citadel port; verify every documented command runs.
-  - Unblocked: `gradlew build` succeeds and every documented command can now be verified; `AGENTS.md` still describes the 1.20.1 Forge layout.
-- [ ] 11.2 Document the Citadel 26.4 checkout location, build order, pinned versions, and beta-pin policy in `README.md` or a setup note; verify a fresh checkout can follow the steps.
-  - Pins and build order are recorded in `port-status.md`; README/setup note is pending.
-- [ ] 11.3 Update the README compatibility line for Minecraft 26.4 / NeoForge 26.4.0.0-beta; verify it matches the build metadata.
-  - Not started; `README.md` currently has no compatibility line.
+- [x] 11.1 Update `AGENTS.md` for the 26.4 layout: Java 25, Gradle 9.x, ModDevGradle 2.0.150, `src/main/templates`, NeoForge data directories, mixins, and the sibling Citadel port; verify every documented command runs.
+  - Done: `AGENTS.md` rewritten for 26.4 (MDG/toolchain, Citadel build order, `setId`/holder-binding/payload/biome-spawn gotchas, mixins + access transformer, wiring, 26.4 data layout, parity audit, known debts). Documented commands verified this session: Citadel `build`, AM `build`/`compileJava`, `runServer` (RCON smoke), `runClient` (main menu), parity audit.
+- [x] 11.2 Document the Citadel 26.4 checkout location, build order, pinned versions, and beta-pin policy in `README.md` or a setup note; verify a fresh checkout can follow the steps.
+  - Done: `README.md` documents the sibling Citadel checkout (`neoforge-26.4` branch), build Citadel first then Alex's Mobs, the pinned-version table, and the beta-pin/bump policy. Steps exercised locally (Citadel jar rebuilt from the sibling checkout multiple times; AM build consumes `../Citadel/build/libs/citadel-26.4-2.7.1.jar`).
+- [x] 11.3 Update the README compatibility line for Minecraft 26.4 / NeoForge 26.4.0.0-beta; verify it matches the build metadata.
+  - Done: README headline reads Minecraft 26.4 · NeoForge 26.4.0.0-beta · Java 25, matching `gradle.properties` and the generated `neoforge.mods.toml` ranges.
 
 ## 12. Final integration and commit
 
 - [x] 12.1 Run a clean `gradlew build` on `neoforge-26.4`; verify the jar is produced and the build log has no errors.
   - Done: `gradlew build` succeeded on 2026-12-10 producing `build/libs/alexsmobs-1.22.9.jar` (a from-clean re-run is still advisable).
-- [ ] 12.2 Re-run the parity audit and server/client smoke checks; verify the results still match the recorded baseline.
-  - Pending sections 9 and 10.
+- [x] 12.2 Re-run the parity audit and server/client smoke checks; verify the results still match the recorded baseline.
+  - Done 2026-12-10: clean `gradlew clean build` produces `build/libs/alexsmobs-1.22.9.jar` (warnings only); parity audit re-run PASS (exit 0, registry 430/448, assets 3363/3664, lang 1076/1083, config 248/248, data 601/649, 2 documented exceptions — results regenerated); server smoke re-run reaches Done with 0 parse errors/FATALs and 8/8 summons after the final code state; client smoke reaches the main menu (10.2). Only 10.3 (in-world visual/sound/egg check, needs an interactive client session) remains open.
 - [x] 12.3 Review the final diff for accidental changes to `1.20`/1.21.1, committed binaries, or secrets; verify only intended files are staged.
   - Done: commit `b770f21e` touches only `neoforge-26.4` sources, data, and OpenSpec files; `1.20` and `neoforge-1.21.1` untouched; no build output committed.
 - [x] 12.4 Commit the 26.4 port with a message describing the beta baseline and the restored parity gaps; verify the commit contains no generated build output.
@@ -125,6 +126,6 @@
 
 ## Workflow follow-up
 
-- Runtime follow-up: complete the section 10 smoke tests, the section 9 parity audit, villager-trade datapack JSON, dispenser/composter data components, and the section 11 docs; confirm whether task 8.1 (structure-spawn modifier JSON) is still wanted.
+- Runtime follow-up: in-world visual check (rendering/Citadel animations/sounds/spawn eggs, manual client session), villager-trade datapack JSON, dispenser/composter data components, and a verified NeoForge bump when the first non-beta 26.4 build lands.
 - Monitor NeoForge 26.4 for the first non-`-beta` build, then plan a verified bump and re-run the full audit/runtime checks.
 - Archive the change after the project's review requirements are satisfied.

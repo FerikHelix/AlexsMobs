@@ -6,15 +6,9 @@
     " P "
   ],
   "key": {
-    "C": {
-      "item": "alexsmobs:cachalot_whale_tooth"
-    },
-    "P": {
-      "tag": "c:ingots/iron"
-    },
-    "A": {
-      "item": "alexsmobs:ambergris"
-    }
+    "C": "alexsmobs:cachalot_whale_tooth",
+    "P": "#c:ingots/iron",
+    "A": "alexsmobs:ambergris"
   },
   "result": {
     "id": "alexsmobs:echolocator",

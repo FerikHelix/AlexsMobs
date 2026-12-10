@@ -74,27 +74,12 @@ import java.util.List;
 
 public class EntityCatfish extends WaterAnimal implements Bucketable {
 
-    // 26.4 removed the built-in CompoundTag entity data serializer; register a custom one.
-    private static final net.minecraft.network.syncher.EntityDataSerializer<CompoundTag> COMPOUND_TAG_SERIALIZER = registerCompoundTagSerializer();
-
-    private static net.minecraft.network.syncher.EntityDataSerializer<CompoundTag> registerCompoundTagSerializer() {
-        var serializer = net.minecraft.network.syncher.EntityDataSerializer.forValueType(
-                net.minecraft.network.codec.StreamCodec.of(
-                        (buf, tag) -> buf.writeNbt(tag),
-                        buf -> {
-                            CompoundTag read = buf.readNbt();
-                            return read == null ? new CompoundTag() : read;
-                        }));
-        EntityDataSerializers.registerSerializer(serializer);
-        return serializer;
-    }
-
     private static final EntityDataAccessor<Boolean> FROM_BUCKET = SynchedEntityData.defineId(EntityCatfish.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> CATFISH_SIZE = SynchedEntityData.defineId(EntityCatfish.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> SPIT_TIME = SynchedEntityData.defineId(EntityCatfish.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> HAS_SWALLOWED_ENTITY = SynchedEntityData.defineId(EntityCatfish.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<String> SWALLOWED_ENTITY_TYPE = SynchedEntityData.defineId(EntityCatfish.class, EntityDataSerializers.STRING);
-    private static final EntityDataAccessor<CompoundTag> SWALLOWED_ENTITY_DATA = SynchedEntityData.defineId(EntityCatfish.class, COMPOUND_TAG_SERIALIZER);
+    private static final EntityDataAccessor<CompoundTag> SWALLOWED_ENTITY_DATA = SynchedEntityData.defineId(EntityCatfish.class, com.github.alexthe666.alexsmobs.misc.AMEntityDataSerializers.COMPOUND_TAG.get());
     private static final EntityDimensions SMALL_SIZE = EntityDimensions.scalable(0.9F, 0.6F);
     private static final EntityDimensions MEDIUM_SIZE = EntityDimensions.scalable(1.25F, 0.9F);
     private static final EntityDimensions LARGE_SIZE = EntityDimensions.scalable(1.9F, 0.9F);
