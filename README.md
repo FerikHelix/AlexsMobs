@@ -133,5 +133,9 @@ Original Alex's Mobs and Citadel by Alex Mod Guy (Alexthe666):
 [AlexModGuy/Citadel](https://github.com/AlexModGuy/Citadel).
 This fork maintains the 26.4 port. Also Carro1001 and Paint_Ninja.
 
+Note on the port: the Minecraft 26.4 port was written with the
+assistance of an AI coding agent. Testing, verification, and release
+decisions were done by the maintainer.
+
 License: GNU Lesser General Public License, as declared in the mod
 metadata.
