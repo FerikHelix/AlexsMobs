@@ -25,15 +25,34 @@ import net.minecraft.world.item.ItemStack;
 
 public class LayerCockroachMaracas extends AMRenderLayer<EntityCockroach, ModelCockroach> {
 
-    private final ItemStack stack;
-    private final ModelSombrero sombrero;
+    private ItemStack stack;
+    private final EntityRendererProvider.Context context;
+    private ModelSombrero sombrero;
     private static final Identifier SOMBRERO_TEX = Identifier.parse("alexsmobs:textures/armor/sombrero.png");
 
     public LayerCockroachMaracas(RenderCockroach render, EntityRendererProvider.Context renderManagerIn) {
         super(render);
-        stack = new ItemStack(AMItemRegistry.MARACA.get());
-        this.sombrero = new ModelSombrero(renderManagerIn.bakeLayer(AMModelLayers.SOMBRERO));
+        this.context = renderManagerIn;
+        // Do not bakeLayer() or create ItemStacks here: entity renderers are
+        // instantiated during dispatcher creation at startup, before baked
+        // model layers and item components exist. Doing either in the
+        // constructor corrupted renderer dispatch (black frames, caught as
+        // "Failed to create model for alexsmobs:cockroach"). Create both
+        // lazily on first render instead.
+    }
 
+    private ItemStack stack() {
+        if (this.stack == null) {
+            this.stack = new ItemStack(AMItemRegistry.MARACA.get());
+        }
+        return this.stack;
+    }
+
+    private ModelSombrero sombrero() {
+        if (this.sombrero == null) {
+            this.sombrero = new ModelSombrero(this.context.bakeLayer(AMModelLayers.SOMBRERO));
+        }
+        return this.sombrero;
     }
 
     public void render(PoseStack matrixStackIn, AMBufferSource bufferIn, int packedLightIn, EntityCockroach entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
@@ -50,7 +69,7 @@ public class LayerCockroachMaracas extends AMRenderLayer<EntityCockroach, ModelC
             matrixStackIn.scale(1.4F, 1.4F, 1.4F);
             matrixStackIn.rotate(Axis.XP.rotationDegrees(-90F));
             matrixStackIn.rotate(Axis.ZP.rotationDegrees(60F));
-            Minecraft.getInstance().getItemModelResolver().updateForLiving(renderer, stack, ItemDisplayContext.GROUND, entitylivingbaseIn);
+            Minecraft.getInstance().getItemModelResolver().updateForLiving(renderer, stack(), ItemDisplayContext.GROUND, entitylivingbaseIn);
                 renderer.submit(matrixStackIn, this.submitNodeCollector, packedLightIn, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0);
             matrixStackIn.popPose();
             matrixStackIn.pushPose();
@@ -59,7 +78,7 @@ public class LayerCockroachMaracas extends AMRenderLayer<EntityCockroach, ModelC
             matrixStackIn.scale(1.4F, 1.4F, 1.4F);
             matrixStackIn.rotate(Axis.XP.rotationDegrees(90F));
             matrixStackIn.rotate(Axis.ZP.rotationDegrees(-120F));
-            Minecraft.getInstance().getItemModelResolver().updateForLiving(renderer, stack, ItemDisplayContext.GROUND, entitylivingbaseIn);
+            Minecraft.getInstance().getItemModelResolver().updateForLiving(renderer, stack(), ItemDisplayContext.GROUND, entitylivingbaseIn);
                 renderer.submit(matrixStackIn, this.submitNodeCollector, packedLightIn, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0);
             matrixStackIn.popPose();
             matrixStackIn.pushPose();
@@ -68,7 +87,7 @@ public class LayerCockroachMaracas extends AMRenderLayer<EntityCockroach, ModelC
             matrixStackIn.scale(1.4F, 1.4F, 1.4F);
             matrixStackIn.rotate(Axis.XP.rotationDegrees(-90F));
             matrixStackIn.rotate(Axis.ZP.rotationDegrees(60F));
-            Minecraft.getInstance().getItemModelResolver().updateForLiving(renderer, stack, ItemDisplayContext.GROUND, entitylivingbaseIn);
+            Minecraft.getInstance().getItemModelResolver().updateForLiving(renderer, stack(), ItemDisplayContext.GROUND, entitylivingbaseIn);
                 renderer.submit(matrixStackIn, this.submitNodeCollector, packedLightIn, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0);
             matrixStackIn.popPose();
             matrixStackIn.pushPose();
@@ -77,7 +96,7 @@ public class LayerCockroachMaracas extends AMRenderLayer<EntityCockroach, ModelC
             matrixStackIn.scale(1.4F, 1.4F, 1.4F);
             matrixStackIn.rotate(Axis.XP.rotationDegrees(90F));
             matrixStackIn.rotate(Axis.ZP.rotationDegrees(-120F));
-            Minecraft.getInstance().getItemModelResolver().updateForLiving(renderer, stack, ItemDisplayContext.GROUND, entitylivingbaseIn);
+            Minecraft.getInstance().getItemModelResolver().updateForLiving(renderer, stack(), ItemDisplayContext.GROUND, entitylivingbaseIn);
                 renderer.submit(matrixStackIn, this.submitNodeCollector, packedLightIn, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0);
             matrixStackIn.popPose();
             if(!entitylivingbaseIn.isHeadless()){
@@ -88,7 +107,7 @@ public class LayerCockroachMaracas extends AMRenderLayer<EntityCockroach, ModelC
                 matrixStackIn.scale(0.8F, 0.8F, 0.8F);
                 matrixStackIn.rotate(Axis.XP.rotationDegrees(60F * entitylivingbaseIn.danceProgress * 0.2F));
                 VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.entityCutout(SOMBRERO_TEX));
-                sombrero.renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
+                sombrero().renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, AMRenderUtil.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
                 matrixStackIn.popPose();
             }
             matrixStackIn.popPose();
