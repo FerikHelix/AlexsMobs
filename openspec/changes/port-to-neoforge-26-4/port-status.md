@@ -452,3 +452,9 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 - `ClientProxy`: screens open via `Minecraft.gui.setScreen`, camera via `GameRenderer.mainCamera().position()`, dead render-buffer handler removed.
 - Compiler errors: **1,843** (from 1,892).
 
+## Update: thirty-fourth pass (transfer API)
+
+- Crow/capsid item inserts ported from `IItemHandler`/`ItemHandlerHelper` to `ResourceHandler<ItemResource>` (`Capabilities.Item.BLOCK`) with `ResourceHandlerUtil.insertStacking` inside transactions via `AMItemUtil.insertIntoHandler` (simulate = rolled-back transaction).
+- Login book gifts use `Inventory.placeItemBackInInventory(stack, Prediction.SERVER_ONLY)`.
+- Compiler errors: **1,806** (from 1,843).
+

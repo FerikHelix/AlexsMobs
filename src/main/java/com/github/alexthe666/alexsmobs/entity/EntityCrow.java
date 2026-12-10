@@ -65,8 +65,8 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 
 import javax.annotation.Nullable;
 import java.util.*;
@@ -1027,7 +1027,7 @@ public class EntityCrow extends TamableAnimal implements ITargetsDroppedItems {
                     BlockPos hangingPosition = e.getPos().relative(e.getDirection().getOpposite());
                     BlockEntity entity = e.level().getBlockEntity(hangingPosition);
                     if(entity != null){
-                        IItemHandler handler = e.level().getCapability(Capabilities.ItemHandler.BLOCK, hangingPosition, e.getDirection().getOpposite());
+                        ResourceHandler<ItemResource> handler = e.level().getCapability(Capabilities.Item.BLOCK, hangingPosition, e.getDirection().getOpposite());
                         if(handler != null){
                             return ItemStack.isSameItem(e.getItem(), EntityCrow.this.getMainHandItem());
                         }
@@ -1100,12 +1100,12 @@ public class EntityCrow extends TamableAnimal implements ITargetsDroppedItems {
                         final BlockPos hangingPosition = targetEntity.getPos().relative(targetEntity.getDirection().getOpposite());
                         final BlockEntity entity = targetEntity.level().getBlockEntity(hangingPosition);
                         final Direction deposit = targetEntity.getDirection();
-                        final IItemHandler handler = targetEntity.level().getCapability(Capabilities.ItemHandler.BLOCK, hangingPosition, deposit);
+                        final ResourceHandler<ItemResource> handler = targetEntity.level().getCapability(Capabilities.Item.BLOCK, hangingPosition, deposit);
                         if(handler != null && cooldown == 0) {
                             ItemStack duplicate = EntityCrow.this.getItemInHand(InteractionHand.MAIN_HAND).copy();
-                            ItemStack insertSimulate = ItemHandlerHelper.insertItem(handler, duplicate, true);
+                            ItemStack insertSimulate = com.github.alexthe666.alexsmobs.item.AMItemUtil.insertIntoHandler(handler, duplicate, true);
                             if (!insertSimulate.equals(duplicate)) {
-                                ItemStack shrunkenStack = ItemHandlerHelper.insertItem(handler, duplicate, false);
+                                ItemStack shrunkenStack = com.github.alexthe666.alexsmobs.item.AMItemUtil.insertIntoHandler(handler, duplicate, false);
                                 if(shrunkenStack.isEmpty()){
                                     EntityCrow.this.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
                                 }else{

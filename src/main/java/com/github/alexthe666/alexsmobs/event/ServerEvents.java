@@ -106,7 +106,6 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.event.village.VillagerTradesEvent;
 import net.neoforged.neoforge.event.village.WandererTradesEvent;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.antlr.v4.runtime.misc.Triple;
 
 import java.util.*;
@@ -210,16 +209,16 @@ public class ServerEvents {
             CompoundTag playerData = event.getEntity().getPersistentData();
             CompoundTag data = playerData.getCompound(Player.PERSISTED_NBT_TAG);
             if (data != null && !data.getBooleanOr("alexsmobs_has_book", false)) {
-                ItemHandlerHelper.giveItemToPlayer(event.getEntity(),
-                        new ItemStack(AMItemRegistry.ANIMAL_DICTIONARY.get()));
+                event.getEntity().getInventory().placeItemBackInInventory(
+                        new ItemStack(AMItemRegistry.ANIMAL_DICTIONARY.get()), net.minecraft.util.Prediction.SERVER_ONLY);
                 final boolean isAlex = Objects.equals(event.getEntity().getUUID(), ALEX_UUID);
                 if (isAlex || Objects.equals(event.getEntity().getUUID(), CARRO_UUID)) {
-                    ItemHandlerHelper.giveItemToPlayer(event.getEntity(),
-                            new ItemStack(AMItemRegistry.BEAR_DUST.get()));
+                    event.getEntity().getInventory().placeItemBackInInventory(
+                            new ItemStack(AMItemRegistry.BEAR_DUST.get()), net.minecraft.util.Prediction.SERVER_ONLY);
                 }
                 if (isAlex) {
-                    ItemHandlerHelper.giveItemToPlayer(event.getEntity(),
-                            new ItemStack(AMItemRegistry.NOVELTY_HAT.get()));
+                    event.getEntity().getInventory().placeItemBackInInventory(
+                            new ItemStack(AMItemRegistry.NOVELTY_HAT.get()), net.minecraft.util.Prediction.SERVER_ONLY);
                 }
                 data.putBoolean("alexsmobs_has_book", true);
                 playerData.put(Player.PERSISTED_NBT_TAG, data);

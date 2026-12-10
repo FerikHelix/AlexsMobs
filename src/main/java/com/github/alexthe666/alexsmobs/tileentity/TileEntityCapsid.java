@@ -9,6 +9,7 @@ import com.github.alexthe666.alexsmobs.block.BlockCapsid;
 import com.github.alexthe666.alexsmobs.entity.AMEntityRegistry;
 import com.github.alexthe666.alexsmobs.entity.EntityEnderiophage;
 import com.github.alexthe666.alexsmobs.message.MessageUpdateCapsid;
+import com.github.alexthe666.alexsmobs.item.AMItemUtil;
 import com.github.alexthe666.alexsmobs.misc.AMSoundRegistry;
 import com.github.alexthe666.alexsmobs.misc.CapsidRecipe;
 import net.minecraft.core.BlockPos;
@@ -38,8 +39,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 
 import java.util.Random;
 
@@ -74,10 +75,10 @@ public class TileEntityCapsid extends BaseContainerBlockEntity implements Worldl
             BlockEntity up = level.getBlockEntity(this.worldPosition.above());
             if (up instanceof Container) {
                 if (floatUpProgress >= 1) {
-                    IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, this.worldPosition.above(), Direction.DOWN);
+                    ResourceHandler<ItemResource> handler = level.getCapability(Capabilities.Item.BLOCK, this.worldPosition.above(), Direction.DOWN);
                     if (handler != null) {
-                        if (ItemHandlerHelper.insertItem(handler, this.getItem(0), true).isEmpty()) {
-                            ItemHandlerHelper.insertItem(handler, this.getItem(0).copy(), false);
+                        if (AMItemUtil.insertIntoHandler(handler, this.getItem(0), true).isEmpty()) {
+                            AMItemUtil.insertIntoHandler(handler, this.getItem(0).copy(), false);
                             this.setItem(0, ItemStack.EMPTY);
                         }
                     }
