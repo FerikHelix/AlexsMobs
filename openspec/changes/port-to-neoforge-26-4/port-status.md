@@ -413,3 +413,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Block break/place/hit sounds now come from `BlockSoundCollection` entries via `AMSoundUtil`.- Compiler errors: **2,136** (from 2,164).
 
+
+## Update: twenty-ninth pass
+
+- Entity identity checks (`entity.is(other)`) replaced with reference comparisons inside the entity package only - block classes use `state.is(this)` and must not be rewritten.- Compiler errors: **2,120** (from 2,136).
+

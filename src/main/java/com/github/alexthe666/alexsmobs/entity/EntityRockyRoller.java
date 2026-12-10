@@ -218,7 +218,7 @@ public class EntityRockyRoller extends Monster implements ICustomCollisions {
     }
 
     private boolean isTarget(Entity entity) {
-        return this.getTarget() != null && this.getTarget().is(entity);
+        return this.getTarget() != null && this.getTarget() == entity;
     }
 
     public boolean isRolling() {

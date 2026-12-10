@@ -496,7 +496,7 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
                 } else if (random.nextInt(100) == 0) {
                     EntityBison furthest = null;
                     for (final EntityBison bison : EntityBison.this.level().getEntitiesOfClass(EntityBison.class, EntityBison.this.getBoundingBox().inflate(15F))) {
-                        if (bison.chargeCooldown == 0 && !bison.isBaby() && !bison.is(EntityBison.this)) {
+                        if (bison.chargeCooldown == 0 && !bison.isBaby() && bison != EntityBison.this) {
                             if (furthest == null || EntityBison.this.distanceTo(furthest) < EntityBison.this.distanceTo(bison)) {
                                 furthest = bison;
                             }
@@ -514,7 +514,7 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
 
         @Override
         public boolean canContinueToUse() {
-            return EntityBison.this.isValidCharging() && EntityBison.this.chargePartner != null && EntityBison.this.chargePartner.isValidCharging() && !EntityBison.this.chargePartner.is(EntityBison.this);
+            return EntityBison.this.isValidCharging() && EntityBison.this.chargePartner != null && EntityBison.this.chargePartner.isValidCharging() && EntityBison.this.chargePartner != EntityBison.this;
         }
 
         public void tick() {
