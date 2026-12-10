@@ -50,9 +50,9 @@ public class ItemSquidGrapple extends Item {
 
     }
 
-    public void releaseUsing(ItemStack stack, Level worldIn, LivingEntity livingEntityIn, int i) {
+    public boolean releaseUsing(ItemStack stack, Level worldIn, LivingEntity livingEntityIn, int i) {
         if(livingEntityIn.isFallFlying()){
-            return;
+            return false;
         }
         livingEntityIn.playSound(AMSoundRegistry.GIANT_SQUID_TENTACLE.get(),1.0F, 1.0F + (livingEntityIn.getRandom().nextFloat() - livingEntityIn.getRandom().nextFloat()) * 0.2F);
         livingEntityIn.gameEvent(GameEvent.ITEM_INTERACT_FINISH);
@@ -74,6 +74,7 @@ public class ItemSquidGrapple extends Item {
             stack.hurtAndBreak(1, livingEntityIn, slot);
             SquidGrappleUtil.onFireHook(livingEntityIn, hook.getUUID());
         }
+        return false;
     }
 
     public boolean isValidRepairItem(ItemStack s, ItemStack s1) {
@@ -91,8 +92,8 @@ public class ItemSquidGrapple extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
-        tooltip.add(Component.translatable("item.alexsmobs.squid_grapple.desc").withStyle(ChatFormatting.GRAY));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flagIn) {
+        tooltip.accept(Component.translatable("item.alexsmobs.squid_grapple.desc").withStyle(ChatFormatting.GRAY));
 
     }
 }

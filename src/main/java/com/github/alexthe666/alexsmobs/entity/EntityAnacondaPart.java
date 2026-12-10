@@ -81,8 +81,8 @@ public class EntityAnacondaPart extends LivingEntity implements IHurtableMultipa
     }
 
     @Override
-    public InteractionResult interact(Player p_19978_, InteractionHand p_19979_) {
-        return this.getParent() == null ? super.interact(p_19978_, p_19979_) : this.getParent().interact(p_19978_, p_19979_);
+    public InteractionResult interact(Player p_19978_, InteractionHand p_19979_, net.minecraft.world.phys.Vec3 location) {
+        return this.getParent() == null ? super.interact(p_19978_, p_19979_, location) : this.getParent().interact(p_19978_, p_19979_, location);
     }
 
     public static AttributeSupplier.Builder bakeAttributes() {
@@ -90,7 +90,7 @@ public class EntityAnacondaPart extends LivingEntity implements IHurtableMultipa
     }
 
     @Override
-    public boolean isInvulnerableTo(DamageSource source) {
+    public boolean isInvulnerableTo(net.minecraft.server.level.ServerLevel level, DamageSource source) {
         return source.is(DamageTypes.IN_WALL)  || super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source);
     }
 

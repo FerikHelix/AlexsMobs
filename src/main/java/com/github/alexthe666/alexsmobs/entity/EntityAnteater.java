@@ -112,7 +112,7 @@ public class EntityAnteater extends Animal implements NeutralMob, IAnimatedEntit
     }
 
     @Override
-    public boolean isInvulnerableTo(DamageSource source) {
+    public boolean isInvulnerableTo(net.minecraft.server.level.ServerLevel level, DamageSource source) {
         return super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source) || source.getDirectEntity() != null && source.getDirectEntity() instanceof EntityLeafcutterAnt;
     }
 

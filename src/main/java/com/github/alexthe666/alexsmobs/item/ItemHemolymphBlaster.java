@@ -111,7 +111,7 @@ public class ItemHemolymphBlaster extends Item {
                     flag = true;
                 }
                 if(flag){
-                    ((Player) livingEntityIn).getCooldowns().addCooldown(this, 20);
+                    ((Player) livingEntityIn).getCooldowns().addCooldown(stack, 20);
                     stack.setDamageValue(0);
                 }
                 livingEntityIn.stopUsingItem();

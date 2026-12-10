@@ -520,7 +520,7 @@ public class EntityTarantulaHawk extends TamableAnimal implements IFollower {
     }
 
     @Override
-    public boolean isInvulnerableTo(DamageSource source) {
+    public boolean isInvulnerableTo(net.minecraft.server.level.ServerLevel level, DamageSource source) {
         return source.is(DamageTypes.CACTUS) || super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source);
     }
 

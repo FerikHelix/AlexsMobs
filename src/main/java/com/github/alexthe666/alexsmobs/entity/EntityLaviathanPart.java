@@ -55,7 +55,7 @@ public class EntityLaviathanPart extends PartEntity<EntityLaviathan> {
     }
 
     @Override
-    public InteractionResult interact(Player player, InteractionHand hand) {
+    public InteractionResult interact(Player player, InteractionHand hand, net.minecraft.world.phys.Vec3 location) {
         if(this.level().isClientSide() && this.getParent() != null){
             AlexsMobs.sendMSGToServer(new MessageInteractMultipart(this.getParent().getId(), hand == InteractionHand.OFF_HAND));
         }

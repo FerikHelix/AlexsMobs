@@ -676,7 +676,7 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
                 if (!itemstack.isEmpty()) {
                     CompoundTag CompoundNBT = new CompoundTag();
                     CompoundNBT.putByte("Slot", (byte) i);
-                    net.minecraft.nbt.Tag saved = (net.minecraft.nbt.Tag) itemstack.saveOptional(this.level().registryAccess());
+                    net.minecraft.nbt.Tag saved = AMValueIO.saveItem(this.level().registryAccess(), itemstack);
                     nbttaglist.add(saved);
                 }
             }

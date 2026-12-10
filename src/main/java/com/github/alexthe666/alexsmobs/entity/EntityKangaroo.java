@@ -294,7 +294,7 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
                 if (!itemstack.isEmpty()) {
                     CompoundTag CompoundNBT = new CompoundTag();
                     CompoundNBT.putByte("Slot", (byte) i);
-                    net.minecraft.nbt.Tag saved = (net.minecraft.nbt.Tag) itemstack.saveOptional(this.level().registryAccess());
+                    net.minecraft.nbt.Tag saved = AMValueIO.saveItem(this.level().registryAccess(), itemstack);
                     nbttaglist.add(saved);
                 }
             }
@@ -629,7 +629,7 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
         }
     }
 
-    public boolean isInvulnerableTo(DamageSource source) {
+    public boolean isInvulnerableTo(net.minecraft.server.level.ServerLevel level, DamageSource source) {
         return super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source) || source.is(DamageTypes.IN_WALL);
     }
 

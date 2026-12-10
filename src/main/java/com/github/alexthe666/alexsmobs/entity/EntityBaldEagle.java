@@ -348,7 +348,7 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
     }
 
     @Override
-    public boolean isInvulnerableTo(DamageSource source) {
+    public boolean isInvulnerableTo(net.minecraft.server.level.ServerLevel level, DamageSource source) {
         return source.is(DamageTypes.IN_WALL) || super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source);
     }
 
@@ -847,7 +847,7 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
     // Note: For tamed eagles, awardKillScore is called on the PLAYER (owner), not the eagle.
     // The bald eagle challenge advancement is triggered via LivingDeathEvent in ServerEvents instead.
     @Override
-    public void awardKillScore(Entity entity, int score, DamageSource src) {
+    public void awardKillScore(Entity entity, DamageSource src) {
         super.awardKillScore(entity, src);
     }
 

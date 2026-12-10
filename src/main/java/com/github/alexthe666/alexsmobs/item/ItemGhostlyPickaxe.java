@@ -29,6 +29,8 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 import java.util.function.Consumer;
 
+import org.jspecify.annotations.Nullable;
+
 public class ItemGhostlyPickaxe extends Item {
 
     public ItemGhostlyPickaxe(Properties props) {
@@ -67,7 +69,7 @@ public class ItemGhostlyPickaxe extends Item {
                 for(int i = 0; i < container.getContainerSize(); ++i) {
                     ItemStack itemstack = container.getItem(i);
                     if (!itemstack.isEmpty()) {
-                        CompoundTag compoundtag1 = (CompoundTag) itemstack.save(user.registryAccess());
+                        CompoundTag compoundtag1 = AMValueIO.saveItem(user.registryAccess(), itemstack);
                         compoundtag1.putByte("Slot", (byte)i);
                         listtag.add(compoundtag1);
                     }
@@ -83,8 +85,8 @@ public class ItemGhostlyPickaxe extends Item {
         }
     }
 
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int i, boolean offhand) {
-        super.inventoryTick(stack, level, entity, i, offhand);
+    public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, @Nullable net.minecraft.world.entity.EquipmentSlot equipmentSlot) {
+        super.inventoryTick(stack, level, entity, equipmentSlot);
         if(entity instanceof Player){
             Player player = (Player) entity;
             if(player.tickCount % 3 == 0){
@@ -115,7 +117,7 @@ public class ItemGhostlyPickaxe extends Item {
                     for(int k = 0; k < container.getContainerSize(); ++k) {
                         ItemStack itemstack = container.getItem(k);
                         if (!itemstack.isEmpty()) {
-                            CompoundTag compoundtag1 = (CompoundTag) itemstack.save(entity.registryAccess());
+                            CompoundTag compoundtag1 = AMValueIO.saveItem(entity.registryAccess(), itemstack);
                             compoundtag1.putByte("Slot", (byte)k);
                             listtag.add(compoundtag1);
                         }
@@ -127,13 +129,9 @@ public class ItemGhostlyPickaxe extends Item {
         }
     }
 
-    public boolean isValidRepairItem(ItemStack pickaxe, ItemStack stack) {
-        return stack.is(Items.PHANTOM_MEMBRANE);
-    }
-
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
-        super.appendHoverText(stack, context, tooltip, flagIn);
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flagIn) {
+        super.appendHoverText(stack, context, display, tooltip, flagIn);
         CustomData customData = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
         CompoundTag compoundtag = customData.copyTag();
         if (compoundtag != null && compoundtag.contains("Items")) {
@@ -157,13 +155,13 @@ public class ItemGhostlyPickaxe extends Item {
                         ++i;
                         MutableComponent mutablecomponent = itemstack.getHoverName().copy();
                         mutablecomponent.append(" x").append(String.valueOf(itemstack.getCount()));
-                        tooltip.add(mutablecomponent.withStyle(ChatFormatting.DARK_AQUA));
+                        tooltip.accept(mutablecomponent.withStyle(ChatFormatting.DARK_AQUA));
                     }
                 }
             }
 
             if (j - i > 0) {
-                tooltip.add(Component.translatable("container.shulkerBox.more", j - i).withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC));
+                tooltip.accept(Component.translatable("container.shulkerBox.more", j - i).withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC));
             }
         }
     }
@@ -194,7 +192,7 @@ public class ItemGhostlyPickaxe extends Item {
             for(int k = 0; k < container.getContainerSize(); ++k) {
                 ItemStack itemstack = container.getItem(k);
                 if (!itemstack.isEmpty()) {
-                    CompoundTag compoundtag1 = (CompoundTag) itemstack.save(level.registryAccess());
+                    CompoundTag compoundtag1 = AMValueIO.saveItem(level.registryAccess(), itemstack);
                     compoundtag1.putByte("Slot", (byte)k);
                     listtag1.add(compoundtag1);
                 }
@@ -209,7 +207,7 @@ public class ItemGhostlyPickaxe extends Item {
     }
 
     @Override
-    public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, T entity, Consumer<Item> onBroken) {
+    public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, T entity, Consumer<ItemStack> onBroken) {
         int i = super.damageItem(stack, amount, entity, onBroken);
         if(i + stack.getDamageValue() >= stack.getMaxDamage() && entity != null){
             dropAllContents(entity.level(), entity.position(), stack);

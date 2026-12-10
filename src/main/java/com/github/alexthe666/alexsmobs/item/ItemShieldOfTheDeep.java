@@ -20,10 +20,6 @@ public class ItemShieldOfTheDeep extends Item {
         super(group);
     }
 
-    @Override
-    public boolean canPerformAction(ItemStack stack, ItemAbility ItemAbility) {
-        return ItemAbilities.DEFAULT_SHIELD_ACTIONS.contains(ItemAbility);
-    }
 
     public ItemUseAnimation getUseAnimation(ItemStack p_77661_1_) {
         return ItemUseAnimation.BLOCK;
@@ -39,8 +35,5 @@ public class ItemShieldOfTheDeep extends Item {
         return InteractionResult.CONSUME;
     }
 
-    public boolean isValidRepairItem(ItemStack p_82789_1_, ItemStack p_82789_2_) {
-        return AMItemRegistry.SERRATED_SHARK_TOOTH.get() == p_82789_2_.getItem() || super.isValidRepairItem(p_82789_1_, p_82789_2_);
-    }
 
 }

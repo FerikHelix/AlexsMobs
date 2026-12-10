@@ -146,7 +146,7 @@ public class EntityUnderminer extends PathfinderMob {
         compound.putInt("ResetItemTime", resetStackTime);
         compound.putInt("MineCooldown", mineCooldown);
         if(lastGivenStack != null && !lastGivenStack.isEmpty()){
-            compound.put("MineStack", lastGivenStack.save(this.registryAccess()));
+            compound.put("MineStack", AMValueIO.saveItem(this.registryAccess(), lastGivenStack));
         }
     
         AMValueIO.store(output, compound);
@@ -225,7 +225,7 @@ public class EntityUnderminer extends PathfinderMob {
     }
 
     @Override
-    public boolean isInvulnerableTo(DamageSource source) {
+    public boolean isInvulnerableTo(net.minecraft.server.level.ServerLevel level, DamageSource source) {
         return !source.is(DamageTypes.MAGIC) && source.is(DamageTypes.FELL_OUT_OF_WORLD) && !source.isCreativePlayer() || super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source);
     }
 

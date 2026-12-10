@@ -286,7 +286,7 @@ public class EntityRockyRoller extends Monster implements ICustomCollisions {
     }
 
     @Override
-    public boolean isInvulnerableTo(DamageSource source) {
+    public boolean isInvulnerableTo(net.minecraft.server.level.ServerLevel level, DamageSource source) {
         return source.equals("fallingStalactite") || super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source);
     }
 

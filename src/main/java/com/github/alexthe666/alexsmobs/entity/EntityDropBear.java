@@ -128,7 +128,7 @@ public class EntityDropBear extends Monster implements IAnimatedEntity {
         });
     }
 
-    public boolean isInvulnerableTo(DamageSource source) {
+    public boolean isInvulnerableTo(net.minecraft.server.level.ServerLevel level, DamageSource source) {
         return super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source) || source.is(DamageTypeTags.IS_FALL) || source.is(DamageTypes.IN_WALL);
     }
 

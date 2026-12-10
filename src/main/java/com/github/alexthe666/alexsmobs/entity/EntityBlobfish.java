@@ -331,7 +331,6 @@ public class EntityBlobfish extends WaterAnimal implements Bucketable {
         return reason == EntitySpawnReason.SPAWNER || pos.getY() <= AMConfig.blobfishSpawnHeight && iServerWorld.getFluidState(pos).is(FluidTags.WATER) && iServerWorld.getFluidState(pos.above()).is(FluidTags.WATER);
     }
 
-    @Override
     public boolean isFlying() {
         return false;
     }

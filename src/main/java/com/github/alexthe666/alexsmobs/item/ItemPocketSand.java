@@ -64,7 +64,7 @@ public class ItemPocketSand extends Item {
             if (!worldIn.isClientSide()) {
                 worldIn.addFreshEntity(blood);
             }
-            livingEntityIn.getCooldowns().addCooldown(this, 2);
+            livingEntityIn.getCooldowns().addCooldown(itemstack, 2);
             ammo.shrink(1);
             itemstack.hurtAndBreak(1, livingEntityIn, EquipmentSlot.MAINHAND);
         }

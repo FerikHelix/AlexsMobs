@@ -136,7 +136,7 @@ public class ItemEcholocator extends Item {
                 stack.hurtAndBreak(1, livingEntityIn, EquipmentSlot.MAINHAND);
             }
         }
-        livingEntityIn.getCooldowns().addCooldown(this, 5);
+        livingEntityIn.getCooldowns().addCooldown(stack, 5);
 
         return InteractionResult.SUCCESS;
     }

@@ -287,7 +287,7 @@ public class EntityTusklin extends Animal implements IAnimatedEntity {
         CompoundTag compound = new CompoundTag();
         super.addAdditionalSaveData(p_31808_);
         if (!this.getShoeStack().isEmpty()) {
-            compound.put("ShoeItem", this.getShoeStack().save(this.registryAccess()));
+            compound.put("ShoeItem", AMValueIO.saveItem(this.registryAccess(), this.getShoeStack()));
         }
         compound.putInt("PassiveTicks", this.getPassiveTicks());
 

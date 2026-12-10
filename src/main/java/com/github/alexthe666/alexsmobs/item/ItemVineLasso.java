@@ -65,7 +65,7 @@ public class ItemVineLasso extends Item {
         }
     }
 
-    public void releaseUsing(ItemStack stack, Level worldIn, LivingEntity livingEntityIn, int i) {
+    public boolean releaseUsing(ItemStack stack, Level worldIn, LivingEntity livingEntityIn, int i) {
         if (!worldIn.isClientSide()) {
             boolean left = false;
             if (livingEntityIn.getUsedItemHand() == InteractionHand.OFF_HAND
@@ -84,6 +84,7 @@ public class ItemVineLasso extends Item {
             stack.shrink(1);
         }
         // livingEntityIn.awardStat(Stats.ITEM_USED.get(this));
+        return false;
     }
 
     public static float getPowerForTime(int p) {

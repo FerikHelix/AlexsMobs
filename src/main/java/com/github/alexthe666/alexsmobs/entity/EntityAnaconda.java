@@ -537,7 +537,7 @@ public class EntityAnaconda extends Animal implements ISemiAquatic {
     }
 
     @Override
-    public void awardKillScore(Entity entity, int score, DamageSource src) {
+    public void awardKillScore(Entity entity, DamageSource src) {
         if(entity instanceof LivingEntity living){
             if (this.getChild() instanceof EntityAnacondaPart)
                 ((EntityAnacondaPart) this.getChild()).setSwell(5);
@@ -547,7 +547,7 @@ public class EntityAnaconda extends Animal implements ISemiAquatic {
     }
 
     @Override
-    public boolean isInvulnerableTo(DamageSource source) {
+    public boolean isInvulnerableTo(net.minecraft.server.level.ServerLevel level, DamageSource source) {
         return source.is(DamageTypes.IN_WALL)  || super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), source);
     }
 

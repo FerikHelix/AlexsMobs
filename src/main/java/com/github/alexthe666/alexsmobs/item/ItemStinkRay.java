@@ -60,7 +60,7 @@ public class ItemStinkRay extends Item {
         return f;
     }
 
-    public void releaseUsing(ItemStack itemStack, Level level, LivingEntity entity, int time) {
+    public boolean releaseUsing(ItemStack itemStack, Level level, LivingEntity entity, int time) {
         if (entity instanceof Player player && isUsable(itemStack)) {
             int i = this.getUseDuration(itemStack, entity) - time;
             if (i >= 10) {
@@ -83,6 +83,7 @@ public class ItemStinkRay extends Item {
             }
 
         }
+        return false;
     }
 
 

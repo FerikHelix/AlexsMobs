@@ -25,9 +25,9 @@ public class ItemMysteriousWorm extends Item {
 
     public boolean onEntityItemUpdate(ItemStack stack, ItemEntity entity) {
         if(AMConfig.voidWormSummonable){
-            String dim = entity.level().dimension().location().toString();
+            String dim = entity.level().dimension().identifier().toString();
             if(AMConfig.voidWormSpawnDimensions.contains(dim) && entity.getY() < -60 && !entity.isRemoved()){
-                entity.kill();
+                if(entity.level() instanceof net.minecraft.server.level.ServerLevel serverLevel){ entity.kill(serverLevel); }
                 EntityVoidWorm worm = AMEntityRegistry.VOID_WORM.get().create(entity.level(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
                 worm.setPos(entity.getX(), 0, entity.getZ());
                 worm.setSegmentCount(25 + new Random().nextInt(15));

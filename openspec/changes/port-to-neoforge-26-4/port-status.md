@@ -458,3 +458,12 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 - Login book gifts use `Inventory.placeItemBackInInventory(stack, Prediction.SERVER_ONLY)`.
 - Compiler errors: **1,806** (from 1,843).
 
+## Update: thirty-fifth pass (override signatures, entities and items)
+
+- `isInvulnerableTo(DamageSource)` overrides (31 files) moved to `isInvulnerableTo(ServerLevel, DamageSource)`; multipart parents approximate the client-side check with the invulnerable flag.
+- Part-entity `interact(Player, Hand)` overrides gained the `Vec3` location parameter and forward it.
+- `awardKillScore` dropped the score parameter; stale `@Override` on custom `isFlying()` methods removed.
+- Item API: `releaseUsing` now returns boolean, `inventoryTick` takes `(ServerLevel, EquipmentSlot)`, `appendHoverText` takes `TooltipDisplay` + `Consumer`, `hurtEnemy` is void, `damageItem` consumer is `Consumer<ItemStack>`, removed `isValidRepairItem`/`isEnchantable`/`getDescriptionId`/`canPerformAction` shield overrides, cooldowns take the stack, swing uses `SwingAnimation.DEFAULT`, respawn via `ServerPlayer.RespawnConfig`, fish bucket casts to `EntityType<? extends Mob>`.
+- `ItemStack.save/saveOptional` call sites use the new `AMValueIO.saveItem` codec helper.
+- Compiler errors: **1,618** (from 1,806).
+

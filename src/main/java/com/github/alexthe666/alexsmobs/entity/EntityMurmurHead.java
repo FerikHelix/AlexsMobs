@@ -283,7 +283,7 @@ public class EntityMurmurHead extends Monster {
     @Override
     public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float damage) {
         Entity body = this.getBody();
-        if(isInvulnerableTo(source)){
+        if(isInvulnerableTo(level, source)){
             return false;
         }
         if(body != null && body.hurtServer((net.minecraft.server.level.ServerLevel) body.level(), source, 0.5F * damage)){
@@ -292,7 +292,7 @@ public class EntityMurmurHead extends Monster {
         return super.hurtServer(level, source, damage);
     }
 
-    public boolean isInvulnerableTo(DamageSource damageSource) {
+    public boolean isInvulnerableTo(net.minecraft.server.level.ServerLevel level, DamageSource damageSource) {
         return super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), damageSource) || damageSource.is(DamageTypes.IN_WALL);
     }
 

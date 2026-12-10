@@ -276,7 +276,7 @@ public class EntityCatfish extends WaterAnimal implements Bucketable, ContainerL
                     if (!itemstack.isEmpty()) {
                         CompoundTag slotTag = new CompoundTag();
                         slotTag.putByte("Slot", (byte) i);
-                        net.minecraft.nbt.Tag saved = itemstack.saveOptional(this.level().registryAccess());
+                        net.minecraft.nbt.Tag saved = AMValueIO.saveItem(this.level().registryAccess(), itemstack);
                         nbttaglist.add(saved);
                     }
                 }
@@ -389,7 +389,7 @@ public class EntityCatfish extends WaterAnimal implements Bucketable, ContainerL
                 if (!itemstack.isEmpty()) {
                     CompoundTag CompoundNBT = new CompoundTag();
                     CompoundNBT.putByte("Slot", (byte) i);
-                    net.minecraft.nbt.Tag saved = (net.minecraft.nbt.Tag) itemstack.saveOptional(this.level().registryAccess());
+                    net.minecraft.nbt.Tag saved = AMValueIO.saveItem(this.level().registryAccess(), itemstack);
                     nbttaglist.add(saved);
                 }
             }
@@ -592,7 +592,6 @@ public class EntityCatfish extends WaterAnimal implements Bucketable, ContainerL
         return SoundEvents.COD_HURT;
     }
 
-    @Override
     public boolean isFlying() {
         return false;
     }

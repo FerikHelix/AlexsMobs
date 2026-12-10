@@ -337,7 +337,6 @@ public class EntitySunbird extends Animal {
         return te instanceof BeaconBlockEntity && !((BeaconBlockEntity) te).getBeamSections().isEmpty();
     }
 
-    @Override
     public boolean isFlying() {
         return true;
     }

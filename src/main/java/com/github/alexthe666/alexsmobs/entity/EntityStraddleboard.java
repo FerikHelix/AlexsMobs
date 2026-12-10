@@ -387,7 +387,7 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
     }
 
     @Override
-    public InteractionResult interact(Player player, InteractionHand hand) {
+    public InteractionResult interact(Player player, InteractionHand hand, net.minecraft.world.phys.Vec3 location) {
         if (player.isSecondaryUseActive()) {
             return InteractionResult.PASS;
         } else {
@@ -442,7 +442,7 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
         compound.putInt("Color", this.getColor());
         if (!this.getItemStack().isEmpty()) {
             // ItemStack.save needs RegistryAccess in 1.21
-            compound.put("BoardStack", this.getItemStack().save(this.registryAccess()));
+            compound.put("BoardStack", AMValueIO.saveItem(this.registryAccess(), this.getItemStack()));
         }
 
     

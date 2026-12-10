@@ -44,6 +44,16 @@ public final class AMValueIO {
     }
 
     /**
+     * 26.4 removed {@code ItemStack#save}/{@code saveOptional}; encode with the item codec instead.
+     */
+    public static CompoundTag saveItem(net.minecraft.core.HolderLookup.Provider registries, net.minecraft.world.item.ItemStack stack) {
+        return net.minecraft.world.item.ItemStack.CODEC
+                .encodeStart(registries.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE), stack)
+                .result()
+                .orElseGet(CompoundTag::new);
+    }
+
+    /**
      * 26.4 removed {@code CompoundTag#getUUID}; ids are stored as int arrays now.
      */
     public static java.util.UUID getUuid(CompoundTag tag, String name) {

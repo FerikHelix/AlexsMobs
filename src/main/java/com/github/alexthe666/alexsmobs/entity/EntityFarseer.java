@@ -523,7 +523,7 @@ public class EntityFarseer extends Monster implements IAnimatedEntity {
         this.calculateEntityAnimation(false);
     }
 
-    public boolean isInvulnerableTo(DamageSource dmg) {
+    public boolean isInvulnerableTo(net.minecraft.server.level.ServerLevel level, DamageSource dmg) {
         return super.isInvulnerableTo((net.minecraft.server.level.ServerLevel) super.level(), dmg) || this.getAnimation() == ANIMATION_EMERGE;
     }
 

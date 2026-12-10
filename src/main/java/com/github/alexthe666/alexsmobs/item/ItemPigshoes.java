@@ -13,10 +13,6 @@ public class ItemPigshoes extends Item {
         return 1;
     }
 
-    @Override
-    public boolean isEnchantable(ItemStack stack) {
-        return true;
-    }
 
     // In 1.21, enchantment compatibility is handled via tags and data-driven enchantments
     // Custom enchantment filtering was removed as enchantments are now data-driven

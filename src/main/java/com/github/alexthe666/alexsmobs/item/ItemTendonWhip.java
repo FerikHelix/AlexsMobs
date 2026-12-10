@@ -46,9 +46,9 @@ public class ItemTendonWhip extends Item implements ILeftClick {
         return false;
     }
 
-    public boolean hurtEnemy(ItemStack stack, LivingEntity entity, LivingEntity player) {
+    public void hurtEnemy(ItemStack stack, LivingEntity entity, LivingEntity player) {
         launchTendonsAt(stack, player, entity);
-        return super.hurtEnemy(stack, entity, player);
+        super.hurtEnemy(stack, entity, player);
     }
 
     private boolean isCharged(Player player, ItemStack stack){
@@ -106,7 +106,7 @@ public class ItemTendonWhip extends Item implements ILeftClick {
         return false;
     }
 
-    public boolean canPerformAction(ItemStack stack, ItemAbility ItemAbility) {
+    public boolean canPerformAction(net.minecraft.world.item.ItemInstance stack, ItemAbility ItemAbility) {
         return ItemAbility != ItemAbilities.SWORD_SWEEP && super.canPerformAction(stack, ItemAbility);
     }
 

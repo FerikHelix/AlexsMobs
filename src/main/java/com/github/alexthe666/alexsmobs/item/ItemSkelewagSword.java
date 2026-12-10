@@ -38,10 +38,6 @@ public class ItemSkelewagSword extends Item {
         return 3.5F;
     }
 
-    @Override
-    public boolean canPerformAction(ItemStack stack, ItemAbility ItemAbility) {
-        return ItemAbilities.DEFAULT_SHIELD_ACTIONS.contains(ItemAbility);
-    }
 
     public ItemUseAnimation getUseAnimation(ItemStack stack) {
         return ItemUseAnimation.BLOCK;
@@ -58,10 +54,6 @@ public class ItemSkelewagSword extends Item {
         return InteractionResult.CONSUME;
     }
 
-    @Override
-    public boolean isValidRepairItem(ItemStack stack, ItemStack repairStack) {
-        return repairStack.is(Items.BONE);
-    }
 
 }
 

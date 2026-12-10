@@ -37,7 +37,7 @@ public class ItemModFishBucket extends MobBucketItem {
     private final Supplier<? extends EntityType<?>> fishTypeSupplier;
 
     public ItemModFishBucket(Supplier<? extends EntityType<?>> fishTypeIn, Fluid fluid, Item.Properties builder) {
-        super(fishTypeIn.get(), fluid, SoundEvents.BUCKET_EMPTY_FISH, builder.stacksTo(1));
+        super((EntityType) fishTypeIn.get(), fluid, SoundEvents.BUCKET_EMPTY_FISH, builder.stacksTo(1));
         this.fishTypeSupplier = fishTypeIn;
     }
 
@@ -46,7 +46,7 @@ public class ItemModFishBucket extends MobBucketItem {
     }
 
     @OnlyIn(Dist.CLIENT)
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip,
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip,
             TooltipFlag flagIn) {
         EntityType fishType = getFishType();
         CompoundTag compoundnbt = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
@@ -54,14 +54,14 @@ public class ItemModFishBucket extends MobBucketItem {
             if (compoundnbt.contains("BucketVariantTag")) {
                 int i = compoundnbt.getIntOr("BucketVariantTag", 0);
                 String s = "entity.alexsmobs.lobster.variant_" + EntityLobster.getVariantName(i);
-                tooltip.add(
+                tooltip.accept(
                         (Component.translatable(s)).withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
             }
         }
         if (fishType == AMEntityRegistry.TERRAPIN.get()) {
             if (compoundnbt.contains("TerrapinData")) {
                 int i = compoundnbt.getCompoundOrEmpty("TerrapinData").getIntOr("TurtleType", 0);
-                tooltip.add((Component
+                tooltip.accept((Component
                         .translatable(TerrapinTypes.values()[Math.clamp(i, 0, TerrapinTypes.values().length - 1)]
                                 .getTranslationName()))
                         .withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
@@ -71,14 +71,14 @@ public class ItemModFishBucket extends MobBucketItem {
             if (compoundnbt.contains("BucketVariantTag")) {
                 int i = compoundnbt.getIntOr("BucketVariantTag", 0);
                 String s = "entity.alexsmobs.comb_jelly.variant_" + i;
-                tooltip.add(
+                tooltip.accept(
                         (Component.translatable(s)).withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
             }
         }
     }
 
     @Override
-    public void checkExtraContent(@Nullable Player player, Level level, ItemStack stack, BlockPos pos) {
+    public void checkExtraContent(@Nullable net.minecraft.world.entity.LivingEntity player, Level level, ItemStack stack, BlockPos pos) {
         if (level instanceof ServerLevel) {
             this.spawnFish((ServerLevel) level, stack, pos);
             level.gameEvent(player, GameEvent.ENTITY_PLACE, pos);
