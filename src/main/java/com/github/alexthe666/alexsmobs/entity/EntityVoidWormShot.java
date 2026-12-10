@@ -1,4 +1,5 @@
 package com.github.alexthe666.alexsmobs.entity;
+import com.github.alexthe666.alexsmobs.misc.AMSoundUtil;
 
 import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
 
@@ -252,7 +253,7 @@ public class EntityVoidWormShot extends Entity {
             this.onHitBlock((BlockHitResult) result);
         }
         this.gameEvent(GameEvent.ENTITY_DIE);
-        this.playSound(SoundEvents.GLASS_BREAK, 1F, 0.5F);
+        this.playSound(AMSoundUtil.sound(SoundEvents.GLASS.breakSound()), 1F, 0.5F);
         Entity entity = this.getShooter();
     }
 

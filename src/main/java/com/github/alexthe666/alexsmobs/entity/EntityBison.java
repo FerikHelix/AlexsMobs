@@ -1,4 +1,5 @@
 package com.github.alexthe666.alexsmobs.entity;
+import com.github.alexthe666.alexsmobs.misc.AMSoundUtil;
 
 import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
 
@@ -328,7 +329,7 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
                 this.usePlayerItem(player, hand, itemstack);
                 this.permSnow = true;
                 this.setSnowy(true);
-                this.playSound(SoundEvents.SNOW_PLACE, this.getSoundVolume(), this.getVoicePitch());
+                this.playSound(AMSoundUtil.sound(SoundEvents.SNOW.placeSound()), this.getSoundVolume(), this.getVoicePitch());
                 this.gameEvent(GameEvent.ENTITY_INTERACT);
                 return InteractionResult.SUCCESS;
             }
@@ -339,7 +340,7 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable, n
                     if (itemstack.isDamageableItem()) itemstack.setDamageValue(itemstack.getDamageValue() + 1);
                 }
                 this.setSnowy(false);
-                this.playSound(SoundEvents.SNOW_BREAK, this.getSoundVolume(), this.getVoicePitch());
+                this.playSound(AMSoundUtil.sound(SoundEvents.SNOW.breakSound()), this.getSoundVolume(), this.getVoicePitch());
                 this.gameEvent(GameEvent.ENTITY_INTERACT);
                 return InteractionResult.SUCCESS;
             }

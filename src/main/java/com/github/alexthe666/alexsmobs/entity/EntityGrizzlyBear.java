@@ -1,4 +1,5 @@
 package com.github.alexthe666.alexsmobs.entity;
+import com.github.alexthe666.alexsmobs.misc.AMSoundUtil;
 
 import com.github.alexthe666.alexsmobs.misc.AMItemUtil;
 
@@ -298,7 +299,7 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
             this.permSnow = true;
             this.setSnowy(true);
             this.gameEvent(GameEvent.ENTITY_INTERACT);
-            this.playSound(SoundEvents.SNOW_PLACE, this.getSoundVolume(), this.getVoicePitch());
+            this.playSound(AMSoundUtil.sound(SoundEvents.SNOW.placeSound()), this.getSoundVolume(), this.getVoicePitch());
             return InteractionResult.SUCCESS;
         }
         if(item instanceof ShovelItem && this.isSnowy() && !this.level().isClientSide()){
@@ -308,7 +309,7 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
             }
             this.setSnowy(false);
             this.gameEvent(GameEvent.ENTITY_INTERACT);
-            this.playSound(SoundEvents.SNOW_BREAK, this.getSoundVolume(), this.getVoicePitch());
+            this.playSound(AMSoundUtil.sound(SoundEvents.SNOW.breakSound()), this.getSoundVolume(), this.getVoicePitch());
             return InteractionResult.SUCCESS;
         }
         InteractionResult interactionresult = itemstack.interactLivingEntity(player, this, hand);

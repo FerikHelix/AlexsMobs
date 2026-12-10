@@ -1,4 +1,5 @@
 package com.github.alexthe666.alexsmobs.entity;
+import com.github.alexthe666.alexsmobs.misc.AMSoundUtil;
 
 import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
 
@@ -388,7 +389,7 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
             this.entityData.set(REVERTING, false);
             BlockState state = getMushroomBlockstate(itemstack.getItem());
             this.gameEvent(GameEvent.BLOCK_PLACE);
-            this.playSound(SoundEvents.FUNGUS_PLACE, this.getSoundVolume(), this.getVoicePitch());
+            this.playSound(AMSoundUtil.sound(SoundEvents.FUNGUS.placeSound()), this.getSoundVolume(), this.getVoicePitch());
             if (this.getMushroomState() != null && state != null && state.getBlock() != this.getMushroomState().getBlock()) {
                 this.setMushroomCount(0);
             }
@@ -624,7 +625,7 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
                 this.setMushroomCount(0);
             }
             this.gameEvent(GameEvent.BLOCK_PLACE);
-            this.playSound(SoundEvents.FUNGUS_PLACE, this.getSoundVolume(), this.getVoicePitch());
+            this.playSound(AMSoundUtil.sound(SoundEvents.FUNGUS.placeSound()), this.getSoundVolume(), this.getVoicePitch());
             this.setMushroomState(state);
             this.setMushroomCount(this.getMushroomCount() + 1);
         }

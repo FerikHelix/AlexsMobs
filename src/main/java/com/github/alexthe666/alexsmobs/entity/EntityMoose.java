@@ -1,4 +1,5 @@
 package com.github.alexthe666.alexsmobs.entity;
+import com.github.alexthe666.alexsmobs.misc.AMSoundUtil;
 
 import com.github.alexthe666.alexsmobs.misc.AMEntityDataSerializers;
 
@@ -336,7 +337,7 @@ public class EntityMoose extends Animal implements IAnimatedEntity {
             this.permSnow = true;
             this.setSnowy(true);
             this.gameEvent(GameEvent.ENTITY_INTERACT);
-            this.playSound(SoundEvents.SNOW_PLACE, this.getSoundVolume(), this.getVoicePitch());
+            this.playSound(AMSoundUtil.sound(SoundEvents.SNOW.placeSound()), this.getSoundVolume(), this.getVoicePitch());
             return InteractionResult.SUCCESS;
         }
         if (item instanceof ShovelItem && this.isSnowy() && !this.level().isClientSide()) {
@@ -346,7 +347,7 @@ public class EntityMoose extends Animal implements IAnimatedEntity {
             }
             this.setSnowy(false);
             this.gameEvent(GameEvent.ENTITY_INTERACT);
-            this.playSound(SoundEvents.SNOW_BREAK, this.getSoundVolume(), this.getVoicePitch());
+            this.playSound(AMSoundUtil.sound(SoundEvents.SNOW.breakSound()), this.getSoundVolume(), this.getVoicePitch());
             return InteractionResult.SUCCESS;
         }
         return type;

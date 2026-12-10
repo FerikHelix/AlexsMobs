@@ -1,4 +1,5 @@
 package com.github.alexthe666.alexsmobs.event;
+import com.github.alexthe666.alexsmobs.misc.AMSoundUtil;
 import net.minecraft.world.entity.animal.rabbit.Rabbit;
 import net.minecraft.world.entity.animal.fox.Fox;
 import net.minecraft.world.entity.animal.feline.Cat;
@@ -466,7 +467,7 @@ public class ServerEvents {
             if (flag) {
                 event.setCanceled(true);
                 event.getEntity().gameEvent(GameEvent.BLOCK_PLACE);
-                event.getEntity().playSound(SoundEvents.SAND_BREAK, 1, 1);
+                event.getEntity().playSound(AMSoundUtil.sound(SoundEvents.SAND.breakSound()), 1, 1);
                 event.getEntity().getCooldowns().addCooldown(Items.STICK, 30);
                 event.setCancellationResult(InteractionResult.SUCCESS);
             }

@@ -1,4 +1,5 @@
 package com.github.alexthe666.alexsmobs.item;
+import com.github.alexthe666.alexsmobs.misc.AMSoundUtil;
 
 import net.minecraft.world.InteractionResult;
 
@@ -52,7 +53,7 @@ public class ItemPocketSand extends Item {
         }
         if (!worldIn.isClientSide() && !ammo.isEmpty()) {
             livingEntityIn.gameEvent(GameEvent.ITEM_INTERACT_START);
-            worldIn.playSound((Player)null, livingEntityIn.getX(), livingEntityIn.getY(), livingEntityIn.getZ(), SoundEvents.SAND_BREAK, SoundSource.PLAYERS, 0.5F, 0.4F + (livingEntityIn.getRandom().nextFloat() * 0.4F + 0.8F));
+            worldIn.playSound((Player)null, livingEntityIn.getX(), livingEntityIn.getY(), livingEntityIn.getZ(), AMSoundUtil.sound(SoundEvents.SAND.breakSound()), SoundSource.PLAYERS, 0.5F, 0.4F + (livingEntityIn.getRandom().nextFloat() * 0.4F + 0.8F));
             boolean left = false;
             if (livingEntityIn.getUsedItemHand() == InteractionHand.OFF_HAND && livingEntityIn.getMainArm() == HumanoidArm.RIGHT || livingEntityIn.getUsedItemHand() == InteractionHand.MAIN_HAND && livingEntityIn.getMainArm() == HumanoidArm.LEFT) {
                 left = true;

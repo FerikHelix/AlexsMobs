@@ -408,3 +408,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Remaining `hurt` calls routed through `hurtServer` and grief/destroy hooks given a `ServerLevel`.- Compiler errors: **2,164** (from 2,190).
 
+
+## Update: twenty-eighth pass
+
+- Block break/place/hit sounds now come from `BlockSoundCollection` entries via `AMSoundUtil`.- Compiler errors: **2,136** (from 2,164).
+

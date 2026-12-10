@@ -1,4 +1,5 @@
 package com.github.alexthe666.alexsmobs.item;
+import com.github.alexthe666.alexsmobs.misc.AMSoundUtil;
 
 import net.minecraft.world.InteractionResult;
 
@@ -111,7 +112,7 @@ public class ItemDimensionalCarver extends Item {
         RandomSource random = player.getRandom();
         if (count % 5 == 0) {
             player.gameEvent(GameEvent.ITEM_INTERACT_START);
-            player.playSound(SoundEvents.NETHERITE_BLOCK_HIT, 1, 0.5F + random.nextFloat());
+            player.playSound(AMSoundUtil.sound(SoundEvents.NETHERITE_BLOCK.hitSound()), 1, 0.5F + random.nextFloat());
         }
         boolean flag = false;
         CompoundTag tag = getCustomData(itemstack);
@@ -148,7 +149,7 @@ public class ItemDimensionalCarver extends Item {
             double z = tag.getDoubleOr("BLOCKZ", 0D);
             if (!level.isClientSide()) {
                 entityLiving.gameEvent(GameEvent.ITEM_INTERACT_START);
-                entityLiving.playSound(SoundEvents.GLASS_BREAK, 1, 0.5F);
+                entityLiving.playSound(AMSoundUtil.sound(SoundEvents.GLASS.breakSound()), 1, 0.5F);
                 EntityVoidPortal portal = new EntityVoidPortal(level, this);
                 portal.setPos(x, y, z);
                 Direction dir = Direction.orderedByNearest(entityLiving)[0].getOpposite();

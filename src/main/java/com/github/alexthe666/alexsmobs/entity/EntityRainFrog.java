@@ -1,4 +1,5 @@
 package com.github.alexthe666.alexsmobs.entity;
+import com.github.alexthe666.alexsmobs.misc.AMSoundUtil;
 
 import com.github.alexthe666.alexsmobs.entity.util.AMValueIO;
 
@@ -317,7 +318,7 @@ public class EntityRainFrog extends Animal implements ITargetsDroppedItems,IDanc
             this.setDisturbed(true);
             this.burrowCooldown += 150 + random.nextInt(120);
             this.gameEvent(GameEvent.ENTITY_INTERACT);
-            this.playSound(SoundEvents.SAND_BREAK, this.getSoundVolume(), this.getVoicePitch());
+            this.playSound(AMSoundUtil.sound(SoundEvents.SAND.breakSound()), this.getSoundVolume(), this.getVoicePitch());
             return InteractionResult.SUCCESS;
         }
         return type;
