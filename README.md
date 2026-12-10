@@ -2,55 +2,79 @@
 
 Minecraft mod that adds 80+ new creatures to the game.
 
-**Compatible with Minecraft 26.4 · NeoForge 26.4.0.0-beta · Java 25** (this branch
-tracks the first 26.4 beta until a non-beta build lands — see below).
+## Compatibility
 
-## Building from a clean checkout
+- Minecraft **26.4**, NeoForge **26.4.0.0-beta**, Java **25**
+- Requires **Citadel 2.7.1+** (26.4 build — see Building; no published jar yet)
+- This branch (`neoforge-26.4`) is not compatible with 1.20.1 or 1.21.1 installs.
+  Use the `1.20` / `neoforge-1.21.1` branches for those versions.
+- NeoForge is pinned to the first 26.4 beta until a non-beta build is verified.
+  On bump: rebuild Citadel, update `neo_version` in `gradle.properties`, then
+  re-run the build, smoke tests, and `python scripts/parity_audit.py`.
 
-Alex's Mobs depends on the Citadel library mod at compile time and at runtime
-(>= 2.7.1). The 26.4 port is built from a sibling Citadel checkout — there is no
-published 26.4 Citadel jar yet, so build Citadel first, then this mod.
+## Status
 
-Prerequisites: JDK 25 and network access (the first build downloads
-Minecraft/NeoForge artifacts).
+Port to 26.4 is implemented and verified by automated smoke tests:
+
+- Dedicated server reaches Done with no datapack parse errors; representative
+  mobs summon and tick via console commands.
+- Client reaches the main menu with both mods loaded.
+- Parity audit against 1.20 (`scripts/parity_audit.py`): no missing registry
+  IDs, assets, language keys, config keys, or data paths (2 documented
+  exceptions). Results in `openspec/changes/port-to-neoforge-26-4/`.
+- Clean build produces `build/libs/alexsmobs-1.22.9.jar`.
+
+Still open: an in-world visual pass (rendering details, sounds, spawn eggs)
+needs a manual client session. Known limitations below.
+
+## What changed in the 26.4 port
+
+- Build: ModDevGradle 2.0.150, Gradle 9.9.3, Java 25, official Mojang mappings
+  (no Parchment build for 26.4 yet). Mod metadata generated from
+  `src/main/templates/META-INF/neoforge.mods.toml`.
+- Rendering rewritten onto 26.4 render states (`createRenderState` /
+  `extractRenderState` / `SubmitNodeCollector`), item models onto
+  `SpecialModelRenderer` with generated `assets/alexsmobs/items/*.json`
+  definitions, GUI onto `GuiGraphicsExtractor`.
+- Networking on 26.4 payload handlers; custom entity-data serializers registered
+  in `NeoForgeRegistries.ENTITY_DATA_SERIALIZERS`.
+- Datapack formats updated to 26.4: string recipe ingredients, `uniform` loot
+  rolls, `entity_properties` advancement conditions with `minecraft:` predicate
+  keys, loot-modifier `"type"` conditions, singular data directories
+  (`loot_table/`, `recipe/`, ...). Added armor-repair item tags and the
+  structure-spawn datapack (`neoforge/structure_modifier/am_mob_spawns.json`).
+- 26.4 registration rules applied throughout: `Properties.setId(...)` on all
+  blocks/items, deferred (holder-based) client registration, concrete
+  render-stage event subclasses, biome spawns via `addSpawn`.
+- Citadel ported alongside (sibling checkout): entity tag is now a data
+  attachment, several mixins retargeted or removed for the 26.4 clock/worldgen
+  changes.
+
+## Known limitations
+
+- Villager and wandering-trader offers are not ported yet (need datapack trade
+  JSON). Dispenser/composter behaviours still need data components.
+- Visual approximations: armor glint, Farseer/Tiger transparency, rainbow
+  nameplate layer, Underminer crack overlay, baby-scale handling.
+- Removed with 26.4/Citadel: patreon and Tetris rendering, post-effects, Tabula
+  book rendering, server day-time tick-rate scaling.
+- Eight advancement icons that used animated `custom_render_display` items now
+  show the plain item.
+
+## Building
+
+Requires JDK 25 and network access on first build. Citadel must be built first —
+this build references `../Citadel/build/libs/citadel-26.4-2.7.1.jar` directly.
 
 ```powershell
-# 1. Check out Citadel next to this repo (branch neoforge-26.4)
-git clone https://github.com/Alex-the-666/Citadel.git
-cd Citadel
-git checkout neoforge-26.4
-
-# 2. Build Citadel (produces ../Citadel/build/libs/citadel-26.4-2.7.1.jar
-#    relative to the AlexsMobs checkout; the build wires this exact path)
-.\gradlew.bat build
-
-# 3. Back in the AlexsMobs checkout, build
-cd ..\AlexsMobs
-.\gradlew.bat build
+git clone https://github.com/Alex-the-666/Citadel.git   # sibling directory
+cd Citadel; git checkout neoforge-26.4; .\gradlew.bat build
+cd ..\AlexsMobs; .\gradlew.bat build
 ```
 
-On Unix use `./gradlew` in both checkouts. If you move the Citadel checkout,
-update the `implementation files('../Citadel/build/libs/citadel-26.4-2.7.1.jar')`
-line in `build.gradle` to match.
+(Use `./gradlew` on Unix.) If the Citadel checkout lives elsewhere, update the
+`implementation files(...)` line in `build.gradle`.
 
-Pinned versions (see `gradle.properties` / `port-status.md` in the OpenSpec
-change for the full matrix):
-
-| Component    | Version                                  |
-|--------------|------------------------------------------|
-| Minecraft    | 26.4                                     |
-| NeoForge     | 26.4.0.0-beta                            |
-| Citadel      | 2.7.1 (sibling `neoforge-26.4` checkout) |
-| Java         | 25                                       |
-| Gradle       | 9.9.3 (wrapper)                          |
-| ModDevGradle | 2.0.150                                  |
-
-Beta-pin policy: the NeoForge pin stays on `26.4.0.0-beta` until the first
-non-beta 26.4 build is published and verified. On bump, rebuild Citadel against
-the new NeoForge, update `neo_version` in `gradle.properties`, then re-run
-`gradlew build`, the server/client smoke tests, and
-`python scripts/parity_audit.py`.
-
-Run the dev client/server with `gradlew.bat runClient` / `runServer`. The built
-mod jar is `build/libs/alexsmobs-<version>.jar`; drop it together with the
-Citadel jar into a NeoForge 26.4 `mods/` folder.
+Run with `gradlew.bat runClient` / `runServer`. To install into a launcher:
+put `alexsmobs-1.22.9.jar` and `citadel-26.4-2.7.1.jar` in the mods folder of a
+NeoForge 26.4.0.0-beta profile.
