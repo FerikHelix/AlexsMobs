@@ -1,6 +1,11 @@
 package com.github.alexthe666.alexsmobs;
 
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.Registry;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.particle.ParticleProvider;
+import net.minecraft.client.gui.screens.MenuScreens;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.renderer.item.ItemModel;
@@ -65,8 +70,11 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.world.level.material.Fluids;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+import java.util.function.Supplier;
 
 @OnlyIn(Dist.CLIENT)
 public class ClientProxy extends CommonProxy {
@@ -83,29 +91,31 @@ public class ClientProxy extends CommonProxy {
     private int singingBlueJayId = -1;
     private final ItemStack[] transmuteStacks = new ItemStack[3];
 
-    public static final DeferredClientRegister.EntityRenderers ENTITY_RENDERERS = new DeferredClientRegister.EntityRenderers(
-            AlexsMobs.MODID);
-    public static final DeferredClientRegister.BlockEntityRenderers BLOCK_ENTITY_RENDERERS = new DeferredClientRegister.BlockEntityRenderers(
-            AlexsMobs.MODID);
-    public static final DeferredClientRegister.MenuScreen MENU_SCREENS = new DeferredClientRegister.MenuScreen(
-            AlexsMobs.MODID);
-    public static final DeferredClientRegister.ParticleProviders PARTICLE_PROVIDERS = new DeferredClientRegister.ParticleProviders(
-            AlexsMobs.MODID);
-    public static final DeferredClientRegister<MapCodec<? extends SpecialModelRenderer.Unbaked<?>>, MapCodec<? extends SpecialModelRenderer.Unbaked<?>>> SPECIAL_MODEL_RENDERERS = new DeferredClientRegister<>(
-            ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, AlexsMobs.MODID);
-    public static final DeferredClientRegister<MapCodec<? extends ItemModel.Unbaked>, MapCodec<? extends ItemModel.Unbaked>> ITEM_MODELS = new DeferredClientRegister<>(
-            ClientRegistries.ITEM_MODEL_TYPE, AlexsMobs.MODID);
-
-    static {
-        SPECIAL_MODEL_RENDERERS.register("am_itemstack", () -> AMItemstackRenderer.Unbaked.MAP_CODEC);
-        ITEM_MODELS.register("am_itemstack_model", () -> com.github.alexthe666.alexsmobs.client.render.item.AMItemModel.Unbaked.MAP_CODEC);
-    }
+    // NeoForge 26.4.0.4-beta removed DeferredClientRegister. Plain
+    // DeferredRegister against the vanilla client registry keys is the
+    // replacement: entries register during the RegisterEvent phase, while
+    // ClientRegistryManager has the client registries temporarily unfrozen.
+    public static final DeferredRegister<EntityRendererProvider<?>> ENTITY_RENDERERS =
+            DeferredRegister.create(ClientRegistries.ENTITY_RENDERER, AlexsMobs.MODID);
+    public static final DeferredRegister<BlockEntityRendererProvider<?, ?>> BLOCK_ENTITY_RENDERERS =
+            DeferredRegister.create(ClientRegistries.BLOCK_ENTITY_RENDERER, AlexsMobs.MODID);
+    public static final DeferredRegister<MenuScreens.ScreenConstructor<?, ?>> MENU_SCREENS =
+            DeferredRegister.create(ClientRegistries.MENU_SCREEN, AlexsMobs.MODID);
+    public static final DeferredRegister<ParticleProvider<?>> PARTICLE_PROVIDERS =
+            DeferredRegister.create(ClientRegistries.PARTICLE_PROVIDER, AlexsMobs.MODID);
+    public static final DeferredRegister<MapCodec<? extends SpecialModelRenderer.Unbaked<?>>> SPECIAL_MODEL_RENDERERS =
+            DeferredRegister.create(ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, AlexsMobs.MODID);
+    public static final DeferredRegister<MapCodec<? extends ItemModel.Unbaked>> ITEM_MODELS =
+            DeferredRegister.create(ClientRegistries.ITEM_MODEL_TYPE, AlexsMobs.MODID);
 
     public void init() {
         IEventBus bus = net.neoforged.fml.ModLoadingContext.get().getActiveContainer().getEventBus();
         this.registerClientRenderers();
         this.registerParticleProviders();
-        MENU_SCREENS.registerScreen(AMMenuRegistry.TRANSMUTATION_TABLE, GUITransmutationTable::new);
+        MENU_SCREENS.register(AMMenuRegistry.TRANSMUTATION_TABLE.key().identifier().getPath(),
+                () -> (MenuScreens.ScreenConstructor<com.github.alexthe666.alexsmobs.inventory.MenuTransmutationTable, GUITransmutationTable>) GUITransmutationTable::new);
+        SPECIAL_MODEL_RENDERERS.register("am_itemstack", () -> AMItemstackRenderer.Unbaked.MAP_CODEC);
+        ITEM_MODELS.register("am_itemstack_model", () -> com.github.alexthe666.alexsmobs.client.render.item.AMItemModel.Unbaked.MAP_CODEC);
         ENTITY_RENDERERS.register(bus);
         BLOCK_ENTITY_RENDERERS.register(bus);
         MENU_SCREENS.register(bus);
@@ -161,7 +171,7 @@ public class ClientProxy extends CommonProxy {
     private static <T extends ParticleOptions> void spriteParticle(
             DeferredHolder<ParticleType<?>, ? extends ParticleType<T>> holder,
             ParticleResources.SpriteParticleRegistration<T> registration) {
-        PARTICLE_PROVIDERS.register((Holder) holder,
+        PARTICLE_PROVIDERS.register(holder.key().identifier().getPath(),
                 () -> ParticleResources.instantiateSpriteParticleRegistration(holder.value(), registration));
     }
 
@@ -464,17 +474,17 @@ public class ClientProxy extends CommonProxy {
     }
 
 
-    // DeferredHolder-based: init() runs during mod construction, before
-    // registries bind, so .get() here would throw "unbound value".
-    // DeferredClientRegister.register(Holder, ...) resolves the name from
-    // the holder key, which is known before binding.
+    // Holder-based: init() runs during mod construction, before registries
+    // bind, so .get() here would throw "unbound value". The holder key is
+    // known before binding; the supplier defers provider creation to the
+    // RegisterEvent phase.
     private static void registerRenderer(DeferredHolder<?, ?> holder,
             net.minecraft.client.renderer.entity.EntityRendererProvider provider) {
-        ENTITY_RENDERERS.register((net.minecraft.core.Holder) holder, () -> provider);
+        ENTITY_RENDERERS.register(holder.key().identifier().getPath(), () -> provider);
     }
 
     private static void BlockregisterRenderer(DeferredHolder<?, ?> holder,
             net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider provider) {
-        BLOCK_ENTITY_RENDERERS.register((net.minecraft.core.Holder) holder, () -> provider);
+        BLOCK_ENTITY_RENDERERS.register(holder.key().identifier().getPath(), () -> provider);
     }
 }

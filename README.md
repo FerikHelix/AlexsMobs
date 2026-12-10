@@ -4,11 +4,11 @@ Minecraft mod that adds 80+ new creatures to the game.
 
 ## Compatibility
 
-- Minecraft **26.4**, NeoForge **26.4.0.0-beta**, Java **25**
+- Minecraft **26.4**, NeoForge **26.4.0.4-beta**, Java **25**
 - Requires **Citadel 2.7.1+** (26.4 build — see Building; no published jar yet)
 - This branch (`neoforge-26.4`) is not compatible with 1.20.1 or 1.21.1 installs.
   Use the `1.20` / `neoforge-1.21.1` branches for those versions.
-- NeoForge is pinned to the first 26.4 beta until a non-beta build is verified.
+- NeoForge is pinned to the 26.4.0.4-beta build until a non-beta build is verified.
   On bump: rebuild Citadel, update `neo_version` in `gradle.properties`, then
   re-run the build, smoke tests, and `python scripts/parity_audit.py`.
 
@@ -77,4 +77,4 @@ cd ..\AlexsMobs; .\gradlew.bat build
 
 Run with `gradlew.bat runClient` / `runServer`. To install into a launcher:
 put `alexsmobs-1.22.9.jar` and `citadel-26.4-2.7.1.jar` in the mods folder of a
-NeoForge 26.4.0.0-beta profile.
+NeoForge 26.4.0.4-beta profile.

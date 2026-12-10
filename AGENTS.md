@@ -10,7 +10,7 @@ configs exist. The 26.4 port is tracked in
 ## Build and verify
 
 - Toolchain: JDK 25, Gradle wrapper 9.9.3, ModDevGradle 2.0.150, NeoForge
-  `26.4.0.0-beta` (`neo_version` in `gradle.properties`), official Mojang mappings
+  `26.4.0.4-beta` (`neo_version` in `gradle.properties`), official Mojang mappings
   (Parchment has no 26.4 build yet). The default shell `java` may be 21 — set
   `JAVA_HOME` to a JDK 25 install explicitly before any Gradle command.
 - **Build order matters:** Citadel is a sibling checkout (`../Citadel`, branch
@@ -53,6 +53,11 @@ configs exist. The 26.4 port is tracked in
   particle registration must pass holders (or suppliers deferring `.get()`), never
   bound values — see the `registerRenderer`/`spriteParticle` helpers in
   `ClientProxy`. Handlers that need bound objects belong in lifecycle events.
+  NeoForge 26.4.0.4-beta removed `DeferredClientRegister`; vanilla client
+  registries are populated with plain `DeferredRegister.create(ClientRegistries.ENTITY_RENDERER, …)`
+  etc., which registers during the RegisterEvent phase while the client
+  registries are temporarily unfrozen. (`ModifyClientRegistriesEvent` is only
+  for newly created registries and fires while the vanilla ones are frozen.)
 - Abstract event classes reject listeners: `RenderLevelStageEvent` →
   `AfterSky`/`AfterOpaqueBlocks`/... subclasses; `ClientTickEvent.Pre`/`Post`
   likewise. Register on the concrete subclass.
@@ -91,7 +96,8 @@ configs exist. The 26.4 port is tracked in
   and events.
 - Client code is split through `unsafeRunForDist` (`ClientProxy` vs
   `CommonProxy`). Keep client-only imports out of common classes.
-  `ClientProxy.init()` registers `DeferredClientRegister`s (entity/block-entity
+  `ClientProxy.init()` registers `DeferredRegister`s against the vanilla client
+  registry keys (entity/block-entity
   renderers, menu screens, particle providers, special/item model renderers) and
   client listeners; `ClientProxy.clientInit()` puts `ClientEvents` on the game
   bus. There is no `EntityRenderersEvent.RegisterRenderers` usage;
