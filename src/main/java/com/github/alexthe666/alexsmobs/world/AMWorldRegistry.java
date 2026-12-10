@@ -38,7 +38,7 @@ public class AMWorldRegistry {
     }
 
     private static Identifier getBiomeName(Holder<Biome> biome) {
-        return biome.unwrap().map((resourceKey) -> resourceKey.location(), (noKey) -> null);
+        return biome.unwrap().map((resourceKey) -> resourceKey.identifier(), (noKey) -> null);
     }
 
     public static boolean testBiome(Pair<String, SpawnBiomeData> entry, Holder<Biome> biome) {

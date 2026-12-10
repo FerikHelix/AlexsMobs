@@ -418,3 +418,11 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Entity identity checks (`entity.is(other)`) replaced with reference comparisons inside the entity package only - block classes use `state.is(this)` and must not be rewritten.- Compiler errors: **2,120** (from 2,136).
 
+## Update: thirtieth pass (worldgen cluster)
+
+- `Feature` is now a non-generic interface in 26.4: `FeatureLeafcutterAnthill` implements `Feature` with a `MapCodec.unit` codec and `place(WorldGenLevel, ChunkGenerator, RandomSource, BlockPos)`; `AMFeatureRegistry` registers the codec under `Registries.FEATURE_TYPE`.
+- The configured-feature JSON moved from `worldgen/configured_feature/` to `worldgen/feature/` and dropped the `config` object (26.4 `Registries.FEATURE` entries are the feature instances themselves).
+- Biome/structure modifier `modify` overrides gained the `RegistryAccess` parameter.
+- `AMWorldData` is now a codec-based `SavedDataType` (`SavedDataStorage.computeIfAbsent(TYPE)`); `ResourceKey#location()` became `identifier()`, and the missing `EntityTypes` import in `BeachedCachalotWhaleSpawner` was restored.
+- Compiler errors: **2,071** (from 2,120). The `world` package itself is error-free.
+

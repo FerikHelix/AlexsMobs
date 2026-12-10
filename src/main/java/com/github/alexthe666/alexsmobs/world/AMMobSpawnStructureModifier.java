@@ -3,6 +3,7 @@ package com.github.alexthe666.alexsmobs.world;
 import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Holder;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.neoforged.neoforge.common.world.ModifiableStructureInfo;
 import net.neoforged.neoforge.common.world.StructureModifier;
@@ -21,7 +22,7 @@ public class AMMobSpawnStructureModifier implements StructureModifier {
     }
 
     @Override
-    public void modify(Holder<Structure> structure, Phase phase, ModifiableStructureInfo.StructureInfo.Builder builder) {
+    public void modify(RegistryAccess registries, Holder<Structure> structure, Phase phase, ModifiableStructureInfo.StructureInfo.Builder builder) {
         if (phase == StructureModifier.Phase.ADD) {
             AMWorldRegistry.modifyStructure(structure, builder);
         }
