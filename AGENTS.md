@@ -15,7 +15,7 @@ configs exist; verification is compile plus the audits/GameTests below. The 26.4
   `JAVA_HOME` to a JDK 25 install explicitly before any Gradle command.
 - **Build order matters:** Citadel is a sibling checkout (`../Citadel`, branch
   `neoforge-26.4`) and this build depends on its jar directly:
-  `implementation files('../Citadel/build/libs/citadel-26.4-2.7.1.jar')`. Build it
+  `implementation files('../Citadel/build/libs/citadel-26.4-2.7.2.jar')`. Build it
   first (`..\Citadel\gradlew.bat -p ..\Citadel build`), then this project. A stale
   or missing Citadel jar surfaces as confusing compile errors long after the fact.
 - Windows: `gradlew.bat build`, `gradlew.bat runClient`, `gradlew.bat runServer`.
@@ -98,7 +98,8 @@ configs exist; verification is compile plus the audits/GameTests below. The 26.4
   `AdvancedModelBox`. Citadel's entity tag (`CitadelEntityData`) is a syncable
   data attachment in 26.4, behind the unchanged `ICitadelDataEntity` API.
 - This repo does have mixins now: `src/main/resources/alexsmobs.mixins.json`
-  (`AbstractArrowAccessor`, `MixinBlock`, `MixinBrewingStandBlockEntity`, declared
+  (`AbstractArrowAccessor`, `MixinAbstractVillager`, `MixinBlock`,
+  `MixinBrewingStandBlockEntity`, plus client-only `MixinFluidStateModelSet`, declared
   from the mods.toml template). Prefer the access transformer
   (`src/main/resources/META-INF/accesstransformer.cfg`, SRG `f_*`/`m_*` names)
   when a mixin is avoidable. Citadel's mixins ship inside the Citadel jar.
@@ -169,11 +170,10 @@ add `assets/alexsmobs/items/<id>.json` (26.4 item-model definition next to
 Documented in `openspec/changes/port-to-neoforge-26-4/port-status.md`; the ones
 that affect day-to-day work:
 
-- Villager/wandering-trader offers still need datapack trade JSON (no runtime
-  parity), and dispenser/composter behaviours still need data components.
 - Visual approximations: armor glint, Farseer/Tiger alpha, rainbow nameplate
   layer on vanilla states, Underminer mining-crack overlay, baby-scale handling.
-- Removed Citadel features: patreon/Tetris rendering, post-effects, Tabula book
-  rendering, and server day-time tick-rate scaling (26.4 clock redesign).
-  Advancement icons that used `citadel:custom_render_display` now show the plain
-  inner item.
+- Removed Citadel features: patreon/Tetris rendering, post-effects, and server
+  day-time tick-rate scaling (26.4 clock redesign). Tabula book rendering is
+  also removed with no Alex's Mobs-visible loss: all 91 animal-dictionary pages
+  carry empty `tabula_renders` (also true in 1.20.1) and illustrate via the
+  working `entity_renders`.

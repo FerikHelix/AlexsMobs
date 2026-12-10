@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_cosmic_cod"
+    "model": "alexsmobs:item/spawn_egg_cosmic_cod",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -9861689
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -1912321
+      }
+    ]
   }
 }

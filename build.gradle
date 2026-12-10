@@ -6,7 +6,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.150'
 }
 
-version = '1.22.9'
+version = '1.22.10'
 group = 'com.github.alexthe667'
 
 repositories {
@@ -66,7 +66,7 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 dependencies {
     // Citadel dependency - built from the sibling 26.4 checkout
-    implementation files('../Citadel/build/libs/citadel-26.4-2.7.1.jar')
+    implementation files('../Citadel/build/libs/citadel-26.4-2.7.2.jar')
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

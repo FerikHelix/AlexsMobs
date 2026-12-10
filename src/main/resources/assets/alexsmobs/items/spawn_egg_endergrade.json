@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_endergrade"
+    "model": "alexsmobs:item/spawn_egg_endergrade",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -8887629
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -8274453
+      }
+    ]
   }
 }

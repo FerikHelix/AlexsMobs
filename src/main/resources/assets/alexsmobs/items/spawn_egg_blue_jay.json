@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_blue_jay"
+    "model": "alexsmobs:item/spawn_egg_blue_jay",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -10504194
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -14075070
+      }
+    ]
   }
 }

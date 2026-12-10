@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_comb_jelly"
+    "model": "alexsmobs:item/spawn_egg_comb_jelly",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -3151362
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -9502837
+      }
+    ]
   }
 }

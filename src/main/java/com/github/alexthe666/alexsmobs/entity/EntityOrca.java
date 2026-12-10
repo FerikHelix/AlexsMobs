@@ -250,7 +250,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
                 this.setMoistness(2400);
             } else {
                 this.setMoistness(this.getMoistness() - 1);
-                if (this.getMoistness() <= 0) {
+                if (this.getMoistness() <= 0 && !this.level().isClientSide()) {
                     this.hurtServer((net.minecraft.server.level.ServerLevel) this.level(), damageSources().dryOut(), 1.0F);
                 }
 

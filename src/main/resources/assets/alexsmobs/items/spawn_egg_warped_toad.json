@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_warped_toad"
+    "model": "alexsmobs:item/spawn_egg_warped_toad",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -14707058
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -86931
+      }
+    ]
   }
 }

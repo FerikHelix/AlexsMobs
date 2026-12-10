@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_guster"
+    "model": "alexsmobs:item/spawn_egg_guster",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -469862
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -36342
+      }
+    ]
   }
 }

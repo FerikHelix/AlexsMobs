@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_moose"
+    "model": "alexsmobs:item/spawn_egg_moose",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -13225942
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -2838141
+      }
+    ]
   }
 }

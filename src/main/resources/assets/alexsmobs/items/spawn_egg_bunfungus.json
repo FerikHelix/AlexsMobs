@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_bunfungus"
+    "model": "alexsmobs:item/spawn_egg_bunfungus",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -9474671
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -3593431
+      }
+    ]
   }
 }

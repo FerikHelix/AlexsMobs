@@ -14,6 +14,11 @@ import com.github.alexthe666.citadel.server.block.LecternBooks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Position;
 import net.minecraft.core.dispenser.BlockSource;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
+import java.util.List;
 import com.github.alexthe666.alexsmobs.misc.AMProjectileDispenseBehavior;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -85,6 +90,12 @@ public class AMItemRegistry {
 
     public static final DeferredRegister<Item> DEF_REG = DeferredRegister.create(Registries.ITEM, AlexsMobs.MODID);
 
+    public static final ResourceKey<List<DispenseBehavior>> DISPENSE_ANCIENT_DART = ResourceKey.create(Registries.DISPENSE_BEHAVIOR, Identifier.fromNamespaceAndPath(AlexsMobs.MODID, "ancient_dart"));
+    public static final ResourceKey<List<DispenseBehavior>> DISPENSE_COCKROACH_OOTHECA = ResourceKey.create(Registries.DISPENSE_BEHAVIOR, Identifier.fromNamespaceAndPath(AlexsMobs.MODID, "cockroach_ootheca"));
+    public static final ResourceKey<List<DispenseBehavior>> DISPENSE_EMU_EGG = ResourceKey.create(Registries.DISPENSE_BEHAVIOR, Identifier.fromNamespaceAndPath(AlexsMobs.MODID, "emu_egg"));
+    public static final ResourceKey<List<DispenseBehavior>> DISPENSE_ENDERIOPHAGE_ROCKET = ResourceKey.create(Registries.DISPENSE_BEHAVIOR, Identifier.fromNamespaceAndPath(AlexsMobs.MODID, "enderiophage_rocket"));
+    public static final ResourceKey<ContextIntProvider> COMPOSTABLE_GONGYLIDIA = ResourceKey.create(Registries.CONTEXT_INT_PROVIDER, Identifier.fromNamespaceAndPath(AlexsMobs.MODID, "compostable/gongylidia"));
+
     static{
         initSpawnEggs();
     }
@@ -101,8 +112,8 @@ public class AMItemRegistry {
     public static final DeferredHolder<Item, Item> CROCODILE_SCUTE = DEF_REG.register("crocodile_scute", () -> new Item(itemProps("crocodile_scute", new Item.Properties())));
     public static final DeferredHolder<Item, Item> CROCODILE_CHESTPLATE = DEF_REG.register("crocodile_chestplate", () -> withItemId("crocodile_chestplate", () -> new ItemModArmor(CROCODILE_ARMOR_MATERIAL, ArmorType.CHESTPLATE)));
     public static final DeferredHolder<Item, Item> MAGGOT = DEF_REG.register("maggot", () -> new Item(itemProps("maggot", new Item.Properties()).food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.2F).build())));
-    public static final DeferredHolder<Item, Item> BANANA = DEF_REG.register("banana", () -> new Item(itemProps("banana", new Item.Properties()).food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).build())));
-    public static final DeferredHolder<Item, Item> ANCIENT_DART = DEF_REG.register("ancient_dart", () -> new Item(itemProps("ancient_dart", new Item.Properties()).stacksTo(1).rarity(Rarity.UNCOMMON)));
+    public static final DeferredHolder<Item, Item> BANANA = DEF_REG.register("banana", () -> new Item(itemProps("banana", new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)).food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).build())));
+    public static final DeferredHolder<Item, Item> ANCIENT_DART = DEF_REG.register("ancient_dart", () -> new Item(itemProps("ancient_dart", new Item.Properties().dispensed(DISPENSE_ANCIENT_DART)).stacksTo(1).rarity(Rarity.UNCOMMON)));
     public static final DeferredHolder<Item, Item> HALO = DEF_REG.register("halo", () -> new ItemInventoryOnly(itemProps("halo", new Item.Properties())));
     public static final DeferredHolder<Item, Item> BLOOD_SAC = DEF_REG.register("blood_sac", () -> new Item(itemProps("blood_sac", new Item.Properties())));
 
@@ -111,10 +122,10 @@ public class AMItemRegistry {
     public static final DeferredHolder<Item, Item> RATTLESNAKE_RATTLE = DEF_REG.register("rattlesnake_rattle", () -> new Item(itemProps("rattlesnake_rattle", new Item.Properties())));
     public static final DeferredHolder<Item, Item> CHORUS_ON_A_STICK = DEF_REG.register("chorus_on_a_stick", () -> new ItemChorusOnAStick(itemProps("chorus_on_a_stick", new Item.Properties()).stacksTo(1)));
     public static final DeferredHolder<Item, Item> SHARK_TOOTH = DEF_REG.register("shark_tooth", () -> new Item(itemProps("shark_tooth", new Item.Properties())));
-    public static final DeferredHolder<Item, Item> SHARK_TOOTH_ARROW = DEF_REG.register("shark_tooth_arrow", () -> new ItemModArrow(itemProps("shark_tooth_arrow", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> SHARK_TOOTH_ARROW = DEF_REG.register("shark_tooth_arrow", () -> new ItemModArrow(itemProps("shark_tooth_arrow", new Item.Properties().dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE))));
     public static final DeferredHolder<Item, Item> LOBSTER_TAIL = DEF_REG.register("lobster_tail", () -> new Item(itemProps("lobster_tail", new Item.Properties()).food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.4F).build())));
     public static final DeferredHolder<Item, Item> COOKED_LOBSTER_TAIL = DEF_REG.register("cooked_lobster_tail", () -> new Item(itemProps("cooked_lobster_tail", new Item.Properties()).food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.65F).build())));
-    public static final DeferredHolder<Item, Item> LOBSTER_BUCKET = DEF_REG.register("lobster_bucket", () -> new ItemModFishBucket(AMEntityRegistry.LOBSTER, Fluids.WATER, itemProps("lobster_bucket", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> LOBSTER_BUCKET = DEF_REG.register("lobster_bucket", () -> new ItemModFishBucket(AMEntityRegistry.LOBSTER, Fluids.WATER, itemProps("lobster_bucket", new Item.Properties().dispensed(DispenseBehaviorIds.FILLED_BUCKET))));
     public static final DeferredHolder<Item, Item> KOMODO_SPIT = DEF_REG.register("komodo_spit", () -> new Item(itemProps("komodo_spit", new Item.Properties())));
     public static final DeferredHolder<Item, Item> KOMODO_SPIT_BOTTLE = DEF_REG.register("komodo_spit_bottle", () -> new Item(itemProps("komodo_spit_bottle", new Item.Properties())));
     public static final DeferredHolder<Item, Item> POISON_BOTTLE = DEF_REG.register("poison_bottle", () -> new Item(itemProps("poison_bottle", new Item.Properties())));
@@ -130,14 +141,14 @@ public class AMItemRegistry {
     public static final DeferredHolder<Item, Item> RACCOON_TAIL = DEF_REG.register("raccoon_tail", () -> new Item(itemProps("raccoon_tail", new Item.Properties())));
     public static final DeferredHolder<Item, Item> FRONTIER_CAP = DEF_REG.register("frontier_cap", () -> withItemId("frontier_cap", () -> new ItemModArmor(RACCOON_ARMOR_MATERIAL, ArmorType.HELMET)));
     public static final DeferredHolder<Item, Item> BLOBFISH = DEF_REG.register("blobfish", () -> new Item(itemProps("blobfish", new Item.Properties()).food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.4F).build(), Consumables.defaultFood().onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.POISON, 120, 0), 1F)).build())));
-    public static final DeferredHolder<Item, Item> BLOBFISH_BUCKET = DEF_REG.register("blobfish_bucket", () -> new ItemModFishBucket(AMEntityRegistry.BLOBFISH, Fluids.WATER, itemProps("blobfish_bucket", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> BLOBFISH_BUCKET = DEF_REG.register("blobfish_bucket", () -> new ItemModFishBucket(AMEntityRegistry.BLOBFISH, Fluids.WATER, itemProps("blobfish_bucket", new Item.Properties().dispensed(DispenseBehaviorIds.FILLED_BUCKET))));
     public static final DeferredHolder<Item, Item> FISH_OIL = DEF_REG.register("fish_oil", () -> new ItemFishOil(itemProps("fish_oil", new Item.Properties()).craftRemainder(Items.GLASS_BOTTLE).food(new FoodProperties.Builder().nutrition(0).saturationModifier(0.2F).build())));
     public static final DeferredHolder<Item, Item> MARACA = DEF_REG.register("maraca", () -> new ItemMaraca(itemProps("maraca", new Item.Properties())));
     public static final DeferredHolder<Item, Item> SOMBRERO = DEF_REG.register("sombrero", () -> withItemId("sombrero", () -> new ItemModArmor(SOMBRERO_ARMOR_MATERIAL, ArmorType.HELMET)));
     public static final DeferredHolder<Item, Item> COCKROACH_WING_FRAGMENT = DEF_REG.register("cockroach_wing_fragment", () -> new Item(itemProps("cockroach_wing_fragment", new Item.Properties())));
     public static final DeferredHolder<Item, Item> COCKROACH_WING = DEF_REG.register("cockroach_wing", () -> new Item(itemProps("cockroach_wing", new Item.Properties())));
-    public static final DeferredHolder<Item, Item> COCKROACH_OOTHECA = DEF_REG.register("cockroach_ootheca", () -> new ItemAnimalEgg(itemProps("cockroach_ootheca", new Item.Properties())));
-    public static final DeferredHolder<Item, Item> ACACIA_BLOSSOM = DEF_REG.register("acacia_blossom", () -> new Item(itemProps("acacia_blossom", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> COCKROACH_OOTHECA = DEF_REG.register("cockroach_ootheca", () -> new ItemAnimalEgg(itemProps("cockroach_ootheca", new Item.Properties().dispensed(DISPENSE_COCKROACH_OOTHECA))));
+    public static final DeferredHolder<Item, Item> ACACIA_BLOSSOM = DEF_REG.register("acacia_blossom", () -> new Item(itemProps("acacia_blossom", new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM))));
     public static final DeferredHolder<Item, Item> SOUL_HEART = DEF_REG.register("soul_heart", () -> new Item(itemProps("soul_heart", new Item.Properties())));
     public static final DeferredHolder<Item, Item> SPIKED_SCUTE = DEF_REG.register("spiked_scute", () -> new Item(itemProps("spiked_scute", new Item.Properties())));
     public static final DeferredHolder<Item, Item> SPIKED_TURTLE_SHELL = DEF_REG.register("spiked_turtle_shell", () -> withItemId("spiked_turtle_shell", () -> new ItemModArmor(SPIKED_TURTLE_SHELL_ARMOR_MATERIAL, ArmorType.HELMET)));
@@ -149,13 +160,13 @@ public class AMItemRegistry {
     public static final DeferredHolder<Item, Item> HEMOLYMPH_BLASTER = DEF_REG.register("hemolymph_blaster", () -> new ItemHemolymphBlaster(itemProps("hemolymph_blaster", new Item.Properties()).durability(150)));
     public static final DeferredHolder<Item, Item> WARPED_MIXTURE = DEF_REG.register("warped_mixture", () -> new Item(itemProps("warped_mixture", new Item.Properties()).rarity(Rarity.RARE).stacksTo(1).craftRemainder(Items.GLASS_BOTTLE)));
     public static final DeferredHolder<Item, Item> STRADDLITE = DEF_REG.register("straddlite", () -> new Item(itemProps("straddlite", new Item.Properties()).fireResistant()));
-    public static final DeferredHolder<Item, Item> STRADPOLE_BUCKET = DEF_REG.register("stradpole_bucket", () -> new ItemModFishBucket(AMEntityRegistry.STRADPOLE, Fluids.LAVA, itemProps("stradpole_bucket", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> STRADPOLE_BUCKET = DEF_REG.register("stradpole_bucket", () -> new ItemModFishBucket(AMEntityRegistry.STRADPOLE, Fluids.LAVA, itemProps("stradpole_bucket", new Item.Properties().dispensed(DispenseBehaviorIds.FILLED_BUCKET))));
     public static final DeferredHolder<Item, Item> STRADDLEBOARD = DEF_REG.register("straddleboard", () -> new ItemStraddleboard(itemProps("straddleboard", new Item.Properties()).fireResistant().durability(220)));
-    public static final DeferredHolder<Item, Item> EMU_EGG = DEF_REG.register("emu_egg", () -> new ItemAnimalEgg(itemProps("emu_egg", new Item.Properties()).stacksTo(8)));
+    public static final DeferredHolder<Item, Item> EMU_EGG = DEF_REG.register("emu_egg", () -> new ItemAnimalEgg(itemProps("emu_egg", new Item.Properties().dispensed(DISPENSE_EMU_EGG)).stacksTo(8)));
     public static final DeferredHolder<Item, Item> BOILED_EMU_EGG = DEF_REG.register("boiled_emu_egg", () -> new Item(itemProps("boiled_emu_egg", new Item.Properties()).food(new FoodProperties.Builder().nutrition(4).saturationModifier(1F).build())));
     public static final DeferredHolder<Item, Item> EMU_FEATHER = DEF_REG.register("emu_feather", () -> new Item(itemProps("emu_feather", new Item.Properties()).fireResistant()));
     public static final DeferredHolder<Item, Item> EMU_LEGGINGS = DEF_REG.register("emu_leggings", () -> withItemId("emu_leggings", () -> new ItemModArmor(EMU_ARMOR_MATERIAL, ArmorType.LEGGINGS)));
-    public static final DeferredHolder<Item, Item> PLATYPUS_BUCKET = DEF_REG.register("platypus_bucket", () -> new ItemModFishBucket(AMEntityRegistry.PLATYPUS, Fluids.WATER, itemProps("platypus_bucket", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> PLATYPUS_BUCKET = DEF_REG.register("platypus_bucket", () -> new ItemModFishBucket(AMEntityRegistry.PLATYPUS, Fluids.WATER, itemProps("platypus_bucket", new Item.Properties().dispensed(DispenseBehaviorIds.FILLED_BUCKET))));
     public static final DeferredHolder<Item, Item> FEDORA = DEF_REG.register("fedora", () -> withItemId("fedora", () -> new ItemModArmor(FEDORA_ARMOR_MATERIAL, ArmorType.HELMET)));
     public static final DeferredHolder<Item, Item> DROPBEAR_CLAW = DEF_REG.register("dropbear_claw", () -> new Item(itemProps("dropbear_claw", new Item.Properties())));
     public static final DeferredHolder<Item, Item> KANGAROO_MEAT = DEF_REG.register("kangaroo_meat", () -> new Item(itemProps("kangaroo_meat", new Item.Properties()).food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.6F).build())));
@@ -166,9 +177,9 @@ public class AMItemRegistry {
     public static final DeferredHolder<Item, Item> CACHALOT_WHALE_TOOTH = DEF_REG.register("cachalot_whale_tooth", () -> new Item(itemProps("cachalot_whale_tooth", new Item.Properties())));
     public static final DeferredHolder<Item, Item> ECHOLOCATOR = DEF_REG.register("echolocator", () -> new ItemEcholocator(itemProps("echolocator", new Item.Properties()).durability(100), ItemEcholocator.EchoType.ECHOLOCATION));
     public static final DeferredHolder<Item, Item> ENDOLOCATOR = DEF_REG.register("endolocator", () -> new ItemEcholocator(itemProps("endolocator", new Item.Properties()).durability(25), ItemEcholocator.EchoType.ENDER));
-    public static final DeferredHolder<Item, Item> GONGYLIDIA = DEF_REG.register("gongylidia", () -> new Item(itemProps("gongylidia", new Item.Properties()).food(new FoodProperties.Builder().nutrition(3).saturationModifier(1.2F).build())));
+    public static final DeferredHolder<Item, Item> GONGYLIDIA = DEF_REG.register("gongylidia", () -> new Item(itemProps("gongylidia", new Item.Properties().compostable(COMPOSTABLE_GONGYLIDIA)).food(new FoodProperties.Builder().nutrition(3).saturationModifier(1.2F).build())));
     public static final DeferredHolder<Item, Item> LEAFCUTTER_ANT_PUPA = DEF_REG.register("leafcutter_ant_pupa", () -> new ItemLeafcutterPupa(itemProps("leafcutter_ant_pupa", new Item.Properties())));
-    public static final DeferredHolder<Item, Item> ENDERIOPHAGE_ROCKET = DEF_REG.register("enderiophage_rocket", () -> new ItemEnderiophageRocket(itemProps("enderiophage_rocket", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> ENDERIOPHAGE_ROCKET = DEF_REG.register("enderiophage_rocket", () -> new ItemEnderiophageRocket(itemProps("enderiophage_rocket", new Item.Properties().dispensed(DISPENSE_ENDERIOPHAGE_ROCKET))));
     public static final DeferredHolder<Item, Item> FALCONRY_GLOVE_INVENTORY = DEF_REG.register("falconry_glove_inventory", () -> new ItemInventoryOnly(itemProps("falconry_glove_inventory", new Item.Properties())));
     public static final DeferredHolder<Item, Item> FALCONRY_GLOVE_HAND = DEF_REG.register("falconry_glove_hand", () -> new ItemInventoryOnly(itemProps("falconry_glove_hand", new Item.Properties())));
     public static final DeferredHolder<Item, Item> FALCONRY_GLOVE = DEF_REG.register("falconry_glove", () -> new ItemFalconryGlove(itemProps("falconry_glove", new Item.Properties()).stacksTo(1)));
@@ -182,9 +193,9 @@ public class AMItemRegistry {
     public static final DeferredHolder<Item, Item> DIMENSIONAL_CARVER = DEF_REG.register("dimensional_carver", () -> new ItemDimensionalCarver(itemProps("dimensional_carver", new Item.Properties()).durability(20).rarity(Rarity.EPIC)));
     public static final DeferredHolder<Item, Item> SHATTERED_DIMENSIONAL_CARVER = DEF_REG.register("shattered_dimensional_carver", () -> new ItemShatteredDimensionalCarver(itemProps("shattered_dimensional_carver", new Item.Properties()).durability(4).rarity(Rarity.RARE)));
     public static final DeferredHolder<Item, Item> SERRATED_SHARK_TOOTH = DEF_REG.register("serrated_shark_tooth", () -> new Item(itemProps("serrated_shark_tooth", new Item.Properties())));
-    public static final DeferredHolder<Item, Item> FRILLED_SHARK_BUCKET = DEF_REG.register("frilled_shark_bucket", () -> new ItemModFishBucket(AMEntityRegistry.FRILLED_SHARK, Fluids.WATER, itemProps("frilled_shark_bucket", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> FRILLED_SHARK_BUCKET = DEF_REG.register("frilled_shark_bucket", () -> new ItemModFishBucket(AMEntityRegistry.FRILLED_SHARK, Fluids.WATER, itemProps("frilled_shark_bucket", new Item.Properties().dispensed(DispenseBehaviorIds.FILLED_BUCKET))));
     public static final DeferredHolder<Item, Item> SHIELD_OF_THE_DEEP = DEF_REG.register("shield_of_the_deep", () -> new ItemShieldOfTheDeep(itemProps("shield_of_the_deep", new Item.Properties()).durability(400).rarity(Rarity.UNCOMMON)));
-    public static final DeferredHolder<Item, Item> MIMIC_OCTOPUS_BUCKET = DEF_REG.register("mimic_octopus_bucket", () -> new ItemModFishBucket(AMEntityRegistry.MIMIC_OCTOPUS, Fluids.WATER, itemProps("mimic_octopus_bucket", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> MIMIC_OCTOPUS_BUCKET = DEF_REG.register("mimic_octopus_bucket", () -> new ItemModFishBucket(AMEntityRegistry.MIMIC_OCTOPUS, Fluids.WATER, itemProps("mimic_octopus_bucket", new Item.Properties().dispensed(DispenseBehaviorIds.FILLED_BUCKET))));
     public static final DeferredHolder<Item, Item> FROSTSTALKER_HORN = DEF_REG.register("froststalker_horn", () -> new Item(itemProps("froststalker_horn", new Item.Properties())));
     public static final DeferredHolder<Item, Item> FROSTSTALKER_HELMET = DEF_REG.register("froststalker_helmet", () -> withItemId("froststalker_helmet", () -> new ItemModArmor(FROSTSTALKER_ARMOR_MATERIAL, ArmorType.HELMET)));
     public static final DeferredHolder<Item, Item> PIGSHOES = DEF_REG.register("pigshoes", () -> new ItemPigshoes(itemProps("pigshoes", new Item.Properties()).stacksTo(1)));
@@ -198,30 +209,30 @@ public class AMItemRegistry {
     public static final DeferredHolder<Item, Item> ROCKY_SHELL = DEF_REG.register("rocky_shell", () -> new Item(itemProps("rocky_shell", new Item.Properties())));
     public static final DeferredHolder<Item, Item> ROCKY_CHESTPLATE = DEF_REG.register("rocky_chestplate", () -> withItemId("rocky_chestplate", () -> new ItemModArmor(ROCKY_ARMOR_MATERIAL, ArmorType.CHESTPLATE)));
     public static final DeferredHolder<Item, Item> POTTED_FLUTTER = DEF_REG.register("potted_flutter", () -> new ItemFlutterPot(itemProps("potted_flutter", new Item.Properties())));
-    public static final DeferredHolder<Item, Item> TERRAPIN_BUCKET = DEF_REG.register("terrapin_bucket", () -> new ItemModFishBucket(AMEntityRegistry.TERRAPIN, Fluids.WATER, itemProps("terrapin_bucket", new Item.Properties())));
-    public static final DeferredHolder<Item, Item> COMB_JELLY_BUCKET = DEF_REG.register("comb_jelly_bucket", () -> new ItemModFishBucket(AMEntityRegistry.COMB_JELLY, Fluids.WATER, itemProps("comb_jelly_bucket", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> TERRAPIN_BUCKET = DEF_REG.register("terrapin_bucket", () -> new ItemModFishBucket(AMEntityRegistry.TERRAPIN, Fluids.WATER, itemProps("terrapin_bucket", new Item.Properties().dispensed(DispenseBehaviorIds.FILLED_BUCKET))));
+    public static final DeferredHolder<Item, Item> COMB_JELLY_BUCKET = DEF_REG.register("comb_jelly_bucket", () -> new ItemModFishBucket(AMEntityRegistry.COMB_JELLY, Fluids.WATER, itemProps("comb_jelly_bucket", new Item.Properties().dispensed(DispenseBehaviorIds.FILLED_BUCKET))));
     public static final DeferredHolder<Item, Item> RAINBOW_JELLY = DEF_REG.register("rainbow_jelly", () -> new ItemRainbowJelly(itemProps("rainbow_jelly", new Item.Properties()).food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.2F).build())));
-    public static final DeferredHolder<Item, Item> COSMIC_COD_BUCKET = DEF_REG.register("cosmic_cod_bucket", () -> new ItemCosmicCodBucket(itemProps("cosmic_cod_bucket", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> COSMIC_COD_BUCKET = DEF_REG.register("cosmic_cod_bucket", () -> new ItemCosmicCodBucket(itemProps("cosmic_cod_bucket", new Item.Properties().dispensed(DispenseBehaviorIds.FILLED_BUCKET))));
     public static final DeferredHolder<Item, Item> MUNGAL_SPORES = DEF_REG.register("mungal_spores", () -> new Item(itemProps("mungal_spores", new Item.Properties())));
     public static final DeferredHolder<Item, Item> BISON_FUR = DEF_REG.register("bison_fur", () -> new Item(itemProps("bison_fur", new Item.Properties())));
     public static final DeferredHolder<Item, Item> LOST_TENTACLE = DEF_REG.register("lost_tentacle", () -> new Item(itemProps("lost_tentacle", new Item.Properties())));
     public static final DeferredHolder<Item, Item> SQUID_GRAPPLE = DEF_REG.register("squid_grapple", () -> new ItemSquidGrapple(itemProps("squid_grapple", new Item.Properties()).durability(450)));
-    public static final DeferredHolder<Item, Item> DEVILS_HOLE_PUPFISH_BUCKET = DEF_REG.register("devils_hole_pupfish_bucket", () -> new ItemModFishBucket(AMEntityRegistry.DEVILS_HOLE_PUPFISH, Fluids.WATER, itemProps("devils_hole_pupfish_bucket", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> DEVILS_HOLE_PUPFISH_BUCKET = DEF_REG.register("devils_hole_pupfish_bucket", () -> new ItemModFishBucket(AMEntityRegistry.DEVILS_HOLE_PUPFISH, Fluids.WATER, itemProps("devils_hole_pupfish_bucket", new Item.Properties().dispensed(DispenseBehaviorIds.FILLED_BUCKET))));
     public static final DeferredHolder<Item, Item> PUPFISH_LOCATOR = DEF_REG.register("pupfish_locator", () -> new ItemEcholocator(itemProps("pupfish_locator", new Item.Properties()).durability(200), ItemEcholocator.EchoType.PUPFISH));
-    public static final DeferredHolder<Item, Item> SMALL_CATFISH_BUCKET = DEF_REG.register("small_catfish_bucket", () -> new ItemModFishBucket(AMEntityRegistry.CATFISH, Fluids.WATER, itemProps("small_catfish_bucket", new Item.Properties())));
-    public static final DeferredHolder<Item, Item> MEDIUM_CATFISH_BUCKET = DEF_REG.register("medium_catfish_bucket", () -> new ItemModFishBucket(AMEntityRegistry.CATFISH, Fluids.WATER, itemProps("medium_catfish_bucket", new Item.Properties())));
-    public static final DeferredHolder<Item, Item> LARGE_CATFISH_BUCKET = DEF_REG.register("large_catfish_bucket", () -> new ItemModFishBucket(AMEntityRegistry.CATFISH, Fluids.WATER, itemProps("large_catfish_bucket", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> SMALL_CATFISH_BUCKET = DEF_REG.register("small_catfish_bucket", () -> new ItemModFishBucket(AMEntityRegistry.CATFISH, Fluids.WATER, itemProps("small_catfish_bucket", new Item.Properties().dispensed(DispenseBehaviorIds.FILLED_BUCKET))));
+    public static final DeferredHolder<Item, Item> MEDIUM_CATFISH_BUCKET = DEF_REG.register("medium_catfish_bucket", () -> new ItemModFishBucket(AMEntityRegistry.CATFISH, Fluids.WATER, itemProps("medium_catfish_bucket", new Item.Properties().dispensed(DispenseBehaviorIds.FILLED_BUCKET))));
+    public static final DeferredHolder<Item, Item> LARGE_CATFISH_BUCKET = DEF_REG.register("large_catfish_bucket", () -> new ItemModFishBucket(AMEntityRegistry.CATFISH, Fluids.WATER, itemProps("large_catfish_bucket", new Item.Properties().dispensed(DispenseBehaviorIds.FILLED_BUCKET))));
     public static final DeferredHolder<Item, Item> RAW_CATFISH = DEF_REG.register("raw_catfish", () -> new Item(itemProps("raw_catfish", new Item.Properties()).food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).build())));
     public static final DeferredHolder<Item, Item> COOKED_CATFISH = DEF_REG.register("cooked_catfish", () -> new Item(itemProps("cooked_catfish", new Item.Properties()).food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.5F).build())));
     public static final DeferredHolder<Item, Item> FLYING_FISH = DEF_REG.register("flying_fish", () -> new Item(itemProps("flying_fish", new Item.Properties()).food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.4F).build())));
     public static final DeferredHolder<Item, Item> FLYING_FISH_BOOTS = DEF_REG.register("flying_fish_boots", () -> withItemId("flying_fish_boots", () -> new ItemModArmor(FLYING_FISH_MATERIAL, ArmorType.BOOTS)));
-    public static final DeferredHolder<Item, Item> FLYING_FISH_BUCKET = DEF_REG.register("flying_fish_bucket", () -> new ItemModFishBucket(AMEntityRegistry.FLYING_FISH, Fluids.WATER, itemProps("flying_fish_bucket", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> FLYING_FISH_BUCKET = DEF_REG.register("flying_fish_bucket", () -> new ItemModFishBucket(AMEntityRegistry.FLYING_FISH, Fluids.WATER, itemProps("flying_fish_bucket", new Item.Properties().dispensed(DispenseBehaviorIds.FILLED_BUCKET))));
     public static final DeferredHolder<Item, Item> FISH_BONES = DEF_REG.register("fish_bones", () -> new Item(itemProps("fish_bones", new Item.Properties())));
     public static final DeferredHolder<Item, Item> SKELEWAG_SWORD_INVENTORY = DEF_REG.register("skelewag_sword_inventory", () -> new ItemInventoryOnly(itemProps("skelewag_sword_inventory", new Item.Properties())));
     public static final DeferredHolder<Item, Item> SKELEWAG_SWORD_HAND = DEF_REG.register("skelewag_sword_hand", () -> new ItemInventoryOnly(itemProps("skelewag_sword_hand", new Item.Properties())));
     public static final DeferredHolder<Item, Item> SKELEWAG_SWORD = DEF_REG.register("skelewag_sword", () -> new ItemSkelewagSword(itemProps("skelewag_sword", new Item.Properties()).stacksTo(1).durability(430)));
     public static final DeferredHolder<Item, Item> NOVELTY_HAT = DEF_REG.register("novelty_hat", () -> withItemId("novelty_hat", () -> new ItemModArmor(NOVELTY_HAT_MATERIAL, ArmorType.HELMET)));
-    public static final DeferredHolder<Item, Item> MUDSKIPPER_BUCKET = DEF_REG.register("mudskipper_bucket", () -> new ItemModFishBucket(AMEntityRegistry.MUDSKIPPER, Fluids.WATER, itemProps("mudskipper_bucket", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> MUDSKIPPER_BUCKET = DEF_REG.register("mudskipper_bucket", () -> new ItemModFishBucket(AMEntityRegistry.MUDSKIPPER, Fluids.WATER, itemProps("mudskipper_bucket", new Item.Properties().dispensed(DispenseBehaviorIds.FILLED_BUCKET))));
     public static final DeferredHolder<Item, Item> FARSEER_ARM = DEF_REG.register("farseer_arm", () -> new Item(itemProps("farseer_arm", new Item.Properties()).rarity(Rarity.RARE)));
     public static final DeferredHolder<Item, Item> SKREECHER_SOUL = DEF_REG.register("skreecher_soul", () -> new Item(itemProps("skreecher_soul", new Item.Properties())));
     public static final DeferredHolder<Item, Item> GHOSTLY_PICKAXE = DEF_REG.register("ghostly_pickaxe", () -> new ItemGhostlyPickaxe(itemProps("ghostly_pickaxe", new Item.Properties())));
@@ -373,9 +384,6 @@ public class AMItemRegistry {
         LecternBooks.BOOKS.put(ANIMAL_DICTIONARY.getId(), new LecternBooks.BookData(0X606B26, 0XFDF8ED));
     }
 
-    public static void initDispenser() {
-        // 26.4 moves dispenser and composter behaviours to data components; pending port.
-    }
 
 }
 

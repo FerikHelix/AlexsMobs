@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_lobster"
+    "model": "alexsmobs:item/spawn_egg_lobster",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -3919581
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -2269384
+      }
+    ]
   }
 }

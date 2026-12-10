@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_jerboa"
+    "model": "alexsmobs:item/spawn_egg_jerboa",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -2177654
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -2187888
+      }
+    ]
   }
 }

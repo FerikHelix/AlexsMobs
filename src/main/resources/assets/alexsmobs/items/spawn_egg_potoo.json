@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_potoo"
+    "model": "alexsmobs:item/spawn_egg_potoo",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -7571629
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -16318
+      }
+    ]
   }
 }

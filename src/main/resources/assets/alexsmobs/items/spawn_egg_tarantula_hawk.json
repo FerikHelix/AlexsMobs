@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_tarantula_hawk"
+    "model": "alexsmobs:item/spawn_egg_tarantula_hawk",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -14465181
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -1869000
+      }
+    ]
   }
 }

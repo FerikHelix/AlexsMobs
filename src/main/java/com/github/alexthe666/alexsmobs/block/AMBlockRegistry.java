@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -63,7 +64,8 @@ public class AMBlockRegistry {
         public static final DeferredRegister<Block> DEF_REG = DeferredRegister.create(Registries.BLOCK,
                         AlexsMobs.MODID);
         public static final DeferredHolder<Block, Block> BANANA_PEEL = registerBlockAndItem("banana_peel",
-                        () -> new BlockBananaPeel());
+                        () -> new BlockBananaPeel(),
+                        new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE), false);
         public static final DeferredHolder<Block, Block> HUMMINGBIRD_FEEDER = registerBlockAndItem("hummingbird_feeder",
                         () -> new BlockHummingbirdFeeder());
         public static final DeferredHolder<Block, Block> CROCODILE_EGG = registerBlockAndItem("crocodile_egg",

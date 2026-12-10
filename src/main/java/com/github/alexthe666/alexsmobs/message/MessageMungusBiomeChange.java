@@ -76,9 +76,9 @@ public class MessageMungusBiomeChange implements CustomPacketPayload {
                         LevelChunkSection section = chunk.getSection(j);
                         if (section != null) {
                             PalettedContainer<Holder<Biome>> container = section.getBiomes().recreate();
-                            for (int biomeX = 0; biomeX < 4; ++biomeX) {
-                                for (int biomeY = 0; biomeY < 4; ++biomeY) {
-                                    for (int biomeZ = 0; biomeZ < 4; ++biomeZ) {
+                            for (int biomeX = 0; biomeX < 16; ++biomeX) {
+                                for (int biomeY = 0; biomeY < 16; ++biomeY) {
+                                    for (int biomeZ = 0; biomeZ < 16; ++biomeZ) {
                                         container.getAndSetUnchecked(biomeX, biomeY, biomeZ, holder);
                                     }
                                 }

@@ -6,10 +6,13 @@
   "refmap": "alexsmobs.refmap.json",
   "mixins": [
     "AbstractArrowAccessor",
+    "MixinAbstractVillager",
     "MixinBlock",
     "MixinBrewingStandBlockEntity"
   ],
-  "client": [],
+  "client": [
+    "MixinFluidStateModelSet"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

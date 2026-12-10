@@ -1,15 +1,37 @@
-## Alex's Mobs for Minecraft 26.4
+## Alex's Mobs for Minecraft 26.4 — 1.22.10
 
-Stable release of the 26.4 port. Content from the 1.20.1 release is
+Update release for the 26.4 port. Content from the 1.20.1 release is
 carried over: entities, items, blocks, sounds, loot, recipes,
 advancements, and config.
+
+### What's fixed in 1.22.10
+
+- Villager (Fisherman) and wandering trader offers are ported,
+  including the `wanderingTraderOffers` master switch and the
+  per-mob spawn-weight gates (cockroach, blobfish, crocodile).
+- Dispensers fire the custom projectiles (ancient dart, shark tooth
+  arrow, cockroach ootheca, emu egg, enderiophage rocket); fish
+  buckets dispense back to a plain bucket.
+- Composter accepts banana, banana peel, acacia blossom, and
+  gongylidia.
+- Mungus biome transformation (type 2) persists across restarts, and
+  reverting with a poisonous potato is synced to clients.
+- Lava Vision makes lava translucent at the configured opacity
+  (`lavaVisionOpacity`) only while the effect is active.
+- Spawn eggs render with their correct base/spot colours in
+  creative inventory.
+- Eight advancement icons use their custom fancy-item displays.
+- Animal Dictionary book: fixed a crash when opening it, invisible
+  page text, and lag on the index page.
+- Fixed a client crash when an orca dries out, and an
+  explosion crash in Mungus with no mushroom state.
 
 ### Files
 
 Download both assets below. They belong together.
 
-- `alexsmobs-<version>.jar`
-- `citadel-26.4-2.7.1.jar`: required library mod. NeoForge will not
+- `alexsmobs-1.22.10.jar`
+- `citadel-26.4-2.7.2.jar`: required library mod. NeoForge will not
   load Alex's Mobs without it.
 
 ### Install
@@ -34,17 +56,19 @@ Minecraft 1.20.1 or 1.21.1. Use the `1.20` branch for 1.20.1 and the
 
 - Minecraft 26.4, NeoForge 26.4.0.4-beta, Java 25. The launcher
   provides the right Java for this version.
-- Citadel 2.7.1 for 26.4, included in this release.
+- Citadel 2.7.2 for 26.4, included in this release.
 
-### Known issues
+### Known limitations
 
-- Some spawn eggs show the missing texture checkerboard (purple and
-  black) in creative inventory search. This is cosmetic only. The mob
-  still spawns and ticks normally. A fix is planned for a later release.
-- Villager and wandering trader offers are not ported yet. Dispenser
-  and composter behaviours also still need data components. The full
-  list is in the README Known limitations section:
-  https://github.com/FerikHelix/AlexsMobs#known-limitations
+Some visual approximations remain: armor glint, Farseer and Tiger
+transparency, the rainbow nameplate layer, the Underminer crack
+overlay, and baby scale handling. Patreon/Tetris rendering, post
+effects, server day-time tick-rate scaling, and Tabula book rendering
+were removed in the 26.4 port (Tabula is no loss for this mod: every
+animal dictionary page carries an empty `tabula_renders` list and
+illustrates through `entity_renders` instead). The full list is in
+the README Known limitations section:
+https://github.com/FerikHelix/AlexsMobs#known-limitations
 
 ### Credits
 

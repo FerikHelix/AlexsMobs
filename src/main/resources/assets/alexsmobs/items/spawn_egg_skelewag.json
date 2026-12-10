@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_skelewag"
+    "model": "alexsmobs:item/spawn_egg_skelewag",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -2491215
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -12955856
+      }
+    ]
   }
 }

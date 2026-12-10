@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_cachalot_whale"
+    "model": "alexsmobs:item/spawn_egg_cachalot_whale",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -7038823
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -10525074
+      }
+    ]
   }
 }

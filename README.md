@@ -13,8 +13,8 @@ You need both jars. Citadel is a required dependency, not optional.
    [neoforged.net](https://neoforged.net/). Run the installer and
    select your Minecraft installation.
 2. Download both assets from the release page:
-   - `alexsmobs-1.22.9.jar`
-   - `citadel-26.4-2.7.1.jar` (required library mod)
+   - `alexsmobs-1.22.10.jar`
+   - `citadel-26.4-2.7.2.jar` (required library mod)
 3. Copy both jars into the `mods` folder of your NeoForge instance:
    - Windows: `%APPDATA%\.minecraft\mods`
    - macOS: `~/Library/Application Support/minecraft/mods`
@@ -30,7 +30,7 @@ Keep the jar file names unchanged.
 - Minecraft 26.4, NeoForge 26.4.0.4-beta, Java 25. The launcher
   provides the right Java for this version. You only need a JDK 25
   install yourself if you build from source.
-- Citadel 2.7.1 for 26.4. It is included in the release download.
+- Citadel 2.7.2 for 26.4. It is included in the release download.
 - Not compatible with Minecraft 1.20.1 or 1.21.1 installs. Use the
   `1.20` branch for 1.20.1 and the `neoforge-1.21.1` branch for 1.21.1.
 - NeoForge stays pinned to 26.4.0.4-beta until a non-beta build is
@@ -54,9 +54,9 @@ Stable release of the 26.4 port. Current checks:
   registry IDs, assets, language keys, config keys, or data paths,
   apart from 2 documented exceptions. Results are in
   `openspec/changes/archive/2026-12-10-port-to-neoforge-26-4/`.
-- A clean build produces `build/libs/alexsmobs-1.22.9.jar`.
+- A clean build produces `build/libs/alexsmobs-1.22.10.jar`.
 
-One cosmetic bug is still open. See Known limitations below.
+Some visual approximations remain open. See Known limitations below.
 
 ## What changed in the 26.4 port
 
@@ -84,26 +84,20 @@ One cosmetic bug is still open. See Known limitations below.
 
 ## Known limitations
 
-- Spawn egg textures. Some spawn eggs show the missing texture
-  checkerboard (purple and black) in creative inventory search. The mob
-  still spawns normally. Fix is planned.
-- Villager and wandering trader offers are not ported yet. They need
-  datapack trade JSON. Dispenser and composter behaviours still need
-  data components.
 - Visual approximations remain in a few places: armor glint, Farseer and
   Tiger transparency, the rainbow nameplate layer, the Underminer crack
   overlay, and baby scale handling.
 - Removed in 26.4 and the Citadel port: patreon and Tetris rendering,
-  post effects, Tabula book rendering, and server day time tick rate
-  scaling.
-- Eight advancement icons that used animated `custom_render_display`
-  items now show the plain item.
+  post effects, server day time tick rate scaling, and Tabula book
+  rendering. Tabula is no loss for this mod: every animal dictionary
+  page carries an empty `tabula_renders` list (true in 1.20.1 as well)
+  and illustrates through the working `entity_renders` instead.
 
 ## Building
 
 You need JDK 25 and network access on the first build. Build Citadel
 first. This project expects its jar at
-`../Citadel/build/libs/citadel-26.4-2.7.1.jar`, so clone both repos
+`../Citadel/build/libs/citadel-26.4-2.7.2.jar`, so clone both repos
 into the same parent directory. The 26.4 branches are on the
 FerikHelix forks:
 

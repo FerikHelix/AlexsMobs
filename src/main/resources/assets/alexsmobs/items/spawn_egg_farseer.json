@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_farseer"
+    "model": "alexsmobs:item/spawn_egg_farseer",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -13420721
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -7209127
+      }
+    ]
   }
 }

@@ -272,7 +272,7 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
                             if (level().getBlockState(blockpos).is(finalTransformReplace) && !level().getBlockState(blockpos.above()).canOcclude()) {
                                 level().setBlockAndUpdate(blockpos, finalTransformState);
                             }
-                            if (level().getRandom().nextInt(4) == 0 && level().getBlockState(blockpos).isSolid() && level().getFluidState(blockpos.above()).isEmpty() && !level().getBlockState(blockpos.above()).canOcclude()) {
+                            if (this.getMushroomState() != null && level().getRandom().nextInt(4) == 0 && level().getBlockState(blockpos).isSolid() && level().getFluidState(blockpos.above()).isEmpty() && !level().getBlockState(blockpos.above()).canOcclude()) {
                                 level().setBlockAndUpdate(blockpos.above(), this.getMushroomState());
                             }
                         }
@@ -316,8 +316,8 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
         int j = chunk.getSectionIndex(QuartPos.toBlock(l));
         LevelChunkSection section = chunk.getSection(j);
         if(section != null){
-            // section.biomes is private in 1.21 - biome modification needs different approach
-                // section.biomes = container;
+            section.biomes = container;
+            chunk.markUnsaved();
         }
     }
 
@@ -325,29 +325,36 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
         LevelChunk chunk = level().getChunkAt(pos);
         PalettedContainer<Holder<Biome>> container = getChunkBiomes(chunk).recreate();
         if (this.entityData.get(REVERTING)) {
-            int lvt_4_1_ = chunk.getPos().getMinBlockX() >> 2;
-            int yChunk = (int)this.getY() >> 2;
-            int lvt_5_1_ = chunk.getPos().getMinBlockZ() >> 2;
-            ChunkGenerator chunkgenerator = ((ServerLevel) level()).getChunkSource().getGenerator();
-            for(int k = 0; k < 4; ++k) {
-                for(int l = 0; l < 4; ++l) {
-                    for(int i1 = 0; i1 < 4; ++i1) {
-                        container.getAndSetUnchecked(k, l, i1, ((ServerLevel) level()).getUncachedBiome(lvt_4_1_ + k, yChunk + l, lvt_5_1_ + i1));
+            // 26.4 biome containers are 16x16x16 block-indexed (not quart-indexed).
+            int minBlockX = chunk.getPos().getMinBlockX();
+            int minBlockZ = chunk.getPos().getMinBlockZ();
+            int i = QuartPos.fromBlock(chunk.getMinY());
+            int kMax = i + QuartPos.fromBlock(chunk.getHeight()) - 1;
+            int l = Math.clamp(QuartPos.fromBlock((int) this.getY()), i, kMax);
+            int yBase = QuartPos.toBlock(l);
+            for(int k = 0; k < 16; ++k) {
+                for(int l2 = 0; l2 < 16; ++l2) {
+                    for(int i1 = 0; i1 < 16; ++i1) {
+                        container.getAndSetUnchecked(k, l2, i1, ((ServerLevel) level()).getUncachedBiome(QuartPos.fromBlock(minBlockX + k), QuartPos.fromBlock(yBase + l2), QuartPos.fromBlock(minBlockZ + i1)));
                     }
                 }
             }
             setChunkBiomes(chunk, container);
             if (!this.level().isClientSide()) {
-                //AlexsMobs.sendMSGToAll(new MessageMungusBiomeChange(this.getId(), pos.getX(), pos.getZ(), biome.unwrapKey().map(k -> k.identifier()).orElse(null).toString()));
+                Holder<Biome> restored = container.get(2, 2, 2);
+                Identifier biomeKey = restored == null ? null : restored.unwrapKey().map(k -> k.identifier()).orElse(null);
+                if (biomeKey != null) {
+                    AlexsMobs.sendMSGToAll(new MessageMungusBiomeChange(this.getId(), pos.getX(), pos.getZ(), biomeKey.toString()));
+                }
             }
         } else {
             if (biome == null) {
                 return;
             }
             if (container != null && !this.level().isClientSide()) {
-                for (int biomeX = 0; biomeX < 4; ++biomeX) {
-                    for (int biomeY = 0; biomeY < 4; ++biomeY) {
-                        for (int biomeZ = 0; biomeZ < 4; ++biomeZ) {
+                for (int biomeX = 0; biomeX < 16; ++biomeX) {
+                    for (int biomeY = 0; biomeY < 16; ++biomeY) {
+                        for (int biomeZ = 0; biomeZ < 16; ++biomeZ) {
                             container.getAndSetUnchecked(biomeX, biomeY, biomeZ, biome);
                         }
                     }

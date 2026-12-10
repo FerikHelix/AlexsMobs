@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_leafcutter_ant"
+    "model": "alexsmobs:item/spawn_egg_leafcutter_ant",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -6930397
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -5875408
+      }
+    ]
   }
 }

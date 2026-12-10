@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_mimicube"
+    "model": "alexsmobs:item/spawn_egg_mimicube",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -7700287
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -10596497
+      }
+    ]
   }
 }

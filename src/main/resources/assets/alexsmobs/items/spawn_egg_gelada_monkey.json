@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_gelada_monkey"
+    "model": "alexsmobs:item/spawn_egg_gelada_monkey",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -5206940
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -45229
+      }
+    ]
   }
 }

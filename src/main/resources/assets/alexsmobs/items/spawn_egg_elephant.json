@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_elephant"
+    "model": "alexsmobs:item/spawn_egg_elephant",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -7501433
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -1186351
+      }
+    ]
   }
 }

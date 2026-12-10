@@ -97,8 +97,8 @@ jobs:
         shell: bash
         run: |
           mkdir -p dist
-          cp AlexsMobs/build/libs/alexsmobs-1.22.9.jar dist/
-          cp Citadel/build/libs/citadel-26.4-2.7.1.jar dist/
+          cp AlexsMobs/build/libs/alexsmobs-1.22.10.jar dist/
+          cp Citadel/build/libs/citadel-26.4-2.7.2.jar dist/
           ls -lh dist
 
       - name: Publish GitHub Release
@@ -112,5 +112,5 @@ jobs:
           prerelease: false
           fail_on_unmatched_files: true
           files: |
-            dist/alexsmobs-1.22.9.jar
-            dist/citadel-26.4-2.7.1.jar
+            dist/alexsmobs-1.22.10.jar
+            dist/citadel-26.4-2.7.2.jar

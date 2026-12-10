@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_shoebill"
+    "model": "alexsmobs:item/spawn_egg_shoebill",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -8224126
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -2771830
+      }
+    ]
   }
 }

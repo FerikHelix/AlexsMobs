@@ -8,6 +8,7 @@ import com.github.alexthe666.alexsmobs.config.BiomeConfig;
 import com.github.alexthe666.alexsmobs.config.ConfigHolder;
 import com.github.alexthe666.alexsmobs.effect.AMEffectRegistry;
 import com.github.alexthe666.alexsmobs.gametest.AttributeCompletenessTest;
+import com.github.alexthe666.alexsmobs.gametest.FixLimitationsGameTest;
 import com.github.alexthe666.alexsmobs.entity.AMEntityRegistry;
 import com.github.alexthe666.alexsmobs.event.ServerEvents;
 import com.github.alexthe666.alexsmobs.inventory.AMMenuRegistry;
@@ -48,7 +49,7 @@ import java.util.function.Supplier;
 public class AlexsMobs {
     public static final Logger LOGGER = LogManager.getLogger();
     public static final String MODID = "alexsmobs";
-    public static final String VERSION = "1.22.9";
+    public static final String VERSION = "1.22.10";
     
     // Use supplier pattern to avoid loading ClientProxy class on dedicated server
     public static final CommonProxy PROXY = unsafeRunForDist(
@@ -65,6 +66,7 @@ public class AlexsMobs {
         modEventBus.addListener(this::setupEntityModelLayers);
         modEventBus.addListener(this::registerPayloads);
         modEventBus.addListener(AttributeCompletenessTest::registerTests);
+        modEventBus.addListener(FixLimitationsGameTest::registerTests);
         
         // Register all deferred registers
         AMBlockRegistry.DEF_REG.register(modEventBus);
@@ -84,6 +86,7 @@ public class AlexsMobs {
         AMCreativeTabRegistry.DEF_REG.register(modEventBus);
         AMAdvancementTriggerRegistry.DEF_REG.register(modEventBus);
         AMEntityDataSerializers.SERIALIZERS.register(modEventBus);
+        AMDispenseBehaviorRegistry.DEF_REG.register(modEventBus);
         
         // Biome modifiers
         AMMobSpawnBiomeModifier.BIOME_MODIFIER_SERIALIZERS.register(modEventBus);
@@ -169,7 +172,6 @@ public class AlexsMobs {
 
     private void setup(final FMLCommonSetupEvent event) {
         event.enqueueWork(AMItemRegistry::init);
-        event.enqueueWork(AMItemRegistry::initDispenser);
         AMAdvancementTriggerRegistry.init();
         AMEffectRegistry.init();
         AMRecipeRegistry.init();

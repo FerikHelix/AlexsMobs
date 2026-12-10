@@ -1,0 +1,7 @@
+[
+  {
+    "type": "alexsmobs:shoot_entity",
+    "entity": "alexsmobs:tossed_item",
+    "dart": true
+  }
+]

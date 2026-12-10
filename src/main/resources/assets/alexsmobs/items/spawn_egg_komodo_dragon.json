@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_komodo_dragon"
+    "model": "alexsmobs:item/spawn_egg_komodo_dragon",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -9147313
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -11124175
+      }
+    ]
   }
 }

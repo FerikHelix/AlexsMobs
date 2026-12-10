@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_mantis_shrimp"
+    "model": "alexsmobs:item/spawn_egg_mantis_shrimp",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -2406312
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -15361762
+      }
+    ]
   }
 }

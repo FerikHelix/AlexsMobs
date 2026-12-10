@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_grizzly_bear"
+    "model": "alexsmobs:item/spawn_egg_grizzly_bear",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -9881044
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -6856380
+      }
+    ]
   }
 }

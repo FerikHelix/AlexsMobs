@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_underminer"
+    "model": "alexsmobs:item/spawn_egg_underminer",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -2694401
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -9665340
+      }
+    ]
   }
 }

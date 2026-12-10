@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "alexsmobs:item/spawn_egg_snow_leopard"
+    "model": "alexsmobs:item/spawn_egg_snow_leopard",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -5463405
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -14278627
+      }
+    ]
   }
 }
