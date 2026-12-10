@@ -3,8 +3,8 @@
 NeoForge 26.4 mod (Minecraft 26.4, Java 25) adding 80+ mobs. Single Gradle module;
 Java lives under `src/main/java/com/github/alexthe666/alexsmobs`, resources under
 `src/main/resources`, and the mod metadata template under `src/main/templates`
-(expanded into `neoforge.mods.toml` at build time). No tests, CI, lint, or formatter
-configs exist. The 26.4 port is tracked in
+(expanded into `neoforge.mods.toml` at build time). No CI, lint, or formatter
+configs exist; verification is compile plus the audits/GameTests below. The 26.4 port is tracked in
 `openspec/changes/port-to-neoforge-26-4/` (`tasks.md`, `port-status.md`).
 
 ## Build and verify
@@ -36,6 +36,21 @@ configs exist. The 26.4 port is tracked in
   paths, language keys, config keys, and normalized data paths against the `1.20`
   ref and must PASS (documented exceptions only) after any data/registry change.
   Recorded results: `openspec/changes/port-to-neoforge-26-4/parity-audit-results.md`.
+- Attribute audit: `python scripts/attribute_audit.py` checks every
+  `LivingEntity` type's attribute supplier is complete (tempt range for
+  animal/tempt mobs, explicit attack damage for melee readers, flying speed
+  for `FlyingMoveControl` users, a registered supplier for all). Vanilla
+  throws `Can't find attribute ...` at tick time when a supplier is
+  incomplete, which `javac` cannot catch. The audit also runs as the
+  `attributeAudit` Gradle task inside `check` (interpreter overridable via
+  the `PYTHON` env var) and must PASS after any entity/AI change.
+- Attribute GameTest: `gradlew.bat runGameTestServer` runs the summon-all
+  test in `gametest/AttributeCompletenessTest` (registered via
+  `RegisterGameTestsEvent`): it spawns every non-part `LivingEntity` type,
+  asserts the same required attributes as the audit, then ticks them so real
+  goal selectors exercise. A missing attribute fails the run naming the mob
+  type and attribute. Run it after entity/AI attribute changes; like other
+  runs it needs the Citadel jar built first.
 
 ## Toolchain gotchas (26.4)
 

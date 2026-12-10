@@ -7,6 +7,7 @@ import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.config.BiomeConfig;
 import com.github.alexthe666.alexsmobs.config.ConfigHolder;
 import com.github.alexthe666.alexsmobs.effect.AMEffectRegistry;
+import com.github.alexthe666.alexsmobs.gametest.AttributeCompletenessTest;
 import com.github.alexthe666.alexsmobs.entity.AMEntityRegistry;
 import com.github.alexthe666.alexsmobs.event.ServerEvents;
 import com.github.alexthe666.alexsmobs.inventory.AMMenuRegistry;
@@ -63,6 +64,7 @@ public class AlexsMobs {
         modEventBus.addListener(this::onModConfigEvent);
         modEventBus.addListener(this::setupEntityModelLayers);
         modEventBus.addListener(this::registerPayloads);
+        modEventBus.addListener(AttributeCompletenessTest::registerTests);
         
         // Register all deferred registers
         AMBlockRegistry.DEF_REG.register(modEventBus);

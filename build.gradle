@@ -49,6 +49,10 @@ neoForge {
             data()
             programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
         }
+
+        gameTestServer {
+            type.set('gameTestServer')
+        }
     }
 
     mods {
@@ -91,6 +95,21 @@ neoForge.ideSyncTask generateModMetadata
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.compilerArgs += ['-Xmaxerrs', '20000']
+}
+
+// Fail the build when an entity attribute supplier is incomplete (e.g. a
+// TemptGoal mob without TEMPT_RANGE crashes at tick time). See
+// scripts/attribute_audit.py. Override the interpreter with the PYTHON
+// environment variable when `python` is not on PATH.
+tasks.register('attributeAudit', Exec) {
+    group = 'verification'
+    description = 'Audit entity attribute-supplier completeness (scripts/attribute_audit.py).'
+    def pythonCommand = providers.environmentVariable('PYTHON').orElse('python').get()
+    commandLine pythonCommand, file('scripts/attribute_audit.py').absolutePath
+}
+
+tasks.named('check') {
+    dependsOn 'attributeAudit'
 }
 
 idea {
