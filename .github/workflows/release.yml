@@ -5,6 +5,11 @@
 # Triggered by pushing a v* tag (e.g. v26.4-1.22.9) or manually via
 # workflow_dispatch (enter the tag to release; it is created pointing
 # at the dispatched commit if it does not exist yet).
+#
+# Layout note: both repos are checked out as siblings under the
+# workspace (AlexsMobs/ and Citadel/) because Alex's Mobs'
+# build.gradle references ../Citadel/build/libs/citadel-*.jar
+# relative to its own project dir.
 
 name: Release
 
@@ -51,6 +56,8 @@ jobs:
 
       - name: Check out Alex's Mobs
         uses: actions/checkout@v4
+        with:
+          path: AlexsMobs
 
       - name: Check out Citadel (sibling)
         uses: actions/checkout@v4
@@ -60,7 +67,7 @@ jobs:
           path: Citadel
 
       - name: Set up Java 25
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "25"
@@ -73,23 +80,24 @@ jobs:
         shell: bash
         run: |
           chmod +x gradlew
-          ./gradlew build --stacktrace
+          ./gradlew build
 
       # PYTHON=python3: the attribute audit (wired into `check`) shells
       # out to $PYTHON; ubuntu runners only guarantee python3, not python.
       - name: Build Alex's Mobs
+        working-directory: AlexsMobs
         shell: bash
         env:
           PYTHON: python3
         run: |
           chmod +x gradlew
-          ./gradlew build --stacktrace
+          ./gradlew build
 
       - name: Stage release assets
         shell: bash
         run: |
           mkdir -p dist
-          cp build/libs/alexsmobs-1.22.9.jar dist/
+          cp AlexsMobs/build/libs/alexsmobs-1.22.9.jar dist/
           cp Citadel/build/libs/citadel-26.4-2.7.1.jar dist/
           ls -lh dist
 
@@ -99,7 +107,7 @@ jobs:
           tag_name: ${{ steps.tag.outputs.value }}
           target_commitish: ${{ github.sha }}
           name: "Alex's Mobs ${{ steps.tag.outputs.value }} for Minecraft 26.4"
-          body_path: .github/release-notes.md
+          body_path: AlexsMobs/.github/release-notes.md
           draft: false
           prerelease: false
           fail_on_unmatched_files: true
