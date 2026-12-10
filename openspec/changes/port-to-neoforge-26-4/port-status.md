@@ -393,3 +393,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Mob effect hooks now take a `ServerLevel` (`applyEffectTick`, `onMobRemoved`, `onMobHurt`).- Compiler errors: **2,256** (from 2,342).
 
+
+## Update: twenty-fifth pass
+
+- Mob effect constants renamed (NAUSEA/SPEED/SLOWNESS/STRENGTH/HASTE/MINING_FATIGUE/JUMP_BOOST/RESISTANCE); shield checks collapse to `LivingEntity#isBlocking`.- Compiler errors: **2,202** (from 2,220).
+

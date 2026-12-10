@@ -362,7 +362,7 @@ public class EntityTusklin extends Animal implements IAnimatedEntity {
             if (conversionTime > 300 && !this.level().isClientSide()) {
                 Hoglin hoglin = this.convertTo(EntityTypes.HOGLIN, false);
                 if(hoglin != null){
-                    hoglin.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0));
+                    hoglin.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 200, 0));
                     this.dropEquipment((net.minecraft.server.level.ServerLevel) this.level());
                     level().addFreshEntity(hoglin);
                     this.remove(RemovalReason.DISCARDED);

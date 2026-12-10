@@ -264,7 +264,7 @@ public class EntityBunfungus extends PathfinderMob implements IAnimatedEntity {
                 if (!stack.isEmpty()) {
                     stack.shrink(1);
                     this.setCarroted(true);
-                    this.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 1000));
+                    this.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 1000));
                     this.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 1000, 1));
                     this.heal(8);
                 }

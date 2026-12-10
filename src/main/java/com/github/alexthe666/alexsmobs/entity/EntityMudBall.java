@@ -46,7 +46,7 @@ public class EntityMudBall extends EntityMobProjectile {
     protected void onEntityHit(EntityHitResult result) {
         super.onEntityHit(result);
         if(result.getEntity() instanceof LivingEntity hurt){
-            hurt.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60));
+            hurt.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60));
         }
     }
 

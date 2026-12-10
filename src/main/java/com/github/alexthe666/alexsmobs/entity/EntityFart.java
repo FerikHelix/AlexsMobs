@@ -80,7 +80,7 @@ public class EntityFart extends Entity {
 
     protected void onEntityHit(EntityHitResult result) {
         if (result.getEntity() instanceof LivingEntity living) {
-            living.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 300, 0));
+            living.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 300, 0));
             for(int i = 0; i < 10 + random.nextInt(6); i++){
                 level().addParticle(AMParticleRegistry.SMELLY.get(), living.getRandomX(1.0F), living.getRandomY(), living.getRandomZ(1.0F), 0, 0, 0);
             }
