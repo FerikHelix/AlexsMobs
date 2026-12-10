@@ -1,4 +1,5 @@
 package com.github.alexthe666.alexsmobs.client.model;// Made with Blockbench 3.7.5
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
 
 import com.github.alexthe666.alexsmobs.entity.EntityStraddleboard;
 import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;

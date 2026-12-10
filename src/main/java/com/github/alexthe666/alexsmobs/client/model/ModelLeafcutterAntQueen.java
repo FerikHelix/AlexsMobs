@@ -1,4 +1,5 @@
 package com.github.alexthe666.alexsmobs.client.model;// Made with Blockbench 3.8.3
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
 // Exported for Minecraft version 1.15 - 1.16
 // Paste this class into your mod and generate all required imports
 

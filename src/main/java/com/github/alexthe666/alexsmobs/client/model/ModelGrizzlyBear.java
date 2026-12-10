@@ -1,4 +1,5 @@
 package com.github.alexthe666.alexsmobs.client.model;// Made with Blockbench 3.7.2
+import com.github.alexthe666.alexsmobs.client.render.AMRenderState;
 
 import com.github.alexthe666.alexsmobs.entity.EntityGrizzlyBear;
 import com.github.alexthe666.alexsmobs.entity.util.Maths;
