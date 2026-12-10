@@ -1,4 +1,12 @@
 package com.github.alexthe666.alexsmobs.event;
+import net.minecraft.world.entity.animal.rabbit.Rabbit;
+import net.minecraft.world.entity.animal.fox.Fox;
+import net.minecraft.world.entity.animal.feline.Cat;
+import net.minecraft.world.entity.animal.feline.Ocelot;
+import net.minecraft.world.entity.animal.dolphin.Dolphin;
+import net.minecraft.world.entity.animal.wolf.Wolf;
+import net.minecraft.world.entity.animal.polarbear.PolarBear;
+import com.mojang.datafixers.util.Triple;
 
 import com.github.alexthe666.alexsmobs.entity.ai.AMNearestAttackableTargetGoal;
 

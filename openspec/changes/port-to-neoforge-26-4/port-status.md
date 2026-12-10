@@ -398,3 +398,8 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 
 - Mob effect constants renamed (NAUSEA/SPEED/SLOWNESS/STRENGTH/HASTE/MINING_FATIGUE/JUMP_BOOST/RESISTANCE); shield checks collapse to `LivingEntity#isBlocking`.- Compiler errors: **2,202** (from 2,220).
 
+
+## Update: twenty-sixth pass
+
+- ServerEvents imports for the moved animal packages plus `Triple`/`AddReloadListenerEvent`.- Compiler errors: **2,190** (from 2,202).
+
