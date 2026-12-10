@@ -2,9 +2,11 @@ package com.github.alexthe666.alexsmobs.client.gui;
 
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -19,33 +21,31 @@ public class ButtonTransmute extends Button {
 
 
     @Override
-    public void renderWidget(GuiGraphics guiGraphics, int x, int y, float partialTick) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         int color = 8453920;
         int cost = AMConfig.transmutingExperienceCost;
-        if(!canBeTransmuted(cost)){
+        if (!canBeTransmuted(cost)) {
             color = 16736352;
-        }else if (this.active && this.isHovered) {
-            guiGraphics.blit(GUITransmutationTable.TEXTURE, this.getX(), this.getY(), 0, 201, 117, 19);
+        } else if (this.active && this.isHovered()) {
+            graphics.blit(GuiPipeline.TEXTURED, GUITransmutationTable.TEXTURE, this.getX(), this.getY(), 0, 201, 117, 19, 256, 256);
             color = 0XC7FFD0;
         }
-        guiGraphics.pose().pushPose();
-        guiGraphics.drawString(Minecraft.getInstance().font, Component.translatable("alexsmobs.container.transmutation_table.cost").append(" " + cost), this.getX() + 21, this.getY() + (this.height - 8) / 2, color, false);
-        guiGraphics.pose().popPose();
+        graphics.text(Minecraft.getInstance().font, Component.translatable("alexsmobs.container.transmutation_table.cost").append(" " + cost), this.getX() + 21, this.getY() + (this.height - 8) / 2, color, false);
     }
 
-    public boolean canBeTransmuted(int cost){
+    public boolean canBeTransmuted(int cost) {
         return Minecraft.getInstance().player.experienceLevel >= cost || Minecraft.getInstance().player.getAbilities().instabuild;
     }
 
     public void playDownSound(SoundManager sounds) {
-        if(canBeTransmuted(AMConfig.transmutingExperienceCost)){
+        if (canBeTransmuted(AMConfig.transmutingExperienceCost)) {
             super.playDownSound(sounds);
         }
     }
 
-    public void onPress() {
-        if(canBeTransmuted(AMConfig.transmutingExperienceCost)){
-            super.onPress();
+    public void onPress(InputWithModifiers input) {
+        if (canBeTransmuted(AMConfig.transmutingExperienceCost)) {
+            super.onPress(input);
         }
         this.isHovered = false;
         this.setFocused(false);

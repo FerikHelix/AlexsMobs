@@ -203,10 +203,10 @@ public class ClientEvents {
                 && event.getItemStack().getItem() instanceof ItemDimensionalCarver) {
             PoseStack matrixStackIn = event.getPoseStack();
             matrixStackIn.pushPose();
-            InteractionHand hand = Minecraft.getInstance().player.swingingArm != null
-                    ? Minecraft.getInstance().player.swingingArm
+            InteractionHand hand = Minecraft.getInstance().player.getCurrentSwing() != null
+                    ? Minecraft.getInstance().player.getCurrentSwing().hand()
                     : InteractionHand.MAIN_HAND;
-            float f = Minecraft.getInstance().player.getAttackAnim(event.getPartialTick());
+            float f = Minecraft.getInstance().player.getSwingAnimation(event.getPartialTick());
             float f5 = -0.4F * Mth.sin(Mth.sqrt(f) * Mth.PI);
             float f6 = 0.2F * Mth.sin(Mth.sqrt(f) * Mth.TWO_PI);
             float f10 = -0.2F * Mth.sin(f * Mth.PI);
@@ -224,7 +224,7 @@ public class ClientEvents {
         if (Minecraft.getInstance().getCameraEntity() instanceof EntityBaldEagle
                 && event.getEntity() == Minecraft.getInstance().player) {
             if (Minecraft.getInstance().hasSingleplayerServer()) {
-                event.setCanRender(net.neoforged.neoforge.common.util.TriState.FALSE);
+                event.setCanRender(net.minecraft.util.TriState.FALSE);
             }
         }
     }

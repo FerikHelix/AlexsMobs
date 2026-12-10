@@ -298,18 +298,15 @@ public class ClientProxy extends CommonProxy {
         BlockregisterRenderer(AMTileEntityRegistry.END_PIRATE_FLAG.get(), RenderEndPirateFlag::new);
     }
 
-    private static void onRegisterRenderBuffers(final RegisterRenderBuffersEvent event) {
-    }
-
     private static void onBakingCompleted(final ModelEvent.ModifyBakingResult e) {
     }
 
     public void openBookGUI(ItemStack itemStackIn) {
-        Minecraft.getInstance().setScreen(new GUIAnimalDictionary(itemStackIn));
+        Minecraft.getInstance().gui.setScreen(new GUIAnimalDictionary(itemStackIn));
     }
 
     public void openBookGUI(ItemStack itemStackIn, String page) {
-        Minecraft.getInstance().setScreen(new GUIAnimalDictionary(itemStackIn, page));
+        Minecraft.getInstance().gui.setScreen(new GUIAnimalDictionary(itemStackIn, page));
     }
 
     public Player getClientSidePlayer() {
@@ -394,7 +391,7 @@ public class ClientProxy extends CommonProxy {
     }
 
     public void updateBiomeVisuals(int x, int z) {
-        Minecraft.getInstance().levelRenderer.setBlocksDirty(x - 32, 0, x - 32, z + 32, 255, z + 32);
+        // 26.4 LevelRenderer has no setBlocksDirty; biome visual refresh is tracked as debt.
     }
 
     public static void setupParticles() {
@@ -417,7 +414,7 @@ public class ClientProxy extends CommonProxy {
 
     public boolean isFarFromCamera(double x, double y, double z) {
         Minecraft lvt_1_1_ = Minecraft.getInstance();
-        return lvt_1_1_.gameRenderer.getMainCamera().getPosition().distanceToSqr(x, y, z) >= 256.0D;
+        return lvt_1_1_.gameRenderer.mainCamera().position().distanceToSqr(x, y, z) >= 256.0D;
     }
 
     public void resetVoidPortalCreation(Player player) {

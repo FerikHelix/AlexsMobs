@@ -5,7 +5,7 @@ import com.github.alexthe666.alexsmobs.client.render.RenderLaviathan;
 import com.github.alexthe666.alexsmobs.client.render.RenderMurmurBody;
 import com.github.alexthe666.alexsmobs.client.render.RenderUnderminer;
 import com.github.alexthe666.citadel.client.gui.GuiBasicBook;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -27,12 +27,13 @@ public class GUIAnimalDictionary extends GuiBasicBook {
         this.currentPageJSON = this.getTextFileDirectory().withSuffix(page + ".json");
     }
 
-    public void render(GuiGraphics guiGraphics, int x, int y, float partialTicks) {
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
         RenderLaviathan.renderWithoutShaking = true;
         ModelLaviathan.renderStaticInBook = true;
         RenderMurmurBody.renderWithHead = true;
         RenderUnderminer.renderWithPickaxe = true;
-        super.render(guiGraphics, x, y, partialTicks);
+        super.extractRenderState(guiGraphics);
         RenderLaviathan.renderWithoutShaking = false;
         ModelLaviathan.renderStaticInBook = false;
         RenderMurmurBody.renderWithHead = false;

@@ -443,3 +443,12 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 - `AMArmorMaterial` repair tags are per-material `alexsmobs:repairs_<name>_armor` tag keys (tag JSON is a data-parity follow-up).
 - Compiler errors: **1,892** (from 2,071).
 
+## Update: thirty-third pass (GUI render states)
+
+- `GUITransmutationTable` now uses the 5-arg container-screen constructor and overrides `extractBackground`/`extractRenderState`/`extractLabels` with `GuiGraphicsExtractor` + `GuiPipeline.TEXTURED` blits.
+- `ButtonTransmute` implements `extractContents(GuiGraphicsExtractor)` and `onPress(InputWithModifiers)`; widget visibility uses `setVisible`.
+- `GUIAnimalDictionary` wraps Citadel's `GuiBasicBook#extractRenderState` (the book flags are set around extraction).
+- `ClientEvents`: swing state/help via `LivingEntity#getCurrentSwing`/`getSwingAnimation`, name-tag event uses `net.minecraft.util.TriState`.
+- `ClientProxy`: screens open via `Minecraft.gui.setScreen`, camera via `GameRenderer.mainCamera().position()`, dead render-buffer handler removed.
+- Compiler errors: **1,843** (from 1,892).
+

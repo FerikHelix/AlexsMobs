@@ -2,7 +2,8 @@ package com.github.alexthe666.alexsmobs.client.gui;
 
 import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.github.alexthe666.alexsmobs.inventory.MenuTransmutationTable;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -16,8 +17,7 @@ public class GUITransmutationTable extends AbstractContainerScreen<MenuTransmuta
     private ButtonTransmute transmuteBtn3;
 
     public GUITransmutationTable(MenuTransmutationTable menu, Inventory inventory, Component name) {
-        super(menu, inventory, name);
-        this.imageHeight = 201;
+        super(menu, inventory, name, 176, 201);
     }
 
     @Override
@@ -39,40 +39,41 @@ public class GUITransmutationTable extends AbstractContainerScreen<MenuTransmuta
         transmuteBtn3.setVisible(false);
     }
 
-    public void render(GuiGraphics guiGraphics, int x, int y, float partialTick) {
-        this.renderBackground(guiGraphics, x, y, partialTick);
-        this.renderBg(guiGraphics, partialTick, x, y);
-        super.render(guiGraphics, x, y, partialTick);
-        this.renderItemsTransmute(guiGraphics, x, y);
-        this.renderTooltip(guiGraphics, x, y);
-    }
-
-    protected void renderBg(GuiGraphics guiGraphics, float f, int x, int y) {
+    @Override
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         int i = this.leftPos;
         int j = this.topPos;
-        guiGraphics.blit(TEXTURE, i, j, 0, 0, this.imageWidth, this.imageHeight);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, i, j, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
+    }
+
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        this.renderItemsTransmute(graphics);
     }
 
     protected void containerTick() {
         tickCount++;
         boolean thingIn = !this.menu.getSlot(0).getItem().isEmpty();
-        transmuteBtn1.visible = !AlexsMobs.PROXY.getDisplayTransmuteResult(0).isEmpty() && thingIn;
-        transmuteBtn2.visible = !AlexsMobs.PROXY.getDisplayTransmuteResult(1).isEmpty() && thingIn;
-        transmuteBtn3.visible = !AlexsMobs.PROXY.getDisplayTransmuteResult(2).isEmpty() && thingIn;
+        transmuteBtn1.setVisible(!AlexsMobs.PROXY.getDisplayTransmuteResult(0).isEmpty() && thingIn);
+        transmuteBtn2.setVisible(!AlexsMobs.PROXY.getDisplayTransmuteResult(1).isEmpty() && thingIn);
+        transmuteBtn3.setVisible(!AlexsMobs.PROXY.getDisplayTransmuteResult(2).isEmpty() && thingIn);
     }
 
-    protected void renderLabels(GuiGraphics guiGraphics, int x, int y) {
+    @Override
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
         this.titleLabelX = (this.imageWidth - this.font.width(this.title)) / 2;
-        guiGraphics.drawString(font, this.title, this.titleLabelX, this.titleLabelY, 0X4EFF21, false);
+        graphics.text(this.font, this.title, this.titleLabelX, this.titleLabelY, 0X4EFF21, false);
     }
 
-    protected void renderItemsTransmute(GuiGraphics guiGraphics, int x, int y) {
+    protected void renderItemsTransmute(GuiGraphicsExtractor graphics) {
         int i = this.leftPos;
         int j = this.topPos;
         if (!this.menu.getSlot(0).getItem().isEmpty()) {
-            guiGraphics.renderItem(AlexsMobs.PROXY.getDisplayTransmuteResult(0), i + 31, j + 17);
-            guiGraphics.renderItem(AlexsMobs.PROXY.getDisplayTransmuteResult(1), i + 31, j + 36);
-            guiGraphics.renderItem(AlexsMobs.PROXY.getDisplayTransmuteResult(2), i + 31, j + 55);
+            graphics.item(AlexsMobs.PROXY.getDisplayTransmuteResult(0), i + 31, j + 17);
+            graphics.item(AlexsMobs.PROXY.getDisplayTransmuteResult(1), i + 31, j + 36);
+            graphics.item(AlexsMobs.PROXY.getDisplayTransmuteResult(2), i + 31, j + 55);
         }
     }
 
