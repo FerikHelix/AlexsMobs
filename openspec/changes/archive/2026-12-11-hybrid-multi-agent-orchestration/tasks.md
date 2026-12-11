@@ -1,0 +1,22 @@
+# Tasks
+
+## 1. Orchestration audit script (`scripts/orchestration_audit.py`)
+
+- [x] 1.1 Implement the stdlib-only audit parser and validation: parse checkbox display numbers plus `depends:`/`files:`/`kind:` suffixes from a change name or `tasks.md` path, error non-zero naming any unknown dependency id and any dependency cycle (with the cycle path); verify against a clean annotated sample, a cyclic sample, and an unknown-dependency sample, with exit codes and messages as specified in design D3 (files: scripts/orchestration_audit.py; kind: impl)
+- [x] 1.2 Implement wave computation and conflict detection: effective dependencies (declared, else previous-task file order), longest-path layering, unannotated/`files:`-omitted tasks forced to single-task waves, path normalisation and `fnmatch` glob-overlap conflicts within a wave; verify a sample with two disjoint tasks yields one parallel wave, a sample with two same-file tasks yields different waves or a conflict error, and an unannotated sample yields sequential file order with exit 0 (depends: 1.1; files: scripts/orchestration_audit.py; kind: impl)
+- [x] 1.3 Add the audit's fixture/self-check cases covering the design D7 set (clean annotated, cycle, same-wave shared file, unknown dependency, legacy `port-to-fabric-26-4` tasks) as checked-in fixtures under `scripts/fixtures/orchestration_audit/` or temp-generated cases if implementation finds that clearer; verify running the script (or its self-check) over every case produces the expected exit code and wave/conflict output, including exit 0 with a single sequential order on the real legacy file (depends: 1.2; files: scripts/orchestration_audit.py, scripts/fixtures/orchestration_audit/**; kind: test)
+
+## 2. Durable policy wiring (project-owned files only)
+
+- [x] 2.1 Add the `operations.apply.guidance` orchestration policy and `rules.tasks` annotation requirements to `openspec/config.yaml` (sequential default, patch-return integration, consolidation, verification-gated ticking, failure handling, Gradle/`run/` test serialization, dirty-tree baseline attribution, annotation suffix format with sequential fallback), keeping the guidance tight; verify `openspec instructions apply --change hybrid-multi-agent-orchestration --json` returns the policy in `operationGuidance` and `openspec validate hybrid-multi-agent-orchestration` passes (files: openspec/config.yaml; kind: impl)
+- [x] 2.2 Add the orchestrator section to `AGENTS.md` (ten responsibilities, classification rules, patch-return lifecycle, hub-file/`tasks.md` ownership, failure modes, audit invocation `python scripts/orchestration_audit.py <change>`), consistent with the config guidance; verify the section names the audit command, the sequential fallback, and the no-subagent-merge rule, and that no game-behaviour documentation was altered (files: AGENTS.md; kind: impl)
+- [x] 2.3 Dogfood the workflow: run the audit on this change's annotated `tasks.md` and on legacy `port-to-fabric-26-4`, and dry-run a plan classification for `fix-known-limitations` from its existing tasks without editing that change; record commands, waves, and classifications in `verification-results.md` in this change directory; verify the recorded output matches the spec scenarios (annotated waves with same-file tasks separated, legacy sequential exit 0, completed change classified without modification) (depends: 1.3, 2.1, 2.2; files: openspec/changes/hybrid-multi-agent-orchestration/verification-results.md; kind: test)
+
+## 3. Integration checks
+
+- [x] 3.1 Confirm scope hygiene and final gates: `git diff --name-only` (plus untracked) shows only `openspec/config.yaml`, `AGENTS.md`, `scripts/orchestration_audit.py` (+fixtures if any), and this change's artifacts — nothing under `src/` or `.agents/skills/`; `openspec validate hybrid-multi-agent-orchestration` and `openspec status` pass with all artifacts done; verify by recording the scoped diff list and validate/status output in `verification-results.md` (depends: 2.3; files: openspec/changes/hybrid-multi-agent-orchestration/verification-results.md; kind: test)
+
+## Workflow follow-up
+
+- Archive the change after review; archiving syncs the `multi-agent-orchestration` spec into `openspec/specs/` as the durable record.
+- Revisit wiring `orchestration_audit.py` into Gradle `check` only after several annotated changes exist (design D6); until then it remains an orchestrator-invoked step.
