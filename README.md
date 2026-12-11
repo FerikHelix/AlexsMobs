@@ -11,6 +11,9 @@ Measured against the `1.20` baseline by `scripts/parity_audit.py`
 (0 missing baseline IDs/paths/keys in every category, one documented
 exception; recorded output in
 `openspec/changes/fix-known-limitations/parity-audit-results.md`).
+Attribute audit, GameTests (attribute completeness and fix-limitations), and
+dedicated-server and client smokes pass; see
+`openspec/changes/fix-known-limitations/verification-results.md`.
 
 | Feature | 1.20.1 | 26.4 port (1.22.10) |
 |---|---|---|
@@ -42,7 +45,6 @@ exception; recorded output in
 | Citadel patreon/Tetris/capes, post-effect shaders, video and colour-mapped textures | - | Removed: 26.4 pipeline redesign; not used by AM gameplay |
 | Server day-time tick-rate scaling | - | Removed: 26.4 clock redesign |
 | Tabula JSON block-model loading, book Tabula renders | - | Removed: no AM-visible loss (book `tabula_renders` are empty in 1.20.1 too) |
-
 ## Credits
 
 Original Alex's Mobs and Citadel by Alex Mod Guy (Alexthe666):
@@ -56,7 +58,6 @@ decisions were done by the maintainer.
 
 License: GNU Lesser General Public License, as declared in the mod
 metadata.
-
 ## Download and install
 
 You need both jars. Citadel is a required dependency, not optional.
@@ -88,77 +89,7 @@ Keep the jar file names unchanged.
   verified. To bump it: rebuild Citadel, update `neo_version` in
   `gradle.properties`, rerun the build and smoke tests, then run
   `python scripts/parity_audit.py`.
-## Status
 
-Stable release of the 26.4 port. Current checks:
-
-- Playtested in game. Worlds load, mobs spawn and tick. The
-  world creation crash about `tempt_range` is fixed.
-- Dedicated server reaches Done with no datapack parse errors.
-  Representative mobs summon and tick from the console.
-- Client reaches the main menu with both mods loaded.
-- Attribute audit (`scripts/attribute_audit.py`, run as part of
-  `check` in `gradlew build`) and the summon-all GameTest
-  (`gradlew.bat runGameTestServer`) pass for all 96 LivingEntity types.
-  A second GameTest covers wandering-trader spawn-weight gates,
-  dispenser projectiles, and Mungus biome transform/revert.
-- Parity audit against 1.20 (`scripts/parity_audit.py`): no missing
-  registry IDs, assets, language keys, config keys, or data paths,
-  apart from 2 documented exceptions. Results are in
-  `openspec/changes/archive/2026-12-10-port-to-neoforge-26-4/`.
-- A clean build produces `build/libs/alexsmobs-1.22.10.jar`.
-
-Some visual approximations remain open. See Known limitations below.
-## What changed in 1.22.10
-
-- Villager (Fisherman) and wandering trader offers are ported as
-  datapack trades, including the `wanderingTraderOffers` master
-  switch and per-mob spawn-weight gates (cockroach, blobfish,
-  crocodile), filtered at generation time by config.
-- Dispensers fire the custom projectiles (ancient dart, shark tooth
-  arrow, cockroach ootheca, emu egg, enderiophage rocket) through a
-  datapack `alexsmobs:shoot_entity` dispense behaviour; fish buckets
-  dispense back to a plain bucket. Composter accepts banana, banana
-  peel, acacia blossom, and gongylidia.
-- Mungus type-2 biome transformation writes chunk section biomes
-  (persisting across restarts) and the revert path now sends the
-  client sync packet as well.
-- Lava Vision makes lava translucent at the configured opacity
-  (`lavaVisionOpacity`) only while the effect is active, via an
-  effect-gated custom fluid renderer installed by client mixin.
-- Spawn eggs use an owned template model with constant base/spot
-  tints matching the 1.20 colours.
-- Eight advancement icons render their `citadel:fancy_item` custom
-  displays, restored with the `citadel:custom_render_display`
-  component in Citadel 2.7.2.
-- Animal Dictionary: fixed a crash on open (preview entities had no
-  entity ID), invisible page text (ARGB alpha), and index-page lag
-  (render states are now cached per game tick).
-- Fixed a client crash when an orca dries out and an explosion crash
-  in Mungus with no mushroom state.
-## What changed in the 26.4 port
-
-- Build: ModDevGradle 2.0.150, Gradle 9.9.3, Java 25, official Mojang
-  mappings (no Parchment build for 26.4 yet). Mod metadata is generated
-  from `src/main/templates/META-INF/neoforge.mods.toml`.
-- Rendering now uses 26.4 render states (`createRenderState`,
-  `extractRenderState`, `SubmitNodeCollector`). Item models use
-  `SpecialModelRenderer` with generated `assets/alexsmobs/items/*.json`
-  definitions. GUI code uses `GuiGraphicsExtractor`.
-- Networking uses 26.4 payload handlers. Custom entity data serializers
-  are registered in `NeoForgeRegistries.ENTITY_DATA_SERIALIZERS`.
-- Datapack formats moved to the 26.4 layout: string recipe ingredients,
-  `uniform` loot rolls, `entity_properties` advancement conditions with
-  `minecraft:` predicate keys, loot modifier `"type"` conditions, and
-  singular data directories (`loot_table/`, `recipe/`, and so on).
-  Armor repair item tags and the structure spawn datapack
-  (`neoforge/structure_modifier/am_mob_spawns.json`) were added.
-- 26.4 registration rules are applied throughout: `Properties.setId(...)`
-  on blocks and items, deferred holder based client registration,
-  concrete render stage event subclasses, and `addSpawn` for biome spawns.
-- Citadel was ported in the sibling checkout. Its entity tag is now a
-  data attachment. Several mixins were retargeted or removed for the
-  26.4 clock and worldgen changes.
 ## Known limitations
 
 - Visual approximations remain in a few places: armor glint, Farseer and
@@ -169,6 +100,7 @@ Some visual approximations remain open. See Known limitations below.
   rendering. Tabula is no loss for this mod: every animal dictionary
   page carries an empty `tabula_renders` list (true in 1.20.1 as well)
   and illustrates through the working `entity_renders` instead.
+
 ## Building
 
 You need JDK 25 and network access on the first build. Build Citadel
