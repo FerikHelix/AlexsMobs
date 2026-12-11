@@ -14,34 +14,34 @@ exception; recorded output in
 
 | Feature | 1.20.1 | 26.4 port (1.22.10) |
 |---|---|---|
-| Mobs, AI, multipart entities, projectiles (89 spawnable) | n/a | Ported |
-| Blocks, items, models, textures, sounds | n/a | Ported |
-| Biome and structure spawns, spawn config | n/a | Ported |
-| Loot tables and loot modifiers | n/a | Ported (26.4 layout; index file replaced by folder scan) |
-| Recipes, incl. brewing and special recipes | n/a | Ported |
-| Advancements, incl. custom icons | n/a | Ported (8 fancy-item icons restored in 1.22.10) |
-| Config options (248 keys) | n/a | Ported (248/248) |
-| English language keys | n/a | Ported (1076/1076 baseline keys) |
+| Mobs, AI, multipart entities, projectiles (89 spawnable) | - | Ported |
+| Blocks, items, models, textures, sounds | - | Ported |
+| Biome and structure spawns, spawn config | - | Ported |
+| Loot tables and loot modifiers | - | Ported (26.4 layout; index file replaced by folder scan) |
+| Recipes, incl. brewing and special recipes | - | Ported |
+| Advancements, incl. custom icons | - | Ported (8 fancy-item icons restored in 1.22.10) |
+| Config options (248 keys) | - | Ported (248/248) |
+| English language keys | - | Ported (1076/1076 baseline keys) |
 | Villager and wandering trader offers | Code-registered | Ported in 1.22.10 (datapack trades, config gates) |
 | Dispenser behaviours (projectiles, filled buckets) | Code-registered | Ported in 1.22.10 (datapack dispense behaviour) |
-| Composter (banana, banana peel, acacia blossom, gongylidia) | n/a | Ported in 1.22.10 |
-| Mungus biome transformation and revert | n/a | Ported in 1.22.10 (persists; client-synced both ways) |
-| Lava Vision fluid and fog | n/a | Ported (effect-gated renderer via client mixin) |
-| Spawn egg colours | n/a | Ported in 1.22.10 (owned template model, constant tints) |
-| Animal Dictionary book | n/a | Ported (text, entity renders, recipes) |
-| Transmutation table, capsid storage | n/a | Ported |
-| Mob effects and potions | n/a | Ported |
+| Composter (banana, banana peel, acacia blossom, gongylidia) | - | Ported in 1.22.10 |
+| Mungus biome transformation and revert | - | Ported in 1.22.10 (persists; client-synced both ways) |
+| Lava Vision fluid and fog | - | Ported (effect-gated renderer via client mixin) |
+| Spawn egg colours | - | Ported in 1.22.10 (owned template model, constant tints) |
+| Animal Dictionary book | - | Ported (text, entity renders, recipes) |
+| Transmutation table, capsid storage | - | Ported |
+| Mob effects and potions | - | Ported |
 | Custom item rendering (12 items) | Baked-model based | Ported (26.4 special-model path) |
-| Citadel animations and models | n/a | Ported (render-state bridge) |
-| Citadel fancy item / `custom_render_display` | n/a | Restored in Citadel 2.7.2 (dropped in the initial port) |
-| Citadel lectern book rendering | n/a | Ported |
+| Citadel animations and models | - | Ported (render-state bridge) |
+| Citadel fancy item / `custom_render_display` | - | Restored in Citadel 2.7.2 (dropped in the initial port) |
+| Citadel lectern book rendering | - | Ported |
 | JEI integration | Present | Not ported: no JEI build for 26.4 yet |
 | Ghostly pickaxe custom model | Custom baked model | Partial: item works, renders as a plain handheld |
 | Baby scale (custom `getScale`) | Custom values | Partial: 26.4 `getScale` is final; overrides deleted |
 | Armor glint layers, Farseer/Tiger alpha, rainbow nameplate, Underminer crack overlay | Custom shaders/overlays | Partial: stock approximations (see Known limitations) |
-| Citadel patreon/Tetris/capes, post-effect shaders, video and colour-mapped textures | n/a | Removed: 26.4 pipeline redesign; not used by AM gameplay |
-| Server day-time tick-rate scaling | n/a | Removed: 26.4 clock redesign |
-| Tabula JSON block-model loading, book Tabula renders | n/a | Removed: no AM-visible loss (book `tabula_renders` are empty in 1.20.1 too) |
+| Citadel patreon/Tetris/capes, post-effect shaders, video and colour-mapped textures | - | Removed: 26.4 pipeline redesign; not used by AM gameplay |
+| Server day-time tick-rate scaling | - | Removed: 26.4 clock redesign |
+| Tabula JSON block-model loading, book Tabula renders | - | Removed: no AM-visible loss (book `tabula_renders` are empty in 1.20.1 too) |
 
 ## Credits
 
