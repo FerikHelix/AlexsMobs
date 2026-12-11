@@ -88,6 +88,44 @@ Some visual approximations remain open. See Known limitations below.
 - Fixed a client crash when an orca dries out and an explosion crash
   in Mungus with no mushroom state.
 
+## Feature parity with the 1.20.1 original
+
+Measured against the `1.20` baseline by `scripts/parity_audit.py`
+(0 missing baseline IDs/paths/keys in every category, one documented
+exception; recorded output in
+`openspec/changes/fix-known-limitations/parity-audit-results.md`).
+
+| Feature | 1.20.1 | 26.4 port (1.22.10) |
+|---|---|---|
+| Mobs, AI, multipart entities, projectiles (89 spawnable) | — | Ported |
+| Blocks, items, models, textures, sounds | — | Ported |
+| Biome and structure spawns, spawn config | — | Ported |
+| Loot tables and loot modifiers | — | Ported (26.4 layout; index file replaced by folder scan) |
+| Recipes, incl. brewing and special recipes | — | Ported |
+| Advancements, incl. custom icons | — | Ported (8 fancy-item icons restored in 1.22.10) |
+| Config options (248 keys) | — | Ported (248/248) |
+| English language keys | — | Ported (1076/1076 baseline keys) |
+| Villager and wandering trader offers | Code-registered | Ported in 1.22.10 (datapack trades, config gates) |
+| Dispenser behaviours (projectiles, filled buckets) | Code-registered | Ported in 1.22.10 (datapack dispense behaviour) |
+| Composter (banana, banana peel, acacia blossom, gongylidia) | — | Ported in 1.22.10 |
+| Mungus biome transformation and revert | — | Ported in 1.22.10 (persists; client-synced both ways) |
+| Lava Vision fluid and fog | — | Ported (effect-gated renderer via client mixin) |
+| Spawn egg colours | — | Ported in 1.22.10 (owned template model, constant tints) |
+| Animal Dictionary book | — | Ported (text, entity renders, recipes) |
+| Transmutation table, capsid storage | — | Ported |
+| Mob effects and potions | — | Ported |
+| Custom item rendering (12 items) | Baked-model based | Ported (26.4 special-model path) |
+| Citadel animations and models | — | Ported (render-state bridge) |
+| Citadel fancy item / `custom_render_display` | — | Restored in Citadel 2.7.2 (dropped in the initial port) |
+| Citadel lectern book rendering | — | Ported |
+| JEI integration | Present | Not ported — no JEI build for 26.4 yet |
+| Ghostly pickaxe custom model | Custom baked model | Partial — item works, renders as a plain handheld |
+| Baby scale (custom `getScale`) | Custom values | Partial — 26.4 `getScale` is final; overrides deleted |
+| Armor glint layers, Farseer/Tiger alpha, rainbow nameplate, Underminer crack overlay | Custom shaders/overlays | Partial — stock approximations (see Known limitations) |
+| Citadel patreon/Tetris/capes, post-effect shaders, video and colour-mapped textures | — | Removed — 26.4 pipeline redesign; not used by AM gameplay |
+| Server day-time tick-rate scaling | — | Removed — 26.4 clock redesign |
+| Tabula JSON block-model loading, book Tabula renders | — | Removed — no AM-visible loss (book `tabula_renders` are empty in 1.20.1 too) |
+
 ## What changed in the 26.4 port
 
 - Build: ModDevGradle 2.0.150, Gradle 9.9.3, Java 25, official Mojang
