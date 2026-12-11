@@ -1,0 +1,38 @@
+schema: spec-driven
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules
+# Add custom rules for specific artifacts.
+rules:
+  tasks:
+    - "New tasks must carry a trailing parenthesised annotation group on the checkbox line, after the description and verify clause, for example (depends: 1.1, 1.2; files: src/main/java/.../Foo.java, assets/.../bar.json; kind: impl)."
+    - "Declare depends: explicitly as comma-separated display numbers (for example 1.1, 1.2); when depends: is omitted inside an annotation group, the task has no dependencies."
+    - "Declare files: explicitly as concrete repo-relative paths or globs the task may touch, or files: none for read-only research, review, or analysis tasks."
+    - "kind: is optional, must be one of impl, research, review, or test when present, and defaults to impl when omitted."
+    - "A task with no annotation group or no files: entry is sequential-only and must not be dispatched in parallel."
+    - "Keep the annotation as inert suffix text so that openspec instructions apply checkbox parsing is unchanged; do not move it to a separate metadata line."
+
+# Per-operation guidance
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+operations:
+  apply:
+    guidance:
+      - "Before editing or dispatching, read the complete change and announce an execution plan of waves classified sequential, parallel-implementation, parallel-research, parallel-review, or parallel-testing."
+      - "When tasks carry annotations, run python scripts/orchestration_audit.py <change> before dispatch and after any plan change; do not dispatch beyond what the audit allows."
+      - "Sequential is the default: start a task only after its dependencies are verified complete; unknown or uncertain dependencies or file ownership mean sequential."
+      - "Parallel implementation requires isolated file ownership with disjoint declared files: lists and no dependency conflicts; tasks sharing any file, including hub files such as registries, lang, or build files, are always sequential."
+      - "Patch-return: subagents must never edit the shared tree, merge, or touch tasks.md; implementation returns a unified diff only, and research, review, and test return a report or results only."
+      - "Orchestrator integration: snapshot git status --porcelain as the dirty baseline before a wave, apply patches one by one, reject hunks outside the declared files: list, and never revert pre-existing unrelated dirty files."
+      - "Independent research topics, review concerns, and read-only test suites may run in parallel, but the orchestrator consolidates findings and results before decisions or declaring milestones passed."
+      - "Anything invoking Gradle, runClient, runServer, runGameTestServer, or RCON is orchestrator-run and serialized (Citadel-first build order, daemon-off 3 GB cap, shared run/ state)."
+      - "Verification-gated ticking: update tasks.md checkboxes only after the task verification passes on the integrated result, then rerun openspec instructions apply to confirm; failures stay unchecked with dependents blocked."
+      - "On subagent failure or timeout, an out-of-scope patch, verification failure, or audit-detected cycle, report with the existing pause options format, keep the task unchecked, and retry sequentially or escalate; never silently skip, narrow, or tick."
