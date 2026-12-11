@@ -35,7 +35,7 @@ configs exist; verification is compile plus the audits/GameTests below. The 26.4
 - Parity audit: `python scripts/parity_audit.py` compares registry IDs, asset
   paths, language keys, config keys, and normalized data paths against the `1.20`
   ref and must PASS (documented exceptions only) after any data/registry change.
-  Recorded results: `openspec/changes/port-to-neoforge-26-4/parity-audit-results.md`.
+  Recorded results: `openspec/changes/archive/2026-12-10-port-to-neoforge-26-4/parity-audit-results.md`.
 - Attribute audit: `python scripts/attribute_audit.py` checks every
   `LivingEntity` type's attribute supplier is complete (tempt range for
   animal/tempt mobs, explicit attack damage for melee readers, flying speed
@@ -51,6 +51,12 @@ configs exist; verification is compile plus the audits/GameTests below. The 26.4
   goal selectors exercise. A missing attribute fails the run naming the mob
   type and attribute. Run it after entity/AI attribute changes; like other
   runs it needs the Citadel jar built first.
+- Biome spawn audit: `python scripts/biome_spawn_audit.py` checks every
+  `BIOME_TAG` reference in `config/DefaultBiomes` resolves against the
+  26.4 core/NeoForge common (`c:`) biome tags plus Alex's Mobs' own tags.
+  It also runs as the `biomeSpawnAudit` Gradle task inside `check` and
+  must PASS after any spawn-pool change; a dead tag silently makes pools
+  match nothing (or, when negated, match everything).
 
 ## Toolchain gotchas (26.4)
 
@@ -130,7 +136,13 @@ configs exist; verification is compile plus the audits/GameTests below. The 26.4
   datapack file `data/alexsmobs/neoforge/structure_modifier/am_mob_spawns.json`
   (`alexsmobs:am_structure_spawns`). Sparse-spawn gating belongs in the entity's
   `checkSpawnRules`, which returns
-  `AMEntityRegistry.rollSpawn(AMConfig.<mob>SpawnRolls, ...)`.
+  `AMEntityRegistry.rollSpawn(AMConfig.<mob>SpawnRolls, ...)`. Generated
+  biome-spawn configs in `config/alexsmobs/*.json` are auto-migrated on
+  config load (`BiomeConfig.migrateBiomeConfigFile`: legacy 1.20 `forge:`
+  tags rewritten to 26.4 `c:` values before Citadel reads them; delete the
+  JSONs to regenerate defaults). `world/AMNaturalPackSeeder` additionally
+  seeds packs into newly generated chunks on `ChunkEvent.Load(isNewChunk)`,
+  gated by `naturalPackSeedingEnabled`/`naturalPackSeedBudget`.
 - Loot modifiers are folder-scanned by 26.4's `LootModifierManager` from
   `data/alexsmobs/loot_modifiers/*.json` — no index file. Condition objects use
   the `"type"` discriminator (e.g. `neoforge:loot_table_id`).
@@ -206,7 +218,7 @@ add `assets/alexsmobs/items/<id>.json` (26.4 item-model definition next to
 
 ## Known port debts
 
-Documented in `openspec/changes/port-to-neoforge-26-4/port-status.md`; the ones
+Documented in `openspec/changes/archive/2026-12-10-port-to-neoforge-26-4/port-status.md`; the ones
 that affect day-to-day work:
 
 - Visual approximations: armor glint, Farseer/Tiger alpha, rainbow nameplate
@@ -216,3 +228,12 @@ that affect day-to-day work:
   also removed with no Alex's Mobs-visible loss: all 91 animal-dictionary pages
   carry empty `tabula_renders` (also true in 1.20.1) and illustrate via the
   working `entity_renders`.
+- Leafcutter ant hive return can crash the server: `AMValueIO.writeBlockPos`
+  casts an `IntArrayTag` to `CompoundTag` when `EntityLeafcutterAnt` saves
+  NBT inside `TileEntityLeafcutterAnthill.tryEnterHive` (observed
+  2026-12-11 in a forceloaded desert anthill; see
+  `openspec/changes/archive/2026-12-11-fix-natural-spawn-density/verification-results.md`).
+- Citadel pathfinding workers log `Pathfinding Exception` NPE warnings
+  while mod packs tick; a config-unload exception is logged at every
+  dedicated-server stop (`AMConfig.bake` reading config values during
+  `ConfigTracker.unloadConfigs`). Both pre-existing.

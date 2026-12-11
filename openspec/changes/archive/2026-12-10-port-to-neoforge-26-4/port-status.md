@@ -486,3 +486,10 @@ eedsSync; displayClientMessage -> sendSystemMessage; EntityType#create calls gai
 - Compiler errors: **0**. `gradlew build` succeeds and produces `build/libs/alexsmobs-1.22.9.jar`.
 - Remaining runtime debts (no server/client smoke test yet): villager/wandering-trader offers and dispenser/composter behaviours need datapack/data-component data; Underminer mining-crack overlay, armor glint on kangaroo/mimicube/toucan layers, Farseer/Tiger alpha approximations, rainbow layer on vanilla render states, baby-scale from deleted `getScale()` overrides, Mungus biome transformation no-op, and `LavaVisionFluidRenderer` is still unregistered.
 
+## Update: natural spawn density repair (2026-12-11, fix-natural-spawn-density)
+
+- Dead 1.20 `forge:is_*` biome tags in `DefaultBiomes` silently zeroed spawn pools in 26.4 (plains/desert/swamp/snowy plains/mushroom): mapped to `c:is_*` (with `c:is_tree/coniferous`, `c:is_dense_vegetation/overworld`, MEADOWS→`minecraft:meadow`, and the SKREECHER negated-entry special cases), guarded by new `scripts/biome_spawn_audit.py` wired into `check` as `biomeSpawnAudit`.
+- Generated `config/alexsmobs/*.json` biome configs are auto-migrated on config load (`BiomeConfig.migrateBiomeConfigFile`, before Citadel reads them); delete them to regenerate from defaults.
+- Newly generated chunks are pre-populated with packs from their effective biome spawn settings (`world/AMNaturalPackSeeder` on `ChunkEvent.Load(isNewChunk)`, all categories, config toggle/budget `naturalPackSeedingEnabled`/`naturalPackSeedBudget`). Fresh-world A/B on a fixed seed measured 78 vs 17 counted Alex's Mobs animals (seeding on/off) across plains/savanna/desert/forest/swamp samples; details in `openspec/changes/archive/2026-12-11-fix-natural-spawn-density/verification-results.md`.
+- Newly observed pre-existing debts (recorded in `AGENTS.md` Known port debts): leafcutter ant hive-return save crash (`AMValueIO.writeBlockPos` ClassCast), Citadel pathfinding NPE warnings while packs tick, and the config-unload exception on dedicated-server stop.
+

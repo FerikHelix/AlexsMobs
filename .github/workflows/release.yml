@@ -52,6 +52,7 @@ jobs:
             exit 1
           fi
           echo "value=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG##*-}" >> "$GITHUB_OUTPUT"
           echo "Releasing $TAG"
 
       - name: Check out Alex's Mobs
@@ -82,8 +83,8 @@ jobs:
           chmod +x gradlew
           ./gradlew build
 
-      # PYTHON=python3: the attribute audit (wired into `check`) shells
-      # out to $PYTHON; ubuntu runners only guarantee python3, not python.
+      # PYTHON=python3: the audits wired into `check` shell out to
+      # $PYTHON; ubuntu runners only guarantee python3, not python.
       - name: Build Alex's Mobs
         working-directory: AlexsMobs
         shell: bash
@@ -97,8 +98,8 @@ jobs:
         shell: bash
         run: |
           mkdir -p dist
-          cp AlexsMobs/build/libs/alexsmobs-1.22.10.jar dist/
-          cp Citadel/build/libs/citadel-26.4-2.7.2.jar dist/
+          cp AlexsMobs/build/libs/alexsmobs-*.jar dist/
+          cp Citadel/build/libs/citadel-*.jar dist/
           ls -lh dist
 
       - name: Publish GitHub Release
@@ -106,11 +107,11 @@ jobs:
         with:
           tag_name: ${{ steps.tag.outputs.value }}
           target_commitish: ${{ github.sha }}
-          name: "Alex's Mobs ${{ steps.tag.outputs.value }} for Minecraft 26.4"
+          name: "Alex's Mobs ${{ steps.tag.outputs.version }} — NeoForge (Minecraft 26.4)"
           body_path: AlexsMobs/.github/release-notes.md
           draft: false
           prerelease: false
           fail_on_unmatched_files: true
           files: |
-            dist/alexsmobs-1.22.10.jar
-            dist/citadel-26.4-2.7.2.jar
+            dist/alexsmobs-*.jar
+            dist/citadel-*.jar

@@ -3,14 +3,25 @@ package com.github.alexthe666.alexsmobs.config;
 import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.github.alexthe666.citadel.config.biome.SpawnBiomeConfig;
 import com.github.alexthe666.citadel.config.biome.SpawnBiomeData;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.biome.Biome;
+import net.neoforged.fml.loading.FMLPaths;
 import org.apache.commons.lang3.tuple.Pair;
 
 import java.lang.reflect.Field;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
 import java.util.Map;
+import java.util.Set;
 
 public class BiomeConfig {
 	public static final Pair<String, SpawnBiomeData> grizzlyBear = Pair.of("alexsmobs:grizzly_bear_spawns", DefaultBiomes.ALL_FOREST);
@@ -107,6 +118,125 @@ public class BiomeConfig {
 	private static boolean init = false;
 	private static final Map<String, SpawnBiomeData> biomeConfigValues = new HashMap<>();
 
+	// 1.20 forge: biome tags that no longer exist in 26.4, mapped per
+	// fix-natural-spawn-density design D1. Only these values are rewritten
+	// during config migration; everything else is preserved as-is.
+	private static final Map<String, String> LEGACY_BIOME_TAGS = Map.ofEntries(
+			Map.entry("forge:is_cold", "c:is_cold"),
+			Map.entry("forge:is_cold/overworld", "c:is_cold/overworld"),
+			Map.entry("forge:is_coniferous", "c:is_tree/coniferous"),
+			Map.entry("forge:is_dense/overworld", "c:is_dense_vegetation/overworld"),
+			Map.entry("forge:is_dry/overworld", "c:is_dry/overworld"),
+			Map.entry("forge:is_hot/overworld", "c:is_hot/overworld"),
+			Map.entry("forge:is_mushroom", "c:is_mushroom"),
+			Map.entry("forge:is_plains", "c:is_plains"),
+			Map.entry("forge:is_plateau", "c:is_plateau"),
+			Map.entry("forge:is_rare", "c:is_rare"),
+			Map.entry("forge:is_sandy", "c:is_sandy"),
+			Map.entry("forge:is_snowy", "c:is_snowy"),
+			Map.entry("forge:is_swamp", "c:is_swamp"),
+			Map.entry("forge:is_wasteland", "c:is_wasteland"),
+			Map.entry("forge:no_default_monsters", "c:no_default_monsters"));
+
+	// Rewrites legacy forge: tag values in an already-generated biome-spawn
+	// config before Citadel reads it (SpawnBiomeConfig.create would
+	// otherwise keep serving the dead tags forever). The file Citadel
+	// reads is <config>/<namespace>/<path>.json with shape
+	// {"biomes": [[{"type", "negate", "value"}], ...]}. Unknown or
+	// customised entries are preserved; an unparseable file is left
+	// untouched and logged.
+	private static void migrateBiomeConfigFile(String id) {
+		try {
+			Identifier identifier = Identifier.parse(id);
+			Path file = FMLPaths.CONFIGDIR.get()
+					.resolve(identifier.getNamespace())
+					.resolve(identifier.getPath() + ".json");
+			if (!Files.isRegularFile(file)) {
+				return;
+			}
+			JsonElement parsed = JsonParser.parseString(Files.readString(file));
+			if (!parsed.isJsonObject() || !parsed.getAsJsonObject().get("biomes").isJsonArray()) {
+				return;
+			}
+			JsonObject root = parsed.getAsJsonObject();
+			JsonArray pools = root.getAsJsonArray("biomes");
+			boolean changed = false;
+			if (id.equals("alexsmobs:gelada_monkey_spawns") && !pools.isEmpty() && isLegacyMeadowsPool(pools.get(0))) {
+				JsonArray pool0 = pools.get(0).getAsJsonArray();
+				while (pool0.size() > 0) {
+					pool0.remove(0);
+				}
+				JsonObject meadow = new JsonObject();
+				meadow.addProperty("type", "REGISTRY_NAME");
+				meadow.addProperty("negate", false);
+				meadow.addProperty("value", "minecraft:meadow");
+				pool0.add(meadow);
+				changed = true;
+			}
+			for (JsonElement poolElement : pools) {
+				if (!poolElement.isJsonArray()) {
+					continue;
+				}
+				Iterator<JsonElement> entries = poolElement.getAsJsonArray().iterator();
+				while (entries.hasNext()) {
+					JsonElement entryElement = entries.next();
+					if (!entryElement.isJsonObject()) {
+						continue;
+					}
+					JsonObject entry = entryElement.getAsJsonObject();
+					if (!entry.has("type") || !entry.has("value")
+							|| !entry.get("type").isJsonPrimitive() || !entry.get("value").isJsonPrimitive()) {
+						continue;
+					}
+					String type = entry.get("type").getAsString();
+					String value = entry.get("value").getAsString();
+					boolean negate = entry.has("negate") && entry.get("negate").isJsonPrimitive()
+							&& entry.get("negate").getAsBoolean();
+					// c:no_default_monsters contains deep_dark, which is this
+					// pool's only positive tag; the negated entry would make
+					// the pool unsatisfiable, so it is dropped (see design D1).
+					if (id.equals("alexsmobs:skreecher") && type.equals("BIOME_TAG") && negate
+							&& (value.equals("forge:no_default_monsters") || value.equals("c:no_default_monsters"))) {
+						entries.remove();
+						changed = true;
+						continue;
+					}
+					String replacement = type.equals("BIOME_TAG") ? LEGACY_BIOME_TAGS.get(value) : null;
+					if (replacement != null) {
+						entry.addProperty("value", replacement);
+						changed = true;
+					}
+				}
+			}
+			if (changed) {
+				Files.writeString(file, new GsonBuilder().setPrettyPrinting().create().toJson(root));
+				AlexsMobs.LOGGER.info("Migrated legacy biome tags in biome config {}", file.getFileName());
+			}
+		} catch (Exception e) {
+			AlexsMobs.LOGGER.warn("Could not migrate biome config {}; leaving it untouched", id, e);
+		}
+	}
+
+	private static boolean isLegacyMeadowsPool(JsonElement pool) {
+		if (!pool.isJsonArray() || pool.getAsJsonArray().size() != 3) {
+			return false;
+		}
+		Set<String> values = new HashSet<>();
+		for (JsonElement entryElement : pool.getAsJsonArray()) {
+			if (!entryElement.isJsonObject()) {
+				return false;
+			}
+			JsonObject entry = entryElement.getAsJsonObject();
+			if (!entry.has("type") || !entry.has("value") || !entry.has("negate")
+					|| !entry.get("type").getAsString().equals("BIOME_TAG")
+					|| entry.get("negate").getAsBoolean()) {
+				return false;
+			}
+			values.add(entry.get("value").getAsString());
+		}
+		return values.equals(Set.of("minecraft:is_overworld", "forge:is_plains", "forge:is_plateau"));
+	}
+
     public static void init() {
         try {
             for (Field f : BiomeConfig.class.getDeclaredFields()) {
@@ -114,6 +244,7 @@ public class BiomeConfig {
                if(obj instanceof Pair){
 				   String id = (String)((Pair) obj).getLeft();
 				   SpawnBiomeData data = (SpawnBiomeData)((Pair) obj).getRight();
+				   migrateBiomeConfigFile(id);
 				   biomeConfigValues.put(id, SpawnBiomeConfig.create(Identifier.parse(id), data));
                }
             }

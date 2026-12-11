@@ -187,6 +187,8 @@ public class AMConfig {
     public static int caimanSpawnRolls = 0;
     public static int triopsSpawnWeight = 8;
     public static int triopsSpawnRolls = 0;
+    public static boolean naturalPackSeedingEnabled = true;
+    public static int naturalPackSeedBudget = 3;
     public static double lavaOpacity = 0.65F;
     public static boolean lavaBottleEnabled = true;
     public static boolean shadersCompat = false;
@@ -274,6 +276,8 @@ public class AMConfig {
             lavaOpacity = ConfigHolder.COMMON.lavaOpacity.get();
             shadersCompat = ConfigHolder.COMMON.shadersCompat.get();
             neutralBoneSerpents = ConfigHolder.COMMON.neutralBoneSerpents.get();
+            naturalPackSeedingEnabled = ConfigHolder.COMMON.naturalPackSeedingEnabled.get();
+            naturalPackSeedBudget = ConfigHolder.COMMON.naturalPackSeedBudget.get();
             grizzlyBearSpawnWeight = ConfigHolder.COMMON.grizzlyBearSpawnWeight.get();
             grizzlyBearSpawnRolls = ConfigHolder.COMMON.grizzlyBearSpawnRolls.get();
             roadrunnerSpawnWeight = ConfigHolder.COMMON.roadrunnerSpawnWeight.get();

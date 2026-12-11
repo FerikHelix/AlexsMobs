@@ -198,6 +198,8 @@ public class CommonConfig {
     public final ModConfigSpec.IntValue caimanSpawnRolls;
     public final ModConfigSpec.IntValue triopsSpawnWeight;
     public final ModConfigSpec.IntValue triopsSpawnRolls;
+    public final ModConfigSpec.BooleanValue naturalPackSeedingEnabled;
+    public final ModConfigSpec.IntValue naturalPackSeedBudget;
     public final ModConfigSpec.BooleanValue giveBookOnStartup;
     public final ModConfigSpec.BooleanValue mimicubeSpawnInEndCity;
     public final ModConfigSpec.BooleanValue mimicreamRepair;
@@ -318,6 +320,8 @@ public class CommonConfig {
         underminerDisappearDistance = buildDouble(builder, "underminerDisappearDistance", "all", 8.0F, 1.0F, 10000.0F, "The distance in blocks that will cause an underminer to dissapear when approached by a player.");
         builder.pop();
         builder.push("spawning");
+        naturalPackSeedingEnabled = buildBoolean(builder, "naturalPackSeedingEnabled", "spawns", AMConfig.naturalPackSeedingEnabled, "Whether newly generated chunks are pre-populated with natural mob packs on first load (in addition to normal natural spawning).");
+        naturalPackSeedBudget = buildInt(builder, "naturalPackSeedBudget", "spawns", AMConfig.naturalPackSeedBudget, 0, 16, "Maximum number of pack spawn attempts per newly generated chunk when natural pack seeding is enabled. 0 = no seeding.");
         grizzlyBearSpawnWeight = buildInt(builder, "grizzlyBearSpawnWeight", "spawns", AMConfig.grizzlyBearSpawnWeight, 0, 1000, "Spawn Weight, added to a pool of other mobs for each biome. Higher number = higher chance of spawning. 0 = disable spawn");
         grizzlyBearSpawnRolls = buildInt(builder, "grizzlyBearSpawnRolls", "spawns", AMConfig.grizzlyBearSpawnRolls, 0, Integer.MAX_VALUE, "Random roll chance to enable mob spawning. Higher number = lower chance of spawning");
         roadrunnerSpawnWeight = buildInt(builder, "roadrunnerSpawnWeight", "spawns", AMConfig.roadrunnerSpawnWeight, 0, 1000, "Spawn Weight, added to a pool of other mobs for each biome. Higher number = higher chance of spawning. 0 = disable spawn");

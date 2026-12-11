@@ -6,7 +6,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.150'
 }
 
-version = '1.22.10'
+version = '1.22.11'
 group = 'com.github.alexthe667'
 
 repositories {
@@ -108,8 +108,17 @@ tasks.register('attributeAudit', Exec) {
     commandLine pythonCommand, file('scripts/attribute_audit.py').absolutePath
 }
 
+tasks.register('biomeSpawnAudit', Exec) {
+    group = 'verification'
+    description = 'Audit DefaultBiomes tag references resolve in 26.4 (scripts/biome_spawn_audit.py).'
+    dependsOn 'createMinecraftArtifacts'
+    def pythonCommand = providers.environmentVariable('PYTHON').orElse('python').get()
+    commandLine pythonCommand, file('scripts/biome_spawn_audit.py').absolutePath
+}
+
 tasks.named('check') {
     dependsOn 'attributeAudit'
+    dependsOn 'biomeSpawnAudit'
 }
 
 idea {

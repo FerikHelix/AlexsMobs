@@ -31,6 +31,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Additive config keys on 26.4 with no 1.20.1 baseline counterpart
+# (reported as informational additions by the Config keys section, never
+# failures): naturalPackSeedingEnabled, naturalPackSeedBudget
+# (fix-natural-spawn-density task 3.1, first-load pack seeding).
+
 # Baseline (canonical) data paths intentionally absent on 26.4, with reason.
 EXCEPTIONS = {
     # keys are in normalized (canonical) form, see normalize_data_path()

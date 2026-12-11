@@ -1,80 +1,33 @@
-## Alex's Mobs for Minecraft 26.4 — 1.22.10
+## Alex's Mobs 1.22.11 — NeoForge (Minecraft 26.4)
 
-Update release for the 26.4 port. Content from the 1.20.1 release is
-carried over: entities, items, blocks, sounds, loot, recipes,
-advancements, and config.
+Requires: Minecraft 26.4 · NeoForge 26.4.0.4-beta · Citadel 2.7.2 (included)
 
-### What's fixed in 1.22.10
+### Fixes
 
-- Villager (Fisherman) and wandering trader offers are ported,
-  including the `wanderingTraderOffers` master switch and the
-  per-mob spawn-weight gates (cockroach, blobfish, crocodile).
-- Dispensers fire the custom projectiles (ancient dart, shark tooth
-  arrow, cockroach ootheca, emu egg, enderiophage rocket); fish
-  buckets dispense back to a plain bucket.
-- Composter accepts banana, banana peel, acacia blossom, and
-  gongylidia.
-- Mungus biome transformation (type 2) persists across restarts, and
-  reverting with a poisonous potato is synced to clients.
-- Lava Vision makes lava translucent at the configured opacity
-  (`lavaVisionOpacity`) only while the effect is active.
-- Spawn eggs render with their correct base/spot colours in
-  creative inventory.
-- Eight advancement icons use their custom fancy-item displays.
-- Animal Dictionary book: fixed a crash when opening it, invisible
-  page text, and lag on the index page.
-- Fixed a client crash when an orca dries out, and an
-  explosion crash in Mungus with no mushroom state.
-
-### Files
-
-Download both assets below. They belong together.
-
-- `alexsmobs-1.22.10.jar`
-- `citadel-26.4-2.7.2.jar`: required library mod. NeoForge will not
-  load Alex's Mobs without it.
+- Natural spawns restored in plains, desert, swamp and other biomes
+  (dead 1.20 `forge:` biome tags mapped to the 26.4 `c:` tags).
+  Species that never spawned before (orca, moose, guster, mungus,
+  shoebill, ...) can appear in their intended biomes again.
+- Newly generated chunks now come pre-populated with mob packs, so
+  fresh areas feel alive immediately. Tune or disable with
+  `naturalPackSeedingEnabled` / `naturalPackSeedBudget` in
+  `config/alexsmobs.toml`.
+- Biome-spawn configs from older builds are migrated automatically on
+  startup. Delete `config/alexsmobs/*_spawns.json` to regenerate them
+  from defaults.
 
 ### Install
 
-1. Install Minecraft 26.4 and NeoForge 26.4.0.4-beta from
-   [neoforged.net](https://neoforged.net/). Run the installer and
-   select your Minecraft installation.
-2. Download both jars listed above.
-3. Copy both jars into the `mods` folder of your NeoForge instance:
-   - Windows: `%APPDATA%\.minecraft\mods`
-   - macOS: `~/Library/Application Support/minecraft/mods`
-   - Linux: `~/.minecraft/mods`
-   - Modpacks and other launchers: the instance `mods` folder
-4. Start the NeoForge profile. Both mods should appear in the Mods
-   list. Then create a new world or load an existing one.
+1. Install Minecraft 26.4 and NeoForge 26.4.0.4-beta.
+2. Download `alexsmobs-1.22.11.jar` and `citadel-26.4-2.7.2.jar` below
+   (both required — keep the jar names unchanged).
+3. Put both jars in your `mods` folder and launch.
 
-Keep the jar file names unchanged. Do not use this build with
-Minecraft 1.20.1 or 1.21.1. Use the `1.20` branch for 1.20.1 and the
-`neoforge-1.21.1` branch for 1.21.1.
+### Known issues
 
-### Compatibility
+- Visual approximations remain (armor glint, Farseer/Tiger alpha,
+  baby scale); JEI is not ported yet. See the README for details.
+- Leafcutter ants can crash the server when returning to their hive
+  (known bug, fix in progress).
 
-- Minecraft 26.4, NeoForge 26.4.0.4-beta, Java 25. The launcher
-  provides the right Java for this version.
-- Citadel 2.7.2 for 26.4, included in this release.
-
-### Known limitations
-
-Some visual approximations remain: armor glint, Farseer and Tiger
-transparency, the rainbow nameplate layer, the Underminer crack
-overlay, and baby scale handling. Patreon/Tetris rendering, post
-effects, server day-time tick-rate scaling, and Tabula book rendering
-were removed in the 26.4 port (Tabula is no loss for this mod: every
-animal dictionary page carries an empty `tabula_renders` list and
-illustrates through `entity_renders` instead). The full list is in
-the README Known limitations section:
-https://github.com/FerikHelix/AlexsMobs#known-limitations
-
-### Credits
-
-Original Alex's Mobs and Citadel by Alex Mod Guy (Alexthe666):
-[AlexModGuy/AlexsMobs](https://github.com/AlexModGuy/AlexsMobs) and
-[AlexModGuy/Citadel](https://github.com/AlexModGuy/Citadel).
-Also Carro1001 and Paint_Ninja.
-
-License: LGPL. See the mod metadata in the jar.
+Original mod by Alex Mod Guy (Alex-the-666); 26.4 port by FerikHelix. LGPL.
