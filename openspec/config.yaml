@@ -1,12 +1,32 @@
 schema: spec-driven
 
-rules:
-  tasks:
-    - "Annotate new task checkbox lines with a trailing inert suffix after the verify clause: (depends: 1.1, 1.2; files: path/or/glob, ...; kind: impl). Declare depends: and files: explicitly (files: none for read-only); omitted depends: means none; kind: is optional, one of impl (default), research, review, test. A task with no annotation or no files: entry is sequential-only."
-    - "Keep annotations as suffix text so openspec instructions apply checkbox parsing is unchanged."
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
 
-operations:
-  apply:
-    guidance:
-      - "Orchestration: follow AGENTS.md (Multi-agent orchestration) and openspec/specs/multi-agent-orchestration/spec.md. Read the complete change and announce the wave plan before editing; run `python scripts/orchestration_audit.py <change>` before dispatch and after plan changes; sequential is the default with dependencies verified complete; parallel implementation only for disjoint declared files with no dependency conflicts (hub files and tasks.md stay sequential); subagents return patches/reports only and never edit the shared tree, merge, or touch tasks.md; the orchestrator snapshots dirty state, integrates patches, rejects out-of-scope hunks, consolidates research/review, and serializes Gradle/runClient/runServer/runGameTestServer/RCON runs; tick tasks.md only after integrated verification passes, keeping failures unchecked and dependents blocked; on failure, timeout, or audit cycle report pause options and retry sequentially or escalate—never skip, narrow, or tick."
-      - "Speed rules: batch all independent tool calls in one turn (searches, reads, edits to different files); locate first with grep or the failing test, then read only the needed line ranges once; never re-read a file already in context; make all changes to a file in one edit; run the narrowest relevant test first and the full suite once at the end, never re-running passing tests; keep tool output small with quiet flags, tail/head, and grep failures without truncating the failing line; use a script for deterministic bulk work instead of many tool calls; stop when requirements are met and verified—no optional refactors or re-checking finished work."
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
