@@ -1,32 +1,37 @@
 schema: spec-driven
 
-# Project context (optional)
-# Add only constraints that should guide OpenSpec artifacts and workflows.
-# Include constraints an agent cannot infer by reading the code.
-# Keep general project documentation and discoverable codebase facts out.
-# Example:
-#   context: |
-#     Designs and tasks must cover Windows, macOS, and Linux
-#     Write all artifacts in Spanish
+context: |
+  Alex's Mobs is a NeoForge 26.4 mod for Minecraft 26.4 (Java 25, Gradle wrapper 9.9.3, ModDevGradle 2.0.150) adding 80+ mobs.
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always state what is out of scope
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+  Build and verification:
+  - Set JAVA_HOME to JDK 25 before Gradle. Build the sibling Citadel checkout first (../Citadel, branch neoforge-26.4), then this project with ./gradlew build (gradlew.bat build on Windows). There is no test source set; build is the compile check.
+  - Verify behavior in runClient/runServer (for example /summon and RCON) and runGameTestServer (AttributeCompletenessTest).
+  - Keep Python audits passing: scripts/parity_audit.py (registry IDs, assets, lang keys, config keys, data parity), scripts/attribute_audit.py (complete LivingEntity attribute suppliers), and scripts/biome_spawn_audit.py (biome tag references). Attribute and biome audits also run under Gradle check.
+  - Do not tick an OpenSpec task until its verification clause passes on the integrated result.
 
-# Per-operation guidance (optional)
-# Add advisory guidance for how apply and archive work should be conducted.
-# This is separate from artifact rules above.
-# Example:
-#   operations:
-#     apply:
-#       guidance:
-#         - Keep test summaries concise
-#     archive:
-#       guidance:
-#         - Summarize the archive outcome before finishing
+  Codebase constraints:
+  - Use Mojang names (level(), getX(), Mth, RandomSource), not MCP names.
+  - Every block/item Properties must carry an id. Register items through AMItemRegistry.itemProps (withItemId when constructors build their own properties) and blocks through AMBlockRegistry.blockProps/withBlockId.
+  - Never call DeferredHolder.get() before registry binding (for example in registered object constructors or ClientProxy.init); pass holders or lazy suppliers instead. Register custom entity-data serializers in NeoForgeRegistries.ENTITY_DATA_SERIALIZERS, and resolve tag-backed ingredients lazily at first use.
+  - Keep client-only imports out of common classes; route client code through ClientProxy/CommonProxy.
+  - Runtime resources live under src/main/resources/assets/alexsmobs and src/main/resources/data/alexsmobs. 26.4 uses singular datapack directories (loot_table, recipe, advancement, tags, worldgen/feature). All JSON is hand-written because runData has no providers; neoforge.mods.toml is generated from src/main/templates.
+  - Do not edit CLI-managed .agents/skills/** files. Project policy and guidance live in AGENTS.md and openspec/config.yaml.
+
+rules:
+  tasks:
+    - "New tasks must carry a trailing parenthesised annotation group on the checkbox line, after the description and verify clause, for example (depends: 1.1, 1.2; files: src/main/java/.../Foo.java, assets/.../bar.json; kind: impl)."
+    - "Declare depends: and files: explicitly: depends: is comma-separated display numbers (omitted inside an annotation means no dependencies); files: is repo-relative paths/globs or none for read-only research, review, or analysis; kind: is optional, one of impl, research, review, test, defaulting to impl. A task with no annotation or no files: entry is sequential-only and must not be dispatched in parallel."
+    - "Keep the annotation as inert suffix text so openspec instructions apply checkbox parsing is unchanged; do not move it to a separate metadata line."
+
+operations:
+  apply:
+    guidance:
+      - "Orchestration: follow AGENTS.md (Multi-agent orchestration) and openspec/specs/multi-agent-orchestration/spec.md. Read the complete change and announce the wave plan before editing; run python scripts/orchestration_audit.py <change> before dispatch and after plan changes; default sequential with dependencies verified complete; parallel implementation only for disjoint declared files with no conflicts (hub files and tasks.md stay sequential); subagents return patches/reports only and never edit the shared tree, merge, or touch tasks.md; the orchestrator snapshots dirty state, integrates patches, rejects out-of-scope hunks, consolidates research/review, and serializes Gradle/runClient/runServer/runGameTestServer/RCON runs; tick tasks.md only after integrated verification passes, keeping failures unchecked and dependents blocked; on failure, timeout, or audit cycle report pause options and retry sequentially or escalate—never skip, narrow, or tick."
+      - "Speed rules: batch all independent tool calls in one turn (searches, reads, edits to different files)."
+      - "Speed rules: locate first with grep or the failing test, then read only the needed line ranges once."
+      - "Speed rules: never re-read a file already in context."
+      - "Speed rules: make all changes to a file in one edit."
+      - "Speed rules: run the narrowest relevant test first; run the full suite once at the end; never re-run passing tests."
+      - "Speed rules: keep tool output small with quiet flags, tail/head, and grep failures; never truncate the failing line."
+      - "Speed rules: use a script for deterministic bulk work instead of many tool calls."
+      - "Speed rules: stop when requirements are met and verified; no optional refactors or re-checking finished work."
