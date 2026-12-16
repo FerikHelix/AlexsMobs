@@ -36,3 +36,12 @@ operations:
       - "Anything invoking Gradle, runClient, runServer, runGameTestServer, or RCON is orchestrator-run and serialized (Citadel-first build order, daemon-off 3 GB cap, shared run/ state)."
       - "Verification-gated ticking: update tasks.md checkboxes only after the task verification passes on the integrated result, then rerun openspec instructions apply to confirm; failures stay unchecked with dependents blocked."
       - "On subagent failure or timeout, an out-of-scope patch, verification failure, or audit-detected cycle, report with the existing pause options format, keep the task unchecked, and retry sequentially or escalate; never silently skip, narrow, or tick."
+      # Speed rules
+      - "Batch all independent tool calls in one turn: searches, reads, edits to different files."
+      - "Locate first with grep or the failing test, then read only the needed line ranges, once."
+      - "Never re-read a file already in context."
+      - "Make all changes to a file in one edit."
+      - "Run the narrowest relevant test first; full suite once at the end. Never re-run passing tests."
+      - "Keep tool output small: quiet flags, tail/head, grep failures. Never truncate the failing line."
+      - "Use a script for deterministic bulk work instead of many tool calls."
+      - "Stop when requirements are met and verified. No optional refactors, no re-checking finished work."
